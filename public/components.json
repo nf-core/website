@@ -27417,8 +27417,10 @@
     {
       "name": "bbmap_filterbyname",
       "path": "modules/nf-core/bbmap/filterbyname/meta.yml",
-      "tree_sha": "86b781ac5540439b2db1301b4629b765505bc2ce",
+      "tree_sha": "3a62a9db370ebdba50ed442af4654d079b6da64a",
       "files": [
+        "modules/nf-core/bbmap/filterbyname/.conda-lock/linux_amd64-bd-7ce06264033efd7e_1.txt",
+        "modules/nf-core/bbmap/filterbyname/.conda-lock/linux_arm64-bd-be239c1925a67ec8_1.txt",
         "modules/nf-core/bbmap/filterbyname/environment.yml",
         "modules/nf-core/bbmap/filterbyname/main.nf",
         "modules/nf-core/bbmap/filterbyname/meta.yml",
@@ -27428,22 +27430,27 @@
       "type": "module",
       "meta": {
         "name": "bbmap_filterbyname",
-        "description": "Filter out sequences by sequence header name(s)",
+        "description": "Filter reads by name, removing the named reads or keeping only them (`include=t`)",
         "keywords": [
+          "filter",
+          "reads",
+          "read names",
+          "genomics",
           "fastq",
-          "fasta",
-          "filter"
+          "fasta"
         ],
         "tools": [
           {
             "bbmap": {
               "description": "BBMap is a short read aligner, as well as various other bioinformatic tools.",
-              "homepage": "https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/clumpify-guide/",
-              "documentation": "https://www.biostars.org/p/225338/",
+              "homepage": "https://jgi.doe.gov/data-and-tools/software-tools/bbtools/",
+              "documentation": "https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/",
+              "tool_dev_url": "https://github.com/bbushnell/BBTools/blob/master/filterbyname.sh",
               "licence": [
                 "UC-LBL license (see package)"
               ],
-              "identifier": "biotools:bbmap"
+              "identifier": "biotools:bbmap",
+              "args_id": "$args"
             }
           }
         ],
@@ -27452,33 +27459,65 @@
             {
               "meta": {
                 "type": "map",
-                "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'test', single_end:false ]`\n"
               }
             },
             {
               "reads": {
                 "type": "file",
-                "description": "List of input FastQ files of size 1 and 2 for single-end and\npaired-end data, respectively.\n",
-                "ontologies": []
+                "description": "FASTQ or FASTA reads, one file for single-end and two for paired-end data",
+                "pattern": "*.{fastq,fq,fasta,fa}{,.gz,.bz2}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1930"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3989"
+                  }
+                ]
+              }
+            },
+            {
+              "names_file": {
+                "type": "file",
+                "description": "Optional. Files of read names, one per line, or FASTA/FASTQ/SAM files whose read names are used",
+                "pattern": "*.{txt,fasta,fa,fastq,fq,sam}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_2330"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1930"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_2573"
+                  }
+                ]
               }
             }
           ],
           {
             "names_to_filter": {
               "type": "string",
-              "description": "String containing names of reads to filter out of the fastq files.\n"
+              "description": "Optional. Comma-separated read names, matched against the full header unless `ext.args` sets `substring=` or `prefix=`"
             }
           },
           {
             "output_format": {
               "type": "string",
-              "description": "String with the format of the output file, e.g. fastq.gz, fasta, fasta.bz2\n"
+              "description": "Output file extension that sets format and compression, e.g. fastq.gz, fasta or fastq.bz2"
             }
           },
           {
             "interleaved_output": {
               "type": "boolean",
-              "description": "Whether to produce an interleaved fastq output file\n"
+              "description": "Whether to write paired reads to one interleaved file instead of two files"
             }
           }
         ],
@@ -27488,15 +27527,25 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test', single_end:false ]`\n"
                 }
               },
               {
-                "*.${output_format}": {
+                "reads_out": {
                   "type": "file",
-                  "description": "The trimmed/modified fastq reads",
-                  "pattern": "*${output_format}",
-                  "ontologies": []
+                  "description": "Filtered reads, as `${prefix}.<format>` or `${prefix}_1.<format>` and `${prefix}_2.<format>` for paired reads",
+                  "pattern": "*.{fastq,fq,fasta,fa}{,.gz,.bz2}",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1930"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_1929"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -27506,15 +27555,19 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test', single_end:false ]`\n"
                 }
               },
               {
-                "*.log": {
+                "${prefix}.log": {
                   "type": "file",
-                  "description": "filterbyname.sh log file",
-                  "pattern": "*.filterbyname.log",
-                  "ontologies": []
+                  "description": "BBTools report with the reads and bases processed and kept",
+                  "pattern": "*.log",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
                 }
               }
             ]
@@ -27572,9 +27625,43 @@
         ],
         "maintainers": [
           "@sppearce"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/bbmap_pigz:7ce06264033efd7e",
+              "build_id": "bd-7ce06264033efd7e_1",
+              "scan_id": "sc-75f38cf1da780f95_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/bbmap_pigz:be239c1925a67ec8",
+              "build_id": "bd-be239c1925a67ec8_1",
+              "scan_id": "sc-956626db09ce4c15_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/bbmap_pigz:6f9d29550cf0998e",
+              "build_id": "bd-6f9d29550cf0998e_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c5/c5f02126e0d84b2eb0bcfd4b59c53fb192830fdf6510158c1a3cc121a7d3fff1/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/bbmap_pigz:2e109ca7720acd71",
+              "build_id": "bd-2e109ca7720acd71_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a70b9f088e1e45881856a9b6d873a4f3ee3d8b5f47c3c1be342fe4bf286566a/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/bbmap/filterbyname/.conda-lock/linux_amd64-bd-7ce06264033efd7e_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/bbmap/filterbyname/.conda-lock/linux_arm64-bd-be239c1925a67ec8_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "34b7c374ee48821a9c8b34f475e917cbc7aa23e6",
       "pipelines": [
         {
           "name": "detaxizer",
@@ -74609,7 +74696,7 @@
     {
       "name": "clair3",
       "path": "modules/nf-core/clair3/meta.yml",
-      "tree_sha": "ef560d5372c7af783cfca4cfe3a365d57d7cccb9",
+      "tree_sha": "58295f0c04df819e2ac510ec7d4155f5b18049d0",
       "files": [
         "modules/nf-core/clair3/.conda-lock/linux_amd64-bd-af64dfa2c8f0b388_1.txt",
         "modules/nf-core/clair3/.conda-lock/linux_arm64-bd-d716697d8603446d_1.txt",
@@ -74676,6 +74763,14 @@
                 "type": "file",
                 "description": "BAM index file",
                 "pattern": "*.bai",
+                "ontologies": []
+              }
+            },
+            {
+              "bed": {
+                "type": "file",
+                "description": "Optional BED file of regions to call (passed to --bed_fn); use [] for none",
+                "pattern": "*.bed",
                 "ontologies": []
               }
             },
@@ -74933,7 +75028,7 @@
           }
         }
       },
-      "git_sha": "ab771f1da1b7c3b4fde356f82ed20d01c95fd1c5",
+      "git_sha": "26158711fff073dc363a93d192962119b5dec21e",
       "pipelines": [
         {
           "name": "abotyper",
@@ -107842,6 +107937,14 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -129537,7 +129640,7 @@
     {
       "name": "fairbioheaders_convert",
       "path": "modules/nf-core/fairbioheaders/convert/meta.yml",
-      "tree_sha": "87784f8426f95dd0f417dd8e3b28f6e89ca60b98",
+      "tree_sha": "fe067f675f4995046007de3b3838de200781a51b",
       "files": [
         "modules/nf-core/fairbioheaders/convert/.conda-lock/linux_amd64-bd-71029206d3ce1119_1.txt",
         "modules/nf-core/fairbioheaders/convert/.conda-lock/linux_arm64-bd-1ff11621d7e9a7c8_1.txt",
@@ -129744,7 +129847,7 @@
           }
         }
       },
-      "git_sha": "def10bc21ae4952973f9e07952fc899aa060dfc5"
+      "git_sha": "29b9008ec11deff8a12e414b1da191ced0d6107e"
     },
     {
       "name": "fairbioheaders_validate",
@@ -318756,6 +318859,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -319063,6 +319170,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -494354,6 +494465,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "59322e9676aba172018cfbd2d4d7c11d78fa435d",
-  "updated_at": "2026-11-28T14:14:28.576Z"
+  "commit_sha": "26158711fff073dc363a93d192962119b5dec21e",
+  "updated_at": "2026-11-29T02:14:49.071Z"
 }
