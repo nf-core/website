@@ -107945,6 +107945,14 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -208976,18 +208984,21 @@
     {
       "name": "humann3_humann",
       "path": "modules/nf-core/humann3/humann/meta.yml",
-      "tree_sha": "780629ae90d3e6cbda552db67f1d7a7c91994356",
+      "tree_sha": "d85ca9d9f1b3492ff35dd78b3035e97c98acecbc",
       "files": [
+        "modules/nf-core/humann3/humann/.conda-lock/linux_amd64-bd-32e0695c6246be68_1.txt",
+        "modules/nf-core/humann3/humann/.conda-lock/linux_arm64-bd-b495f09ecad9af49_1.txt",
         "modules/nf-core/humann3/humann/environment.yml",
         "modules/nf-core/humann3/humann/main.nf",
         "modules/nf-core/humann3/humann/meta.yml",
         "modules/nf-core/humann3/humann/tests/main.nf.test",
-        "modules/nf-core/humann3/humann/tests/main.nf.test.snap"
+        "modules/nf-core/humann3/humann/tests/main.nf.test.snap",
+        "modules/nf-core/humann3/humann/tests/nextflow.config"
       ],
       "type": "module",
       "meta": {
         "name": "humann3_humann",
-        "description": "Functional analysis of metagenome or metatranscriptome data",
+        "description": "Functional profiling of metagenome or metatranscriptome data (gene families, pathway abundance and coverage)\nTables are collected as gzipped TSV, so `--output-format biom` in `ext.args` stops the process with an error.\n",
         "keywords": [
           "function",
           "metagenomics",
@@ -209006,7 +209017,8 @@
               "licence": [
                 "MIT"
               ],
-              "identifier": ""
+              "args_id": "$args",
+              "identifier": "biotools:humann"
             }
           }
         ],
@@ -209015,17 +209027,32 @@
             {
               "meta": {
                 "type": "map",
-                "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
               }
             },
             {
               "input": {
                 "type": "file",
-                "description": "A metagenome (DNA reads) or metatranscriptome (RNA reads) [fastq,fastq.gz,fasta,fasta.gz]\nOR pre-computed mappings [sam,bam,blastm8]\nOR pre-computed abundance tables [tsv,biom]\n",
+                "description": "Reads (FASTQ or FASTA), alignments (SAM, BAM, BLAST tabular) or a pre-computed gene table (TSV, BIOM)",
                 "pattern": "*.{fastq,fastq.gz,fasta,fasta.gz,sam,bam,blastm8,tsv,biom}",
                 "ontologies": [
                   {
                     "edam": "http://edamontology.org/format_1930"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3989"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_2573"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_2572"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1333"
                   },
                   {
                     "edam": "http://edamontology.org/format_3475"
@@ -209041,34 +209068,38 @@
             {
               "meta2": {
                 "type": "map",
-                "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
               }
             },
             {
               "profile": {
                 "type": "file",
                 "description": "Pre-computed MetaPhlAn taxonomic profile",
-                "pattern": "*.{txt}",
-                "ontologies": []
+                "pattern": "*.txt",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  }
+                ]
               }
             }
           ],
           {
             "nucleotide_db": {
               "type": "directory",
-              "description": "ChocoPhlAn nucleotide database directory (v3: *.ffn.gz, v4: *.fna.gz)\n"
+              "description": "ChocoPhlAn nucleotide database directory, searched for `*.ffn.gz` files"
             }
           },
           {
             "protein_db": {
               "type": "directory",
-              "description": "UniRef protein database directory containing *.dmnd files\n"
+              "description": "UniRef protein database directory, searched for `*.dmnd` files"
             }
           },
           {
             "utility_db": {
               "type": "directory",
-              "description": "HUMAnN utility mapping database directory\n"
+              "description": "HUMAnN utility mapping database directory"
             }
           }
         ],
@@ -209078,15 +209109,22 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
                 }
               },
               {
-                "*_genefamilies.tsv.gz": {
+                "${prefix}_genefamilies.tsv.gz": {
                   "type": "file",
-                  "description": "Compressed gene families abundance table",
-                  "pattern": "*.{tsv.gz}",
-                  "ontologies": []
+                  "description": "Gzipped gene families abundance table",
+                  "pattern": "*_genefamilies.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -209096,15 +209134,22 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
                 }
               },
               {
-                "*_pathabundance.tsv.gz": {
+                "${prefix}_pathabundance.tsv.gz": {
                   "type": "file",
-                  "description": "Compressed pathway abundance table",
-                  "pattern": "*.{tsv.gz}",
-                  "ontologies": []
+                  "description": "Gzipped pathway abundance table",
+                  "pattern": "*_pathabundance.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -209114,15 +209159,22 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
                 }
               },
               {
-                "*_pathcoverage.tsv.gz": {
+                "${prefix}_pathcoverage.tsv.gz": {
                   "type": "file",
-                  "description": "Compressed pathway coverage table",
-                  "pattern": "*.{tsv.gz}",
-                  "ontologies": []
+                  "description": "Optional. Gzipped pathway coverage table",
+                  "pattern": "*_pathcoverage.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -209132,15 +209184,22 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
                 }
               },
               {
-                "*_reactions.tsv.gz": {
+                "${prefix}_reactions.tsv.gz": {
                   "type": "file",
-                  "description": "Compressed reactions abundance table",
-                  "pattern": "*.{tsv.gz}",
-                  "ontologies": []
+                  "description": "Optional. Never produced by HUMAnN 3.6.1 (only gene families, pathway abundance and coverage)",
+                  "pattern": "*_reactions.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -209150,15 +209209,19 @@
               {
                 "meta": {
                   "type": "map",
-                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'test' ]`\n"
                 }
               },
               {
-                "*.log": {
+                "${prefix}.log": {
                   "type": "file",
-                  "description": "HUMAnN run log file",
-                  "pattern": "*.{log}",
-                  "ontologies": []
+                  "description": "HUMAnN run log",
+                  "pattern": "*.log",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
                 }
               }
             ]
@@ -209200,7 +209263,7 @@
                 }
               },
               {
-                "metaphlan --version 2>&1 | sed 's/MetaPhlAn version //'": {
+                "metaphlan --version 2>&1 | sed 's/MetaPhlAn version //; s/ (.*//'": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -209266,7 +209329,7 @@
                 }
               },
               {
-                "metaphlan --version 2>&1 | sed 's/MetaPhlAn version //'": {
+                "metaphlan --version 2>&1 | sed 's/MetaPhlAn version //; s/ (.*//'": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -209302,9 +209365,43 @@
         "maintainers": [
           "@nickp60",
           "@vinisalazar"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/humann_metaphlan_python:b495f09ecad9af49",
+              "build_id": "bd-b495f09ecad9af49_1",
+              "scan_id": "sc-6e570c0e3dea7c1d_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/humann_metaphlan_python:32e0695c6246be68",
+              "build_id": "bd-32e0695c6246be68_1",
+              "scan_id": "sc-f473341ade734802_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/humann_metaphlan_python:2d875e6df2c5aefc",
+              "build_id": "bd-2d875e6df2c5aefc_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/77/77e6bd3288b76cfe9a97103190253ed1bad09be287acce4e5360e61c35ed36c7/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/humann_metaphlan_python:4934994e37d613e2",
+              "build_id": "bd-4934994e37d613e2_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/95/95f380956879dcff4fa68af3200b3a8c212016d1a767b19da47ecf305e2cc902/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/humann3/humann/.conda-lock/linux_amd64-bd-32e0695c6246be68_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/humann3/humann/.conda-lock/linux_arm64-bd-b495f09ecad9af49_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "2bc12bba396ed0551ae6eabd5d7d510e4d721c17",
+      "git_sha": "a4c17d8d5a791f419ace4eac9a149bfc642ab785",
       "pipelines": [
         {
           "name": "funcprofiler",
@@ -318863,6 +318960,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -319170,6 +319271,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -494465,6 +494570,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "26158711fff073dc363a93d192962119b5dec21e",
-  "updated_at": "2026-11-29T02:14:49.071Z"
+  "commit_sha": "a4c17d8d5a791f419ace4eac9a149bfc642ab785",
+  "updated_at": "2026-11-29T14:14:40.757Z"
 }
