@@ -5,8 +5,8 @@ md_github_url: https://github.com/nf-core/website/blob/main/sites/main-site/src/
 ---
 
 import { Image } from "astro:assets";
-import dockerLogo from "@assets/images/docker-horizontal.png";
-import runsOnLogo from "@assets/images/runs-on.png";
+import DockerLogo from "@assets/images/docker_logo.svg";
+import runsOnLogo from "@assets/images/runs-on-logo.png";
 import DarkModeImage from "@components/DarkModeImage.astro";
 
 # Introduction
@@ -163,17 +163,22 @@ The CZI grant employed personnel based at the [SciLifeLab National Genomics Infr
 
 We also thank the following organisations for supporting nf-core through providing us 'open source plans' of their services:
 
-<div class="row row-cols-1 row-cols-lg-3 mb-3 align-items-center">
-        <a href="https://www.docker.com/" class="col text-center" target="_blank">
-            <Image src={dockerLogo} alt="Docker logo" class="not-dimmed" />
-        </a>
-        <a href="https://runs-on.com/" class="col text-center" target="_blank">
-                <Image src={runsOnLogo} alt="RunsOn logo" class="m-auto" />
-            </a>
-        <a href="https://hackmd.io/" class="col"  target="_blank">
-            <DarkModeImage src="/images/contributors/colour/hackmd.svg" alt="HackMD logo" height={100} width={200}/>
-        </a>
-
+<div class="row row-cols-1 row-cols-lg-3 gy-3 mb-3 align-items-center">
+    <a href="https://www.docker.com/" class="col text-center" target="_blank">
+        <DockerLogo class="text-body" height={100} width={200} role="img" aria-label="Docker logo" />
+    </a>
+    <a href="https://runs-on.com/" class="col text-center" target="_blank">
+        <Image src={runsOnLogo} alt="RunsOn logo" width={200} />
+    </a>
+    <a href="https://hackmd.io/" class="col text-center" target="_blank">
+        <DarkModeImage
+            src="/images/contributors/colour/hackmd.svg"
+            alt="HackMD logo"
+            height={100}
+            width={200}
+            additionalClass="mx-auto"
+        />
+    </a>
 </div>
 
 # History of nf-core
