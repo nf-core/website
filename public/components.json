@@ -31335,7 +31335,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "epitopeprediction",
@@ -33757,7 +33757,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "genomicrelatedness",
@@ -35438,7 +35438,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "alleleexpression",
@@ -47297,7 +47297,7 @@
     {
       "name": "bismark_deduplicate",
       "path": "modules/nf-core/bismark/deduplicate/meta.yml",
-      "tree_sha": "fa0540303d203c164244b906ab83c5a5064e842f",
+      "tree_sha": "762e97ba685ef526807be2726409fd58719a0ed4",
       "files": [
         "modules/nf-core/bismark/deduplicate/.conda-lock/linux_amd64-bd-a3ef4b32cd916708_1.txt",
         "modules/nf-core/bismark/deduplicate/.conda-lock/linux_arm64-bd-cfaded9e93b907f9_1.txt",
@@ -47480,7 +47480,7 @@
           }
         }
       },
-      "git_sha": "f36eeb71a1154bc224724ff1bed0481bba88ef51",
+      "git_sha": "125b7f4a52e9e25c6056fd6313793770ab597fae",
       "pipelines": [
         {
           "name": "methylseq",
@@ -47665,7 +47665,7 @@
     {
       "name": "bismark_methylationextractor",
       "path": "modules/nf-core/bismark/methylationextractor/meta.yml",
-      "tree_sha": "fc352d34fa20cb00fd6786028ae0a118a687b994",
+      "tree_sha": "70423a5c589fc7fc899ce69b5e509e49d7b0e030",
       "files": [
         "modules/nf-core/bismark/methylationextractor/.conda-lock/linux_amd64-bd-a3ef4b32cd916708_1.txt",
         "modules/nf-core/bismark/methylationextractor/.conda-lock/linux_arm64-bd-cfaded9e93b907f9_1.txt",
@@ -47918,7 +47918,7 @@
           }
         }
       },
-      "git_sha": "f36eeb71a1154bc224724ff1bed0481bba88ef51",
+      "git_sha": "125b7f4a52e9e25c6056fd6313793770ab597fae",
       "pipelines": [
         {
           "name": "methylseq",
@@ -61121,7 +61121,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "airrflow",
@@ -75032,7 +75032,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "longraredisease",
@@ -106810,6 +106810,14 @@
       },
       "git_sha": "99afe7e15c057d2727416bb1b4bd45969f3a295c",
       "pipelines": [
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
         {
           "name": "pacvar",
           "version": "1.1.0"
@@ -259374,7 +259382,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "bacass",
@@ -272649,7 +272657,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "airrflow",
@@ -278741,7 +278749,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "bacass",
@@ -297492,7 +297500,7 @@
     {
       "name": "pangolin_run",
       "path": "modules/nf-core/pangolin/run/meta.yml",
-      "tree_sha": "9e595637942e4b3fa74efcf24c5b684dd501ee9e",
+      "tree_sha": "ca3bce4ba4c42d88e0393624636b939b25badbfc",
       "files": [
         "modules/nf-core/pangolin/run/environment.yml",
         "modules/nf-core/pangolin/run/main.nf",
@@ -297625,7 +297633,7 @@
           "@drpatelh"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
       "pipelines": [
         {
           "name": "viralrecon",
@@ -297636,7 +297644,7 @@
     {
       "name": "pangolin_updatedata",
       "path": "modules/nf-core/pangolin/updatedata/meta.yml",
-      "tree_sha": "dd56f0d9b5d3be3ab65f32d7ecba9124c3cda180",
+      "tree_sha": "73dc5ef5f20e63e01904c345a82cc438142ada31",
       "files": [
         "modules/nf-core/pangolin/updatedata/environment.yml",
         "modules/nf-core/pangolin/updatedata/main.nf",
@@ -297782,7 +297790,7 @@
           "@Joon-Klaps"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
       "pipelines": [
         {
           "name": "viralrecon",
@@ -318976,6 +318984,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -319283,6 +319295,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -371756,7 +371772,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "phaseimpute",
@@ -373734,7 +373750,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "atacseq",
@@ -375776,7 +375792,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "rnadnavar",
@@ -377563,7 +377579,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "atacseq",
@@ -452179,8 +452195,10 @@
     {
       "name": "untar",
       "path": "modules/nf-core/untar/meta.yml",
-      "tree_sha": "b9d2e086fa7ec83f93af07f2c2194872b0f40949",
+      "tree_sha": "d3247813ce8f9a21e472f92c74a2d8472c730324",
       "files": [
+        "modules/nf-core/untar/.conda-lock/linux_amd64-bd-75de417642c556ca_1.txt",
+        "modules/nf-core/untar/.conda-lock/linux_arm64-bd-fcec4f7ab9e41e8d_1.txt",
         "modules/nf-core/untar/environment.yml",
         "modules/nf-core/untar/main.nf",
         "modules/nf-core/untar/meta.yml",
@@ -452310,9 +452328,43 @@
           "@drpatelh",
           "@matthdsm",
           "@jfy133"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/coreutils_grep_gzip_lbzip2_pruned:75de417642c556ca",
+              "build_id": "bd-75de417642c556ca_1",
+              "scan_id": "sc-48cf01c536af337d_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/coreutils_grep_gzip_lbzip2_pruned:fcec4f7ab9e41e8d",
+              "build_id": "bd-fcec4f7ab9e41e8d_1",
+              "scan_id": "sc-8637131d68e457dd_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/coreutils_grep_gzip_lbzip2_pruned:991ba08adf987927",
+              "build_id": "bd-991ba08adf987927_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f6/f61012d561116f68138325d21c63236d1f4b0646e5073eba1d8a7888282edbfb/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/coreutils_grep_gzip_lbzip2_pruned:ee1fe32bbba6383b",
+              "build_id": "bd-ee1fe32bbba6383b_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b3/b3e95bd734db6862fb2c320f2cdfcf6bc79550ad82326144ff3b2f7fec3dc6a2/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/untar/.conda-lock/linux_amd64-bd-75de417642c556ca_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/untar/.conda-lock/linux_arm64-bd-fcec4f7ab9e41e8d_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "44cf6baa3e6e0bf21b0d947642eb90df9e90c40a",
       "pipelines": [
         {
           "name": "ampliseq",
@@ -491351,7 +491403,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "airrflow",
@@ -491871,7 +491923,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "airrflow",
@@ -492443,7 +492495,7 @@
       "pipelines": [
         {
           "name": "abotyper",
-          "version": "dev"
+          "version": "1.0.0"
         },
         {
           "name": "airrflow",
@@ -494586,6 +494638,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "f36eeb71a1154bc224724ff1bed0481bba88ef51",
-  "updated_at": "2026-11-30T02:15:26.640Z"
+  "commit_sha": "44cf6baa3e6e0bf21b0d947642eb90df9e90c40a",
+  "updated_at": "2026-11-30T14:15:53.654Z"
 }
