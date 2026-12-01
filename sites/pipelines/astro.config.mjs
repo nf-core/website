@@ -12,6 +12,12 @@ pipelines_json.remote_workflows.map(
 // https://astro.build/config
 export default defineConfig({
   ...baseConfig,
+  experimental: {
+    ...baseConfig.experimental,
+    // The content store (docs and schemas of every release) is over 130 MB. As a single file, Astro
+    // passes it to JSON.stringify as one string, which aborts Node 26 ("Zone Allocation failed").
+    collectionStorage: "chunked",
+  },
   redirects: {
     ...latestPipelineReleases,
   },
