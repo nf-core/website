@@ -24,7 +24,9 @@ const border_col = this_color ? { "border-left-color": this_color, "border-left-
 <div class="card mb-2" style={border_col}>
     <div class="card-body p-2">
         <div class="pe-0 d-flex align-items-center justify-content-between gap-2">
-            <a href={`/hackathon-projects/${id}`} class="project-title">{title}</a>
+            <a href={`/hackathon-projects/${id}`} class="project-title">
+                {title}
+            </a>
             {leaders && (
                 <div class="d-flex flex-nowrap flex-shrink-0 leaders">
                     {Object.entries(leaders).map(([github]) => (
