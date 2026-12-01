@@ -1,14 +1,17 @@
-// @ts-ignore: no types
-import { html } from "satori-html";
-import satori from "satori";
-import sharp from "sharp";
-import { ogFonts, ogImageHeaders } from "@utils/og-image";
+import { renderOgImage } from "@utils/og-image";
+// Inlined as a base64 data URI at build time; satori needs image bytes, not a URL.
+import logoUri from "@public/images/logo/nf-core-newsletter-darkbg.png?inline";
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import pipelines_json from "@public/pipelines.json";
 import { getNewsletterContentData } from "@utils/newsletter-content";
+import { getNewsletterStaticPaths } from "@utils/newsletter";
 
-export const prerender = false;
+// Prerendered: every month is known at build time, and keeping this route out of the Worker keeps
+// astro:content (and with it the satteri markdown engine, which can't run in workerd) out of its bundle.
+export async function getStaticPaths() {
+    return getNewsletterStaticPaths(getCollection, pipelines_json.remote_workflows);
+}
 
 const TAGLINE = "The monthly nf-core community newsletter";
 
@@ -16,7 +19,7 @@ const TAGLINE = "The monthly nf-core community newsletter";
 const LOGO_W = 1200;
 const LOGO_H = Math.round(LOGO_W / 2.3);
 
-export const GET: APIRoute = async ({ params, request }) => {
+export const GET: APIRoute = async ({ params }) => {
     const year = Number(params.year);
     const month = Number(params.month);
 
@@ -26,12 +29,6 @@ export const GET: APIRoute = async ({ params, request }) => {
     const data = await getNewsletterContentData(getCollection, pipelines, year, month, [], {});
     const date = `${data.monthName} ${data.year}`;
     const summary = data.previewText;
-
-    // Satori doesn't fetch remote <img> itself, so fetch the logo bytes from this
-    // deployment's own origin (/images/logo/...) and inline them as a data URI.
-    const origin = new URL(request.url).origin;
-    const logoRes = await fetch(`${origin}/images/logo/nf-core-newsletter-darkbg.png`);
-    const logoUri = `data:image/png;base64,${Buffer.from(await logoRes.arrayBuffer()).toString("base64")}`;
 
     const html_string = `
     <div style="display:flex;flex-direction:column;width:1920px;height:1080px;box-sizing:border-box;
@@ -48,19 +45,5 @@ export const GET: APIRoute = async ({ params, request }) => {
         </div>
     </div>`;
 
-    const buffer = await generateImage(html(html_string), { width: 1920, height: 1080 });
-
-    return new Response(buffer, {
-        status: 200,
-        headers: ogImageHeaders,
-    });
+    return renderOgImage({ width: 1920, height: 1080 }, html_string);
 };
-
-async function generateImage(jsx: any, { width, height }: { width: number; height: number }) {
-    const svg = await satori(jsx, {
-        width,
-        height,
-        fonts: ogFonts,
-    });
-    return await sharp(Buffer.from(svg)).png().toBuffer();
-}
