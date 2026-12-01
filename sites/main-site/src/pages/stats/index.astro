@@ -1,15 +1,9 @@
 ---
+// Prerendered once; /stats/* is rewritten to this page in public/_redirects, and the script
+// below picks the iframe sub-page from the browser URL. (It used to be on-demand, which pulled
+// PageLayout -> Header -> the satteri markdown engine into the Worker bundle.)
 import PageLayout from "@layouts/PageLayout.astro";
-export const prerender = false;
-
-// navigate to subpages based on the current URL
-let { slug } = Astro.params;
-// handle slug being undefined
-if (!slug || slug === "stats") {
-    slug = "";
-}
-
-slug = slug?.replace("stats/", "");
+const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
 ---
 
 <PageLayout
@@ -21,7 +15,7 @@ slug = slug?.replace("stats/", "");
         <i class="mt-5 m-auto text-success fa-regular fa-spinner-third fa-spin fa-3x"></i>
         <iframe
             class="d-none"
-            src={`https://nf-core-stats.netlify.app/${slug}`}
+            data-stats-origin={STATS_ORIGIN}
             onload="this.classList.remove('d-none'); this.previousElementSibling.classList.add('d-none');"
             title="stats"
             style="border:none;"
@@ -32,11 +26,22 @@ slug = slug?.replace("stats/", "");
 </PageLayout>
 
 <script>
+    const iframe = document.querySelector<HTMLIFrameElement>(".iframe-container iframe")!;
+    const STATS_ORIGIN = iframe.dataset.statsOrigin!;
+
+    /** Maps the page URL (/stats, /stats/foo/bar) to the iframe's URL on the stats site. */
+    function statsUrl(pathname: string): string {
+        const rest = pathname.replace(/^\/stats\/?/, "");
+        return `${STATS_ORIGIN}/${rest}`;
+    }
+
+    iframe.src = statsUrl(window.location.pathname);
+
     // Listen for messages from the iframe
     window.addEventListener("message", function (event) {
         console.log("event", event);
         // Verify the origin of the message
-        if (event.origin !== "https://nf-core-stats.netlify.app") return;
+        if (event.origin !== STATS_ORIGIN) return;
 
         // Check if the message contains URL information
         if (event.data && event.data.type === "urlChange" && event.data.path) {
@@ -51,11 +56,7 @@ slug = slug?.replace("stats/", "");
 
     // Handle browser back/forward buttons
     window.addEventListener("popstate", function () {
-        const iframe = document.querySelector("iframe");
-        if (iframe) {
-            const path = window.location.pathname.replace("stats/", "");
-            iframe.src = `https://nf-core-stats.netlify.app/${path}`;
-        }
+        iframe.src = statsUrl(window.location.pathname);
     });
 </script>
 
