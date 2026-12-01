@@ -13,13 +13,15 @@
         "test-unit": "node --test bin/satteri/*.test.ts",
         "bench": "node bench/build.bench.mjs",
         "knip": "knip",
-        "lint": "eslint sites bin bench astro.config.base.mjs"
+        "lint": "eslint sites bin bench astro.config.base.mjs",
+        "generate-types": "npm exec --workspaces -- wrangler types"
     },
     "workspaces": [
         "sites/*"
     ],
     "dependencies": {
         "@astro-community/astro-embed-youtube": "^0.5.10",
+        "@astrojs/cloudflare": "^14.4.9",
         "@astrojs/markdown-remark": "^7.3.10",
         "@astrojs/markdown-satteri": "^0.4.10",
         "@astrojs/mdx": "^8.1.6",
@@ -29,6 +31,7 @@
         "@astrojs/sitemap": "^3.7.6",
         "@astrojs/svelte": "^9.1.6",
         "@aws-sdk/client-s3": "^3.1176.0",
+        "@cf-wasm/og": "^0.5.0",
         "@date-fns/tz": "^1.5.0",
         "@docsearch/css": "^5.2.0",
         "@docsearch/js": "^5.2.0",
