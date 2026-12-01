@@ -1,0 +1,35 @@
+name: Build and deploy a sub-site
+description: Builds one sites/<site> workspace (see ../build-site) and deploys it to Cloudflare Workers.
+
+inputs:
+  site:
+    description: Sub-site directory name under sites/ (e.g. docs)
+    required: true
+  github-token:
+    description: GitHub token for the GitHub API calls made during the build
+    required: true
+  cloudflare-api-token:
+    description: Cloudflare API token allowed to deploy Workers and edit Worker routes on nf-co.re
+    required: true
+  cloudflare-account-id:
+    description: Cloudflare account ID
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Build
+      uses: ./.github/actions/build-site
+      with:
+        site: ${{ inputs.site }}
+        github-token: ${{ inputs.github-token }}
+
+    # Run from the site's folder without -c: the Astro adapter leaves .wrangler/deploy/config.json
+    # there, pointing wrangler at the generated config in dist/ (with `main` and `assets` filled in).
+    - name: Deploy to Cloudflare
+      shell: bash
+      working-directory: sites/${{ inputs.site }}
+      run: npx wrangler deploy
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
