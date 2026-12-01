@@ -63415,10 +63415,10 @@
     {
       "name": "ccnv_extract",
       "path": "modules/nf-core/ccnv/extract/meta.yml",
-      "tree_sha": "053dd2665b8ed7101c0aadd465d15ea3cc2cad2c",
+      "tree_sha": "81b7e0b71bfa022ac39d035b0b3020f6db5953d0",
       "files": [
-        "modules/nf-core/ccnv/extract/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt",
-        "modules/nf-core/ccnv/extract/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt",
+        "modules/nf-core/ccnv/extract/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt",
+        "modules/nf-core/ccnv/extract/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt",
         "modules/nf-core/ccnv/extract/environment.yml",
         "modules/nf-core/ccnv/extract/main.nf",
         "modules/nf-core/ccnv/extract/meta.yml",
@@ -63583,47 +63583,47 @@
         "containers": {
           "docker": {
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--726d8b142feb0e3d",
-              "build_id": "bd-726d8b142feb0e3d_3",
-              "scan_id": "sc-5b44d2694676a524_1"
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--3ec563f96076221b",
+              "build_id": "bd-3ec563f96076221b_1",
+              "scan_id": "sc-81c9ec2fc01205a6_1"
             },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--77964c5a593670f7",
-              "build_id": "bd-77964c5a593670f7_3",
-              "scan_id": "sc-ba09599fda53a5fc_1"
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--473267553d6c9998",
+              "build_id": "bd-473267553d6c9998_1",
+              "scan_id": "sc-161cf6bb4b689590_1"
             }
           },
           "singularity": {
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--597daee53c645636",
-              "build_id": "bd-597daee53c645636_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cd/cd552e195217d37801cf86348dbe875fa66ae2014147e481fd6be6e80dbbcd90/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--454fd818340ae6c5",
+              "build_id": "bd-454fd818340ae6c5_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a8/a844a6d829bb69ec914899cb35f2a964c577a540e596961aa0118d7f1099a63b/data"
             },
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--6adee92177cfea32",
-              "build_id": "bd-6adee92177cfea32_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/88/88cbdaefd17962221372b111e46cf2bdc6e0a82e969adc5090dc4f9ac3758ba5/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--018cb9e7566f9fbe",
+              "build_id": "bd-018cb9e7566f9fbe_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/34/3481e79acaecf2c9e68cfd1055e85de3026154e8e37f5dc6f54cb40781b01e76/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/ccnv/extract/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt"
+              "lock_file": "modules/nf-core/ccnv/extract/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/ccnv/extract/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt"
+              "lock_file": "modules/nf-core/ccnv/extract/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt"
             }
           }
         }
       },
-      "git_sha": "ce57c50ef2005759430a980e3e533a49f0df827a"
+      "git_sha": "0af2ce596e364438138141c1bf04f98a7803ff83"
     },
     {
       "name": "ccnv_predict",
       "path": "modules/nf-core/ccnv/predict/meta.yml",
-      "tree_sha": "8eb39b10ef5950752de02bfaa8389cb6fbab3217",
+      "tree_sha": "2a51b6ed69c83b4219067dfaedb9abf0316d6609",
       "files": [
-        "modules/nf-core/ccnv/predict/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt",
-        "modules/nf-core/ccnv/predict/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt",
+        "modules/nf-core/ccnv/predict/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt",
+        "modules/nf-core/ccnv/predict/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt",
         "modules/nf-core/ccnv/predict/environment.yml",
         "modules/nf-core/ccnv/predict/main.nf",
         "modules/nf-core/ccnv/predict/meta.yml",
@@ -64125,48 +64125,48 @@
         ],
         "containers": {
           "docker": {
-            "linux/amd64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--726d8b142feb0e3d",
-              "build_id": "bd-726d8b142feb0e3d_3",
-              "scan_id": "sc-5b44d2694676a524_1"
-            },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--77964c5a593670f7",
-              "build_id": "bd-77964c5a593670f7_3",
-              "scan_id": "sc-ba09599fda53a5fc_1"
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--473267553d6c9998",
+              "build_id": "bd-473267553d6c9998_1",
+              "scan_id": "sc-161cf6bb4b689590_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--3ec563f96076221b",
+              "build_id": "bd-3ec563f96076221b_1",
+              "scan_id": "sc-81c9ec2fc01205a6_1"
             }
           },
           "singularity": {
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--6adee92177cfea32",
-              "build_id": "bd-6adee92177cfea32_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/88/88cbdaefd17962221372b111e46cf2bdc6e0a82e969adc5090dc4f9ac3758ba5/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--018cb9e7566f9fbe",
+              "build_id": "bd-018cb9e7566f9fbe_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/34/3481e79acaecf2c9e68cfd1055e85de3026154e8e37f5dc6f54cb40781b01e76/data"
             },
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--597daee53c645636",
-              "build_id": "bd-597daee53c645636_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cd/cd552e195217d37801cf86348dbe875fa66ae2014147e481fd6be6e80dbbcd90/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--454fd818340ae6c5",
+              "build_id": "bd-454fd818340ae6c5_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a8/a844a6d829bb69ec914899cb35f2a964c577a540e596961aa0118d7f1099a63b/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/ccnv/predict/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt"
+              "lock_file": "modules/nf-core/ccnv/predict/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/ccnv/predict/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt"
+              "lock_file": "modules/nf-core/ccnv/predict/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt"
             }
           }
         }
       },
-      "git_sha": "ce57c50ef2005759430a980e3e533a49f0df827a"
+      "git_sha": "0af2ce596e364438138141c1bf04f98a7803ff83"
     },
     {
       "name": "ccnv_reference",
       "path": "modules/nf-core/ccnv/reference/meta.yml",
-      "tree_sha": "cde1eec27d79e3a652315b3c5a58464be3af87f5",
+      "tree_sha": "10d042ab64fc16471cf19a4a0e4717bd6955616a",
       "files": [
-        "modules/nf-core/ccnv/reference/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt",
-        "modules/nf-core/ccnv/reference/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt",
+        "modules/nf-core/ccnv/reference/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt",
+        "modules/nf-core/ccnv/reference/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt",
         "modules/nf-core/ccnv/reference/environment.yml",
         "modules/nf-core/ccnv/reference/main.nf",
         "modules/nf-core/ccnv/reference/meta.yml",
@@ -64408,39 +64408,39 @@
         "containers": {
           "docker": {
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--726d8b142feb0e3d",
-              "build_id": "bd-726d8b142feb0e3d_3",
-              "scan_id": "sc-5b44d2694676a524_1"
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--3ec563f96076221b",
+              "build_id": "bd-3ec563f96076221b_1",
+              "scan_id": "sc-81c9ec2fc01205a6_1"
             },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/ccnv:1.1.0--77964c5a593670f7",
-              "build_id": "bd-77964c5a593670f7_3",
-              "scan_id": "sc-ba09599fda53a5fc_1"
+              "name": "community.wave.seqera.io/library/ccnv:1.2.0--473267553d6c9998",
+              "build_id": "bd-473267553d6c9998_1",
+              "scan_id": "sc-161cf6bb4b689590_1"
             }
           },
           "singularity": {
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--597daee53c645636",
-              "build_id": "bd-597daee53c645636_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cd/cd552e195217d37801cf86348dbe875fa66ae2014147e481fd6be6e80dbbcd90/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--454fd818340ae6c5",
+              "build_id": "bd-454fd818340ae6c5_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a8/a844a6d829bb69ec914899cb35f2a964c577a540e596961aa0118d7f1099a63b/data"
             },
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/ccnv:1.1.0--6adee92177cfea32",
-              "build_id": "bd-6adee92177cfea32_3",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/88/88cbdaefd17962221372b111e46cf2bdc6e0a82e969adc5090dc4f9ac3758ba5/data"
+              "name": "oras://community.wave.seqera.io/library/ccnv:1.2.0--018cb9e7566f9fbe",
+              "build_id": "bd-018cb9e7566f9fbe_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/34/3481e79acaecf2c9e68cfd1055e85de3026154e8e37f5dc6f54cb40781b01e76/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/ccnv/reference/.conda-lock/linux_amd64-bd-726d8b142feb0e3d_3.txt"
+              "lock_file": "modules/nf-core/ccnv/reference/.conda-lock/linux_amd64-bd-3ec563f96076221b_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/ccnv/reference/.conda-lock/linux_arm64-bd-77964c5a593670f7_3.txt"
+              "lock_file": "modules/nf-core/ccnv/reference/.conda-lock/linux_arm64-bd-473267553d6c9998_1.txt"
             }
           }
         }
       },
-      "git_sha": "ce57c50ef2005759430a980e3e533a49f0df827a"
+      "git_sha": "0af2ce596e364438138141c1bf04f98a7803ff83"
     },
     {
       "name": "cdhit_cdhit",
@@ -98335,7 +98335,7 @@
     {
       "name": "custom_tx2gene",
       "path": "modules/nf-core/custom/tx2gene/meta.yml",
-      "tree_sha": "cf11e22a638d6a835953138176dc3950f924c4c8",
+      "tree_sha": "51d3bdff989264701306f01a86b506853680fec1",
       "files": [
         "modules/nf-core/custom/tx2gene/.conda-lock/linux_amd64-bd-b5b45c494792cf95_1.txt",
         "modules/nf-core/custom/tx2gene/.conda-lock/linux_arm64-bd-960a3ac1dc8fceb8_1.txt",
@@ -98349,7 +98349,7 @@
       "type": "module",
       "meta": {
         "name": "custom_tx2gene",
-        "description": "Make a transcript/gene mapping from a GTF and cross-reference with transcript quantifications.",
+        "description": "Make a transcript/gene mapping from a GTF and cross-reference with transcript quantifications.\nThe GTF attribute holding the transcript IDs is found by matching the IDs of the quantification\nfiles exactly. If none matches, version suffixes (e.g. `.2`) are removed from both sides before\nmatching, in which case the table keeps the GTF's own IDs and versions must be ignored downstream\n(e.g. tximport's `ignoreTxVersion`).\n",
         "keywords": [
           "gene",
           "gtf",
@@ -98507,7 +98507,7 @@
           }
         }
       },
-      "git_sha": "3553e8966a3a0575481e215ca21765f68b940cf3",
+      "git_sha": "e50d1344ef15a129d152ea6bf26b732d2e64d0e4",
       "pipelines": [
         {
           "name": "circrna",
@@ -108071,6 +108071,14 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -110634,7 +110642,7 @@
     {
       "name": "dexseq_dtu",
       "path": "modules/nf-core/dexseq/dtu/meta.yml",
-      "tree_sha": "b73405eed918f8907ba7987fa3370f450002742d",
+      "tree_sha": "1a5867927d953afeddd5e7f77ea59be682b58e8f",
       "files": [
         "modules/nf-core/dexseq/dtu/.conda-lock/linux_amd64-bd-548bf2f0349db29a_1.txt",
         "modules/nf-core/dexseq/dtu/.conda-lock/linux_arm64-bd-67969e95327c513f_1.txt",
@@ -110837,6 +110845,28 @@
               }
             ]
           ],
+          "model": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing contrast information, same as input meta\n"
+                }
+              },
+              {
+                "*.dexseq.model.txt": {
+                  "type": "file",
+                  "description": "Text file with two lines, the full model formula prefixed \"Full model\" and the reduced model formula prefixed \"Reduced model\"",
+                  "pattern": "*.dexseq.model.txt",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
           "session_info": [
             [
               {
@@ -110925,7 +110955,7 @@
           }
         }
       },
-      "git_sha": "7871e1ccb9829c62f790d8c9984939859d75f69b",
+      "git_sha": "32515e5bb705b8e0f5afff690bb5be72a36ce0c8",
       "pipelines": [
         {
           "name": "rnasplice",
@@ -110936,7 +110966,7 @@
     {
       "name": "dexseq_exon",
       "path": "modules/nf-core/dexseq/exon/meta.yml",
-      "tree_sha": "2671a993a8854fbd4495a3dfe60f8bb58ff22397",
+      "tree_sha": "ec062ff0de702d10a8751020e995e6473b044de3",
       "files": [
         "modules/nf-core/dexseq/exon/.conda-lock/linux_amd64-bd-548bf2f0349db29a_1.txt",
         "modules/nf-core/dexseq/exon/.conda-lock/linux_arm64-bd-67969e95327c513f_1.txt",
@@ -111178,6 +111208,28 @@
               }
             ]
           ],
+          "model": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing contrast information, same as input meta\n"
+                }
+              },
+              {
+                "*.dexseq.model.txt": {
+                  "type": "file",
+                  "description": "Text file with two lines, the full model formula prefixed \"Full model\" and the reduced model formula prefixed \"Reduced model\"",
+                  "pattern": "*.dexseq.model.txt",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
           "session_info": [
             [
               {
@@ -111266,7 +111318,7 @@
           }
         }
       },
-      "git_sha": "7871e1ccb9829c62f790d8c9984939859d75f69b",
+      "git_sha": "32515e5bb705b8e0f5afff690bb5be72a36ce0c8",
       "pipelines": [
         {
           "name": "rnasplice",
@@ -122880,7 +122932,7 @@
     {
       "name": "edger_diffsplice",
       "path": "modules/nf-core/edger/diffsplice/meta.yml",
-      "tree_sha": "1ed4185edbed9f720f044be2a26fa6dfeb5b207c",
+      "tree_sha": "aaf4660602970cea975327b7f21021b961b95603",
       "files": [
         "modules/nf-core/edger/diffsplice/.conda-lock/linux_amd64-bd-9157ebf19fbdc614_1.txt",
         "modules/nf-core/edger/diffsplice/.conda-lock/linux_arm64-bd-c4f388435e97989b_1.txt",
@@ -122895,7 +122947,7 @@
       "type": "module",
       "meta": {
         "name": "edger_diffsplice",
-        "description": "Tests for differential exon or transcript usage with edgeR `diffSpliceDGE`, for one contrast.\nOptions are passed via `ext.args` as `--option value` pairs:\n`gene_id_col` (default `gene_id`), `feature_id_col` (`feature_id`),\n`annotation_cols` (`;`-separated count table columns carried into the results),\n`count_col_suffix` (removed from count table column names), `sample_id_col` (`experiment_accession`),\n`blocking_variables` (`;`-separated sample sheet columns, not combinable with a formula; cast to factors, a variable with one level in the samples used is left out with a warning, and a variable confounded with the contrast variable or leaving no residual degrees of freedom stops the module),\n`subset_to_contrast_samples` (`FALSE`, needs a contrast variable with reference and target levels),\n`exclude_samples_col` and `exclude_samples_values` (`;`-separated),\n`filter_by_expr` (`FALSE`), `min_count` (`10`), `norm_method` (`TMM`), `test_method` (`qlf` or `lrt`),\n`robust` (`TRUE`), `adjust_method` (`BH`), `plot_n` (`10`) and `round_digits` (no rounding).\nDefaults that differ from edgeR's own: `robust` is `TRUE` and `filterByExpr` is off.\nSample sheet column names are converted with `make.names()`. With a contrast variable, design\nmatrix columns are named `<variable>.<level>` (e.g. `condition.YRI`); with a formula they keep\nthe `model.matrix` names (e.g. `conditionYRI`).\n",
+        "description": "Tests for differential exon or transcript usage with edgeR `diffSpliceDGE`, for one contrast,\nand for differential expression of each feature with the same fit.\nOptions are passed via `ext.args` as `--option value` pairs:\n`gene_id_col` (default `gene_id`), `feature_id_col` (`feature_id`),\n`annotation_cols` (`;`-separated count table columns carried into the results),\n`count_col_suffix` (removed from count table column names), `sample_id_col` (`experiment_accession`),\n`blocking_variables` (`;`-separated sample sheet columns, not combinable with a formula; cast to factors, a variable with one level in the samples used is left out with a warning, and a variable confounded with the contrast variable or leaving no residual degrees of freedom stops the module),\n`subset_to_contrast_samples` (`FALSE`, needs a contrast variable with reference and target levels),\n`exclude_samples_col` and `exclude_samples_values` (`;`-separated),\n`filter_by_expr` (`FALSE`), `min_count` (`10`), `norm_method` (`TMM`), `test_method` (`qlf` or `lrt`),\n`robust` (`TRUE`), `adjust_method` (`BH`), `plot_n` (`10`) and `round_digits` (no rounding).\nDefaults that differ from edgeR's own: `robust` is `TRUE` and `filterByExpr` is off.\nSample sheet column names are converted with `make.names()`. With a contrast variable, design\nmatrix columns are named `<variable>.<level>` (e.g. `condition.YRI`); with a formula they keep\nthe `model.matrix` names (e.g. `conditionYRI`).\nFor standalone gene-level differential expression without splicing tests, use `edger/differential`.\n",
         "keywords": [
           "differential",
           "splicing",
@@ -122998,6 +123050,28 @@
           ]
         ],
         "output": {
+          "expression": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing contrast information, e.g. [ id:'contrast1', blocking:'patient' ].\nThis can be used at the workflow level to pass optional parameters to the module via ext.args,\ne.g. '--blocking_variables $meta.blocking'."
+                }
+              },
+              {
+                "*.edger.diffsplice.expression.tsv": {
+                  "type": "file",
+                  "description": "TSV table of the differential expression test of each feature for the contrast, from the same fit as the usage tests (`glmQLFTest` for `qlf`, `glmLRT` for `lrt`), as output by edgeR topTags and sorted by p-value. Columns are the gene, feature and annotation columns, then `logFC`, `logCPM`, `F` (`qlf`) or `LR` (`lrt`), `PValue` and `FDR`",
+                  "pattern": "*.edger.diffsplice.expression.tsv",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
           "results": [
             [
               {
@@ -123073,10 +123147,10 @@
                 }
               },
               {
-                "*.edger.diffsplice.pdf": {
+                "*.edger.diffsplice.*.pdf": {
                   "type": "file",
-                  "description": "PDF with one plotSpliceDGE page per top gene by Simes p-value",
-                  "pattern": "*.edger.diffsplice.pdf",
+                  "description": "PDFs with one plotSpliceDGE page per top gene (`plot_n`), one per ranking of the result tables, `results` (by the best feature of each gene), `simes` and `gene`",
+                  "pattern": "*.edger.diffsplice.*.pdf",
                   "ontologies": [
                     {
                       "edam": "http://edamontology.org/format_3508"
@@ -123104,6 +123178,24 @@
                       "edam": "http://edamontology.org/format_3603"
                     }
                   ]
+                }
+              }
+            ]
+          ],
+          "dgelist": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing contrast information, e.g. [ id:'contrast1', blocking:'patient' ].\nThis can be used at the workflow level to pass optional parameters to the module via ext.args,\ne.g. '--blocking_variables $meta.blocking'."
+                }
+              },
+              {
+                "*.DGEList.edger.rds": {
+                  "type": "file",
+                  "description": "Serialised DGEList object after filtering, normalisation and dispersion estimation",
+                  "pattern": "*.DGEList.edger.rds",
+                  "ontologies": []
                 }
               }
             ]
@@ -123139,6 +123231,24 @@
                   "type": "file",
                   "description": "Serialised DGELRT object returned by diffSpliceDGE",
                   "pattern": "*.DGELRT.edger.rds",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "expression_lrt": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing contrast information, e.g. [ id:'contrast1', blocking:'patient' ].\nThis can be used at the workflow level to pass optional parameters to the module via ext.args,\ne.g. '--blocking_variables $meta.blocking'."
+                }
+              },
+              {
+                "*.DGELRT.expression.edger.rds": {
+                  "type": "file",
+                  "description": "Serialised DGELRT object of the feature-level differential expression test (`glmQLFTest` or `glmLRT`)",
+                  "pattern": "*.DGELRT.expression.edger.rds",
                   "ontologies": []
                 }
               }
@@ -123260,7 +123370,7 @@
           }
         }
       },
-      "git_sha": "99b282295c775f06644a38d828deb6bd23d6da8a"
+      "git_sha": "ce310b8e6247292cf2b46e69846dbe68e446633a"
     },
     {
       "name": "eggnogmapper",
@@ -221659,8 +221769,10 @@
     {
       "name": "jupyternotebook",
       "path": "modules/nf-core/jupyternotebook/meta.yml",
-      "tree_sha": "40ae666b2be3e1aad202ff95b3fcca28bcb8a6de",
+      "tree_sha": "f0a4645f9baebf4acdddca54b2e48f5743242a4e",
       "files": [
+        "modules/nf-core/jupyternotebook/.conda-lock/linux_amd64-bd-29795f870ae4be17_1.txt",
+        "modules/nf-core/jupyternotebook/.conda-lock/linux_arm64-bd-2dd99d7e9ceede6c_1.txt",
         "modules/nf-core/jupyternotebook/environment.yml",
         "modules/nf-core/jupyternotebook/main.nf",
         "modules/nf-core/jupyternotebook/meta.yml",
@@ -221977,15 +222089,51 @@
         ],
         "maintainers": [
           "@grst"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/ipykernel_jinja2_jupytext_matplotlib_pruned:2dd99d7e9ceede6c",
+              "build_id": "bd-2dd99d7e9ceede6c_1",
+              "scan_id": "sc-00ad0ffb64366176_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/ipykernel_jinja2_jupytext_matplotlib_pruned:29795f870ae4be17",
+              "build_id": "bd-29795f870ae4be17_1",
+              "scan_id": "sc-1d76eb7d7cdb46cd_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/ipykernel_jinja2_jupytext_matplotlib_pruned:ee843fb35c8c5e89",
+              "build_id": "bd-ee843fb35c8c5e89_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bb/bbb3f610ee3d88db9c3be8f2a9c4cfddab19be0d24d0a1569f895fdd2ff324f7/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/ipykernel_jinja2_jupytext_matplotlib_pruned:2e44a72efc17ce32",
+              "build_id": "bd-2e44a72efc17ce32_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/21/21f9d84153c1f8f6c0221b8b827ad7e7803249650f592b4946a224cf0512e26b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jupyternotebook/.conda-lock/linux_amd64-bd-29795f870ae4be17_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jupyternotebook/.conda-lock/linux_arm64-bd-2dd99d7e9ceede6c_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_dict2bed",
       "path": "modules/nf-core/jvarkit/dict2bed/meta.yml",
-      "tree_sha": "abd344fd05694d8c129ef468ae55504b3027af5b",
+      "tree_sha": "5a26691bce9bcfcaa881729fe95455c450b0a3d8",
       "files": [
+        "modules/nf-core/jvarkit/dict2bed/.conda-lock/linux_amd64-bd-46cbc393296af123_1.txt",
+        "modules/nf-core/jvarkit/dict2bed/.conda-lock/linux_arm64-bd-c23534cfeaa9de84_1.txt",
         "modules/nf-core/jvarkit/dict2bed/environment.yml",
         "modules/nf-core/jvarkit/dict2bed/main.nf",
         "modules/nf-core/jvarkit/dict2bed/meta.yml",
@@ -222111,15 +222259,51 @@
         ],
         "maintainers": [
           "@lindenb"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--46cbc393296af123",
+              "build_id": "bd-46cbc393296af123_1",
+              "scan_id": "sc-e49f939ef2314485_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--c23534cfeaa9de84",
+              "build_id": "bd-c23534cfeaa9de84_1",
+              "scan_id": "sc-d1bc19c61043f99b_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--8f26d8822fcc89a7",
+              "build_id": "bd-8f26d8822fcc89a7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c9/c9e4b0ad19da54bf4de75b95e0ab197686721c2e7cfeeeb489121cdf154d929c/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--cef2077ab42c4ec7",
+              "build_id": "bd-cef2077ab42c4ec7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/41/412bd1498df536c5911c9b55ca62f00d7911635f94be2edb73404ea1906e04a5/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/dict2bed/.conda-lock/linux_amd64-bd-46cbc393296af123_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/dict2bed/.conda-lock/linux_arm64-bd-c23534cfeaa9de84_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_sam2tsv",
       "path": "modules/nf-core/jvarkit/sam2tsv/meta.yml",
-      "tree_sha": "7d4497c32799c5eefec4aa19a3394480a380c1f8",
+      "tree_sha": "306045b481c04dc6cd724526ab247b52bccbdbde",
       "files": [
+        "modules/nf-core/jvarkit/sam2tsv/.conda-lock/linux_amd64-bd-42b6bcbac33e667f_1.txt",
+        "modules/nf-core/jvarkit/sam2tsv/.conda-lock/linux_arm64-bd-5460f708aade8aab_1.txt",
         "modules/nf-core/jvarkit/sam2tsv/environment.yml",
         "modules/nf-core/jvarkit/sam2tsv/main.nf",
         "modules/nf-core/jvarkit/sam2tsv/meta.yml",
@@ -222286,15 +222470,51 @@
         ],
         "maintainers": [
           "@lmfaber"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--5460f708aade8aab",
+              "build_id": "bd-5460f708aade8aab_1",
+              "scan_id": "sc-203e49d1b71c24d5_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--42b6bcbac33e667f",
+              "build_id": "bd-42b6bcbac33e667f_1",
+              "scan_id": "sc-a7dcbcfe34087ee9_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--bb9179e33587e01c",
+              "build_id": "bd-bb9179e33587e01c_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bc/bc680f1c3ec3051c693a28d27c11ad3ead8d35baa39395b33f373146b97d6217/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--f4ade627f77ead83",
+              "build_id": "bd-f4ade627f77ead83_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b6/b64d818b4bfd680438d742ab8fb6806a4b463534e53858295b887df69385ef97/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/sam2tsv/.conda-lock/linux_amd64-bd-42b6bcbac33e667f_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/sam2tsv/.conda-lock/linux_arm64-bd-5460f708aade8aab_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_vcf2table",
       "path": "modules/nf-core/jvarkit/vcf2table/meta.yml",
-      "tree_sha": "3deed0d6a93eb1be9ed20dc49d90b2a70618821f",
+      "tree_sha": "067621bde90382442a34db4e5e64ce28efe9c923",
       "files": [
+        "modules/nf-core/jvarkit/vcf2table/.conda-lock/linux_amd64-bd-1348462b4ff0135d_1.txt",
+        "modules/nf-core/jvarkit/vcf2table/.conda-lock/linux_arm64-bd-1208d97511963620_1.txt",
         "modules/nf-core/jvarkit/vcf2table/environment.yml",
         "modules/nf-core/jvarkit/vcf2table/main.nf",
         "modules/nf-core/jvarkit/vcf2table/meta.yml",
@@ -222515,15 +222735,51 @@
         ],
         "maintainers": [
           "@lindenb"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/jvarkit_bcftools:1348462b4ff0135d",
+              "build_id": "bd-1348462b4ff0135d_1",
+              "scan_id": "sc-2daadf20ffbf7114_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/jvarkit_bcftools:1208d97511963620",
+              "build_id": "bd-1208d97511963620_1",
+              "scan_id": "sc-2b4572cd629e9ef4_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit_bcftools:1ca2cde184260469",
+              "build_id": "bd-1ca2cde184260469_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a6be342b33b43cefe340635f37403312d60ca054ecbbb143d31df919a42dfb0b/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit_bcftools:df08789670480c91",
+              "build_id": "bd-df08789670480c91_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fb/fb1e7bb80d167a4ce8a723d26eb9a43d2915642b91c521fc85e2723fc522d79b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/vcf2table/.conda-lock/linux_amd64-bd-1348462b4ff0135d_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/vcf2table/.conda-lock/linux_arm64-bd-1208d97511963620_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_vcffilterjdk",
       "path": "modules/nf-core/jvarkit/vcffilterjdk/meta.yml",
-      "tree_sha": "32886b5c01637dca09d0d831549b34409d03c050",
+      "tree_sha": "5fac6867568b9984ae54b4336af0c744bf8f1a5a",
       "files": [
+        "modules/nf-core/jvarkit/vcffilterjdk/.conda-lock/linux_amd64-bd-1348462b4ff0135d_1.txt",
+        "modules/nf-core/jvarkit/vcffilterjdk/.conda-lock/linux_arm64-bd-1208d97511963620_1.txt",
         "modules/nf-core/jvarkit/vcffilterjdk/environment.yml",
         "modules/nf-core/jvarkit/vcffilterjdk/main.nf",
         "modules/nf-core/jvarkit/vcffilterjdk/meta.yml",
@@ -222856,15 +223112,51 @@
         ],
         "maintainers": [
           "@lindenb"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/jvarkit_bcftools:1348462b4ff0135d",
+              "build_id": "bd-1348462b4ff0135d_1",
+              "scan_id": "sc-2daadf20ffbf7114_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/jvarkit_bcftools:1208d97511963620",
+              "build_id": "bd-1208d97511963620_1",
+              "scan_id": "sc-2b4572cd629e9ef4_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit_bcftools:df08789670480c91",
+              "build_id": "bd-df08789670480c91_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fb/fb1e7bb80d167a4ce8a723d26eb9a43d2915642b91c521fc85e2723fc522d79b/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit_bcftools:1ca2cde184260469",
+              "build_id": "bd-1ca2cde184260469_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a6/a6be342b33b43cefe340635f37403312d60ca054ecbbb143d31df919a42dfb0b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/vcffilterjdk/.conda-lock/linux_amd64-bd-1348462b4ff0135d_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/vcffilterjdk/.conda-lock/linux_arm64-bd-1208d97511963620_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9ef05a6153a7d0a0e56815190db8dbca3905ba63"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_vcfpolyx",
       "path": "modules/nf-core/jvarkit/vcfpolyx/meta.yml",
-      "tree_sha": "c6346fa10979d335c20183553b320a4d03518437",
+      "tree_sha": "d71ea16bacbfe5ba08a4577cb661060e19a11b6e",
       "files": [
+        "modules/nf-core/jvarkit/vcfpolyx/.conda-lock/linux_amd64-bd-8efc6a03331fd263_1.txt",
+        "modules/nf-core/jvarkit/vcfpolyx/.conda-lock/linux_arm64-bd-97f8aec6182e552d_1.txt",
         "modules/nf-core/jvarkit/vcfpolyx/environment.yml",
         "modules/nf-core/jvarkit/vcfpolyx/main.nf",
         "modules/nf-core/jvarkit/vcfpolyx/meta.yml",
@@ -223145,15 +223437,51 @@
         ],
         "maintainers": [
           "@lindenb"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/bcftools_jvarkit:8efc6a03331fd263",
+              "build_id": "bd-8efc6a03331fd263_1",
+              "scan_id": "sc-741a73afa48e4fee_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/bcftools_jvarkit:97f8aec6182e552d",
+              "build_id": "bd-97f8aec6182e552d_1",
+              "scan_id": "sc-d260105810f9941e_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/bcftools_jvarkit:8cdbc8f6ce7f50a1",
+              "build_id": "bd-8cdbc8f6ce7f50a1_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8a/8a952a15a9b6e489302c3e035eb65a930e8535a46e2e8345ed19e0ccc29cf207/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/bcftools_jvarkit:d8e71011a81a236d",
+              "build_id": "bd-d8e71011a81a236d_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6d/6da7e2a05c0eeb2d598cec0bd4f51e9afc355227aafa7e6b01518ddb2b90b50d/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/vcfpolyx/.conda-lock/linux_amd64-bd-8efc6a03331fd263_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/vcfpolyx/.conda-lock/linux_arm64-bd-97f8aec6182e552d_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "jvarkit_wgscoverageplotter",
       "path": "modules/nf-core/jvarkit/wgscoverageplotter/meta.yml",
-      "tree_sha": "d37ab6361e05294f96add0c31939d281602fdf51",
+      "tree_sha": "6275efd9dc98de45c30fbc8487b2a4b79fb3e166",
       "files": [
+        "modules/nf-core/jvarkit/wgscoverageplotter/.conda-lock/linux_amd64-bd-46cbc393296af123_1.txt",
+        "modules/nf-core/jvarkit/wgscoverageplotter/.conda-lock/linux_arm64-bd-c23534cfeaa9de84_1.txt",
         "modules/nf-core/jvarkit/wgscoverageplotter/environment.yml",
         "modules/nf-core/jvarkit/wgscoverageplotter/main.nf",
         "modules/nf-core/jvarkit/wgscoverageplotter/meta.yml",
@@ -223334,9 +223662,43 @@
         ],
         "maintainers": [
           "@lindenb"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--c23534cfeaa9de84",
+              "build_id": "bd-c23534cfeaa9de84_1",
+              "scan_id": "sc-d1bc19c61043f99b_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/jvarkit:2024.08.25--46cbc393296af123",
+              "build_id": "bd-46cbc393296af123_1",
+              "scan_id": "sc-e49f939ef2314485_2"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--8f26d8822fcc89a7",
+              "build_id": "bd-8f26d8822fcc89a7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c9/c9e4b0ad19da54bf4de75b95e0ab197686721c2e7cfeeeb489121cdf154d929c/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/jvarkit:2024.08.25--cef2077ab42c4ec7",
+              "build_id": "bd-cef2077ab42c4ec7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/41/412bd1498df536c5911c9b55ca62f00d7911635f94be2edb73404ea1906e04a5/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/jvarkit/wgscoverageplotter/.conda-lock/linux_amd64-bd-46cbc393296af123_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/jvarkit/wgscoverageplotter/.conda-lock/linux_arm64-bd-c23534cfeaa9de84_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "kaiju_kaiju",
@@ -226352,8 +226714,9 @@
     {
       "name": "kleborate",
       "path": "modules/nf-core/kleborate/meta.yml",
-      "tree_sha": "4367c7368c55eae0689ea8ac969059ac838f9067",
+      "tree_sha": "142deb8408cc6efa66aa0be3a36bd2df78167eb3",
       "files": [
+        "modules/nf-core/kleborate/.conda-lock/linux_amd64-bd-80d4bb0e22f92fc7_2.txt",
         "modules/nf-core/kleborate/environment.yml",
         "modules/nf-core/kleborate/main.nf",
         "modules/nf-core/kleborate/meta.yml",
@@ -226475,9 +226838,30 @@
         "maintainers": [
           "@abhi18av",
           "@rpetit3"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/kleborate_setuptools:80d4bb0e22f92fc7",
+              "build_id": "bd-80d4bb0e22f92fc7_2",
+              "scan_id": "sc-e80ebc9b9f81ce2e_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/kleborate_setuptools:a378d5f419d3688c",
+              "build_id": "bd-a378d5f419d3688c_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/92/929324fdfcf0080d8df1d4f2eba3fc8d50cbe082ebcdb2ee282a086d72afd54e/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/kleborate/.conda-lock/linux_amd64-bd-80d4bb0e22f92fc7_2.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "kled",
@@ -228076,8 +228460,10 @@
     {
       "name": "knotannotsv",
       "path": "modules/nf-core/knotannotsv/meta.yml",
-      "tree_sha": "2a6c085ac7182d3276ab9cdee56979ce8ab72ad7",
+      "tree_sha": "e4a0464326f0f7cebf5eb16e4084be8ba4f9b046",
       "files": [
+        "modules/nf-core/knotannotsv/.conda-lock/linux_amd64-bd-42820f405cbd42fe_2.txt",
+        "modules/nf-core/knotannotsv/.conda-lock/linux_arm64-bd-fb27ecb01bc08bba_2.txt",
         "modules/nf-core/knotannotsv/environment.yml",
         "modules/nf-core/knotannotsv/main.nf",
         "modules/nf-core/knotannotsv/meta.yml",
@@ -228215,9 +228601,43 @@
         ],
         "maintainers": [
           "@thomasguignard"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/knotannotsv:1.1.5--fb27ecb01bc08bba",
+              "build_id": "bd-fb27ecb01bc08bba_2",
+              "scan_id": "sc-7e30241c4d79a850_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/knotannotsv:1.1.5--42820f405cbd42fe",
+              "build_id": "bd-42820f405cbd42fe_2",
+              "scan_id": "sc-5a0086e3b6d21b8a_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/knotannotsv:1.1.5--d0ca4674ca810705",
+              "build_id": "bd-d0ca4674ca810705_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9a/9a19e565b59bc7ed7c3ed0a305042170740bebda4737a14166bca1a993b94bb1/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/knotannotsv:1.1.5--cbf89dbc0998cd07",
+              "build_id": "bd-cbf89dbc0998cd07_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f7/f7eb0071c016e88a25f2eb2fc89ce428ef08526d1f4bac06ea2b96a372e3b4ba/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/knotannotsv/.conda-lock/linux_amd64-bd-42820f405cbd42fe_2.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/knotannotsv/.conda-lock/linux_arm64-bd-fb27ecb01bc08bba_2.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b",
       "pipelines": [
         {
           "name": "longraredisease",
@@ -229384,8 +229804,10 @@
     {
       "name": "krakentools_combinekreports",
       "path": "modules/nf-core/krakentools/combinekreports/meta.yml",
-      "tree_sha": "85389eb494f8efaa9ad0bd98c3620673098a2ded",
+      "tree_sha": "4a3c3498a268cadb76da7adc7e75052042137f9f",
       "files": [
+        "modules/nf-core/krakentools/combinekreports/.conda-lock/linux_amd64-bd-4ad447641ec1da1d_2.txt",
+        "modules/nf-core/krakentools/combinekreports/.conda-lock/linux_arm64-bd-d6f70645bddf738b_2.txt",
         "modules/nf-core/krakentools/combinekreports/environment.yml",
         "modules/nf-core/krakentools/combinekreports/main.nf",
         "modules/nf-core/krakentools/combinekreports/meta.yml",
@@ -229505,9 +229927,43 @@
         ],
         "maintainers": [
           "@jfy133"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/krakentools:1.2.1--d6f70645bddf738b",
+              "build_id": "bd-d6f70645bddf738b_2",
+              "scan_id": "sc-c75cae9c3508f9eb_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/krakentools:1.2.1--4ad447641ec1da1d",
+              "build_id": "bd-4ad447641ec1da1d_2",
+              "scan_id": "sc-a72dd4ff7088c22d_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/krakentools:1.2.1--79a77cb5eebb6b6b",
+              "build_id": "bd-79a77cb5eebb6b6b_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9a/9a197f18bf1db08d26d7802e1ad0672326d035600d3da5023d1b5171ce3a75c6/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/krakentools:1.2.1--145addbd7c729e38",
+              "build_id": "bd-145addbd7c729e38_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/49/49501c4694be64bbad1e2e71ce2efc4e4d0340869c96551aea61ecf590ee7027/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/krakentools/combinekreports/.conda-lock/linux_amd64-bd-4ad447641ec1da1d_2.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/krakentools/combinekreports/.conda-lock/linux_arm64-bd-d6f70645bddf738b_2.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -245450,8 +245906,10 @@
     {
       "name": "mashmap",
       "path": "modules/nf-core/mashmap/meta.yml",
-      "tree_sha": "26e4f7530ec135bbb715967b50ceb7af5e3be4c6",
+      "tree_sha": "514ec47ca5225559b08f796cdef3ef6e4dbb1568",
       "files": [
+        "modules/nf-core/mashmap/.conda-lock/linux_amd64-bd-e0e8d1cee670f1fc_2.txt",
+        "modules/nf-core/mashmap/.conda-lock/linux_arm64-bd-460da33756c6c761_2.txt",
         "modules/nf-core/mashmap/environment.yml",
         "modules/nf-core/mashmap/main.nf",
         "modules/nf-core/mashmap/meta.yml",
@@ -245588,9 +246046,43 @@
         ],
         "maintainers": [
           "@mberacochea"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/mashmap:3.1.3--460da33756c6c761",
+              "build_id": "bd-460da33756c6c761_2",
+              "scan_id": "sc-fccb184fb0729322_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/mashmap:3.1.3--e0e8d1cee670f1fc",
+              "build_id": "bd-e0e8d1cee670f1fc_2",
+              "scan_id": "sc-f21710ae05c0cdd7_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/mashmap:3.1.3--9d82b1b7688499d2",
+              "build_id": "bd-9d82b1b7688499d2_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4e/4e713c06ab31e1846a3515be1434af4434641bf1331e0cd67e54e205f871c24b/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/mashmap:3.1.3--1315c7415cd2d98e",
+              "build_id": "bd-1315c7415cd2d98e_2",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b78a96da37d8009c84ea0a5e6fbdf21e88b2451fca4ca88f930cc87d13024752/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/mashmap/.conda-lock/linux_amd64-bd-e0e8d1cee670f1fc_2.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/mashmap/.conda-lock/linux_arm64-bd-460da33756c6c761_2.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b"
     },
     {
       "name": "mashtree",
@@ -247256,8 +247748,10 @@
     {
       "name": "mdust",
       "path": "modules/nf-core/mdust/meta.yml",
-      "tree_sha": "bc07b485235d63a184de2366131344c558a58bcf",
+      "tree_sha": "68ce196646f93da635edf62be573f0c598ab61b5",
       "files": [
+        "modules/nf-core/mdust/.conda-lock/linux_amd64-bd-369778e27db9bd72_3.txt",
+        "modules/nf-core/mdust/.conda-lock/linux_arm64-bd-5e7a12aed9ba7b99_3.txt",
         "modules/nf-core/mdust/environment.yml",
         "modules/nf-core/mdust/main.nf",
         "modules/nf-core/mdust/meta.yml",
@@ -247385,9 +247879,43 @@
         ],
         "maintainers": [
           "@GallVp"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/mdust:2006.10.17--369778e27db9bd72",
+              "build_id": "bd-369778e27db9bd72_3",
+              "scan_id": "sc-079e35b9d706f26d_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/mdust:2006.10.17--5e7a12aed9ba7b99",
+              "build_id": "bd-5e7a12aed9ba7b99_3",
+              "scan_id": "sc-989cd41a7aa652b1_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/mdust:2006.10.17--41b7699231d419bb",
+              "build_id": "bd-41b7699231d419bb_3",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9c/9c58b736579f737a9627ddc0fd2b8afc42b5c4555785895429808eb6877650b0/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/mdust:2006.10.17--4189a7d0250b3a10",
+              "build_id": "bd-4189a7d0250b3a10_3",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fb/fba27a4cc8624f92c65da47b3ff062662274b21922cf73bf33564abee77bc86a/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/mdust/.conda-lock/linux_amd64-bd-369778e27db9bd72_3.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/mdust/.conda-lock/linux_arm64-bd-5e7a12aed9ba7b99_3.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b",
       "pipelines": [
         {
           "name": "genomeqc",
@@ -274038,7 +274566,7 @@
         },
         {
           "name": "ribomsqc",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         {
           "name": "riboseq",
@@ -320087,6 +320615,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -320394,6 +320926,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -328564,6 +329100,244 @@
         }
       },
       "git_sha": "23a33f83fbb4378d13f3926ca49a9927f79f5c6e"
+    },
+    {
+      "name": "pmdshodh_filter",
+      "path": "modules/nf-core/pmdshodh/filter/meta.yml",
+      "tree_sha": "fd1d2d9d50b1bd2838f1a771daabc6dfaceea450",
+      "files": [
+        "modules/nf-core/pmdshodh/filter/.conda-lock/linux_amd64-bd-4d662c161631c5ad_1.txt",
+        "modules/nf-core/pmdshodh/filter/.conda-lock/linux_arm64-bd-021d57dd06dae595_1.txt",
+        "modules/nf-core/pmdshodh/filter/environment.yml",
+        "modules/nf-core/pmdshodh/filter/main.nf",
+        "modules/nf-core/pmdshodh/filter/meta.yml",
+        "modules/nf-core/pmdshodh/filter/tests/main.nf.test",
+        "modules/nf-core/pmdshodh/filter/tests/main.nf.test.snap",
+        "modules/nf-core/pmdshodh/filter/tests/nextflow.config"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "pmdshodh_filter",
+        "description": "Keep ancient DNA reads by post-mortem damage (PMD) score, scoring SAM, BAM or CRAM directly",
+        "keywords": [
+          "aDNA",
+          "ancient DNA",
+          "damage",
+          "pmd",
+          "filter",
+          "bam"
+        ],
+        "tools": [
+          {
+            "pmdshodh": {
+              "description": "Per-read post-mortem damage (PMD) scoring and filtering of ancient DNA alignments,\ncompatible with PMDtools. Reads reference bases from MD tags or from an indexed FASTA,\nso no samtools calmd step is needed.\n",
+              "homepage": "https://github.com/dpatel511/pmdshodh",
+              "documentation": "https://github.com/dpatel511/pmdshodh/blob/main/README.md",
+              "tool_dev_url": "https://github.com/dpatel511/pmdshodh",
+              "doi": "10.1073/pnas.1318934111",
+              "licence": [
+                "MIT"
+              ],
+              "identifier": ""
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+              }
+            },
+            {
+              "input": {
+                "type": "file",
+                "description": "SAM, BAM or CRAM file. Without a reference, every mapped read needs an MD tag.\nCRAM needs the reference it was written against.\n",
+                "pattern": "*.{sam,bam,cram}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_2573"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_2572"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3462"
+                  }
+                ]
+              }
+            }
+          ],
+          {
+            "threshold": {
+              "type": "float",
+              "description": "Keep reads with a PMD score of at least this value (commonly 3)"
+            }
+          },
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing reference information\ne.g. `[ id:'genome' ]`\n"
+              }
+            },
+            {
+              "fasta": {
+                "type": "file",
+                "description": "Optional reference FASTA (pass `[]` to use MD tags). With it, reference bases come\nfrom the FASTA and MD tags are checked against it. Required for CRAM input.\n",
+                "pattern": "*.{fasta,fa,fna}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  }
+                ]
+              }
+            },
+            {
+              "fai": {
+                "type": "file",
+                "description": "Index of the reference FASTA, from samtools faidx",
+                "pattern": "*.fai",
+                "ontologies": []
+              }
+            }
+          ]
+        ],
+        "output": {
+          "bam": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "*.bam": {
+                  "type": "file",
+                  "description": "BAM with the kept reads, unchanged and in input order, plus an @PG line",
+                  "pattern": "*.bam",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2572"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "json": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "*.pmdshodh.json": {
+                  "type": "file",
+                  "description": "Run summary: read counts, skipped reads by reason, score and length\nhistograms, and damage tables by position\n",
+                  "pattern": "*.pmdshodh.json",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3464"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "versions_pmdshodh": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "pmdshodh": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "pmdshodh --version | sed 's/^pmdshodh //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "pmdshodh": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "pmdshodh --version | sed 's/^pmdshodh //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@dpatel511"
+        ],
+        "maintainers": [
+          "@dpatel511"
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/pmdshodh:0.3.3--021d57dd06dae595",
+              "build_id": "bd-021d57dd06dae595_1",
+              "scan_id": "sc-2f04427109239d6b_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/pmdshodh:0.3.3--4d662c161631c5ad",
+              "build_id": "bd-4d662c161631c5ad_1",
+              "scan_id": "sc-2ebee70d59d7e594_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/pmdshodh:0.3.3--ea94781a7285ea0d",
+              "build_id": "bd-ea94781a7285ea0d_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2d/2d22759c412c0f04dda74a9a3153c666b7d4f2417911b7b92c924d4c78935253/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/pmdshodh:0.3.3--ea776d43687bb696",
+              "build_id": "bd-ea776d43687bb696_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8b/8bdc1b50afea6c4c60f579807586e2d1603ebf5bc06bc414ed116dfad9e8b8d3/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/pmdshodh/filter/.conda-lock/linux_amd64-bd-4d662c161631c5ad_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/pmdshodh/filter/.conda-lock/linux_arm64-bd-021d57dd06dae595_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "515eb81e00c3b8ec5bb4cbe003319ad63131fc52"
     },
     {
       "name": "pmdtools_filter",
@@ -382393,7 +383167,13 @@
           }
         }
       },
-      "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d"
+      "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d",
+      "pipelines": [
+        {
+          "name": "scdownstream",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "scanpy_hashsolo",
@@ -382767,7 +383547,13 @@
           }
         }
       },
-      "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d"
+      "git_sha": "744c277ef53d87ee8b45e15aae483205a5af010d",
+      "pipelines": [
+        {
+          "name": "scdownstream",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "scanpy_scrublet",
@@ -411615,7 +412401,13 @@
           "@nictru"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "scdownstream",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "sourcepredict",
@@ -440928,7 +441720,7 @@
         },
         {
           "name": "ribomsqc",
-          "version": "1.0.0"
+          "version": "1.1.0"
         }
       ]
     },
@@ -477333,6 +478125,95 @@
       "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
     },
     {
+      "name": "bam_create_pon_ccnv",
+      "path": "subworkflows/nf-core/bam_create_pon_ccnv/meta.yml",
+      "tree_sha": "e5ad01aa1922daac57d237bcb9162f89c0a63bf4",
+      "files": [
+        "subworkflows/nf-core/bam_create_pon_ccnv/main.nf",
+        "subworkflows/nf-core/bam_create_pon_ccnv/meta.yml",
+        "subworkflows/nf-core/bam_create_pon_ccnv/tests/main.nf.test",
+        "subworkflows/nf-core/bam_create_pon_ccnv/tests/main.nf.test.snap",
+        "subworkflows/nf-core/bam_create_pon_ccnv/tests/nextflow.config"
+      ],
+      "type": "subworkflow",
+      "meta": {
+        "name": "bam_create_pon_ccnv",
+        "description": "Generate a panel of normals (PoN) for copy number variation analysis using CCNV",
+        "keywords": [
+          "ccnv",
+          "panel of normals",
+          "cnv",
+          "fragmentomics",
+          "bam",
+          "cram"
+        ],
+        "components": [
+          "ccnv/extract",
+          "ccnv/reference"
+        ],
+        "input": [
+          {
+            "ch_bam_bai": {
+              "type": "file",
+              "description": "Channel containing indexed BAM/CRAM alignment files for normal control samples.\nOptional `meta.sex` ('M' or 'F') and `meta.ff` (0.0 to 1.0) entries are forwarded to the cohort samplesheet.\nStructure: [ val(meta), path(reads), path(reads_index) ]\n",
+              "pattern": "*.{bam,cram}"
+            }
+          },
+          {
+            "ch_fasta_fai": {
+              "type": "file",
+              "description": "Channel containing the reference genome FASTA file and its FAI index (required for CRAM inputs; optional for BAM inputs).\nStructure: [ val(meta2), path(fasta), path(fai) ]\n",
+              "pattern": "*.{fasta,fa,fna}"
+            }
+          },
+          {
+            "ch_mappability": {
+              "type": "file",
+              "description": "Optional channel containing a mappability BigWig track for covariate normalisation.\nStructure: [ val(meta3), path(mappability) ]\n",
+              "pattern": "*.{bw,bigWig}"
+            }
+          },
+          {
+            "ch_gc": {
+              "type": "file",
+              "description": "Optional channel containing a GC content track (BigWig, BED, or FASTA) and its index for covariate normalisation.\nStructure: [ val(meta4), path(gc), path(gc_index) ]\n",
+              "pattern": "*.{bw,bigWig,bed,bed.gz,fasta,fa,fna}"
+            }
+          }
+        ],
+        "output": [
+          {
+            "ccnv_sample": {
+              "type": "file",
+              "description": "Channel containing per-sample extracted CCNV files.\nStructure: [ val(meta), path(ccnv) ]\n",
+              "pattern": "*.ccnv"
+            }
+          },
+          {
+            "ccnv_reference": {
+              "type": "file",
+              "description": "Channel containing the generated panel of normals CCNV reference model.\nStructure: [ val(meta), path(ccnv) ]\n",
+              "pattern": "*.ccnv"
+            }
+          },
+          {
+            "ccnv_reference_qc": {
+              "type": "file",
+              "description": "Channel containing the reference quality control report in JSON format.\nStructure: [ val(meta), path(json) ]\n",
+              "pattern": "*_qc.json"
+            }
+          }
+        ],
+        "authors": [
+          "@matthdsm"
+        ],
+        "maintainers": [
+          "@matthdsm"
+        ]
+      },
+      "git_sha": "0af2ce596e364438138141c1bf04f98a7803ff83"
+    },
+    {
       "name": "bam_create_som_pon_gatk",
       "path": "subworkflows/nf-core/bam_create_som_pon_gatk/meta.yml",
       "tree_sha": "5ac464b47c8e840b58ce55298c9ecbdda2bc8479",
@@ -492947,7 +493828,7 @@
         },
         {
           "name": "ribomsqc",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         {
           "name": "riboseq",
@@ -493467,7 +494348,7 @@
         },
         {
           "name": "ribomsqc",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         {
           "name": "riboseq",
@@ -494023,7 +494904,7 @@
         },
         {
           "name": "ribomsqc",
-          "version": "1.0.0"
+          "version": "1.1.0"
         },
         {
           "name": "riboseq",
@@ -495830,6 +496711,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "5313a8dc69748143f9555754d96f7234424be603",
-  "updated_at": "2026-12-01T02:16:11.287Z"
+  "commit_sha": "5fa2fe0a288e2c83d82577788ac91549c9811e5b",
+  "updated_at": "2026-12-01T14:16:38.048Z"
 }
