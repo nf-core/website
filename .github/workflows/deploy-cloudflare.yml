@@ -1,0 +1,97 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Space-separated sub-sites to deploy besides main-site (leave empty for all)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Production deploys must not overlap or be cancelled half-way: queue them instead.
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    name: Find sub-sites to deploy
+    runs-on: ubuntu-latest
+    if: github.repository == 'nf-core/website'
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # main-site is deployed on every run; bin/changed-sites.sh picks the sub-sites.
+      - name: Select sub-sites
+        id: sites
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          INPUT_SITES: ${{ github.event.inputs.sites }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Unquoted on purpose: one argument per space-separated name (the script rejects unknown ones).
+            # shellcheck disable=SC2086
+            sites=$(bin/changed-sites.sh ${INPUT_SITES:---all})
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            sites=$(bin/changed-sites.sh --all)
+          else
+            # Comparing two commits only needs their trees, not the history in between.
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            sites=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | bin/changed-sites.sh)
+          fi
+          echo "Deploying main-site and: $sites"
+          echo "sites=$sites" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy ${{ matrix.site }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    # RunsOn runner with Magic Cache: actions/cache and setup-node's npm cache go to S3 (see build-site).
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    environment: cloudflare
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.changes.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-site
+        with:
+          site: ${{ matrix.site }}
+          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-main-site:
+    name: Deploy main-site
+    needs: [changes, deploy]
+    # `deploy` is skipped when no sub-site changed, which would skip this job too by default, so
+    # check the results explicitly. A failed sub-site blocks main-site: it keeps serving the last
+    # consistent version until the failure is fixed.
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    environment: cloudflare
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-site
+        with:
+          site: main-site
+          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
