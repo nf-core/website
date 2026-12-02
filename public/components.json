@@ -17729,8 +17729,10 @@
     {
       "name": "artic_guppyplex",
       "path": "modules/nf-core/artic/guppyplex/meta.yml",
-      "tree_sha": "b9616fad30d8ec97379d86ee26330a72799362ff",
+      "tree_sha": "653648fecbf7491e6976089ccdfe4704bc35c7a9",
       "files": [
+        "modules/nf-core/artic/guppyplex/.conda-lock/linux_amd64-bd-d7610cb5861f0c4e_1.txt",
+        "modules/nf-core/artic/guppyplex/.conda-lock/linux_arm64-bd-0309716e6268c870_1.txt",
         "modules/nf-core/artic/guppyplex/environment.yml",
         "modules/nf-core/artic/guppyplex/main.nf",
         "modules/nf-core/artic/guppyplex/meta.yml",
@@ -17811,7 +17813,7 @@
                 }
               },
               {
-                "artic -v 2>&1 | sed \"s/^.*artic //; s/ .*$//\"": {
+                "artic -v 2>&1 | grep \"^artic \" | sed \"s/^artic //; s/ .*$//\" | head -1": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -17835,7 +17837,7 @@
                 }
               },
               {
-                "artic -v 2>&1 | sed \"s/^.*artic //; s/ .*$//\"": {
+                "artic -v 2>&1 | grep \"^artic \" | sed \"s/^artic //; s/ .*$//\" | head -1": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -17850,9 +17852,43 @@
         "maintainers": [
           "@joseespinosa",
           "@drpatelh"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/artic:1.12.1--0309716e6268c870",
+              "build_id": "bd-0309716e6268c870_1",
+              "scan_id": "sc-cf65b99dae1f7d9a_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/artic:1.12.1--d7610cb5861f0c4e",
+              "build_id": "bd-d7610cb5861f0c4e_1",
+              "scan_id": "sc-b1f0a7c89da5f8e8_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/artic:1.12.1--873646322d3faf76",
+              "build_id": "bd-873646322d3faf76_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c2/c23461fa6f0230c0220dffbc275c4746a2c08dce6099ffe41fb524a18a3c1544/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/artic:1.12.1--fc1415dbd1fd590e",
+              "build_id": "bd-fc1415dbd1fd590e_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/34/34bba1e0e34311a4c2831ca743e594be3baf0d474b3d211beaa4ed1dc97e6ad4/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/artic/guppyplex/.conda-lock/linux_amd64-bd-d7610cb5861f0c4e_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/artic/guppyplex/.conda-lock/linux_arm64-bd-0309716e6268c870_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "6ab91053ef8b5ed9eb2991f046582afda7b592ae",
+      "git_sha": "20589bc3f9aa401f9fc33d0e8cb6945ddd45f5a8",
       "pipelines": [
         {
           "name": "viralrecon",
@@ -17863,8 +17899,10 @@
     {
       "name": "artic_minion",
       "path": "modules/nf-core/artic/minion/meta.yml",
-      "tree_sha": "ff2bb3e344507eec8f804552d4700fe4f7a8a10f",
+      "tree_sha": "97835962a61a4b2be7081a220b1b782773b271d3",
       "files": [
+        "modules/nf-core/artic/minion/.conda-lock/linux_amd64-bd-d7610cb5861f0c4e_1.txt",
+        "modules/nf-core/artic/minion/.conda-lock/linux_arm64-bd-0309716e6268c870_1.txt",
         "modules/nf-core/artic/minion/environment.yml",
         "modules/nf-core/artic/minion/main.nf",
         "modules/nf-core/artic/minion/meta.yml",
@@ -18145,7 +18183,7 @@
                 }
               },
               {
-                "artic -v 2>&1 | sed 's/^.*artic //; s/ .*\\$//'": {
+                "artic -v 2>&1 | grep '^artic ' | sed 's/^artic //; s/ .*\\$//' | head -1": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -18169,7 +18207,7 @@
                 }
               },
               {
-                "artic -v 2>&1 | sed 's/^.*artic //; s/ .*\\$//'": {
+                "artic -v 2>&1 | grep '^artic ' | sed 's/^artic //; s/ .*\\$//' | head -1": {
                   "type": "eval",
                   "description": "The expression to obtain the version of the tool"
                 }
@@ -18184,9 +18222,43 @@
         "maintainers": [
           "@joseespinosa",
           "@drpatelh"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/artic:1.12.1--d7610cb5861f0c4e",
+              "build_id": "bd-d7610cb5861f0c4e_1",
+              "scan_id": "sc-b1f0a7c89da5f8e8_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/artic:1.12.1--0309716e6268c870",
+              "build_id": "bd-0309716e6268c870_1",
+              "scan_id": "sc-cf65b99dae1f7d9a_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/artic:1.12.1--fc1415dbd1fd590e",
+              "build_id": "bd-fc1415dbd1fd590e_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/34/34bba1e0e34311a4c2831ca743e594be3baf0d474b3d211beaa4ed1dc97e6ad4/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/artic:1.12.1--873646322d3faf76",
+              "build_id": "bd-873646322d3faf76_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c2/c23461fa6f0230c0220dffbc275c4746a2c08dce6099ffe41fb524a18a3c1544/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/artic/minion/.conda-lock/linux_amd64-bd-d7610cb5861f0c4e_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/artic/minion/.conda-lock/linux_arm64-bd-0309716e6268c870_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "6ab91053ef8b5ed9eb2991f046582afda7b592ae",
+      "git_sha": "20589bc3f9aa401f9fc33d0e8cb6945ddd45f5a8",
       "pipelines": [
         {
           "name": "viralrecon",
@@ -52173,7 +52245,7 @@
     {
       "name": "bracken_bracken",
       "path": "modules/nf-core/bracken/bracken/meta.yml",
-      "tree_sha": "98e31e6c6b175c64093e9733c4c1940583a686e1",
+      "tree_sha": "b550245c3d0208435c0ce5d922d43bcaa89d00a8",
       "files": [
         "modules/nf-core/bracken/bracken/environment.yml",
         "modules/nf-core/bracken/bracken/main.nf",
@@ -52329,7 +52401,7 @@
           "@Midnighter"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -52561,7 +52633,7 @@
     {
       "name": "bracken_combinebrackenoutputs",
       "path": "modules/nf-core/bracken/combinebrackenoutputs/meta.yml",
-      "tree_sha": "ab8313c39393bcc5fb961d7dd08f69da4eada06a",
+      "tree_sha": "e7829d7314460f13c9a4932a1a084df20e1fc288",
       "files": [
         "modules/nf-core/bracken/combinebrackenoutputs/environment.yml",
         "modules/nf-core/bracken/combinebrackenoutputs/main.nf",
@@ -52685,7 +52757,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "9c78e750ad6d9adcdc4b73ed041e7d8377965ea7",
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -72057,10 +72129,10 @@
     {
       "name": "chelae_trim",
       "path": "modules/nf-core/chelae/trim/meta.yml",
-      "tree_sha": "36edfa8a079dc266c8a0fe0d56a5b05027793110",
+      "tree_sha": "ae686653c70b1ce87b59cf5269ce4ab8a0c95011",
       "files": [
-        "modules/nf-core/chelae/trim/.conda-lock/linux_amd64-bd-226b7d4244683014_1.txt",
-        "modules/nf-core/chelae/trim/.conda-lock/linux_arm64-bd-bd172f0097d97ddd_1.txt",
+        "modules/nf-core/chelae/trim/.conda-lock/linux_amd64-bd-1a87fe2cf9d14018_1.txt",
+        "modules/nf-core/chelae/trim/.conda-lock/linux_arm64-bd-75cf130033824a2f_1.txt",
         "modules/nf-core/chelae/trim/environment.yml",
         "modules/nf-core/chelae/trim/main.nf",
         "modules/nf-core/chelae/trim/meta.yml",
@@ -72247,40 +72319,40 @@
         ],
         "containers": {
           "docker": {
-            "linux/arm64": {
-              "name": "community.wave.seqera.io/library/chelae:0.2.1--bd172f0097d97ddd",
-              "build_id": "bd-bd172f0097d97ddd_1",
-              "scan_id": "sc-584734803c13082f_1"
-            },
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/chelae:0.2.1--226b7d4244683014",
-              "build_id": "bd-226b7d4244683014_1",
-              "scan_id": "sc-2ae1ac7e50d01e03_1"
+              "name": "community.wave.seqera.io/library/chelae:0.3.0--1a87fe2cf9d14018",
+              "build_id": "bd-1a87fe2cf9d14018_1",
+              "scan_id": "sc-351d7754d599cdf9_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/chelae:0.3.0--75cf130033824a2f",
+              "build_id": "bd-75cf130033824a2f_1",
+              "scan_id": "sc-6e1295ea520f2fca_1"
             }
           },
           "singularity": {
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/chelae:0.2.1--2b500688b814ceb1",
-              "build_id": "bd-2b500688b814ceb1_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/14/14288c3938f9bb9c8578d906e4833c399634a5ffd749d0dca8f6776ce476ffe9/data"
+              "name": "oras://community.wave.seqera.io/library/chelae:0.3.0--3a62ee83d3dca378",
+              "build_id": "bd-3a62ee83d3dca378_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/05/05fd7dc83a49c6de49d673db18de645b2709811e3941923463c54a62eb89aeed/data"
             },
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/chelae:0.2.1--79f823e159b566f3",
-              "build_id": "bd-79f823e159b566f3_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f9f53b14969037fd2ef16d0c23b86ce41ce891d450e21d1402ff5217a2a8e5b/data"
+              "name": "oras://community.wave.seqera.io/library/chelae:0.3.0--cf259e29921dec0d",
+              "build_id": "bd-cf259e29921dec0d_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c5/c592aa0065e3dfd80e3f4a5ae21605f8457b953ce43ceb3c9d209bc8a6470c08/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/chelae/trim/.conda-lock/linux_amd64-bd-226b7d4244683014_1.txt"
+              "lock_file": "modules/nf-core/chelae/trim/.conda-lock/linux_amd64-bd-1a87fe2cf9d14018_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/chelae/trim/.conda-lock/linux_arm64-bd-bd172f0097d97ddd_1.txt"
+              "lock_file": "modules/nf-core/chelae/trim/.conda-lock/linux_arm64-bd-75cf130033824a2f_1.txt"
             }
           }
         }
       },
-      "git_sha": "26c46d3e587304151bdd66961ef60a4c8a990419",
+      "git_sha": "9027e1f25f200c632e212f41415b02c156226cd7",
       "pipelines": [
         {
           "name": "seqinspector",
@@ -85396,7 +85468,7 @@
     {
       "name": "conifer",
       "path": "modules/nf-core/conifer/meta.yml",
-      "tree_sha": "e5ac23c244e3047102939755a0c293da0cd30df1",
+      "tree_sha": "b07328dc7ad70e2d04efc7e46e12c4adc9973e9a",
       "files": [
         "modules/nf-core/conifer/.conda-lock/linux_amd64-bd-d9e7201487c31241_1.txt",
         "modules/nf-core/conifer/environment.yml",
@@ -85559,7 +85631,7 @@
           }
         }
       },
-      "git_sha": "23a33f83fbb4378d13f3926ca49a9927f79f5c6e"
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492"
     },
     {
       "name": "controlfreec_assesssignificance",
@@ -96555,7 +96627,7 @@
     {
       "name": "custom_orfmerge",
       "path": "modules/nf-core/custom/orfmerge/meta.yml",
-      "tree_sha": "7f0c036bd895687b64868d440f4e75d63004edb4",
+      "tree_sha": "fe60e760a06a1079a543b7ef9332f74a474b1f78",
       "files": [
         "modules/nf-core/custom/orfmerge/.conda-lock/linux_amd64-bd-14e95bf7fff3fa6c_1.txt",
         "modules/nf-core/custom/orfmerge/.conda-lock/linux_arm64-bd-264783d6b9f9a7b5_1.txt",
@@ -96846,7 +96918,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "3d0645a287f35bec8acd50dc37ad35052bed3624",
       "pipelines": [
         {
           "name": "riboseq",
@@ -96857,7 +96929,7 @@
     {
       "name": "custom_orfnormalise",
       "path": "modules/nf-core/custom/orfnormalise/meta.yml",
-      "tree_sha": "75210ff66a4a00302d8927d758eceb74716322ff",
+      "tree_sha": "b57d5587a8f58d56148e9f7e1517ffeb302197d3",
       "files": [
         "modules/nf-core/custom/orfnormalise/.conda-lock/linux_amd64-bd-14e95bf7fff3fa6c_1.txt",
         "modules/nf-core/custom/orfnormalise/.conda-lock/linux_arm64-bd-264783d6b9f9a7b5_1.txt",
@@ -96872,7 +96944,7 @@
       "type": "module",
       "meta": {
         "name": "custom_orfnormalise",
-        "description": "Convert one ORF caller's per-sample output table into a unified BED12 plus a\nsidecar metadata TSV, ready for cross-caller merging.\n\nAn \"ORF caller\" is a tool that scans ribosome-profiling (Ribo-seq) data and\npredicts which open reading frames are being translated. Each caller writes\nits own table format and uses its own location encoding, classification\nvocabulary, and confidence score. This module reconciles five callers into\none harmonised schema. The `caller` val input selects the parser;\nsupported values:\n\n  - ribocode    (RiboCode predicted ORF table; transcript-coord input,\n                 lifted to genomic blocks against the GTF)\n  - ribotish    (Ribo-TISH predict output; GenomePos + optional Blocks)\n  - ribotricer  (Ribotricer detect-orfs translating ORFs TSV; ORF span\n                 parsed from ORF_ID, multi-exon blocks recovered by\n                 intersecting with host-transcript exon structure from\n                 the GTF)\n  - rpbp        (Rp-Bp predicted-orfs BED12 with extra columns)\n  - price       (PRICE orfs.tsv; Gedi-style Location field, already genomic)\n\nOutput BED12 column order:\n  chrom start end name score strand thickStart thickEnd itemRgb\n  blockCount blockSizes blockStarts\nThe BED `name` column carries `<caller>|<caller-native-id>`. The BED `score`\ncolumn is the caller's native score rescaled to 0-1000 (higher == more\nconfident regardless of native direction).\n\nOutput sidecar TSV columns:\n  orf_id caller sample_id chrom start end strand gene_id transcript_id\n  orf_class aa_length score orf_type_native is_smorf\n\n`orf_type_native` carries the caller's own ORF-type label verbatim, so every\nharmonisation decision below stays auditable without re-running the caller.\nORF-type tokens are matched exactly (casefolded) against each caller's closed\nvocabulary, on the part before any colon so that a qualified label such as\nRibo-TISH's `Novel:CDSFrameOverlap` matches on `Novel`. Tokens whose location\nmatches no entry cause the process to fail; successful outputs report\n`unmapped_orf_type=0` on the `# parser_columns:` provenance line.\n\n`orf_class` is purely positional: it records where the ORF sits relative to\nthe annotated CDS and never encodes its length. Select small ORFs with the\n`is_smorf` column (`aa_length` <= `--smorf-max-aa`, default 100).\n\n`aa_length` is derived as `(nucleotide_length - 3) // 3` for every caller\nexcept Ribo-TISH, whose `AALen` column is taken verbatim. If `AALen` counts\nthe stop codon, `is_smorf` is caller-dependent by one residue exactly at the\n`--smorf-max-aa` boundary. Not reconciled: it needs a Ribo-TISH run whose\nnucleotide lengths can be compared against `AALen` directly.\n\nHarmonised `orf_class` vocabulary written into the sidecar TSV:\n\n  - canonical_cds: ORF maps to an annotated CDS (including truncated /\n                   extended variants of one).\n  - uORF:          upstream ORF, not overlapping the CDS.\n  - uoORF:         upstream ORF overlapping the CDS out of frame.\n  - dORF:          downstream ORF, not overlapping the CDS.\n  - doORF:         downstream ORF overlapping the CDS out of frame.\n  - intORF:        ORF contained within the CDS, out of frame.\n  - novel_u:       novel / intergenic ORF not assigned to an annotated CDS.\n  - other:         anything a caller cannot place.\n\nNot every caller can report every class, so the absence of a class for one\ncaller is a tool limitation rather than evidence about the ORF:\n\n  - Ribo-TISH's `5'UTR` covers both uORF and uoORF, and `3'UTR` both dORF\n    and doORF: `tisType()` tests only the start position.\n  - PRICE's vocabulary has no doORF.\n  - ribotricer's `internal` is the terminal fall-through of\n    `check_orf_type()` rather than a positive out-of-frame call, so it maps\n    to `other`; mapping it to intORF would assert a frame relationship\n    ribotricer never tested.\n\nPer-caller mapping notes (lossy collapses):\n\n  - PRICE's `Gene` column concatenates every gene overlapping an ORF's\n    genomic span, so `gene_id` is resolved from the GTF via the ORF's\n    transcript id; the `Gene` column is used only for transcripts absent\n    from the annotation, and can then carry a multi-gene value.\n  - PRICE `iORF` maps to `intORF` and `orphan` to `novel_u` (it is both the\n    not-transcript-consistent label and PRICE's fall-through). `intronic`\n    has no positional equivalent and maps to `other`. The exact PRICE\n    sub-type is preserved in `orf_type_native`.\n  - Rp-Bp's predicted-orfs BED carries no ORF-type column; this module\n    defaults every Rp-Bp call to `canonical_cds` (the post-\n    selectfinalpredictionset curated set is dominated by canonical\n    CDSs). uORF/dORF/novel calls present in Rp-Bp's separate\n    `.tab.gz` / `extracted-orfs.bed.gz` files are not propagated here.\n\nEach caller's native confidence score has a \"direction\" - some are\nlower-is-better (p-values), some are higher-is-better (Bayes factors,\nphase scores):\n\n  ribocode:   min  (combined p-value)\n  ribotish:   min  (combined p-value)\n  ribotricer: max  (phase_score)\n  rpbp:       max  (Bayes factor mean)\n  price:      min  (p-value)\n\nDownstream merging uses this to pick the best per-ORF call.\n",
+        "description": "Convert one ORF caller's per-sample output table into a unified BED12 plus a\nsidecar metadata TSV, ready for cross-caller merging.\n\nAn \"ORF caller\" is a tool that scans ribosome-profiling (Ribo-seq) data and\npredicts which open reading frames are being translated. Each caller writes\nits own table format and uses its own location encoding, classification\nvocabulary, and confidence score. This module reconciles five callers into\none harmonised schema. The `caller` val input selects the parser;\nsupported values:\n\n  - ribocode    (RiboCode predicted ORF table; transcript-coord input,\n                 lifted to genomic blocks against the GTF)\n  - ribotish    (Ribo-TISH predict output; GenomePos + optional Blocks)\n  - ribotricer  (Ribotricer detect-orfs translating ORFs TSV; ORF span\n                 parsed from ORF_ID, multi-exon blocks recovered by\n                 intersecting with host-transcript exon structure from\n                 the GTF)\n  - rpbp        (Rp-Bp predicted-orfs BED12 with extra columns)\n  - price       (PRICE orfs.tsv; Gedi-style Location field, already genomic)\n\nOutput BED12 column order:\n  chrom start end name score strand thickStart thickEnd itemRgb\n  blockCount blockSizes blockStarts\nThe BED `name` column carries `<caller>|<caller-native-id>`. The BED `score`\ncolumn is the caller's native score rescaled to 0-1000 (higher == more\nconfident regardless of native direction).\n\nOutput sidecar TSV columns:\n  orf_id caller sample_id chrom start end strand gene_id transcript_id\n  orf_class aa_length score orf_type_native is_smorf\n\n`orf_type_native` carries the caller's own ORF-type label verbatim, so every\nharmonisation decision below stays auditable without re-running the caller.\nORF-type tokens are matched exactly (casefolded) against each caller's closed\nvocabulary, on the part before any colon so that a qualified label such as\nRibo-TISH's `Novel:CDSFrameOverlap` matches on `Novel`. Tokens whose location\nmatches no entry cause the process to fail; successful outputs report\n`unmapped_orf_type=0` on the `# parser_columns:` provenance line.\n\n`orf_class` is purely positional: it records where the ORF sits relative to\nthe annotated CDS and never encodes its length. Select small ORFs with the\n`is_smorf` column (`aa_length` <= `--smorf-max-aa`, default 100).\n\n`aa_length` is derived as `(nucleotide_length - 3) // 3` for every caller\nexcept Ribo-TISH, whose `AALen` column is taken verbatim. If `AALen` counts\nthe stop codon, `is_smorf` is caller-dependent by one residue exactly at the\n`--smorf-max-aa` boundary. Not reconciled: it needs a Ribo-TISH run whose\nnucleotide lengths can be compared against `AALen` directly.\n\nHarmonised `orf_class` vocabulary written into the sidecar TSV:\n\n  - canonical_cds: ORF maps to an annotated CDS (including truncated /\n                   extended variants of one).\n  - uORF:          upstream ORF, not overlapping the CDS.\n  - uoORF:         upstream ORF overlapping the CDS out of frame.\n  - dORF:          downstream ORF, not overlapping the CDS.\n  - doORF:         downstream ORF overlapping the CDS out of frame.\n  - intORF:        ORF contained within the CDS, out of frame.\n  - novel_u:       novel / intergenic ORF not assigned to an annotated CDS.\n  - other:         anything a caller cannot place.\n\nNot every caller can report every class, so the absence of a class for one\ncaller is a tool limitation rather than evidence about the ORF:\n\n  - Ribo-TISH's `5'UTR` covers both uORF and uoORF, and `3'UTR` both dORF\n    and doORF: `tisType()` tests only the start position.\n  - PRICE's vocabulary has no doORF.\n  - ribotricer's `internal` is the terminal fall-through of\n    `check_orf_type()` rather than a positive out-of-frame call, so it maps\n    to `other`; mapping it to intORF would assert a frame relationship\n    ribotricer never tested.\n\nPer-caller mapping notes (lossy collapses):\n\n  - PRICE's `Gene` column concatenates every gene overlapping an ORF's\n    genomic span, so `gene_id` is resolved from the GTF via the ORF's\n    transcript id; the `Gene` column is used only for transcripts absent\n    from the annotation, and can then carry a multi-gene value.\n  - PRICE `iORF` maps to `intORF` and `orphan` to `novel_u` (it is both the\n    not-transcript-consistent label and PRICE's fall-through). `intronic`\n    has no positional equivalent and maps to `other`. The exact PRICE\n    sub-type is preserved in `orf_type_native`.\n  - Rp-Bp's predicted-orfs BED carries no ORF-type column; each ORF's type\n    comes from the orfs-labels input, joined on the ORF id. `CDS` and\n    `altCDS` map to `canonical_cds`, `ncORF` and `Novel` to `novel_u`,\n    `Overlap` and `Suspect` to `other`, and the other labels to the class\n    of the same name; an Rp-Bp ORF without a label aborts.\n\nEach caller's native confidence score has a \"direction\" - some are\nlower-is-better (p-values), some are higher-is-better (Bayes factors,\nphase scores):\n\n  ribocode:   min  (combined p-value)\n  ribotish:   min  (combined p-value)\n  ribotricer: max  (phase_score)\n  rpbp:       max  (Bayes factor mean)\n  price:      min  (p-value)\n\nDownstream merging uses this to pick the best per-ORF call.\n",
         "keywords": [
           "orf",
           "ribo-seq",
@@ -97000,6 +97072,22 @@
                 ]
               }
             }
+          ],
+          [
+            {
+              "meta3": {
+                "type": "map",
+                "description": "Groovy Map for the Rp-Bp labels file (typically `[ id: 'reference' ]`).\n"
+              }
+            },
+            {
+              "orf_labels": {
+                "type": "file",
+                "description": "Rp-Bp orfs-labels table from rpbp/preparegenome\n(`*.orfs-labels.annotated.tab.gz`), giving the `label-orfs` ORF type\nof every candidate ORF. Required when `caller` is rpbp and the table\nhas rows; ignored for every other caller. Pass `[[:], []]` when absent.\n",
+                "pattern": "*.orfs-labels*",
+                "optional": true
+              }
+            }
           ]
         ],
         "output": {
@@ -97113,7 +97201,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "3d0645a287f35bec8acd50dc37ad35052bed3624",
       "pipelines": [
         {
           "name": "riboseq",
@@ -108447,6 +108535,14 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -110133,10 +110229,10 @@
     {
       "name": "demuxem",
       "path": "modules/nf-core/demuxem/meta.yml",
-      "tree_sha": "ebc261fb78cfe835f5576217f64d4c296471a6ad",
+      "tree_sha": "e74c6f8290b948b25ade5cf15d5b7f419d9d57a1",
       "files": [
-        "modules/nf-core/demuxem/.conda-lock/linux_amd64-bd-24f4768270179af6_1.txt",
-        "modules/nf-core/demuxem/.conda-lock/linux_arm64-bd-4b7e95fdbe5cd81f_1.txt",
+        "modules/nf-core/demuxem/.conda-lock/linux_amd64-bd-2584f931a6f96a1b_1.txt",
+        "modules/nf-core/demuxem/.conda-lock/linux_arm64-bd-0956a0bfdf7c8c31_1.txt",
         "modules/nf-core/demuxem/environment.yml",
         "modules/nf-core/demuxem/main.nf",
         "modules/nf-core/demuxem/meta.yml",
@@ -110317,39 +110413,39 @@
         "containers": {
           "docker": {
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/demuxem_numpy_pandas_python:4b7e95fdbe5cd81f",
-              "build_id": "bd-4b7e95fdbe5cd81f_1",
-              "scan_id": "sc-782956ad31267bc0_1"
+              "name": "community.wave.seqera.io/library/demuxem_numpy_pandas_python:0956a0bfdf7c8c31",
+              "build_id": "bd-0956a0bfdf7c8c31_1",
+              "scan_id": "sc-dae606bad1f54370_1"
             },
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/demuxem_numpy_pandas_python:24f4768270179af6",
-              "build_id": "bd-24f4768270179af6_1",
-              "scan_id": "sc-c19f04a9d71b6cfb_1"
+              "name": "community.wave.seqera.io/library/demuxem_numpy_pandas_python:2584f931a6f96a1b",
+              "build_id": "bd-2584f931a6f96a1b_1",
+              "scan_id": "sc-6a21bb46616414b3_1"
             }
           },
           "singularity": {
-            "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/demuxem_numpy_pandas_python:f1553fadc79493d3",
-              "build_id": "bd-f1553fadc79493d3_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f7/f7c6c63164c027a83143685618eba0cae8b814c6ffe87c2379b7c9b059402fd0/data"
-            },
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/demuxem_numpy_pandas_python:67165d65261eb5b0",
-              "build_id": "bd-67165d65261eb5b0_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ed/ed9281332e529e8325ec9f7731916dce0cededc6aa1fb63004d3d3685e5e82b4/data"
+              "name": "oras://community.wave.seqera.io/library/demuxem_numpy_pandas_python:f7d6f898d1c4da18",
+              "build_id": "bd-f7d6f898d1c4da18_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b1/b1f6b3e19debdc240f91c674377abe9db62e29acc8abba2a442324abe525418e/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/demuxem_numpy_pandas_python:d7c8a3a416a3b9d5",
+              "build_id": "bd-d7c8a3a416a3b9d5_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/37/37f229fedd0994f71e926ba0eb988646e913552596903da79576a04fd6f256b5/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/demuxem/.conda-lock/linux_amd64-bd-24f4768270179af6_1.txt"
+              "lock_file": "modules/nf-core/demuxem/.conda-lock/linux_amd64-bd-2584f931a6f96a1b_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/demuxem/.conda-lock/linux_arm64-bd-4b7e95fdbe5cd81f_1.txt"
+              "lock_file": "modules/nf-core/demuxem/.conda-lock/linux_arm64-bd-0956a0bfdf7c8c31_1.txt"
             }
           }
         }
       },
-      "git_sha": "23a33f83fbb4378d13f3926ca49a9927f79f5c6e",
+      "git_sha": "56f0cff4c0438285f3b92bdea2bc5dbce8ae8fb2",
       "pipelines": [
         {
           "name": "hadge",
@@ -147460,13 +147556,14 @@
     {
       "name": "fmhfunprofiler",
       "path": "modules/nf-core/fmhfunprofiler/meta.yml",
-      "tree_sha": "5d1703e91c69e905d3a9d931819fd5fafeb9ccd8",
+      "tree_sha": "c4cb77c33e71993c5e772c31c452357ede5b0e4e",
       "files": [
         "modules/nf-core/fmhfunprofiler/environment.yml",
         "modules/nf-core/fmhfunprofiler/main.nf",
         "modules/nf-core/fmhfunprofiler/meta.yml",
         "modules/nf-core/fmhfunprofiler/tests/main.nf.test",
-        "modules/nf-core/fmhfunprofiler/tests/main.nf.test.snap"
+        "modules/nf-core/fmhfunprofiler/tests/main.nf.test.snap",
+        "modules/nf-core/fmhfunprofiler/tests/nextflow.config"
       ],
       "type": "module",
       "meta": {
@@ -147613,7 +147710,7 @@
           "@miraep8"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "117f127f95a7626b2f2e400e9e5d50c0858fc52d",
       "pipelines": [
         {
           "name": "funcprofiler",
@@ -224640,7 +224737,7 @@
     {
       "name": "kaiju_mergeoutputs",
       "path": "modules/nf-core/kaiju/mergeoutputs/meta.yml",
-      "tree_sha": "e969d0511ac0425623b2b40aebcaa734f5c6c0f0",
+      "tree_sha": "1e63bd3a74791dbd02f7c2387981254379ac14ca",
       "files": [
         "modules/nf-core/kaiju/mergeoutputs/.conda-lock/linux_amd64-bd-8b4a2069cc29ac7a_1.txt",
         "modules/nf-core/kaiju/mergeoutputs/.conda-lock/linux_arm64-bd-47fcff356cad6412_1.txt",
@@ -224823,7 +224920,7 @@
           }
         }
       },
-      "git_sha": "330756ea968211d5ac57569a1701c3ff1ffd298e"
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492"
     },
     {
       "name": "kaiju_mkfmi",
@@ -229982,7 +230079,7 @@
     {
       "name": "kraken2_kraken2",
       "path": "modules/nf-core/kraken2/kraken2/meta.yml",
-      "tree_sha": "a6dcdc6f57b8c1df1b9f5a9e18f67f7a0e1a6f07",
+      "tree_sha": "35f21cd4c69a4d2da630f2f358b349a32e4319d6",
       "files": [
         "modules/nf-core/kraken2/kraken2/.conda-lock/linux_amd64-bd-b111fc3860b64b23_1.txt",
         "modules/nf-core/kraken2/kraken2/.conda-lock/linux_arm64-bd-7d7b46e5b5cc0202_1.txt",
@@ -229990,7 +230087,8 @@
         "modules/nf-core/kraken2/kraken2/main.nf",
         "modules/nf-core/kraken2/kraken2/meta.yml",
         "modules/nf-core/kraken2/kraken2/tests/main.nf.test",
-        "modules/nf-core/kraken2/kraken2/tests/main.nf.test.snap"
+        "modules/nf-core/kraken2/kraken2/tests/main.nf.test.snap",
+        "modules/nf-core/kraken2/kraken2/tests/nextflow.config"
       ],
       "type": "module",
       "meta": {
@@ -230005,7 +230103,7 @@
         "tools": [
           {
             "kraken2": {
-              "description": "Kraken2 is a taxonomic sequence classifier that assigns taxonomic labels to sequence reads\n",
+              "description": "Kraken2 is a taxonomic sequence classifier that assigns taxonomic labels to sequence reads",
               "homepage": "https://ccb.jhu.edu/software/kraken2/",
               "documentation": "https://github.com/DerrickWood/kraken2/wiki/Manual",
               "doi": "10.1186/s13059-019-1891-0",
@@ -230018,6 +230116,7 @@
               "licence": [
                 "MIT"
               ],
+              "args_id": "$args",
               "identifier": "biotools:kraken2"
             }
           },
@@ -230044,27 +230143,46 @@
             {
               "reads": {
                 "type": "file",
-                "description": "List of input FastQ files of size 1 and 2 for single-end and paired-end data,\nrespectively.\n",
-                "ontologies": []
+                "description": "FASTQ or FASTA file(s), one for single-end and two for paired-end data",
+                "pattern": "*.{fastq,fq,fasta,fa}{,.gz,.bz2}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1930"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3989"
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing database information\ne.g. [ id:'test_db' ]\n"
+              }
+            },
+            {
+              "db": {
+                "type": "directory",
+                "description": "Directory containing the Kraken2 database"
               }
             }
           ],
           {
-            "db": {
-              "type": "directory",
-              "description": "Kraken2 database"
-            }
-          },
-          {
             "save_output_fastqs": {
-              "type": "string",
-              "description": "If true, optional commands are added to save classified and unclassified reads\nas fastq files\n"
+              "type": "boolean",
+              "description": "If true, save the classified and unclassified reads as gzipped files in the input's format (expects FASTQ input; FASTA input gives FASTA records in `.fastq.gz` files)"
             }
           },
           {
             "save_reads_assignment": {
-              "type": "string",
-              "description": "If true, an optional command is added to save a file reporting the taxonomic\nclassification of each input read\n"
+              "type": "boolean",
+              "description": "If true, save a file with the taxonomic assignment of each input read"
             }
           }
         ],
@@ -230078,11 +230196,18 @@
                 }
               },
               {
-                "*.classified{.,_}*": {
+                "${prefix}.classified{,_1,_2}.fastq.gz": {
                   "type": "file",
-                  "description": "Reads classified as belonging to any of the taxa\non the Kraken2 database.\n",
-                  "pattern": "*{fastq.gz}",
-                  "ontologies": []
+                  "description": "Optional. Gzipped FASTQ file(s) with the reads classified to any taxon of the database, one per mate for paired-end data. Only emitted if `save_output_fastqs` is true",
+                  "pattern": "*.classified{,_1,_2}.fastq.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1930"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -230096,11 +230221,18 @@
                 }
               },
               {
-                "*.unclassified{.,_}*": {
+                "${prefix}.unclassified{,_1,_2}.fastq.gz": {
                   "type": "file",
-                  "description": "Reads not classified to any of the taxa\non the Kraken2 database.\n",
-                  "pattern": "*{fastq.gz}",
-                  "ontologies": []
+                  "description": "Optional. Gzipped FASTQ file(s) with the reads not classified to any taxon of the database, one per mate for paired-end data. Only emitted if `save_output_fastqs` is true",
+                  "pattern": "*.unclassified{,_1,_2}.fastq.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1930"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
                 }
               }
             ]
@@ -230114,10 +230246,15 @@
                 }
               },
               {
-                "*classifiedreads.txt": {
+                "${prefix}.kraken2.classifiedreads.txt": {
                   "type": "file",
-                  "description": "Kraken2 output file indicating the taxonomic assignment of\neach input read\n",
-                  "ontologies": []
+                  "description": "Optional. Kraken2 output file with the taxonomic assignment of each input read. Only emitted if `save_reads_assignment` is true",
+                  "pattern": "*.kraken2.classifiedreads.txt",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1964"
+                    }
+                  ]
                 }
               }
             ]
@@ -230131,11 +230268,15 @@
                 }
               },
               {
-                "*report.txt": {
+                "${prefix}.kraken2.report.txt": {
                   "type": "file",
-                  "description": "Kraken2 report containing stats about classified\nand not classified reads.\n",
-                  "pattern": "*.{report.txt}",
-                  "ontologies": []
+                  "description": "Kraken2 report with the read counts per taxon, including the unclassified reads",
+                  "pattern": "*.kraken2.report.txt",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1964"
+                    }
+                  ]
                 }
               }
             ]
@@ -230272,7 +230413,7 @@
           }
         }
       },
-      "git_sha": "9c78e750ad6d9adcdc4b73ed041e7d8377965ea7",
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492",
       "pipelines": [
         {
           "name": "ampliseq",
@@ -230493,7 +230634,7 @@
     {
       "name": "krakentools_extractkrakenreads",
       "path": "modules/nf-core/krakentools/extractkrakenreads/meta.yml",
-      "tree_sha": "aa001560f889d2ecb5bb0480160d0bf0ab20a650",
+      "tree_sha": "78c106c5ca557560f635a297630e328f866d2c86",
       "files": [
         "modules/nf-core/krakentools/extractkrakenreads/environment.yml",
         "modules/nf-core/krakentools/extractkrakenreads/main.nf",
@@ -230654,12 +230795,12 @@
           "@LilyAnderssonLee"
         ]
       },
-      "git_sha": "9c78e750ad6d9adcdc4b73ed041e7d8377965ea7"
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492"
     },
     {
       "name": "krakentools_kreport2krona",
       "path": "modules/nf-core/krakentools/kreport2krona/meta.yml",
-      "tree_sha": "0834b567b489ec8fdd1237af1cdf5761be87cb53",
+      "tree_sha": "f6892ca915f581910fb2a60ffa9bd60eaebca61e",
       "files": [
         "modules/nf-core/krakentools/kreport2krona/environment.yml",
         "modules/nf-core/krakentools/kreport2krona/main.nf",
@@ -230780,7 +230921,7 @@
           "@MillironX"
         ]
       },
-      "git_sha": "330756ea968211d5ac57569a1701c3ff1ffd298e",
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -263196,7 +263337,7 @@
     {
       "name": "mirtrace_qc",
       "path": "modules/nf-core/mirtrace/qc/meta.yml",
-      "tree_sha": "baa6a95ca4d82050526ec72a8f77911674c49721",
+      "tree_sha": "e46780bd3970b1323b4b88b06723d10e1e53ccd4",
       "files": [
         "modules/nf-core/mirtrace/qc/environment.yml",
         "modules/nf-core/mirtrace/qc/main.nf",
@@ -263239,7 +263380,7 @@
             {
               "reads": {
                 "type": "file",
-                "description": "microRNA sequencing data",
+                "description": "microRNA sequencing data. A single file is linked as `<prefix>.fastq[.gz]`, so the output FASTA files are named `<prefix>.fasta`",
                 "pattern": "*.{fastq,fastq.gz}",
                 "ontologies": [
                   {
@@ -263416,7 +263557,7 @@
           "@atrigila"
         ]
       },
-      "git_sha": "eb52f21fa57fb025c3ce449bedf7d84e34bd07dc",
+      "git_sha": "42f726bd880e4ffb0a1ffaffdc4e75b909e6f91a",
       "pipelines": [
         {
           "name": "smrnaseq",
@@ -321142,6 +321283,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -321449,6 +321594,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -485953,7 +486102,7 @@
     {
       "name": "fasta_gtf_bam_rpbp",
       "path": "subworkflows/nf-core/fasta_gtf_bam_rpbp/meta.yml",
-      "tree_sha": "17692d832a4ac70bafc33ad0c5b822c88bf373e7",
+      "tree_sha": "227783879d4463e70b1c408949666b64b0464a69",
       "files": [
         "subworkflows/nf-core/fasta_gtf_bam_rpbp/main.nf",
         "subworkflows/nf-core/fasta_gtf_bam_rpbp/meta.yml",
@@ -486011,6 +486160,11 @@
             }
           },
           {
+            "orfs_labels": {
+              "description": "Per-ORF `label-orfs` types produced by `rpbp/preparegenome`; the ORF\ntype source for custom/orfnormalise.\nStructure: [ val(meta), path(*.orfs-labels.annotated.tab.gz) ]\n"
+            }
+          },
+          {
             "metagene": {
               "description": "Per-sample metagene profiles.\nStructure: [ val(meta), path(*.metagene.csv.gz) ]\n"
             }
@@ -486063,7 +486217,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "3d0645a287f35bec8acd50dc37ad35052bed3624",
       "pipelines": [
         {
           "name": "riboseq",
@@ -488771,7 +488925,7 @@
     {
       "name": "fastq_contam_seqtk_kraken",
       "path": "subworkflows/nf-core/fastq_contam_seqtk_kraken/meta.yml",
-      "tree_sha": "1e634e09d7eafa24e81ad172f93f13e24228023f",
+      "tree_sha": "a887cd501883ff01277475f32be13a875343b925",
       "files": [
         "subworkflows/nf-core/fastq_contam_seqtk_kraken/main.nf",
         "subworkflows/nf-core/fastq_contam_seqtk_kraken/meta.yml",
@@ -488808,7 +488962,7 @@
           {
             "kraken2_db": {
               "type": "directory",
-              "description": "Kraken2 database used for contamination screening."
+              "description": "Kraken2 database used for contamination screening.\n\nStructure: [ val(meta2), path(db) ]\n"
             }
           }
         ],
@@ -488835,7 +488989,7 @@
           "@apeltzer"
         ]
       },
-      "git_sha": "a22ed0628e62c749b14a0bdd4f46c91038356241",
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -489247,7 +489401,7 @@
     {
       "name": "fastq_extract_kraken_krakentools",
       "path": "subworkflows/nf-core/fastq_extract_kraken_krakentools/meta.yml",
-      "tree_sha": "23ea1268459538aebbc1593509b0d367dea4505c",
+      "tree_sha": "d0788fe64cd69c8d9083f5dd91afe7be453159e1",
       "files": [
         "subworkflows/nf-core/fastq_extract_kraken_krakentools/main.nf",
         "subworkflows/nf-core/fastq_extract_kraken_krakentools/meta.yml",
@@ -489283,7 +489437,7 @@
           {
             "ch_db": {
               "type": "directory",
-              "description": "Kraken2 database\nStructure: [ path(db) ]\n"
+              "description": "Kraken2 database\nStructure: [ val(meta2), path(db) ]\n"
             }
           },
           {
@@ -489321,7 +489475,7 @@
           "@MarieLataretu"
         ]
       },
-      "git_sha": "9c78e750ad6d9adcdc4b73ed041e7d8377965ea7"
+      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492"
     },
     {
       "name": "fastq_fastqc_umitools_fastp",
@@ -492705,7 +492859,7 @@
     {
       "name": "orftable_fasta_gtf_buildorfcatalogue",
       "path": "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/meta.yml",
-      "tree_sha": "ff62ced81803e2e9837cf79d0240268416008815",
+      "tree_sha": "8938f1ca6c9dcb82649b37b5d90c4192b9901767",
       "files": [
         "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/main.nf",
         "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/meta.yml",
@@ -492746,6 +492900,11 @@
           {
             "ch_gtf": {
               "description": "Reference annotation GTF. The ribocode and ribotish normalisers use\nit to lift transcript coordinates to genomic blocks; rpbp and price\nresolve gene ids from it, and rpbp has no fallback, so its ORFs get\nan empty gene_id without it. Only ribotricer ignores it. Pass\n`[ [:], [] ]` only when the caller subset is limited to ribotricer.\nStructure: [ val(meta), path(gtf) ]\n"
+            }
+          },
+          {
+            "ch_rpbp_labels": {
+              "description": "Rp-Bp orfs-labels table from rpbp/preparegenome, the ORF type source\nfor rpbp tables. Required whenever `ch_orf_tables` carries rpbp\nrecords; pass `channel.empty()` otherwise. At most one item.\nStructure: [ val(meta), path(orfs_labels) ]\n"
             }
           },
           {
@@ -492803,7 +492962,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "3d0645a287f35bec8acd50dc37ad35052bed3624",
       "pipelines": [
         {
           "name": "riboseq",
@@ -497543,6 +497702,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "4d57978d16cd683fe03c690daff5b8360e739a92",
-  "updated_at": "2026-12-02T02:16:04.806Z"
+  "commit_sha": "117f127f95a7626b2f2e400e9e5d50c0858fc52d",
+  "updated_at": "2026-12-02T14:16:03.764Z"
 }
