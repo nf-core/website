@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { configLoader } from "@utils/loaders";
-import { advisories, blog, events } from "@utils/shared-collections";
 
 const configs = defineCollection({
     loader: configLoader(),
@@ -14,8 +13,4 @@ const configs = defineCollection({
 
 export const collections = {
     configs,
-    // Queried by the shared navbar and banners (see @utils/shared-collections).
-    advisories,
-    blog,
-    events,
 };

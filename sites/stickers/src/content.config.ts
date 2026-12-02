@@ -6,7 +6,6 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { githubFileLoader } from "@utils/loaders";
 import { octokit } from "@components/octokit.js";
-import { advisories, blog, events } from "@utils/shared-collections";
 
 // Fetch teams data for team sticker descriptions. Listing teams needs org read access, which the
 // workflow token of preview builds doesn't have (GitHub answers 403 "Resource not accessible by
@@ -139,8 +138,4 @@ const stickers = defineCollection({
 
 export const collections = {
     stickers,
-    // Queried by the shared navbar and banners (see @utils/shared-collections).
-    advisories,
-    blog,
-    events,
 };
