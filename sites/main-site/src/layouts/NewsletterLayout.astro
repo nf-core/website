@@ -79,7 +79,7 @@ const eventUrl = (id: string): string => eventUrlBase(baseUrl, id);
 const advisoryUrl = (id: string): string => advisoryUrlBase(baseUrl, id);
 const pipelineUrl = (name: string): string => pipelineUrlBase(baseUrl, name);
 
-// Cropped thumbnails are relative (/.netlify/images?…); make them absolute for the
+// Cropped thumbnails are root-relative (/_astro-main-site/…); make them absolute for the
 // email build, since a mail client can't resolve a root-relative URL.
 const imageUrl = (src: string): string => (email && src?.startsWith("/") ? `${baseUrl}${src}` : src);
 

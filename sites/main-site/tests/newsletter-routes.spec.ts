@@ -31,7 +31,7 @@ test("alternate formats (markdown / simple / rss) render", async ({ request }) =
 
     // NB: assert on the body, not the content-type — the GET handler sets
     // text/markdown in `astro dev`, but the route is prerendered to a static file
-    // that Netlify serves as text/plain, so the header isn't reliable in prod.
+    // whose content type the host guesses from its name, so the header isn't reliable in prod.
     const md = await request.get(`${month}/markdown`);
     expect(md.ok()).toBeTruthy();
     expect(await md.text()).toMatch(/^# nf-core\/newsletter,/);

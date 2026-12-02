@@ -19,7 +19,7 @@ repos:
         entry: node bin/check-api-catalog.js
         language: system
         pass_filenames: false
-        files: ^(sites/main-site/(public/.*|netlify\.toml)|bin/check-api-catalog\.js)$
+        files: ^(sites/main-site/public/.*|bin/check-api-catalog\.js)$
       - id: eslint
         name: Check for dead code (eslint)
         priority: 10

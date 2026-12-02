@@ -32,7 +32,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          # main-site is always previewed (as on Netlify); the others when they changed.
+          # main-site is always previewed; the others when they changed.
           changed=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' | bin/changed-sites.sh)
           sites=$(jq -c '["main-site"] + .' <<<"$changed")
           echo "Previewing: $sites"
