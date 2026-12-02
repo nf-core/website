@@ -50,4 +50,4 @@ Tests are **Playwright** (`npm run test --workspace sites/<name>`, or `npx playw
 
 ## Content & contribution guides
 
-See [`README.md`](README.md) for step-by-step instructions and examples on adding content, including: adding a blog post, event, security advisory, or announcement banner; updating the JSON files; adding a new sub-site to the monorepo (that checklist still describes the old Netlify setup: follow the Deployment section above for the Cloudflare parts); the file structure; and the blog post style/contribution guidelines.
+See [`README.md`](README.md) for step-by-step instructions and examples on adding content, including: adding a blog post, event, security advisory, or announcement banner; updating the JSON files; adding a new sub-site to the monorepo; the file structure; and the blog post style/contribution guidelines.
