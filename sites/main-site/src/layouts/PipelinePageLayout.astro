@@ -53,6 +53,11 @@ const baseUrl = "/" + pipeline + "/" + tag_name;
 const advisories = await getCollection("advisories", ({ data }) => {
     return data.pipelines.some((p) => p.name == pipeline && p.versions.includes(semver.valid(semver.coerce(tag_name))));
 });
+// "An incompatibility and security", for the banner sentence below.
+const advisoryLabel = ({ data }: (typeof advisories)[number]) => {
+    const types = new Intl.ListFormat("en").format(data.type.map((t) => t.replaceAll("_", " ")));
+    return `${/^[aeiou]/.test(types) ? "An" : "A"} ${types}`;
+};
 let allTabItems: { label: string; href: string; active: boolean; icon?: string }[] = [];
 
 allTabItems = tabItems
@@ -144,9 +149,8 @@ const isDsl2 = pipelineData?.is_DSL2;
         {advisories.map((advisory) => (
             <div class="alert alert-danger p-1 p-md-3" role="alert">
                 <span>
-                    A{["a", "e", "i", "o", "u", "y"].includes(advisory.data.type.charAt(0)) ? "n" : ""}{" "}
-                    {advisory.data.type.replace("_", " ")} advisory with severity {advisory.data.severity} has been
-                    issued for this version of the pipeline. <br />
+                    {advisoryLabel(advisory)} advisory with severity {advisory.data.severity} has been issued for this
+                    version of the pipeline. <br />
                     See the <a href={`/advisories/${advisory.id}`}>advisory entry</a> for more information.
                 </span>
             </div>
