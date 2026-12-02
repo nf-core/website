@@ -3,7 +3,7 @@ title: BarcodeMiner
 category: pipelines
 # TODO: create a project-specific Slack channel and update this link
 slack: https://nfcore.slack.com/channels/hackathon-mar-2027
-location: in-person
+location: Sherbrooke
 image: "/assets/images/events/2027/hackathon-march/is-this-a-barcode-meme.jpg"
 image_alt: "Is this a pigeon? meme, captioned 'is this a Barcode?'"
 leaders:
