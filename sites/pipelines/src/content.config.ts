@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
 import { pipelineLoader, releaseLoader } from "@utils/loaders";
-import { advisories, blog, events } from "@utils/shared-collections";
+import { advisories, events } from "@utils/shared-collections";
 
 import pipelines_json from "@public/pipelines.json";
 
@@ -14,7 +14,7 @@ const releases = defineCollection({
 export const collections = {
     pipelines,
     releases,
+    // Queried by the shared PipelineSidebar (events) and PipelinePageLayout (advisories).
     events,
-    blog,
     advisories,
 };
