@@ -25,8 +25,10 @@ export default {
                     { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } },
                 );
             }
-            // Copying `request` keeps method, headers and body; only the URL changes.
-            return service.fetch(new Request(target.url, request));
+            // Copying `request` keeps method, headers and body; only the URL changes. `manual` hands
+            // the target's redirects (e.g. its `_redirects` rules) back to the visitor instead of
+            // following them inside the target Worker, where main-site paths don't exist.
+            return service.fetch(new Request(target.url, request), { redirect: "manual" });
         }
         return handle(request, env, ctx);
     },

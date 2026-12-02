@@ -479,7 +479,8 @@ async function getNewsletterStaticPathsData(
 
     let allProposals: RawProposal[] = [];
     // Proposals cost a lot of GitHub API calls and can stall a preview build for the full rate-limit reset.
-    if (!process.env.CONTEXT || process.env.CONTEXT === "production") {
+    // BUILD_CONTEXT is set by .github/actions/build-site; local builds (unset) still fetch them.
+    if (process.env.BUILD_CONTEXT !== "preview") {
         try {
             allProposals = await fetchAllProposals();
         } catch (e) {

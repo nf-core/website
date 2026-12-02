@@ -23,11 +23,12 @@ const rule = (pathname: string, binding: Binding, to: Rule["to"]): Rule => ({
 // Order matters: first match wins, so the specific shortcuts must come before
 // `/:pipeline/:version/*`, which would otherwise read "usage" or "results" as a version.
 export const RULES: Rule[] = [
-    // /<pipeline>/usage/..., /<pipeline>/docs/output/..., etc.
+    // /<pipeline>/usage, /<pipeline>/usage/..., /<pipeline>/docs/output/..., etc. `{/*}?` also
+    // matches the bare /<pipeline>/usage, which no other rule would catch.
     rule(
-        "/:pipeline{/docs}?/:kind(usage|output)/*",
+        "/:pipeline{/docs}?/:kind(usage|output){/*}?",
         "PIPELINES",
-        (g) => `/${g.pipeline}/latest/docs/${g.kind}/${g[0]}`,
+        (g) => `/${g.pipeline}/latest/docs/${g.kind}${g[0] ? `/${g[0]}` : ""}`,
     ),
     rule("/:pipeline/parameters", "PIPELINES", (g) => `/${g.pipeline}/latest/parameters`),
     // `{/*}?`: also match the bare .../results, which would otherwise fall through to `/:pipeline/:version/*`.
