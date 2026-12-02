@@ -5,7 +5,8 @@ import { handle } from "@astrojs/cloudflare/handler";
 import { forwardTarget, type Binding } from "./worker/pipeline-routing";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
 
-type Env = Record<Binding, Fetcher>;
+// Optional: pull-request previews have no service bindings (see bin/preview-wrangler-config.mjs).
+type Env = Partial<Record<Binding, Fetcher>>;
 
 export default {
     async fetch(request, env, ctx) {
@@ -14,8 +15,18 @@ export default {
 
         const target = forwardTarget(url);
         if (target) {
+            const service = env[target.binding];
+            if (!service) {
+                // Preview without bindings: say where the page lives instead of a silent 404.
+                const site = target.binding === "PIPELINES" ? "pipelines" : "pipeline-results";
+                return new Response(
+                    `${url.pathname} is served by the ${site} site (${target.url.pathname}).\n` +
+                        `Open that path on the ${site} preview; previews don't forward between sites.\n`,
+                    { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } },
+                );
+            }
             // Copying `request` keeps method, headers and body; only the URL changes.
-            return env[target.binding].fetch(new Request(target.url, request));
+            return service.fetch(new Request(target.url, request));
         }
         return handle(request, env, ctx);
     },
