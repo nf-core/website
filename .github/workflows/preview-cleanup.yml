@@ -1,0 +1,82 @@
+name: Preview cleanup
+
+# Deletes a pull request's Worker Previews (see preview-deploy.yml) once it is closed or merged.
+# Cloudflare would otherwise keep them, serving the last build, until the per-Worker Preview limit
+# evicts them. A reopened pull request gets new ones from its next "Preview build".
+
+on:
+  # pull_request_target, so the Cloudflare token is available for pull requests from forks too. That's
+  # safe here because nothing from the pull request is checked out or run: the checkout below is the
+  # default branch, and only the pull request's number is used.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [closed]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+
+jobs:
+  delete:
+    name: Delete previews
+    if: github.repository == 'nf-core/website'
+    runs-on: ubuntu-latest
+    environment: cloudflare-preview
+    permissions:
+      contents: read
+      pull-requests: write # replace the preview links comment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 26
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # Every site, not just the ones this pull request changed: the changed files may differ from
+      # when a preview was deployed, and a site without a Preview is simply skipped.
+      - name: Delete Previews
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          failed=0
+          for config in sites/*/wrangler.jsonc; do
+            site=$(basename "$(dirname "$config")")
+            # The preview Worker's name, from the same trusted script preview-deploy.yml uses (its
+            # build-folder argument only matters for deploying, so any path will do here).
+            worker=$(node bin/preview-wrangler-config.mjs "$site" "$RUNNER_TEMP/unused" | jq -r .name)
+            echo "::group::$worker"
+            if output=$(npx --no-install wrangler preview delete --worker-name "$worker" --name "pr-$PR" \
+              --skip-confirmation 2>&1); then
+              echo "$output"
+            else
+              echo "$output"
+              # Nothing to delete is fine: no Preview for this pull request (10025), or no preview
+              # Worker at all because the site was never previewed (10007/10090). Matched on the API's
+              # error codes, which are stabler than the messages. Anything else fails the job, so the
+              # comment below doesn't claim previews were deleted that are still up.
+              case "$output" in
+                *"[code: 10025]"* | *"[code: 10007]"* | *"[code: 10090]"*) echo "No Preview pr-$PR on $worker." ;;
+                *) echo "::error::Deleting Preview pr-$PR on $worker failed"; failed=1 ;;
+              esac
+            fi
+            echo "::endgroup::"
+          done
+          ((failed == 0)) || exit 1
+
+      - name: Update comment
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: cloudflare-preview
+          number: ${{ github.event.pull_request.number }}
+          message: |
+            ### Cloudflare previews
+
+            🧹 The previews were deleted when this pull request was closed.
