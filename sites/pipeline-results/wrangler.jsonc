@@ -1,0 +1,18 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "nf-core-pipeline-results",
+	"compatibility_date": "2026-11-23",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	// Fully static: the results browser runs in the browser (see public/_redirects).
+	"assets": {
+		"not_found_handling": "404-page"
+	},
+	"routes": [
+		{"pattern": "nf-co.re/_astro-pipeline-results/*", "zone_name": "nf-co.re"},
+	],
+	"observability": {
+		"enabled": true
+	}
+}
