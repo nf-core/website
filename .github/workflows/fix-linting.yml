@@ -133,7 +133,7 @@ jobs:
       # No 'cache: npm' here or on prek below: this job runs pull request
       # code, and a cache it saves would be restored by trusted runs on main.
       - name: Setup node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "26"
 
