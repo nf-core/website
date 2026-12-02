@@ -15,7 +15,7 @@ let blogPosts = await getCollection("blog");
 blogPosts = blogPosts
     .filter((post) => {
         const pubDate = new Date(post.data.pubDate);
-        if (process.env.CONTEXT === "production") {
+        if (process.env.BUILD_CONTEXT === "production") {
             return pubDate < new Date();
         } else {
             return true;
