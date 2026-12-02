@@ -1,5 +1,5 @@
 interface Link {
-    type: 'link';
+    type: "link";
     id: string;
     label: string;
     href: string;
@@ -9,7 +9,7 @@ interface Link {
 }
 
 interface Group {
-    type: 'group';
+    type: "group";
     id: string;
     label: string;
     entries: (Link | Group)[];

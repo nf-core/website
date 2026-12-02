@@ -28,12 +28,11 @@ new Crawler({
       pathsToMatch: ["https://nf-co.re/**"], // URL patterns to match for indexing
       recordExtractor: ({ $, helpers }) => {
         const version = $("meta[name='docsearch:version']").attr("content"); // Extract version from meta tag
-        let page_type =
-          $("meta[name='docsearch:page_type']").attr("content") || ""; // Extract page type from meta tag
-        let metaPageRank =
-          Number($("meta[name='docsearch:page_rank']").attr("content")) || 0; // Extract page rank from meta tag
+        let page_type = $("meta[name='docsearch:page_type']").attr("content") || ""; // Extract page type from meta tag
+        let metaPageRank = Number($("meta[name='docsearch:page_rank']").attr("content")) || 0; // Extract page rank from meta tag
         if (page_type === "Pipeline") {
-          if (version && version.includes("latest")) { // don't crawl older pipeline releases
+          if (version && version.includes("latest")) {
+            // don't crawl older pipeline releases
             const lvl3Placeholder = $("title").text().includes(": Introduction") // get topic entries as level 3 data, but only for the pipeline index pages
               ? [".mainpage-heading .topics .topic"]
               : ""; // Placeholder for level 3 data
@@ -47,9 +46,7 @@ new Crawler({
                 lvl2: [".mainpage-heading .lead p"], // Extract level 2 data
                 lvl3: lvl3Placeholder, // Extract level 3 data
                 content: [".markdown-content p"], // Extract content data
-                pageRank:
-                  (version && version.includes("latest") ? 100 : 0) +
-                  metaPageRank, // Calculate page rank
+                pageRank: (version && version.includes("latest") ? 100 : 0) + metaPageRank, // Calculate page rank
               },
               aggregateContent: true, // Whether to aggregate content from different levels
               recordVersion: "v3", // Version of the record
@@ -114,20 +111,8 @@ new Crawler({
       ], // Searchable attributes
       distinct: true, // Whether to enable distinct
       attributeForDistinct: "url", // Attribute for distinct
-      customRanking: [
-        "desc(weight.pageRank)",
-        "desc(weight.level)",
-        "asc(weight.position)",
-      ], // Custom ranking
-      ranking: [
-        "words",
-        "filters",
-        "typo",
-        "attribute",
-        "proximity",
-        "exact",
-        "custom",
-      ], // Ranking criteria
+      customRanking: ["desc(weight.pageRank)", "desc(weight.level)", "asc(weight.position)"], // Custom ranking
+      ranking: ["words", "filters", "typo", "attribute", "proximity", "exact", "custom"], // Ranking criteria
       highlightPreTag: '<span class="algolia-docsearch-suggestion--highlight">', // Highlight pre tag
       highlightPostTag: "</span>", // Highlight post tag
       minWordSizefor1Typo: 3, // Minimum word size for 1 typo

@@ -14,23 +14,21 @@ export const Filters = atom<FilterItem[]>([]);
 export const SortBy = atom<string>("");
 
 // Use regular atom during SSR, persistentAtom only in browser
-const isBrowser = typeof window !== 'undefined';
+const isBrowser = typeof window !== "undefined";
 
-export const DisplayStyle = isBrowser
-    ? persistentAtom<string>('DisplayStyle', 'grid')
-    : atom<string>('grid');
+export const DisplayStyle = isBrowser ? persistentAtom<string>("DisplayStyle", "grid") : atom<string>("grid");
 
 export const Checkboxes = isBrowser
     ? persistentAtom<Array<{ id: string; checked: boolean }>>("Checkboxes", [], {
-        encode: JSON.stringify,
-        decode: (value) => {
-            try {
-                return JSON.parse(value);
-            } catch {
-                return [];
-            }
-        },
-    })
+          encode: JSON.stringify,
+          decode: (value) => {
+              try {
+                  return JSON.parse(value);
+              } catch {
+                  return [];
+              }
+          },
+      })
     : atom<Array<{ id: string; checked: boolean }>>([]);
 export const currentHeading = atom("");
 export const currentPage = atom<number>(1);

@@ -250,65 +250,62 @@ export const writePipelinesJson = async () => {
         console.log(`Using ruleset for ${branch} branch protection`);
         data[`${branch}_uses_ruleset`] = true;
 
-          // Check for required status checks
-          const required_status_checks = ruleSet.rules.find((rule) => rule.type === "required_status_checks")
-            ?.parameters?.required_status_checks;
-          // console.log(`${branch} required_status_checks:`, required_status_checks);
-          data[`${branch}_branch_protection_status_checks`] = required_status_checks
-            ? required_status_checks.map((check) => check.context)
-            : -1;
+        // Check for required status checks
+        const required_status_checks = ruleSet.rules.find((rule) => rule.type === "required_status_checks")?.parameters
+          ?.required_status_checks;
+        // console.log(`${branch} required_status_checks:`, required_status_checks);
+        data[`${branch}_branch_protection_status_checks`] = required_status_checks
+          ? required_status_checks.map((check) => check.context)
+          : -1;
 
-          // Check for pull request rules
-          const pull_request_rule = ruleSet.rules.find((rule) => rule.type === "pull_request")?.parameters;
-          // console.log(`${branch} pull_request_rule:`, pull_request_rule);
-          data[`${branch}_branch_protection_required_reviews`] =
-            pull_request_rule?.required_approving_review_count ?? -1;
-          data[`${branch}_branch_protection_require_codeowner_review`] =
-            pull_request_rule?.require_code_owner_review ?? -1;
-          data[`${branch}_branch_protection_require_non_stale_review`] =
-            pull_request_rule?.dismiss_stale_reviews_on_push ?? -1;
+        // Check for pull request rules
+        const pull_request_rule = ruleSet.rules.find((rule) => rule.type === "pull_request")?.parameters;
+        // console.log(`${branch} pull_request_rule:`, pull_request_rule);
+        data[`${branch}_branch_protection_required_reviews`] = pull_request_rule?.required_approving_review_count ?? -1;
+        data[`${branch}_branch_protection_require_codeowner_review`] =
+          pull_request_rule?.require_code_owner_review ?? -1;
+        data[`${branch}_branch_protection_require_non_stale_review`] =
+          pull_request_rule?.dismiss_stale_reviews_on_push ?? -1;
 
-          // Check for admin enforcement
-          const enforce_admins_rule = ruleSet.rules.find((rule) => rule.type === "enforce_admins");
-          data[`${branch}_branch_protection_enforce_admins`] = enforce_admins_rule?.parameters?.enabled ?? -1;
+        // Check for admin enforcement
+        const enforce_admins_rule = ruleSet.rules.find((rule) => rule.type === "enforce_admins");
+        data[`${branch}_branch_protection_enforce_admins`] = enforce_admins_rule?.parameters?.enabled ?? -1;
 
-          // Check that branches don't need to be up to date
-          const branch_protection_up_to_date =
-            ruleSet.rules.find((rule) => rule.type === "branch_protection_up_to_date")?.parameters?.enabled ?? -1;
-          data[`${branch}_branch_protection_up_to_date`] = branch_protection_up_to_date ? true : false;
+        // Check that branches don't need to be up to date
+        const branch_protection_up_to_date =
+          ruleSet.rules.find((rule) => rule.type === "branch_protection_up_to_date")?.parameters?.enabled ?? -1;
+        data[`${branch}_branch_protection_up_to_date`] = branch_protection_up_to_date ? true : false;
 
-          console.log(`Completed ruleset processing for ${branch} branch - found ${ruleSet.rules.length} rules`);
+        console.log(`Completed ruleset processing for ${branch} branch - found ${ruleSet.rules.length} rules`);
       } else {
         // No ruleset found, check old-style branch protection rules
-          // Get branch protection rules
-          try {
-            const branchRules = await octokit.rest.repos.getBranchProtection({
-              owner: "nf-core",
-              repo: name,
-              branch: branch,
-            });
-            // console.log(`${branch} branch protection:`, branchRules?.data);
-            data[`${branch}_branch_protection_status_checks`] =
-              branchRules?.data?.required_status_checks?.contexts ?? -1;
-            data[`${branch}_branch_protection_required_reviews`] =
-              branchRules?.data?.required_pull_request_reviews?.required_approving_review_count ?? -1;
-            data[`${branch}_branch_protection_require_codeowner_review`] =
-              branchRules?.data?.required_pull_request_reviews?.require_code_owner_reviews ?? -1;
-            data[`${branch}_branch_protection_require_non_stale_review`] =
-              branchRules?.data?.required_pull_request_reviews?.dismiss_stale_reviews ?? -1;
-            data[`${branch}_branch_protection_enforce_admins`] = branchRules?.data?.enforce_admins?.enabled ?? -1;
-          } catch (err) {
-            // Branch protection might not be configured, which is normal
-            if (err.status === 404) {
-              console.log(`No branch protection configured for ${branch} branch in ${name}`);
-            } else {
-              console.log(
-                `Failed to fetch ${branch} branch protection for ${name}:`,
-                err.response?.data?.message || err.message,
-              );
-            }
+        // Get branch protection rules
+        try {
+          const branchRules = await octokit.rest.repos.getBranchProtection({
+            owner: "nf-core",
+            repo: name,
+            branch: branch,
+          });
+          // console.log(`${branch} branch protection:`, branchRules?.data);
+          data[`${branch}_branch_protection_status_checks`] = branchRules?.data?.required_status_checks?.contexts ?? -1;
+          data[`${branch}_branch_protection_required_reviews`] =
+            branchRules?.data?.required_pull_request_reviews?.required_approving_review_count ?? -1;
+          data[`${branch}_branch_protection_require_codeowner_review`] =
+            branchRules?.data?.required_pull_request_reviews?.require_code_owner_reviews ?? -1;
+          data[`${branch}_branch_protection_require_non_stale_review`] =
+            branchRules?.data?.required_pull_request_reviews?.dismiss_stale_reviews ?? -1;
+          data[`${branch}_branch_protection_enforce_admins`] = branchRules?.data?.enforce_admins?.enabled ?? -1;
+        } catch (err) {
+          // Branch protection might not be configured, which is normal
+          if (err.status === 404) {
+            console.log(`No branch protection configured for ${branch} branch in ${name}`);
+          } else {
+            console.log(
+              `Failed to fetch ${branch} branch protection for ${name}:`,
+              err.response?.data?.message || err.message,
+            );
           }
-
+        }
       }
     }
     // remove ignored topics

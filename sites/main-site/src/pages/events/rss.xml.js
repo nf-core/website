@@ -1,17 +1,17 @@
-import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import rss from "@astrojs/rss";
+import { getCollection } from "astro:content";
 
 export async function GET(context) {
-  const events = await getCollection('events');
+  const events = await getCollection("events");
   return rss({
-    title: 'nf-core: Events',
-    description: 'Details of past and future nf-core meetups.',
+    title: "nf-core: Events",
+    description: "Details of past and future nf-core meetups.",
     site: context.site,
-    stylesheet: '/rss/styles.xsl',
+    stylesheet: "/rss/styles.xsl",
     items: events.map((event) => ({
       title: event.data.title,
       description: event.data.subtitle,
-      link: '/events/' + event.id.replace(/\.[^/.]+$/, ''),
+      link: "/events/" + event.id.replace(/\.[^/.]+$/, ""),
       pubDate: event.data.start,
     })),
   });

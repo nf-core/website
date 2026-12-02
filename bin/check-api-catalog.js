@@ -16,37 +16,37 @@
 // static source, so they're out of scope — verifying those resolve is the live
 // broken-link-checker's job against the Netlify preview.
 
-import { readFileSync, existsSync, readdirSync } from 'fs';
-import path from 'path';
+import { readFileSync, existsSync, readdirSync } from "fs";
+import path from "path";
 
-const SITE = 'https://nf-co.re';
-const PUBLIC = path.join(path.resolve(), 'sites/main-site/public');
-const CATALOG = path.join(PUBLIC, '.well-known/api-catalog');
-const NETLIFY = path.join(PUBLIC, '..', 'netlify.toml');
+const SITE = "https://nf-co.re";
+const PUBLIC = path.join(path.resolve(), "sites/main-site/public");
+const CATALOG = path.join(PUBLIC, ".well-known/api-catalog");
+const NETLIFY = path.join(PUBLIC, "..", "netlify.toml");
 
 // Extensions that exist as static source files in public/, so can be checked on disk.
-const STATIC_EXTS = new Set(['.json', '.txt']);
+const STATIC_EXTS = new Set([".json", ".txt"]);
 // public/ files that needn't appear in the catalog (not machine-readable resources).
-const IGNORE = new Set(['robots.txt']);
+const IGNORE = new Set(["robots.txt"]);
 // The catalog's served path — must be cross-origin readable so agents can fetch it.
-const CATALOG_PATH = '/.well-known/api-catalog';
+const CATALOG_PATH = "/.well-known/api-catalog";
 
 const isStatic = (p) => STATIC_EXTS.has(path.extname(p));
 const errors = [];
 
 if (!existsSync(CATALOG)) {
-  console.error(`✗ api-catalog not found at ${path.relative('.', CATALOG)}`);
+  console.error(`✗ api-catalog not found at ${path.relative(".", CATALOG)}`);
   process.exit(1);
 }
 
 // Collect every on-site path the catalog links to, as site-relative "/path" strings.
 const linked = new Set();
-const catalog = JSON.parse(readFileSync(CATALOG, 'utf8'));
+const catalog = JSON.parse(readFileSync(CATALOG, "utf8"));
 for (const entry of catalog.linkset ?? []) {
   for (const [rel, links] of Object.entries(entry)) {
-    if (rel === 'anchor') continue; // the anchor is the base URL, not a link
+    if (rel === "anchor") continue; // the anchor is the base URL, not a link
     for (const { href } of links) {
-      if (href?.startsWith(SITE + '/')) linked.add(href.slice(SITE.length));
+      if (href?.startsWith(SITE + "/")) linked.add(href.slice(SITE.length));
     }
   }
 }
@@ -60,7 +60,7 @@ for (const link of linked) {
 
 // 2. Coverage: a static file exists in public/ but the catalog doesn't list it.
 for (const name of readdirSync(PUBLIC)) {
-  if (isStatic(name) && !IGNORE.has(name) && !linked.has('/' + name)) {
+  if (isStatic(name) && !IGNORE.has(name) && !linked.has("/" + name)) {
     errors.push(
       `public/${name} looks machine-readable but isn't in the api-catalog ` +
         `(add it to the catalog, or to IGNORE in bin/check-api-catalog.js).`,
@@ -70,21 +70,23 @@ for (const name of readdirSync(PUBLIC)) {
 
 // 3. CORS: the api-catalog must be cross-origin readable so browser-based agents can fetch it.
 const corsPaths = new Set();
-const tomlCode = readFileSync(NETLIFY, 'utf8')
-  .split('\n')
-  .filter((l) => !l.trim().startsWith('#')) // drop comments (they mention the header name)
-  .join('\n');
-for (const block of tomlCode.split('[[headers]]').slice(1)) {
+const tomlCode = readFileSync(NETLIFY, "utf8")
+  .split("\n")
+  .filter((l) => !l.trim().startsWith("#")) // drop comments (they mention the header name)
+  .join("\n");
+for (const block of tomlCode.split("[[headers]]").slice(1)) {
   const forPath = block.match(/for\s*=\s*"([^"]+)"/)?.[1];
   if (forPath && /Access-Control-Allow-Origin/.test(block)) corsPaths.add(forPath);
 }
 if (!corsPaths.has(CATALOG_PATH)) {
-  errors.push(`${CATALOG_PATH} has no Access-Control-Allow-Origin rule in netlify.toml; agents can't fetch it cross-origin.`);
+  errors.push(
+    `${CATALOG_PATH} has no Access-Control-Allow-Origin rule in netlify.toml; agents can't fetch it cross-origin.`,
+  );
 }
 
 if (errors.length) {
-  console.error('✗ api-catalog check failed:');
-  for (const e of errors) console.error('  • ' + e);
+  console.error("✗ api-catalog check failed:");
+  for (const e of errors) console.error("  • " + e);
   process.exit(1);
 }
-console.log('✓ api-catalog matches the discovery files in public/ and netlify.toml CORS rules.');
+console.log("✓ api-catalog matches the discovery files in public/ and netlify.toml CORS rules.");

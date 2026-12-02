@@ -62,7 +62,10 @@ function rewriteThemedPictures(value: string): string {
         // Carry over the fallback <img>'s other attributes (alt, width, …),
         // setting src/class explicitly per variant.
         const cls = getHtmlAttr(imgAttrs, "class");
-        const base = imgAttrs.replace(/\b(?:src|class)\s*=\s*"[^"]*"/gi, "").replace(/\s+/g, " ").trim();
+        const base = imgAttrs
+            .replace(/\b(?:src|class)\s*=\s*"[^"]*"/gi, "")
+            .replace(/\s+/g, " ")
+            .trim();
         const img = (src: string, hide: string) =>
             `<img ${base ? base + " " : ""}src="${src}" class="${[hide, cls].filter(Boolean).join(" ")}" />`;
 

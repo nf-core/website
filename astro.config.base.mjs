@@ -1,5 +1,5 @@
 import { basename, resolve } from "node:path";
-import mdx from '@astrojs/mdx';
+import mdx from "@astrojs/mdx";
 import netlify from "@astrojs/netlify";
 import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
