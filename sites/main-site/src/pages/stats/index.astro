@@ -16,7 +16,6 @@ const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
         <iframe
             class="d-none"
             data-stats-origin={STATS_ORIGIN}
-            onload="this.classList.remove('d-none'); this.previousElementSibling.classList.add('d-none');"
             title="stats"
             style="border:none;"
             width="100%"
@@ -35,6 +34,16 @@ const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
         return `${STATS_ORIGIN}/${rest}`;
     }
 
+    // Attached here, not as an inline onload: the iframe starts without a src, and the load event
+    // of that initial about:blank would otherwise hide the spinner before the stats page loads.
+    iframe.addEventListener(
+        "load",
+        () => {
+            iframe.classList.remove("d-none");
+            iframe.previousElementSibling?.classList.add("d-none");
+        },
+        { once: true },
+    );
     iframe.src = statsUrl(window.location.pathname);
 
     // Listen for messages from the iframe
