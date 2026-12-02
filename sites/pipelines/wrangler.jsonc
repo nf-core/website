@@ -8,9 +8,14 @@
     },
     "routes": [
         { "pattern": "nf-co.re/_astro-pipelines/*", "zone_name": "nf-co.re" },
+        // Trailing-slash forms too: this Worker redirects them to the bare path, while main-site's
+        // catch-all would 404. Not `pipelines*`, which would also take main-site's /pipelines.json.
         { "pattern": "nf-co.re/pipelines", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipelines/", "zone_name": "nf-co.re" },
         { "pattern": "nf-co.re/pipeline_health", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_health/", "zone_name": "nf-co.re" },
         { "pattern": "nf-co.re/pipeline_versions", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_versions/", "zone_name": "nf-co.re" },
     ],
     "observability": {
         "enabled": true,
