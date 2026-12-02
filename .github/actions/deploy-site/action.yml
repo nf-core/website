@@ -23,6 +23,7 @@ runs:
       with:
         site: ${{ inputs.site }}
         github-token: ${{ inputs.github-token }}
+        context: production
 
     # Run from the site's folder without -c: the Astro adapter leaves .wrangler/deploy/config.json
     # there, pointing wrangler at the generated config in dist/ (with `main` and `assets` filled in).

@@ -8,6 +8,12 @@ inputs:
   github-token:
     description: GitHub token for the GitHub API calls made during the build
     required: true
+  context:
+    description: >-
+      "production" or "preview", exposed to the build as BUILD_CONTEXT. Production builds hide
+      future-dated blog posts; preview builds skip the API-heavy newsletter proposals.
+    required: false
+    default: preview
 
 runs:
   using: composite
@@ -44,3 +50,4 @@ runs:
       env:
         SITE: ${{ inputs.site }}
         GITHUB_TOKEN: ${{ inputs.github-token }}
+        BUILD_CONTEXT: ${{ inputs.context }}
