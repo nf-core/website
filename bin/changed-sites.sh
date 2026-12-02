@@ -6,8 +6,8 @@
 #   bin/changed-sites.sh --all     every sub-site
 #   bin/changed-sites.sh a b ...   the named sub-sites (fails on an unknown name)
 #
-# Change detection carries over the `ignore` rules from each site's old netlify.toml: shared code
-# rebuilds every site, otherwise a site rebuilds when its own folder or its data file changes.
+# Shared code rebuilds every site; otherwise a site rebuilds when its own folder or its data file
+# changes.
 set -euo pipefail
 
 SHARED='^(sites/main-site/src/(components|layouts|styles|icons|assets|config)/|sites/main-site/utils/|bin/satteri/|astro\.config\.base\.mjs$|package(-lock)?\.json$)'
