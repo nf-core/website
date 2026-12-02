@@ -13,9 +13,7 @@ export default defineConfig({
         ...baseConfig.image,
         domains: [
             ...baseConfig.image.domains,
-            "netlify.app",
             "nf-co.re",
-            "nf-core-main-site.netlify.app",
             // Allow build-time optimisation/cropping of remote blog header images.
             "images.unsplash.com",
         ],
