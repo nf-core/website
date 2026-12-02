@@ -1,4 +1,7 @@
-import { renderOgImage } from "@utils/og-image";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { basename, join, resolve } from "node:path";
+import { ogImageHeaders, renderOgImage } from "@utils/og-image";
 // Inlined as a base64 data URI at build time; satori needs image bytes, not a URL.
 import logoUri from "@public/images/logo/nf-core-newsletter-darkbg.png?inline";
 import type { APIRoute } from "astro";
@@ -14,6 +17,12 @@ export async function getStaticPaths() {
 }
 
 const TAGLINE = "The monthly nf-core community newsletter";
+
+// Rendering takes ~600ms per image and past months never change, so PNGs from earlier builds are kept
+// in the site's Astro cacheDir (restored in CI, see astro.config.base.mjs), named by a hash of their
+// markup. Bump CACHE_VERSION when the output changes without the markup (fonts, @cf-wasm/og upgrade).
+const CACHE_VERSION = "1";
+const CACHE_DIR = resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd()), "newsletter-headers");
 
 // Logo is 2300x1000 (ratio 2.3); render at the card content width.
 const LOGO_W = 1200;
@@ -45,5 +54,12 @@ export const GET: APIRoute = async ({ params }) => {
         </div>
     </div>`;
 
-    return renderOgImage({ width: 1920, height: 1080 }, html_string);
+    const file = join(CACHE_DIR, `${createHash("sha256").update(CACHE_VERSION + html_string).digest("hex")}.png`);
+    const cached = await readFile(file).catch(() => null);
+    if (cached) return new Response(cached, { headers: ogImageHeaders });
+
+    const png = Buffer.from(await (await renderOgImage({ width: 1920, height: 1080 }, html_string)).arrayBuffer());
+    await mkdir(CACHE_DIR, { recursive: true });
+    await writeFile(file, png);
+    return new Response(png, { headers: ogImageHeaders });
 };
