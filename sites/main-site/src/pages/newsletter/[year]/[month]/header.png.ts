@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { basename, join, resolve } from "node:path";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { cacheDir } from "astro:config/server";
 import { ogImageHeaders, renderOgImage } from "@utils/og-image";
 // Inlined as a base64 data URI at build time; satori needs image bytes, not a URL.
 import logoUri from "@public/images/logo/nf-core-newsletter-darkbg.png?inline";
@@ -22,7 +24,7 @@ const TAGLINE = "The monthly nf-core community newsletter";
 // in the site's Astro cacheDir (restored in CI, see astro.config.base.mjs), named by a hash of their
 // markup. Bump CACHE_VERSION when the output changes without the markup (fonts, @cf-wasm/og upgrade).
 const CACHE_VERSION = "1";
-const CACHE_DIR = resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd()), "newsletter-headers");
+const CACHE_DIR = join(fileURLToPath(cacheDir), "newsletter-headers");
 
 // Logo is 2300x1000 (ratio 2.3); render at the card content width.
 const LOGO_W = 1200;
