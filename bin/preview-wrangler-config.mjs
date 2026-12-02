@@ -50,9 +50,11 @@ const config = {
         // dist/server is already bundled by Astro: upload it as-is, never re-bundle or run it here.
         no_bundle: true,
         rules: [{ type: "ESModule", globs: ["**/*.js", "**/*.mjs"] }],
-        // Service bindings point at the production Workers (e.g. main-site -> nf-core-pipelines):
-        // those only serve public pages, the same ones anyone can request.
-        services: trusted.services ?? [],
+        // No service bindings (trusted.services is deliberately dropped). A binding reaches the target
+        // Worker's deployed version, never this pull request's preview of it, so main-site's preview
+        // would show production pipeline pages and hide the PR's changes. It would also make every
+        // preview depend on the production Workers existing. main-site's worker.ts answers those
+        // paths with a pointer to the other site's preview instead.
     }),
 };
 
