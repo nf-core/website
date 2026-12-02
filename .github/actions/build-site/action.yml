@@ -36,13 +36,15 @@ runs:
 
     # Astro's build cache (incremental build manifest, content data store). astro.config.base.mjs keeps
     # it under the root node_modules/.astro/<site>; restored after `npm ci`, which empties node_modules.
-    # Caches written by pull-request runs are scoped to that pull request, so they can't reach main.
+    # The key starts with the context so production builds never restore a preview build's cache:
+    # GitHub's cache scopes pull-request caches to the pull request, but RunsOn's S3 cache (used for
+    # pull requests from this repository, see preview-build.yml) doesn't guarantee that.
     - name: Restore Astro build cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: node_modules/.astro/${{ inputs.site }}
-        key: astro-${{ inputs.site }}-${{ github.sha }}
-        restore-keys: astro-${{ inputs.site }}-
+        key: astro-${{ inputs.context }}-${{ inputs.site }}-${{ github.sha }}
+        restore-keys: astro-${{ inputs.context }}-${{ inputs.site }}-
 
     - name: Build
       shell: bash
