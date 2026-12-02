@@ -1,7 +1,8 @@
-// Content collections that live in main-site but are also queried by shared components and layouts
-// (navbar announcement banner, event banner, PipelinePageLayout advisories, ...) on other sub-sites.
-// Each sub-site's content.config.ts re-exports these, so every site that renders those components
-// actually has the data instead of an empty collection (and a "collection does not exist" warning).
+// Content collections that live in main-site but are also queried by shared components on other sub-sites:
+// PipelineSidebar (events) and PipelinePageLayout (advisories). A sub-site that renders one of those
+// re-exports the collection it needs from its content.config.ts; otherwise the component silently gets
+// an empty collection. Re-export only what is queried: the entries' MDX is bundled into that sub-site's
+// build, imports and all. The navbar doesn't need any of these, it fetches main-site's /navbar-status.json.
 //
 // The glob `base` is a URL resolved against this file, not a path relative to the building site's root,
 // so the same definition works from any sub-site.
