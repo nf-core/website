@@ -30,7 +30,8 @@ runs:
     - name: Deploy to Cloudflare
       shell: bash
       working-directory: sites/${{ inputs.site }}
-      run: npx wrangler deploy
+      # --no-install: use the wrangler from package-lock.json, never download one.
+      run: npx --no-install wrangler deploy
       env:
         CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
         CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
