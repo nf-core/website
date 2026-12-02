@@ -1,9 +1,14 @@
 import type { APIRoute } from "astro";
 import { serveOgImage } from "@utils/og-image";
 
+// The only query params the image uses; also the edge cache key (see serveOgImage).
+const PARAMS = ["title", "subtitle", "authors", "category"] as const;
+
 export const GET: APIRoute = async ({ request, locals }) => {
     const searchParams = new URL(request.url).searchParams;
-    const args = Object.fromEntries(searchParams);
+    const args: Partial<Record<(typeof PARAMS)[number], string>> = Object.fromEntries(
+        PARAMS.filter((name) => searchParams.has(name)).map((name) => [name, searchParams.get(name)!]),
+    );
     let subtitle = "";
     const authors = args.authors ? args.authors.split(",") : [];
     if (args.title !== undefined) {
@@ -84,7 +89,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
             </div>
     </div>`;
 
-    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, () => html_string);
+    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, PARAMS, () => html_string);
 };
 
 export const prerender = false;
