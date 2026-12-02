@@ -38,21 +38,6 @@ jobs:
           echo "Previewing: $sites"
           echo "sites=$sites" >> "$GITHUB_OUTPUT"
 
-      # preview-deploy.yml can't get the PR number from its workflow_run event for pull requests
-      # from forks, so pass it along. It treats this as untrusted and checks it against the API.
-      - name: Write PR info
-        env:
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          jq -n --argjson pr "$PR" --arg sha "$HEAD_SHA" '{pr: $pr, head_sha: $sha}' > "$RUNNER_TEMP/pr.json"
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: preview-pr
-          path: ${{ runner.temp }}/pr.json
-          retention-days: 3
-
   build:
     name: Build ${{ matrix.site }}
     needs: changes
@@ -77,7 +62,7 @@ jobs:
       # since this runs the pull request's code). It has a lower GitHub API rate limit than the
       # token used for production builds.
       - name: Build
-        uses: ./.github/actions/build-site
+        uses: $/.github/actions/build-site
         with:
           site: ${{ matrix.site }}
           github-token: ${{ github.token }}
