@@ -19,9 +19,9 @@ import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satt
 export default {
     site: "https://nf-co.re/",
     output: "static",
-    // Netlify only caches node_modules in the base directory (the repo root), not in the
-    // workspace package dirs, so keep each site's cache (incremental build manifest, content
-    // data store) under the root node_modules to have it survive between deploys.
+    // Each site's build cache (incremental build manifest, content data store, newsletter header PNGs)
+    // lives under the root node_modules, so CI can cache one path per site: node_modules/.astro/<site>
+    // (see .github/actions/build-site). Code that needs it reads `cacheDir` from astro:config/server.
     cacheDir: resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd())),
     // Prerender (SSG) in Node, not workerd: build-time code like satteri (native markdown
     // engine) and sharp can't run in workerd. Only on-demand routes are bundled for the Worker.
