@@ -83878,6 +83878,371 @@
       ]
     },
     {
+      "name": "comebinllmopt_comebinllmopt",
+      "path": "modules/nf-core/comebinllmopt/comebinllmopt/meta.yml",
+      "tree_sha": "76293136ccefca6d92db33411e3705c7d6ced8c0",
+      "files": [
+        "modules/nf-core/comebinllmopt/comebinllmopt/.conda-lock/linux_amd64-bd-ef631f4fd52d31e3_1.txt",
+        "modules/nf-core/comebinllmopt/comebinllmopt/Dockerfile.gpu",
+        "modules/nf-core/comebinllmopt/comebinllmopt/README.md",
+        "modules/nf-core/comebinllmopt/comebinllmopt/environment.gpu.yml",
+        "modules/nf-core/comebinllmopt/comebinllmopt/environment.yml",
+        "modules/nf-core/comebinllmopt/comebinllmopt/main.nf",
+        "modules/nf-core/comebinllmopt/comebinllmopt/meta.yml",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/main.gpu.nf.test",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/main.gpu.nf.test.snap",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/main.nf.test",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/main.nf.test.snap",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/nextflow.config",
+        "modules/nf-core/comebinllmopt/comebinllmopt/tests/nextflow.gpu.config"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "comebinllmopt_comebinllmopt",
+        "description": "COMEBin-LLMopt bins metagenomic contigs with contrastive multi-view representation learning.\nIt is a faster, more robust version of COMEBin v1.1.0 by Ziye Wang et al.,\nimproved with the help of an LLM coding agent and benchmarked against the original on fixed datasets.\n",
+        "keywords": [
+          "metagenomics",
+          "binning",
+          "clustering"
+        ],
+        "tools": [
+          {
+            "comebin": {
+              "description": "COMEBin-LLMopt allows effective binning of metagenomic contigs using COntrastive Multi-viEw representation learning",
+              "homepage": "https://github.com/paulzierep/COMEBin-LLMopt",
+              "documentation": "https://github.com/paulzierep/COMEBin-LLMopt",
+              "tool_dev_url": "https://github.com/paulzierep/COMEBin-LLMopt",
+              "doi": "10.1038/s41467-023-44290-z",
+              "licence": [
+                "GPL v3"
+              ],
+              "identifier": ""
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+              }
+            },
+            {
+              "assembly": {
+                "type": "file",
+                "description": "FASTA file of contigs for binning",
+                "pattern": "*.{fa,fas,fasta,fna,fa.gz,fas.gz,fasta.gz,fna.gz}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  }
+                ]
+              }
+            },
+            {
+              "bam_or_bedgraph": {
+                "type": "file",
+                "description": "List of sorted bam files of reads mapped to the reference assembly, or bedgraph coverage\nfiles produced by \"bedtools genomecov -bga -ibam sample.bam\"\n",
+                "pattern": "*.{bam,bedgraph,bg}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_2572"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3583"
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+              }
+            },
+            {
+              "checkm2db": {
+                "type": "file",
+                "description": "CheckM2 reference database for marker gene detection and bin quality assessment",
+                "pattern": "*.dmnd",
+                "ontologies": []
+              }
+            }
+          ]
+        ],
+        "output": {
+          "bins": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/comebin_res_bins/*.fa.gz": {
+                  "type": "file",
+                  "description": "List of FASTA files of binned contigs",
+                  "pattern": "*.fa.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_1929"
+                    },
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "tsv": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/comebin_res.tsv": {
+                  "type": "file",
+                  "description": "TSV mapping the output clusters to contigs\n",
+                  "pattern": "*.tsv",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "log": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/comebin.log": {
+                  "type": "file",
+                  "description": "COMEBin log file\n",
+                  "pattern": "*.log",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3671"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "embeddings": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/embeddings.npy": {
+                  "type": "file",
+                  "description": "NumPy array of the contig embeddings, rows in the order of `embedding_ids.txt`\n",
+                  "pattern": "*.npy",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_4003"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "covembeddings": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/covembeddings.npy": {
+                  "type": "file",
+                  "description": "NumPy array of the coverage embeddings, rows in the order of `embedding_ids.txt`\n",
+                  "pattern": "*.npy",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_4003"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "embedding_ids": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/embedding_ids.txt": {
+                  "type": "file",
+                  "description": "Contig identifiers, one per line, giving the row order of both embedding arrays\n",
+                  "pattern": "*.txt",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "final_selection": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information. e.g. `[ id:'sample1' ]`"
+                }
+              },
+              {
+                "${prefix}/final_selection.txt": {
+                  "type": "file",
+                  "description": "Text file describing how the final bin set was chosen\n",
+                  "pattern": "*.txt",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "versions_comebin": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "comebin-llmopt": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "comebin-llmopt -V | sed 's/COMEBin-LLMopt version: //; s/ (.*)//'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ],
+          "versions_cuda": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "cuda": {
+                  "type": "string",
+                  "description": "The name of the runtime"
+                }
+              },
+              {
+                "python -c \"import torch; print(torch.version.cuda or 'no CUDA available')\"": {
+                  "type": "eval",
+                  "description": "CUDA version bundled with the task's pytorch build, or `no CUDA available` on the non-GPU path"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "comebin-llmopt": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "comebin-llmopt -V | sed 's/COMEBin-LLMopt version: //; s/ (.*)//'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ],
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "cuda": {
+                  "type": "string",
+                  "description": "The name of the runtime"
+                }
+              },
+              {
+                "python -c \"import torch; print(torch.version.cuda or 'no CUDA available')\"": {
+                  "type": "eval",
+                  "description": "CUDA version bundled with the task's pytorch build, or `no CUDA available` on the non-GPU path"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@prototaxites"
+        ],
+        "maintainers": [
+          "@prototaxites"
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/comebin-llmopt_gzip_tar:ef631f4fd52d31e3",
+              "build_id": "bd-ef631f4fd52d31e3_1",
+              "scan_id": "sc-9d58531125b46ba5_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/comebin-llmopt_gzip_tar:fe7aaaf7268b7f01",
+              "build_id": "bd-fe7aaaf7268b7f01_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b7/b7563f28eb5a19550f3a5ed2d07edbaa73c7372b896910c5c0e961d828a72aee/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/comebinllmopt/comebinllmopt/.conda-lock/linux_amd64-bd-ef631f4fd52d31e3_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "a342ffe191dfabbd1e0650f06c3b44ee767581be"
+    },
+    {
       "name": "comet",
       "path": "modules/nf-core/comet/meta.yml",
       "tree_sha": "43e678f9826c2507a7e75e8a3708049d4f5187a3",
@@ -108543,6 +108908,14 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "pacvar",
+          "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -120219,7 +120592,7 @@
     {
       "name": "dupblaster",
       "path": "modules/nf-core/dupblaster/meta.yml",
-      "tree_sha": "d34a6af3bf1e84a11d10a81a6f7264e6d0cf38fc",
+      "tree_sha": "227ca8312f298d182dc7b967c7d1e20dd6813f98",
       "files": [
         "modules/nf-core/dupblaster/.conda-lock/linux_amd64-bd-31564d2e7161cbce_1.txt",
         "modules/nf-core/dupblaster/.conda-lock/linux_arm64-bd-5a0296e450a6dcb2_1.txt",
@@ -120385,7 +120758,7 @@
               {
                 "*.pdf": {
                   "type": "file",
-                  "description": "Plots of the sampled duplication and the duplication spectrum (PDF)",
+                  "description": "Plots of the sampled duplication and the duplication spectrum (PDF). Not written when no read is mapped.",
                   "pattern": "*.pdf",
                   "ontologies": []
                 }
@@ -120480,7 +120853,7 @@
           }
         }
       },
-      "git_sha": "7bb25db2d7911f1bb1f4ebee7b49009a71b676a7"
+      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf"
     },
     {
       "name": "duphold",
@@ -126870,7 +127243,7 @@
     {
       "name": "ensemblvep_vep",
       "path": "modules/nf-core/ensemblvep/vep/meta.yml",
-      "tree_sha": "589347461e1fd43025c3158cf87f21295a3be6bb",
+      "tree_sha": "c30f4dcd0545c9558a49ea765d0b561f5ad5d835",
       "files": [
         "modules/nf-core/ensemblvep/vep/.conda-lock/linux_amd64-bd-43f77a48cc79bf38_1.txt",
         "modules/nf-core/ensemblvep/vep/.conda-lock/linux_arm64-bd-e6eb32f698e90ff9_1.txt",
@@ -127145,6 +127518,36 @@
               }
             ]
           ],
+          "report_txt": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Map with sample information\n"
+                }
+              },
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The process"
+                }
+              },
+              {
+                "ensemblvep": {
+                  "type": "string",
+                  "description": "The tool name"
+                }
+              },
+              {
+                "*_summary.txt": {
+                  "type": "file",
+                  "description": "VEP text report file (optional)",
+                  "pattern": "*_summary.txt",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
           "versions_ensemblvep": [
             [
               {
@@ -127238,6 +127641,34 @@
                   "type": "file",
                   "description": "VEP report file",
                   "pattern": "*.html",
+                  "ontologies": []
+                }
+              }
+            ],
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Map with sample information\n"
+                }
+              },
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The process"
+                }
+              },
+              {
+                "ensemblvep": {
+                  "type": "string",
+                  "description": "The tool name"
+                }
+              },
+              {
+                "*_summary.txt": {
+                  "type": "file",
+                  "description": "VEP text report file (optional)",
+                  "pattern": "*_summary.txt",
                   "ontologies": []
                 }
               }
@@ -127351,7 +127782,7 @@
           }
         }
       },
-      "git_sha": "efe94a0ea5cad01b5cad21f7112644bfab4ea2b7",
+      "git_sha": "c1a270b21f6da31c8a1981277d674a7ae576501f",
       "pipelines": [
         {
           "name": "epitopeprediction",
@@ -208645,7 +209076,7 @@
     {
       "name": "hostile_clean",
       "path": "modules/nf-core/hostile/clean/meta.yml",
-      "tree_sha": "0b0d308a76c1e67c643c1785b898e35b343ef04d",
+      "tree_sha": "03ec3ea401e61f804f9df19c4be081bbc8726246",
       "files": [
         "modules/nf-core/hostile/clean/environment.yml",
         "modules/nf-core/hostile/clean/main.nf",
@@ -208711,7 +209142,7 @@
             {
               "reference_dir": {
                 "type": "directory",
-                "description": "Directory containing index file(s) corresponding to the preferred aligner (bowtie2 short reads or minimap for long reads).\nNote that single end data is assumed to be long reads. If you have single-end short read you must supply both the BowTie2\nindices AND explicitly specify `--aligner bowtie2`\n",
+                "description": "Directory containing index file(s) corresponding to the preferred aligner (bowtie2 short reads or minimap for long reads).\nAlternatively, a single minimap2 index or FASTA file, with reference_name set to its file name.\nWithin a directory, reference_name can also be a path to a Bowtie2 index prefix, e.g. `bowtie2/genome`.\nNote that single end data is assumed to be long reads. If you have single-end short read you must supply both the BowTie2\nindices AND explicitly specify `--aligner bowtie2`\n",
                 "ontologies": [
                   {
                     "edam": "http://edamontology.org/data_1049"
@@ -208820,7 +209251,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "967d4d52c6215df235c4445ad865084204eb2d8e"
+      "git_sha": "b60d049d9990d7c86cb15b8be51f1c110f787041"
     },
     {
       "name": "hostile_fetch",
@@ -321287,6 +321718,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -321594,6 +322029,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -487995,7 +488434,7 @@
     {
       "name": "fastq_align_dedup_bwamem3",
       "path": "subworkflows/nf-core/fastq_align_dedup_bwamem3/meta.yml",
-      "tree_sha": "cb7ea16c2a1a18521d06a3b9d066a72e9014faf6",
+      "tree_sha": "f4cbf500474c9578c9e97c6c65b757c276bb3f03",
       "files": [
         "subworkflows/nf-core/fastq_align_dedup_bwamem3/main.nf",
         "subworkflows/nf-core/fastq_align_dedup_bwamem3/meta.yml",
@@ -488006,7 +488445,7 @@
       "type": "subworkflow",
       "meta": {
         "name": "fastq_align_dedup_bwamem3",
-        "description": "Align DNA, bisulfite/EM-seq or TAPS reads with bwa-mem3, coordinate-sort and index, optionally mark duplicates, and collect samtools stats",
+        "description": "Align DNA, bisulfite/EM-seq or TAPS reads with bwa-mem3, coordinate-sort and index, optionally mark duplicates with Picard MarkDuplicates or dupblaster, and collect samtools stats",
         "keywords": [
           "bwamem3",
           "alignment",
@@ -488016,10 +488455,13 @@
           "taps",
           "DNA",
           "fastq",
-          "bam"
+          "bam",
+          "duplicates"
         ],
         "components": [
           "bwamem3/mem",
+          "dupblaster",
+          "mako",
           "picard/markduplicates",
           "samtools/index",
           "bam_stats_samtools"
@@ -488047,7 +488489,17 @@
           {
             "skip_deduplication": {
               "type": "boolean",
-              "description": "Skip marking duplicates with Picard MarkDuplicates\n"
+              "description": "Skip marking duplicates\n"
+            }
+          },
+          {
+            "dedup_tool": {
+              "type": "string",
+              "description": "Tool that marks duplicates: `picard` (Picard MarkDuplicates on the\ncoordinate-sorted BAM) or `dupblaster` (dupblaster on the unsorted aligner\noutput, then mako sorts by coordinate). With `dupblaster`, MAKO `ext.args`\nmust contain `--order coordinate --write-index`: mako sorts in\ntemplate-coordinate order by default and writes no index without it.\n",
+              "enum": [
+                "picard",
+                "dupblaster"
+              ]
             }
           }
         ],
@@ -488095,9 +488547,16 @@
             }
           },
           {
+            "dupblaster_metrics": {
+              "type": "file",
+              "description": "Duplicate metrics from dupblaster, one row per library\nStructure: [ val(meta), path(metrics) ]\n",
+              "pattern": "*.duplicate-metrics.tsv"
+            }
+          },
+          {
             "multiqc": {
               "type": "file",
-              "description": "Files for MultiQC (duplicate metrics, stats, flagstat, idxstats)\nStructure: [ path(file) ]\n",
+              "description": "Files for MultiQC (Picard duplicate metrics, stats, flagstat, idxstats)\nStructure: [ path(file) ]\n",
               "pattern": "*{.txt,.stats,.flagstat,.idxstats}"
             }
           }
@@ -488109,7 +488568,7 @@
           "@eduard-watchmaker"
         ]
       },
-      "git_sha": "89004b3c117e685e84f5cc0d280da3a3e74c25c2"
+      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf"
     },
     {
       "name": "fastq_align_dedup_bwameth",
@@ -490053,7 +490512,7 @@
     {
       "name": "fastq_index_filter_deacon",
       "path": "subworkflows/nf-core/fastq_index_filter_deacon/meta.yml",
-      "tree_sha": "906e4d868adc6851d72b665810ab91255b811d4b",
+      "tree_sha": "01fe4b09ff7812455c766b47a44620a292793eb8",
       "files": [
         "subworkflows/nf-core/fastq_index_filter_deacon/main.nf",
         "subworkflows/nf-core/fastq_index_filter_deacon/meta.yml",
@@ -490082,7 +490541,7 @@
           {
             "ch_fasta_reads": {
               "type": "file",
-              "description": "Input genome fasta file and a list of FastQ files of size 1 and 2 for single-end and paired-end data, respectively.\nStructure: [ val(meta), path(fasta), [ path(reads) ] ]\n"
+              "description": "Input genome fasta file, or a pre-built Deacon index ending in `.idx`, and a list of FastQ files of size 1 and 2 for single-end and paired-end data, respectively.\nStructure: [ val(meta), path(fasta), [ path(reads) ] ]\n"
             }
           }
         ],
@@ -490119,7 +490578,7 @@
           "@pmoris"
         ]
       },
-      "git_sha": "01c364c6a13710d5be97b3db536012c79aba7dfd"
+      "git_sha": "542f3f4b943afc5a6e3a7232817e89be9811f6d6"
     },
     {
       "name": "fastq_ngscheckmate",
@@ -497702,6 +498161,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "117f127f95a7626b2f2e400e9e5d50c0858fc52d",
-  "updated_at": "2026-12-02T14:16:03.764Z"
+  "commit_sha": "542f3f4b943afc5a6e3a7232817e89be9811f6d6",
+  "updated_at": "2026-12-03T02:17:56.697Z"
 }
