@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
+import Christmas from "@components/christmas/Christmas.astro";
 export interface Props {
     title: string;
     description: string;
@@ -118,6 +119,7 @@ description = description?.replaceAll(/<[^>]*>?/g, "");
         });
     });
 </script>
+<Christmas />
 <!-- Google Analytics -->
 <script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-1J32LEB1KZ"></script>
 <script type="text/partytown">
