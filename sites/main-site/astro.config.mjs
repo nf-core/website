@@ -1,12 +1,18 @@
 import baseConfig from "../../astro.config.base.mjs";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
+import pipelines from "./public/pipelines.json";
 
 // https://astro.build/config
 export default defineConfig({
     ...baseConfig,
     vite: {
         ...baseConfig.vite,
+        define: {
+            ...baseConfig.vite?.define,
+            // The Worker only needs the names from the catalogue used to generate pipeline pages.
+            PIPELINE_ROUTE_NAMES: JSON.stringify(pipelines.remote_workflows.map(({ name }) => name)),
+        },
         envPrefix: ["PUBLIC_"], // Remove GITHUB_ prefix to prevent token exposure
     },
     image: {

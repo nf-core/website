@@ -1,7 +1,7 @@
 // Maps nf-co.re/<pipeline>/... URLs to the Worker that serves them. Worker routes can only
 // wildcard the end of a path, so these can't be `routes` in the pipelines' wrangler.jsonc;
 // main-site's Worker matches them and forwards over a service binding instead.
-import pipelineNames from "../../public/pipeline_names.json";
+declare const PIPELINE_ROUTE_NAMES: string[];
 
 export type Binding = "PIPELINES" | "PIPELINE_RESULTS";
 
@@ -53,7 +53,7 @@ export const RULES: Rule[] = [
     rule("/:pipeline{/}?", "PIPELINES", (g) => `/${g.pipeline}`),
 ];
 
-export const PIPELINE_NAMES: ReadonlySet<string> = new Set(pipelineNames.pipeline);
+export const PIPELINE_NAMES: ReadonlySet<string> = new Set(PIPELINE_ROUTE_NAMES);
 
 /**
  * Returns where to forward `url`, or null to let main-site (Astro) handle it.
