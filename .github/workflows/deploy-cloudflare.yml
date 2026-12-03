@@ -30,24 +30,39 @@ jobs:
         with:
           persist-credentials: false
 
-      # main-site is deployed on every run; bin/changed-sites.sh picks the sub-sites.
+      # On a push, compares with the commit before it (every site when there is none).
+      - name: Find changed sub-sites
+        id: filter
+        if: github.event_name == 'push'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/site-filters.yml
+
+      # main-site is deployed on every run (by deploy-main-site); this picks the sub-sites.
       - name: Select sub-sites
         id: sites
         env:
           EVENT: ${{ github.event_name }}
-          BEFORE: ${{ github.event.before }}
-          INPUT_SITES: ${{ github.event.inputs.sites }}
+          CHANGED: ${{ steps.filter.outputs.changes }}
+          INPUT_SITES: ${{ inputs.sites }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            # Unquoted on purpose: one argument per space-separated name (the script rejects unknown ones).
+            # The sites in .github/site-filters.yml are the valid names, so that file stays the one
+            # list of sub-sites. An empty input deploys all of them.
+            all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
+            # Unquoted on purpose: one argument per space-separated name.
             # shellcheck disable=SC2086
-            sites=$(bin/changed-sites.sh ${INPUT_SITES:---all})
-          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            sites=$(bin/changed-sites.sh --all)
+            sites=$(jq -cn '$ARGS.positional | unique' --args $INPUT_SITES)
+            if [ "$sites" = "[]" ]; then sites=$all; fi
+            # An unknown name stops the run instead of quietly deploying fewer sites than asked for.
+            unknown=$(jq -r --argjson all "$all" '. - $all | join(" ")' <<<"$sites")
+            if [ -n "$unknown" ]; then
+              echo "::error::Unknown sites: $unknown (expected some of: $(jq -r 'join(" ")' <<<"$all"))"
+              exit 1
+            fi
           else
-            # Comparing two commits only needs their trees, not the history in between.
-            git fetch --no-tags --depth=1 origin "$BEFORE"
-            sites=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" | bin/changed-sites.sh)
+            # "shared" is not a site: a change there already matched every site's filter.
+            sites=$(jq -c '. - ["shared"]' <<<"$CHANGED")
           fi
           echo "Deploying main-site and: $sites"
           echo "sites=$sites" >> "$GITHUB_OUTPUT"
@@ -68,7 +83,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/deploy-site
+      - uses: ./.github/actions/deploy-site
         with:
           site: ${{ matrix.site }}
           github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
@@ -89,7 +104,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: $/.github/actions/deploy-site
+      - uses: ./.github/actions/deploy-site
         with:
           site: main-site
           github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}

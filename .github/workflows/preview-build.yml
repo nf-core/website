@@ -18,23 +18,30 @@ jobs:
   changes:
     name: Find sites to preview
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # paths-filter lists the pull request's files through the API
     outputs:
       sites: ${{ steps.sites.outputs.sites }}
     steps:
+      # For .github/site-filters.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
+      - name: Find changed sub-sites
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/site-filters.yml
+
+      # main-site is always previewed; the others when they changed. "shared" is not a site.
       - name: Select sites
         id: sites
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ steps.filter.outputs.changes }}
         run: |
-          # main-site is always previewed; the others when they changed.
-          changed=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename' | bin/changed-sites.sh)
-          sites=$(jq -c '["main-site"] + .' <<<"$changed")
+          sites=$(jq -c '["main-site"] + (. - ["shared"])' <<<"$CHANGED")
           echo "Previewing: $sites"
           echo "sites=$sites" >> "$GITHUB_OUTPUT"
 
@@ -62,7 +69,7 @@ jobs:
       # since this runs the pull request's code). It has a lower GitHub API rate limit than the
       # token used for production builds.
       - name: Build
-        uses: $/.github/actions/build-site
+        uses: ./.github/actions/build-site
         with:
           site: ${{ matrix.site }}
           github-token: ${{ github.token }}

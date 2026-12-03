@@ -1,0 +1,43 @@
+# Which sub-sites a change affects, for dorny/paths-filter in deploy-cloudflare.yml and
+# preview-build.yml. Each key is a sites/<key> folder; a site is built when any of its paths changed.
+# main-site is not listed: the workflows always build it.
+#
+# Adding a sub-site: add an entry with *shared, its own folder, and any data file it is built from.
+
+# Code every site imports: a change here rebuilds all of them. (Not a site: the workflows drop it.)
+shared: &shared
+  - "sites/main-site/src/{components,layouts,styles,icons,assets,config}/**"
+  - "sites/main-site/utils/**"
+  - "bin/satteri/**"
+  - "astro.config.base.mjs"
+  - "package.json"
+  - "package-lock.json"
+
+configs:
+  - *shared
+  - "sites/configs/**"
+  - "public/pipelines.json"
+
+docs:
+  - *shared
+  - "sites/docs/**"
+
+modules-subworkflows:
+  - *shared
+  - "sites/modules-subworkflows/**"
+  - "public/components.json"
+
+pipeline-results:
+  - *shared
+  - "sites/pipeline-results/**"
+  - "public/pipelines.json"
+
+pipelines:
+  - *shared
+  - "sites/pipelines/**"
+  - "public/pipelines.json"
+
+stickers:
+  - *shared
+  - "sites/stickers/**"
+  - "public/pipelines.json"
