@@ -41,30 +41,6 @@ style.textContent = `
       filter: drop-shadow(0 2px 1px rgba(0,0,0,.25));
     }
 
-    /* Sleigh: a slow ~20s glide across, once a minute, bobbing up and down as it goes */
-    #xmas-sleigh {
-      position: fixed; top: 80px; font-size: 28px; white-space: nowrap; z-index: 99996;
-      animation: xmas-fly 60s linear infinite;
-    }
-    @keyframes xmas-fly {
-      0%   { left: 105vw; }
-      33%  { left: -30vw; }
-      100% { left: -30vw; }
-    }
-    #xmas-sleigh span {
-      display: inline-block; margin-right: 4px;
-      animation: xmas-bob 1.8s ease-in-out infinite alternate;
-    }
-    /* each piece starts a little later, so the team ripples like it's galloping */
-    #xmas-sleigh span:nth-child(2) { animation-delay: .25s; }
-    #xmas-sleigh span:nth-child(3) { animation-delay: .5s; }
-    #xmas-sleigh span:nth-child(4) { animation-delay: .75s; }
-    #xmas-sleigh span:nth-child(5) { animation-delay: 1s; }
-    @keyframes xmas-bob {
-      from { transform: translateY(-14px) rotate(-6deg); }
-      to   { transform: translateY(14px) rotate(6deg); }
-    }
-
     /* Snowman peeking from the bottom-left */
     #xmas-snowman {
       position: fixed; left: 18px; bottom: -6px; font-size: 34px; z-index: 99996;
@@ -76,11 +52,6 @@ style.textContent = `
       80%           { transform: translateY(0) rotate(8deg); }
     }
 
-    /* Peekaboo critters: a clipping window sits against an element's edge, so the critter
-       looks like it rises out from behind that element */
-    .xmas-peek { position: absolute; overflow: hidden; width: 44px; height: 44px; z-index: 99990; }
-    .xmas-peek span { display: block; font-size: 34px; line-height: 44px; text-align: center; }
-
     /* Click bursts */
     .xmas-spark { position: fixed; z-index: 100001; font-size: 16px; }
     .xmas-snowball {
@@ -89,7 +60,7 @@ style.textContent = `
     }
 
     /* Clickable toys. Below xl the navbar brand and menu button sit under the canes, so leave those clicks alone */
-    #xmas-sleigh, #xmas-snowman, #xmas-hat { pointer-events: auto; cursor: pointer; }
+    #xmas-snowman, #xmas-hat { pointer-events: auto; cursor: pointer; }
     @media (min-width: 1200px) { .xmas-cane { pointer-events: auto; cursor: pointer; } }
 
     /* Candy-cane stripes: shared pattern */
@@ -147,8 +118,8 @@ style.textContent = `
     html:not(.xmas-on) #xmas-toggle:hover { opacity: 1; }
 
     @media (prefers-reduced-motion: reduce) {
-      #xmas-lights span, #xmas-sleigh, #xmas-snowman { animation: none; }
-      #xmas-snow, #xmas-sleigh, .xmas-spark { display: none; }
+      #xmas-lights span, #xmas-snowman { animation: none; }
+      #xmas-snow, .xmas-spark { display: none; }
       .xmas-cane, .xmas-cane-flash { animation: none; }
       html.xmas-on :is(button, .btn):hover { animation: none; }
     }
@@ -166,10 +137,7 @@ const add = (html, temp) => {
 // --- Lights ---
 add(`<div id="xmas-lights" class="xmas">${"<span></span>".repeat(Math.ceil(innerWidth / 40))}</div>`);
 
-// --- Sleigh, snowman ---
-const sleigh = add(
-  '<div id="xmas-sleigh" class="xmas" aria-hidden="true"><span>🦌</span><span>🦌</span><span>🛷</span><span>🍏</span><span>✨</span></div>',
-);
+// --- Snowman ---
 const snowman = add('<div id="xmas-snowman" class="xmas" aria-hidden="true">⛄</div>');
 
 // --- Candy canes (SVG: white hook with red stripes clipped to it, dark outline) ---
@@ -194,13 +162,127 @@ const resize = () => {
 };
 resize();
 addEventListener("resize", resize);
-const flakes = Array.from({ length: 120 }, () => ({
+// --- Settling snow: some flakes stop when they fall onto something solid, and pile up there ---
+const LANDING_SHARE = 0.3;
+const BLIZZARD_LANDING_SHARE = 0.15; // lower, as every landing flake costs a hit-test per frame
+const CELL = 3; // px grid that settled flakes snap to
+const MAX_SETTLED = 8000;
+const settled = new Map(); // grid cell -> settled flake in page coordinates, oldest first
+const cellKey = (c, r) => c * 1e6 + r;
+// Fixed things don't scroll with the page, so snow can't sit on them
+const IGNORE = ".fixed-top, .sticky-top, .navbar, #xmas-toggle, #xmas-snowman, .xmas-cane";
+let looks = new WeakMap();
+let looksTheme = root.dataset.bsTheme;
+const visible = (colour) => !/^transparent$|^rgba\(.*,\s*0\)$/.test(colour);
+function look(el) {
+  let l = looks.get(el);
+  if (!l) {
+    const cs = getComputedStyle(el);
+    l = {
+      solid:
+        el instanceof SVGGeometryElement ||
+        ["IMG", "VIDEO", "CANVAS"].includes(el.tagName) ||
+        cs.backgroundImage !== "none" ||
+        (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" && visible(cs.borderTopColor)),
+      bg: visible(cs.backgroundColor) ? cs.backgroundColor : null,
+    };
+    looks.set(el, l);
+  }
+  return l;
+}
+function backdrop(el) {
+  for (; el; el = el.parentElement) if (look(el).bg) return look(el).bg;
+  return null;
+}
+// A flake lands when it moves onto something that looks different from what it was falling past:
+// a shape, an image, a top border or a new background colour. Moving out of a box onto its parent doesn't count.
+function landsOn(el, prev) {
+  if (!el || !prev || el === prev || el.contains(prev)) return false;
+  const l = look(el);
+  return l.solid || (l.bg !== null && l.bg !== backdrop(prev));
+}
+function settle(f, c, r) {
+  const k = cellKey(c, r);
+  if (!settled.has(k)) {
+    settled.set(k, { x: c * CELL, y: r * CELL, r: Math.max(f.r, 2) });
+    if (settled.size > MAX_SETTLED) settled.delete(settled.keys().next().value);
+  }
+  if (f.loose || (f.blizzard && performance.now() > blizzardUntil)) f.gone = true;
+  else {
+    f.y = -5;
+    f.x = Math.random() * canvas.width;
+    f.over = null;
+  }
+}
+// Knock settled snow within `radius` of a viewport point back into the air
+function disturb(x, y, radius, spread) {
+  for (const [k, p] of settled) {
+    const dx = p.x - x,
+      dy = p.y - lastScrollY - y;
+    if (dx * dx + dy * dy > radius * radius) continue;
+    settled.delete(k);
+    const f = flake(false);
+    Object.assign(f, { x: p.x, y: p.y - lastScrollY, r: p.r, vx: (Math.random() - 0.5) * spread });
+    Object.assign(f, { lands: true, loose: true, wait: 20 }); // falls clear before it can land again
+    flakes.push(f);
+  }
+}
+function clearSettled() {
+  settled.clear();
+  for (const f of flakes) f.over = null;
+}
+document.addEventListener("astro:page-load", clearSettled);
+let lastWidth = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth !== lastWidth) clearSettled();
+  lastWidth = innerWidth;
+});
+
+const flake = (blizzard) => ({
   x: Math.random() * innerWidth,
-  y: Math.random() * innerHeight,
+  // blizzard flakes start just inside the top edge (any higher and the scroll wrap sends them to the bottom)
+  y: blizzard ? -Math.random() * 4 : Math.random() * innerHeight,
   r: Math.random() * 2.5 + 1,
-  s: Math.random() + 0.4,
+  s: blizzard ? Math.random() * 3 + 2 : Math.random() + 0.4,
+  slant: blizzard ? 1 + Math.random() : 0,
+  blizzard,
+  lands: Math.random() < (blizzard ? BLIZZARD_LANDING_SHARE : LANDING_SHARE),
+  over: null,
+  wait: 0,
   d: Math.random() * Math.PI * 2,
-}));
+  vx: 0,
+  vy: 0,
+  spin: 0,
+});
+let flakes = Array.from({ length: 120 }, () => flake(false));
+
+// Every second snowball the snowman throws sets off a blizzard: extra fast, slanting snow that builds up, then falls away
+const BLIZZARD_FLAKES = 2800;
+let blizzardUntil = 0,
+  blizzardToAdd = 0;
+function blizzard() {
+  blizzardUntil = performance.now() + 30000;
+  blizzardToAdd = BLIZZARD_FLAKES - flakes.filter((f) => f.blizzard).length;
+}
+// Moving the cursor quickly blows nearby flakes along with it, curling them into eddies
+const WIND_RADIUS = 140;
+const WIND_MIN_SPEED = 40; // px per 60fps frame (~2400px/s): ordinary mouse movement stays below this
+const wind = { x: -1e4, y: -1e4, t: 0, vx: 0, vy: 0 };
+addEventListener(
+  "pointermove",
+  (e) => {
+    // Measured per time, not per event, so high-polling-rate mice behave the same
+    const frames = Math.max(1, e.timeStamp - wind.t) / 16.7;
+    if (wind.x > -1e4) {
+      wind.vx = (e.clientX - wind.x) / frames;
+      wind.vy = (e.clientY - wind.y) / frames;
+    }
+    wind.x = e.clientX;
+    wind.y = e.clientY;
+    wind.t = e.timeStamp;
+  },
+  { passive: true },
+);
 // The canvas is fixed, so shift flakes by the scroll delta to make them move with the page
 let lastScrollY = scrollY;
 function snow() {
@@ -210,11 +292,70 @@ function snow() {
   // pale blue on the light theme so flakes show on white; plain white on dark
   ctx.fillStyle = root.dataset.bsTheme === "dark" ? "rgba(255,255,255,0.85)" : "rgba(170,190,225,0.85)";
   ctx.beginPath();
+  // Spread the arrivals over one fall's worth of time (~4s), so the storm fills evenly instead of in a wave
+  const perFrame = Math.ceil((BLIZZARD_FLAKES * 3.5) / canvas.height);
+  for (let i = 0; i < perFrame && blizzardToAdd > 0; i++, blizzardToAdd--) flakes.push(flake(true));
+  const gust = Math.min(1, Math.max(0, Math.hypot(wind.vx, wind.vy) - WIND_MIN_SPEED) / 40);
+  if (gust) disturb(wind.x, wind.y, 50, 1);
+  if (root.dataset.bsTheme !== looksTheme) {
+    looks = new WeakMap();
+    looksTheme = root.dataset.bsTheme;
+  }
   for (const f of flakes) {
     f.d += 0.01;
-    f.y += f.s - scrolled;
-    f.x += Math.sin(f.d) * 0.5;
+    const dx = f.x - wind.x,
+      dy = f.y - wind.y,
+      dist = Math.hypot(dx, dy);
+    if (gust && dist < WIND_RADIUS) {
+      const push = (1 - dist / WIND_RADIUS) * gust * 0.03;
+      f.vx += wind.vx * push;
+      f.vy += wind.vy * push;
+      // flakes either side of the cursor's path curl in opposite directions, like a wake
+      f.spin = (Math.sign(wind.vx * dy - wind.vy * dx) || 1) * (0.04 + Math.random() * 0.04);
+    }
+    if (f.spin) {
+      const c = Math.cos(f.spin),
+        sn = Math.sin(f.spin);
+      [f.vx, f.vy] = [f.vx * c - f.vy * sn, f.vx * sn + f.vy * c];
+      f.spin *= 0.98;
+    }
+    f.vx = Math.max(-4, Math.min(4, f.vx * 0.985));
+    // Eddies can slow a flake's fall but never lift it
+    f.vy = Math.max(-f.s * 0.8, Math.min(4, f.vy * 0.985));
+    const pageYBefore = f.y + lastScrollY - scrolled;
+    f.y += f.s - scrolled + f.vy;
+    f.x += Math.sin(f.d) * 0.5 + f.vx + f.slant;
+    if (f.lands && f.y >= 0 && f.y < canvas.height) {
+      const c = Math.round(f.x / CELL);
+      // Resting on settled snow? Slide down off a peak if there's room, else settle on top
+      let rest = -1;
+      for (let r = Math.floor(pageYBefore / CELL); r <= Math.floor((f.y + lastScrollY) / CELL); r++) {
+        if (settled.has(cellKey(c, r + 1))) {
+          rest = r;
+          break;
+        }
+      }
+      if (rest >= 0 && !f.wait) {
+        const side = (Math.random() < 0.5 ? [-1, 1] : [1, -1]).find((d) => !settled.has(cellKey(c + d, rest + 1)));
+        if (side) {
+          f.x += side * CELL;
+          f.y = rest * CELL - lastScrollY;
+        } else settle(f, c, rest);
+      } else {
+        let el = document.elementFromPoint(f.x, f.y);
+        if (el && el.closest(IGNORE)) el = null;
+        if (f.wait) f.wait--;
+        else if (landsOn(el, f.over)) {
+          settle(f, c, Math.floor(pageYBefore / CELL));
+          el = null;
+        }
+        f.over = el;
+      }
+    }
+    if (f.x < -5) f.x += canvas.width + 10;
+    else if (f.x > canvas.width + 5) f.x -= canvas.width + 10;
     if (f.y > canvas.height) {
+      if (f.blizzard && performance.now() > blizzardUntil) f.gone = true;
       f.y = -5;
       f.x = Math.random() * canvas.width;
     } else if (f.y < -5) {
@@ -224,24 +365,26 @@ function snow() {
     ctx.moveTo(f.x, f.y);
     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
   }
+  for (const p of settled.values()) {
+    const y = p.y - lastScrollY;
+    if (y < -5 || y > canvas.height + 5) continue;
+    ctx.moveTo(p.x + p.r, y);
+    ctx.arc(p.x, y, p.r, 0, Math.PI * 2);
+  }
   ctx.fill();
+  if (flakes.some((f) => f.gone)) flakes = flakes.filter((f) => !f.gone);
+  wind.vx *= 0.5;
+  wind.vy *= 0.5;
 }
 
 // --- Santa hat on the apple core at the right end of the nf-core logo ---
-const hat = add(`<svg id="xmas-hat" class="xmas" viewBox="0 0 80 64" aria-hidden="true">
-    <!-- slouchy body whose tip flops over and hangs down the right -->
-    <path d="M10 48 C10 26 24 8 42 8 C58 8 68 20 70 36 C66 31 60 30 56 33 C56 26 52 20 46 18 C50 28 54 38 58 48 Z"
-          fill="#d32f2f" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- shadow on the fold -->
-    <path d="M46 18 C52 20 56 26 56 33 C54 38 56 43 58 48 L50 48 C50 36 48 26 46 18 Z" fill="#a31515"/>
-    <!-- highlight -->
-    <path d="M20 40 C20 28 28 16 38 13" fill="none" stroke="#ef6b6b" stroke-width="3" stroke-linecap="round"/>
-    <!-- fluffy fur brim -->
-    <path d="M6 46 q4-5 9 0 q4-5 9 0 q4-5 9 0 q4-5 9 0 q4-5 9 0 q4-5 9 0 q5 3 0 12 q-4 4-9 0 q-4 4-9 0 q-4 4-9 0 q-4 4-9 0 q-4 4-9 0 q-4 4-9 0 q-5-6 0-12 Z"
-          fill="#fff" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- pom-pom dangling from the tip -->
-    <circle cx="70" cy="42" r="7.5" fill="#fff" stroke="#333" stroke-width="2.5"/>
-    <circle cx="68" cy="40" r="2.5" fill="#e8e8e8"/>
+const hat = add(`<svg id="xmas-hat" class="xmas" viewBox="0 0 334 304" aria-hidden="true">
+    <path d="M20 232 L112 22 Q120 0 147 0 L232 0 L208 40 Q200 52 210 66 L284 232 Z" fill="#d32f2f"/>
+    <g fill="#f5f5f5">
+      <rect x="2" y="226" width="300" height="76" rx="18"/>
+      <circle cx="282" cy="50" r="38"/>
+      <circle cx="318" cy="50" r="14"/><circle cx="307" cy="75" r="14"/><circle cx="282" cy="86" r="14"/><circle cx="257" cy="75" r="14"/><circle cx="246" cy="50" r="14"/><circle cx="257" cy="25" r="14"/><circle cx="282" cy="14" r="14"/><circle cx="307" cy="25" r="14"/>
+    </g>
   </svg>`);
 // The logo is on the homepage hero and in the navbar on narrow screens (desktop inner pages have none).
 // Each has a light and a dark copy; the visible one is whichever has a size.
@@ -260,14 +403,14 @@ function placeHat() {
   const cw = Math.min(box.width, box.height * ar),
     ch = cw / ar;
   const r = { left: box.left + (box.width - cw) / 2, top: box.top + (box.height - ch) / 2, width: cw, height: ch };
-  const w = r.height * 0.55,
-    h = w * 0.8; // hat scales with the logo
+  const w = r.height * 0.5,
+    h = (w * 304) / 334; // hat scales with the logo
   hat.style.visibility = "";
   hat.style.width = w + "px";
   hat.style.height = h + "px";
   // apple core is centred ~89% across the logo with its top ~34% down (checked against a render of the logo SVG)
-  hat.style.left = r.left + r.width * 0.895 - w / 2 + "px";
-  hat.style.top = r.top + r.height * 0.34 - h * 0.9 + "px";
+  hat.style.left = r.left + r.width * 0.895 - w * 0.42 + "px";
+  hat.style.top = r.top + r.height * 0.34 - h * 1.04 + "px";
 }
 
 (function frame() {
@@ -301,6 +444,7 @@ addEventListener(
   (e) => {
     if (!root.classList.contains("xmas-on") || calm.matches) return;
     burst(e.clientX, e.clientY);
+    disturb(e.clientX, e.clientY, 60, 4);
 
     // Candy-cane flash over the box you clicked (an overlay, so the site's own elements stay untouched)
     const target =
@@ -324,7 +468,7 @@ addEventListener(
   { passive: true },
 );
 
-// --- Toys: click the canes, snowman or sleigh ---
+// --- Toys: click the canes, hat or snowman ---
 for (const c of canes) {
   c.onclick = () => {
     if (calm.matches) return;
@@ -347,8 +491,10 @@ hat.onclick = () => {
 };
 
 // The snowman hops and lobs a snowball in an arc, which splats into flakes where it lands
+let snowballs = 0;
 snowman.onclick = () => {
   if (calm.matches) return;
+  if (++snowballs % 2 === 0) blizzard();
   snowman.animate(
     [
       { transform: "translateY(22px)" },
@@ -375,94 +521,6 @@ snowman.onclick = () => {
     burst(x0 + dx, y0 + dy, ["❄️"], 8, 50);
   };
 };
-
-// The sleigh loops the loop and drops presents, which sparkle when they land
-sleigh.onclick = () => {
-  if (calm.matches) return;
-  sleigh.animate(
-    [
-      { transformOrigin: "50% -60px", transform: "rotate(0deg)" },
-      { transformOrigin: "50% -60px", transform: "rotate(360deg)" },
-    ],
-    { duration: 1000, easing: "ease-in-out" },
-  );
-  const r = sleigh.getBoundingClientRect();
-  for (let i = 0; i < 4; i++) {
-    const x = r.left + r.width * (0.2 + Math.random() * 0.6);
-    const drift = (Math.random() - 0.5) * 120;
-    const g = add('<span class="xmas xmas-spark" style="font-size: 24px">🎁</span>', true);
-    g.style.left = x - 12 + "px";
-    g.style.top = r.bottom + "px";
-    const landed = `translate(${drift}px, ${innerHeight - r.bottom - 32}px) rotate(${(Math.random() - 0.5) * 540}deg)`;
-    g.animate(
-      [
-        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-        { transform: landed, opacity: 1, offset: 0.85 },
-        { transform: landed, opacity: 0 },
-      ],
-      { duration: 1600, delay: i * 180, easing: "cubic-bezier(.5,0,1,1)", fill: "backwards" },
-    ).onfinish = () => {
-      g.remove();
-      burst(x + drift, innerHeight - 20, ["✨", "⭐"], 5, 30);
-    };
-  }
-};
-
-// --- Peekaboo: every 5-12s a winter critter peeks out from behind something on screen ---
-const critters = ["🐧", "🦊", "🐻‍❄️", "🦌", "🦉", "🐿️", "🐇", "🦭", "⛄", "🎅", "🧝", "🐺", "🦔", "🐈‍⬛"];
-const HIDING_SPOTS = ".card, h1, h2, h3, .btn, img, table, footer, .homepage-cta, .homepage-intro";
-function peek() {
-  const spots = [...document.querySelectorAll(HIDING_SPOTS)].filter((el) => {
-    const r = el.getBoundingClientRect();
-    return (
-      r.width > 60 && r.height > 20 && r.top > 110 && r.bottom < innerHeight && r.left > 50 && r.right < innerWidth - 50
-    );
-  });
-  if (!spots.length) return;
-  const r = spots[(Math.random() * spots.length) | 0].getBoundingClientRect();
-  const side = r.height > 60 ? ["top", "top", "left", "right"][(Math.random() * 4) | 0] : "top";
-  const S = 44,
-    x0 = scrollX,
-    y0 = scrollY;
-  const pos = {
-    top: { left: r.left + 8 + Math.random() * (r.width - S - 16), top: r.top - S, from: "translateY(100%)", tilt: 0 },
-    left: {
-      left: r.left - S,
-      top: r.top + 8 + Math.random() * (r.height - S - 16),
-      from: "translateX(100%)",
-      tilt: -25,
-    },
-    right: { left: r.right, top: r.top + 8 + Math.random() * (r.height - S - 16), from: "translateX(-100%)", tilt: 25 },
-  }[side];
-  const w = add(
-    `<div class="xmas xmas-peek"><span>${critters[(Math.random() * critters.length) | 0]}</span></div>`,
-    true,
-  );
-  w.style.left = pos.left + x0 + "px";
-  w.style.top = pos.top + y0 + "px";
-  const hidden = `${pos.from} rotate(${pos.tilt}deg)`;
-  const out = (t) => `translate(0,0) rotate(${pos.tilt + t}deg)`;
-  w.firstChild.animate(
-    [
-      { transform: hidden },
-      { transform: out(0), offset: 0.15 },
-      { transform: out(-10), offset: 0.3 }, // a little look around
-      { transform: out(10), offset: 0.5 },
-      { transform: out(0), offset: 0.7 },
-      { transform: hidden },
-    ],
-    { duration: 3200, easing: "ease-in-out" },
-  ).onfinish = () => w.remove();
-}
-(function schedule() {
-  setTimeout(
-    () => {
-      if (enabled && !document.hidden && !calm.matches) peek();
-      schedule();
-    },
-    5000 + Math.random() * 7000,
-  );
-})();
 
 // --- Toggle (also switches off the CSS whimsy) ---
 const btn = add(
