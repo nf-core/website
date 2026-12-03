@@ -29,10 +29,10 @@ Shared build logic lives in `bin/` (Astro/remark/rehype plugins, deploy helper s
 
 Deploys run in GitHub Actions, not on Cloudflare's build servers:
 
-- **Production:** `.github/workflows/deploy-cloudflare.yml` runs on pushes to `main`. `bin/changed-sites.sh` picks the sub-sites affected by the changed files (shared code rebuilds all of them), each is built and deployed with `wrangler deploy` (`.github/actions/deploy-site`), and `main-site` is always deployed, last.
-- **Pull-request previews** are split into two workflows for security: `preview-build.yml` builds the changed sites with the pull request's code and no secrets, and `preview-deploy.yml` (a trusted `workflow_run`) uploads those builds as preview versions of separate `<name>-preview` Workers and comments the links. The preview `wrangler` config comes from `bin/preview-wrangler-config.mjs` on the default branch, never from the build.
+- **Production:** `.github/workflows/deploy-cloudflare.yml` runs on pushes to `main`. `dorny/paths-filter` picks the sub-sites affected by the changed files, using the per-site path lists in `.github/site-filters.yml` (shared code rebuilds all of them), each is built and deployed with `wrangler deploy` (`.github/actions/deploy-site`), and `main-site` is always deployed, last.
+- **Pull-request previews** are split into two workflows for security: `preview-build.yml` builds the changed sites with the pull request's code and no secrets, and `preview-deploy.yml` (a trusted `workflow_run`) uploads those builds, one matrix job per site, as preview versions of separate `<name>-preview` Workers and comments the links. The preview `wrangler` config comes from `bin/preview-wrangler-config.mjs` on the default branch, never from the build.
 
-Adding a sub-site therefore needs a `wrangler.jsonc` (with the `_astro-<site>/*` route and its page routes) and, if it builds from a data file, an entry in `data_files()` in `bin/changed-sites.sh`.
+Adding a sub-site therefore needs a `wrangler.jsonc` (with the `_astro-<site>/*` route and its page routes) and an entry in `.github/site-filters.yml` (with `*shared`, its folder and any data file it is built from).
 
 ## Development
 
