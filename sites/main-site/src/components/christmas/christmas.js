@@ -166,7 +166,7 @@ addEventListener("resize", resize);
 const LANDING_SHARE = 0.3;
 const BLIZZARD_LANDING_SHARE = 0.15; // lower, as every landing flake costs a hit-test per frame
 const CELL = 3; // px grid that settled flakes snap to
-const MAX_SETTLED = 8000;
+const MAX_SETTLED = 20000;
 const settled = new Map(); // grid cell -> settled flake in page coordinates, oldest first
 const cellKey = (c, r) => c * 1e6 + r;
 // Fixed things don't scroll with the page, so snow can't sit on them
@@ -201,12 +201,14 @@ function landsOn(el, prev) {
   const l = look(el);
   return l.solid || (l.bg !== null && l.bg !== backdrop(prev));
 }
-function settle(f, c, r) {
+function addSettled(c, r, radius) {
   const k = cellKey(c, r);
-  if (!settled.has(k)) {
-    settled.set(k, { x: c * CELL, y: r * CELL, r: Math.max(f.r, 2) });
-    if (settled.size > MAX_SETTLED) settled.delete(settled.keys().next().value);
-  }
+  if (settled.has(k)) return;
+  settled.set(k, { x: c * CELL, y: r * CELL, r: Math.max(radius, 2) });
+  if (settled.size > MAX_SETTLED) settled.delete(settled.keys().next().value);
+}
+function settle(f, c, r) {
+  addSettled(c, r, f.r);
   if (f.loose || (f.blizzard && performance.now() > blizzardUntil)) f.gone = true;
   else {
     f.y = -5;
@@ -230,6 +232,75 @@ function disturb(x, y, radius, spread) {
 function clearSettled() {
   settled.clear();
   for (const f of flakes) f.over = null;
+  seen.clear();
+  since = performance.now();
+  pending = [];
+}
+
+// --- Catch-up: flakes only fall on screen, so a strip of page that scrolls into view
+// gets the snow that would have settled on it while it was off-screen ---
+const STRIP = 100; // px of page per strip
+const CATCHUP_CAP = 400; // flakes per strip, about 3 minutes of snowfall
+const HIT_TEST_BUDGET = 1500; // per frame, so a big catch-up spreads over a few frames
+const seen = new Map(); // strip -> when it was last fully on screen
+let since = performance.now();
+let pending = []; // strips owed one flake each
+const floors = new Map(); // (column, strip) -> row a flake comes to rest on, or -1; reset after each catch-up
+function catchUp() {
+  const now = performance.now();
+  const navBottom = document.querySelector(".navbar")?.getBoundingClientRect().bottom ?? 0;
+  const first = Math.ceil((scrollY + navBottom) / STRIP);
+  const last = Math.floor((scrollY + innerHeight) / STRIP) - 1;
+  // Landing flakes per ms crossing any line across the page, at the normal snowfall rate
+  const rate = (120 * LANDING_SHARE * 0.9) / innerHeight / 16.7;
+  for (let i = first; i <= last; i++) {
+    const missed = now - (seen.get(i) ?? since);
+    seen.set(i, now);
+    if (missed > 1000) for (let n = Math.min(CATCHUP_CAP, Math.round(missed * rate)); n > 0; n--) pending.push(i);
+  }
+  let budget = HIT_TEST_BUDGET;
+  while (pending.length && budget > 0) {
+    const i = pending.pop();
+    if (i >= first && i <= last) budget -= dropInto(i);
+  }
+  if (!pending.length) floors.clear();
+}
+// Drop one flake straight down through strip `i`, piling and sliding like falling flakes do. Returns hit-tests used.
+function dropInto(i) {
+  let tests = 0;
+  const top = Math.floor((i * STRIP) / CELL),
+    bottom = Math.floor(((i + 1) * STRIP) / CELL);
+  const floor = (c) => {
+    const k = cellKey(c, i);
+    if (!floors.has(k)) {
+      let over = null,
+        row = -1;
+      for (let r = top - 1; r < bottom && row < 0; r++, tests++) {
+        let el = document.elementFromPoint(c * CELL, r * CELL - scrollY);
+        if (el && el.closest(IGNORE)) el = null;
+        if (landsOn(el, over)) row = r - 1;
+        over = el;
+      }
+      floors.set(k, row);
+    }
+    return floors.get(k);
+  };
+  let c = Math.round((Math.random() * innerWidth) / CELL);
+  for (let r = top; r <= floor(c); r++) {
+    if (r === floor(c)) {
+      addSettled(c, r, 1 + Math.random() * 2.5);
+      break;
+    }
+    if (settled.has(cellKey(c, r + 1))) {
+      const side = (Math.random() < 0.5 ? [-1, 1] : [1, -1]).find((d) => !settled.has(cellKey(c + d, r + 1)));
+      if (!side) {
+        addSettled(c, r, 1 + Math.random() * 2.5);
+        break;
+      }
+      c += side;
+    }
+  }
+  return tests;
 }
 document.addEventListener("astro:page-load", clearSettled);
 let lastWidth = innerWidth;
@@ -297,6 +368,7 @@ function snow() {
   for (let i = 0; i < perFrame && blizzardToAdd > 0; i++, blizzardToAdd--) flakes.push(flake(true));
   const gust = Math.min(1, Math.max(0, Math.hypot(wind.vx, wind.vy) - WIND_MIN_SPEED) / 40);
   if (gust) disturb(wind.x, wind.y, 50, 1);
+  catchUp();
   if (root.dataset.bsTheme !== looksTheme) {
     looks = new WeakMap();
     looksTheme = root.dataset.bsTheme;
