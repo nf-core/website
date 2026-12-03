@@ -19,7 +19,7 @@ runs:
   using: composite
   steps:
     - name: Build
-      uses: $/.github/actions/build-site
+      uses: ./.github/actions/build-site
       with:
         site: ${{ inputs.site }}
         github-token: ${{ inputs.github-token }}

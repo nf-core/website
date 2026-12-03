@@ -254,7 +254,7 @@ The following steps are necessary to add a new sub-site to the mono-repo:
 - [ ] Update the following files in the new directory:
   - [ ] `package.json` - Update the `name` field to the new site name, e.g. `"name": "newsite"`.
   - [ ] `wrangler.jsonc` - Each sub-site is its own Cloudflare Worker. Set `name` (e.g. `"nf-core-newsite"`) and the `routes` the site serves: its page paths (e.g. `nf-co.re/newsite/*`) and its asset folder `nf-co.re/_astro-newsite/*`.
-- [ ] If the site is built from a data file (e.g. `public/pipelines.json`), add it to `data_files()` in `bin/changed-sites.sh`, so the site is rebuilt when that file changes.
+- [ ] Add the site to `.github/site-filters.yml` (`*shared`, `sites/newsite/**`, and any data file it is built from, e.g. `public/pipelines.json`), so it is built and deployed when those files change.
 - [ ] Run `npm run generate-types` to regenerate the Worker types.
 
 Builds and deploys run in GitHub Actions (`.github/workflows/deploy-cloudflare.yml`, and `preview-build.yml`/`preview-deploy.yml` for pull requests); see the Deployment section in [`AGENTS.md`](AGENTS.md).
