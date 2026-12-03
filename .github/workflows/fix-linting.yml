@@ -133,7 +133,7 @@ jobs:
       # No 'cache: npm' here or on prek below: this job runs pull request
       # code, and a cache it saves would be restored by trusted runs on main.
       - name: Setup node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "26"
 
@@ -146,7 +146,7 @@ jobs:
       # workflow runs, not a broken job.
       - name: Run prek
         id: prek
-        uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         continue-on-error: true
         with:
           cache: false

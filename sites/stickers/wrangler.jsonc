@@ -1,0 +1,18 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "nf-core-stickers",
+	"compatibility_date": "2026-11-23",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"not_found_handling": "404-page"
+	},
+	"routes": [
+		{"pattern": "nf-co.re/_astro-stickers/*", "zone_name": "nf-co.re"},
+		{"pattern": "nf-co.re/stickers", "zone_name": "nf-co.re"},
+	],
+	"observability": {
+		"enabled": true
+	}
+}
