@@ -46,7 +46,7 @@ If you wish to include context from an interaction with AI in your issue and pul
 - We suggest AI text should ideally be in a `<details>` tag and disclosed as such.
 - Tell your LLM to reduce verbosity as far as possible ([example skill](https://gist.github.com/bavanws/123e0343f8a79cec825d9141124a0a83))
 
-Tell everyone at the start if you record an nf-core call or use an AI note-taker.
+Tell everyone at the start if you record an nf-core call or use an AI note-taker, explicitly ask if everyone is comfortable with that and behave respectfully if anyone objects.
 
 Following these guides will make your interactions with a wider portion of community more friendly and productive.
 
