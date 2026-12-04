@@ -31,11 +31,13 @@ pipeline-results:
   - *shared
   - "sites/pipeline-results/**"
   - "public/pipelines.json"
+  - "sites/main-site/src/content/advisories/**"
 
 pipelines:
   - *shared
   - "sites/pipelines/**"
   - "public/pipelines.json"
+  - "sites/main-site/src/content/{advisories,events}/**"
 
 stickers:
   - *shared
