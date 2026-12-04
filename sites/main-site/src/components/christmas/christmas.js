@@ -40,11 +40,12 @@ style.textContent = `
     /* The search modal goes above the taller navbar and all the decorations */
     html.xmas-on .DocSearch-Container { z-index: 100002; }
 
-    #xmas-snow { position: absolute; top: 0; left: 0; z-index: 99998; }
+    /* Under the navbar (1030); the hat too, unless it's on the navbar's own logo */
+    #xmas-snow { position: absolute; top: 0; left: 0; z-index: 1029; }
 
     /* Santa hat on the logo's apple core; size is set from the logo's height in JS */
     #xmas-hat {
-      position: fixed; z-index: 99997;
+      position: fixed; z-index: 1029;
       transform: rotate(14deg); transform-origin: bottom center;
       filter: drop-shadow(0 2px 1px rgba(0,0,0,.25));
     }
@@ -500,6 +501,7 @@ function placeHat() {
   // The hero logo scrolls with the page, so the hat must too; the navbar's is fixed
   const fixed = logo.closest(".fixed-top");
   hat.style.position = fixed ? "fixed" : "absolute";
+  hat.style.zIndex = fixed ? "1031" : "";
   hat.style.visibility = "";
   hat.style.width = w + "px";
   hat.style.height = h + "px";
