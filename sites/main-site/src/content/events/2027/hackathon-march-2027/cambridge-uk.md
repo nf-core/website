@@ -8,13 +8,13 @@ startTime: "09:00+00:00"
 endDate: "2027-03-17"
 endTime: "17:00+00:00"
 locations:
-  - name: Craik-Marshall Building, University of Cambridge
+  - name: University of Cambridge
     address: Craik-Marshall Building, Downing Site, University of Cambridge, Cambridge CB2 3EB, UK
     links:
       - https://bioinfotraining.bio.cam.ac.uk/
       - https://share.google/pYomUdjnH2LDPZgPf
     geoCoordinates: [52.2019363, 0.1225878]
-    country: UK
+    country: United Kingdom
     city: Cambridge
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
