@@ -7,6 +7,141 @@ const root = document.documentElement;
 let enabled = localStorage.getItem("xmas") !== "off";
 root.classList.toggle("xmas-on", enabled);
 
+// Font Awesome's duotone people-carry glyph, redrawn as two elves carrying a present. Used as a mask so it
+// takes the icon's own colour; full-opacity parts are the glyph's primary layer, 40% parts its secondary.
+const ELVES_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -110 640 622">
+  <g transform="matrix(1 0 0 -1 0 448)">
+    <path d="M197 252Q183 291 148 311Q121 327 92 315Q63 301 55 270L36 190Q30 158 51 133L118 57L128 -36Q133 -62 160 -64Q177 -62 185 -52Q193 -42 192 -29L182 64Q179 84 166 99L123 148L140 219L147 198Q153 179 172 166L223 133V208L208 218L197 252ZM46 90 2 -20Q-2 -33 3 -45Q8 -56 20 -62Q33 -66 45 -61Q56 -56 62 -44L89 25L87 44L46 90ZM604 190 585 270Q577 301 548 315Q519 327 491 311Q457 290 443 252L432 218L417 208L416 133L468 166Q487 179 493 198L500 219L517 148L474 99Q461 84 458 64L448 -29Q447 -42 455 -52Q463 -62 477 -64Q505 -62 511 -36L521 57L589 133Q610 158 604 190ZM638 -20 595 90 553 44 551 25 579 -44Q587 -63 607 -64Q632 -56 637 -45Q642 -33 638 -20Z"/>
+    <path opacity=".4" d="M128 448Q108 447 94 434Q81 421 80 401Q81 381 94 368Q107 354 127 354Q147 354 160 368Q174 381 174 401Q174 421 161 434Q148 447 128 448ZM511 448Q491 447 477 434Q464 421 463 401Q464 381 477 368Q490 354 510 354Q530 354 543 368Q557 381 557 401Q557 421 544 434Q532 447 511 448ZM415 304Q414 319 399 320H240Q225 319 224 304V133Q232 129 240 128H399Q408 129 416 133Z"/>
+  </g>
+  <g id="elf">
+    <path opacity=".4" d="M86 40 48 22 84 66ZM168 40 206 22 170 66Z"/>
+    <path d="M80 30Q96 -40 34 -84Q132 -66 176 30Z"/>
+    <rect x="74" y="16" width="108" height="24" rx="12"/>
+    <circle cx="34" cy="-84" r="16"/>
+  </g>
+  <use href="#elf" transform="matrix(-1 0 0 1 637 0)"/>
+  <path d="M308 128h24v192h-24zM224 212h192v24H224z"/>
+  <path d="M320 128C296 84 256 98 268 122C276 134 306 132 320 128ZM320 128C344 84 384 98 372 122C364 134 334 132 320 128Z"/>
+  <circle cx="320" cy="124" r="11"/>
+</svg>`;
+
+const svg = (vb, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${body}</svg>`;
+// Other homepage icons redrawn for Christmas, drawn as masks over the originals (keyed by CSS selector)
+// Santa's legs kick `start` seconds after the image loads, then every 10s
+const workshop = (start, tag = "") =>
+  svg("0 0 576 512", `<!--${tag}-->
+    <defs><g id="leg">
+      <rect x="-20" y="-72" width="40" height="74" opacity=".4"/><rect x="-25" y="-90" width="50" height="22" rx="11"/>
+      <path d="M-20-86V-122Q-20-130-12-130H34Q48-130 48-115Q48-100 34-100H20V-86Z"/>
+    </g></defs>
+    <style>
+      .kick { animation: kick 10s ${start}s infinite; }
+      .kick.late { animation-delay: ${start + 0.2}s; }
+      @keyframes kick {
+        0%, 8%, 100% { transform: rotate(0); }
+        1.5% { transform: rotate(-6deg); } 3% { transform: rotate(5deg); }
+        4.5% { transform: rotate(-4deg); } 6% { transform: rotate(3deg); }
+      }
+      @media (prefers-reduced-motion: reduce) { .kick { animation: none; } }
+    </style>
+    <g transform="translate(124 140) rotate(-10) scale(-1 1)"><use class="kick" href="#leg"/></g>
+    <g transform="translate(164 140) rotate(10)"><use class="kick late" href="#leg"/></g>
+    <g transform="translate(288 480) scale(.75) translate(-288 -480)">
+      <path opacity=".4" d="M32 64C32 46.33 46.33 32 64 32H128C145.7 32 160 46.33 160 64V265.4L352 155.6V265.4L544 155.6V432C544 458.5 522.5 480 496 480H80C53.49 480 32 458.5 32 432V64zM136 312C127.2 312 120 319.2 120 328V376C120 384.8 127.2 392 136 392H184C192.8 392 200 384.8 200 376V328C200 319.2 192.8 312 184 312H136zM264 312C255.2 312 248 319.2 248 328V376C248 384.8 255.2 392 264 392H312C320.8 392 328 384.8 328 376V328C328 319.2 320.8 312 312 312H264zM376 376C376 384.8 383.2 392 392 392H440C448.8 392 456 384.8 456 376V328C456 319.2 448.8 312 440 312H392C383.2 312 376 319.2 376 328V376z"/>
+      <path d="M160 265.4V210.1L340.1 107.2C351.6 100.6 366.3 104.6 372.8 116.1C379.4 127.6 375.4 142.3 363.9 148.8L160 265.4zM352 265.4V210.1L532.1 107.2C543.6 100.6 558.3 104.6 564.8 116.1C571.4 127.6 567.4 142.3 555.9 148.8L352 265.4zM184 312C192.8 312 200 319.2 200 328V376C200 384.8 192.8 392 184 392H136C127.2 392 120 384.8 120 376V328C120 319.2 127.2 312 136 312H184zM312 312C320.8 312 328 319.2 328 328V376C328 384.8 320.8 392 312 392H264C255.2 392 248 384.8 248 376V328C248 319.2 255.2 312 264 312H312zM376 328C376 319.2 383.2 312 392 312H440C448.8 312 456 319.2 456 328V376C456 384.8 448.8 392 440 392H392C383.2 392 376 384.8 376 376V328z"/>
+      <rect x="20" y="14" width="152" height="40" rx="20"/><circle cx="52" cy="58" r="14"/><circle cx="128" cy="56" r="11"/>
+      <circle cx="176.3" cy="190.1" r="20"/><circle cx="197.0" cy="178.3" r="20"/><circle cx="217.7" cy="166.6" r="20"/><circle cx="238.3" cy="154.8" r="20"/><circle cx="259.0" cy="143.0" r="20"/><circle cx="279.7" cy="131.2" r="20"/><circle cx="300.3" cy="119.4" r="20"/><circle cx="321.0" cy="107.7" r="20"/><circle cx="341.7" cy="95.9" r="20"/><circle cx="368.3" cy="190.1" r="20"/><circle cx="389.0" cy="178.3" r="20"/><circle cx="409.7" cy="166.6" r="20"/><circle cx="430.3" cy="154.8" r="20"/><circle cx="451.0" cy="143.0" r="20"/><circle cx="471.7" cy="131.2" r="20"/><circle cx="492.3" cy="119.4" r="20"/><circle cx="513.0" cy="107.7" r="20"/><circle cx="533.7" cy="95.9" r="20"/>
+    </g>
+`);
+
+const ICONS = {
+  // isometric box -> present
+  'svg[data-icon="mdi:package-variant"]': svg("0 0 24 24", `
+    <g fill="none" stroke="#000" stroke-linejoin="round">
+      <path stroke-width="1.6" d="M12 5.5 20.5 10V18L12 22.5 3.5 18V10ZM3.5 10 12 14.5 20.5 10M12 14.5V22.5"/>
+      <path stroke-width="2.6" d="M7.75 7.75 16.25 12.25V20.25M16.25 7.75 7.75 12.25V20.25"/>
+    </g>
+    <path d="M12 10C9.4 3.4 3.6 3.6 5.6 7.4C6.8 9.6 10.4 10.1 12 10ZM12 10C14.6 3.4 20.4 3.6 18.4 7.4C17.2 9.6 13.6 10.1 12 10Z"/>
+    <circle cx="12" cy="10" r="1.7"/>`),
+  // progress ring -> bauble with a tick
+  'svg[data-icon="mdi:progress-check"]': svg("0 0 24 24", `
+    <mask id="m"><rect width="24" height="24" fill="#fff"/>
+      <path d="M8.4 14.2l2.6 2.6 5-5.2" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 11.2a5.6 5.6 0 0 1 3.4-3.6" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round"/>
+    </mask>
+    <circle cx="12" cy="14" r="8.6" mask="url(#m)"/>
+    <rect x="10" y="3.6" width="4" height="2.6" rx=".6"/>
+    <circle cx="12" cy="2.3" r="1.2" fill="none" stroke="#000" stroke-width=".9"/>`),
+  // open source ring -> wreath with leaves and a bow
+  'svg[data-icon="ri:open-source-line"]': svg("0 0 24 24", `
+    <path transform="translate(12 12.6) scale(.82) translate(-12 -12)" d="M12.001 2c5.523 0 10 4.477 10 10c0 4.4-2.841 8.136-6.789 9.473l-.226.074l-2.904-7.55A2.016 2.016 0 0 0 14.001 12a2 2 0 1 0-2.083 1.998l-2.903 7.549l-.225-.074C4.842 20.136 2 16.4 2 12C2 6.477 6.477 2 12 2m0 2a8 8 0 0 0-4.099 14.872l1.48-3.849a4 4 0 1 1 5.239 0l1.479 3.85A8 8 0 0 0 12 4"/>
+    <ellipse cx="20.90" cy="12.60" rx="1.9" ry=".95" transform="rotate(115 20.90 12.60)"/><ellipse cx="20.13" cy="16.22" rx="1.9" ry=".95" transform="rotate(139 20.13 16.22)"/><ellipse cx="17.96" cy="19.21" rx="1.9" ry=".95" transform="rotate(163 17.96 19.21)"/><ellipse cx="4.80" cy="17.83" rx="1.9" ry=".95" transform="rotate(259 4.80 17.83)"/><ellipse cx="3.29" cy="14.45" rx="1.9" ry=".95" transform="rotate(283 3.29 14.45)"/><ellipse cx="3.29" cy="10.75" rx="1.9" ry=".95" transform="rotate(307 3.29 10.75)"/><ellipse cx="4.80" cy="7.37" rx="1.9" ry=".95" transform="rotate(331 4.80 7.37)"/><ellipse cx="17.96" cy="5.99" rx="1.9" ry=".95" transform="rotate(427 17.96 5.99)"/><ellipse cx="20.13" cy="8.98" rx="1.9" ry=".95" transform="rotate(451 20.13 8.98)"/>
+    <path d="M12 4C9.6 0 5.6.6 6.8 3.2C7.6 4.8 10.6 4.4 12 4ZM12 4C14.4 0 18.4.6 17.2 3.2C16.4 4.8 13.4 4.4 12 4ZM11.2 4.4 9.4 8.2 11 7.6 12 4.8ZM12.8 4.4 14.6 8.2 13 7.6 12 4.8Z"/>
+    <circle cx="12" cy="4" r="1.3"/>`),
+  // timeline -> gift tag (the release card) tied to the timeline with a bow
+  'svg[data-icon="mdi:timeline-check-outline"]': svg("0 0 24 24", `
+    <mask id="m"><rect width="24" height="24" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.8 12.1l2.5 2.6 4.6-4.9" stroke-width="2"/>
+        <path d="M4 11.6C6 9 9.2 8.6 10.6 11" stroke-width="2.4"/>
+      </g>
+      <circle cx="10.6" cy="12" r="1.1"/>
+    </mask>
+    <path mask="url(#m)" d="M22 4H10a2 2 0 0 0-2 2v4l-2 2l2 2v4a2 2 0 0 0 2 2h12c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2Z"/>
+    <path d="M4 7H2V2h2zM2 17h2v5H2z"/>
+    <path d="M4 11.6C6 9 9.2 8.6 10.6 11" fill="none" stroke="#000" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M3 12C1.8 9.4-.3 9.8.3 11.6C.7 12.9 2.2 12.4 3 12ZM3 12C4.2 9.4 6.3 9.8 5.7 11.6C5.3 12.9 3.8 12.4 3 12ZM2.6 12.3 1.5 15.2 2.4 14.9 3 12.7ZM3.4 12.3 4.5 15.2 3.6 14.9 3 12.7Z"/>
+    <circle cx="3" cy="12" r="1"/>`),
+  // cloud -> snow cloud
+  'svg[data-icon="mdi:cloud-outline"]': svg("0 0 24 24", `
+    <path transform="translate(0 -3)" d="M6.5 20q-2.28 0-3.89-1.570Q1 16.85 1 14.58q0-1.95 1.17-3.48q1.18-1.53 3.08-1.95q.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5q1.14 1.28 1.14 3q0 1.88-1.31 3.19T18.5 20m-12-2h12q1.05 0 1.77-.73q.73-.72.73-1.77t-.73-1.77Q19.55 13 18.5 13H17v-2q0-2.07-1.46-3.54Q14.08 6 12 6Q9.93 6 8.46 7.46Q7 8.93 7 11h-.5q-1.45 0-2.47 1.03Q3 13.05 3 14.5T4.03 17q1.02 1 2.47 1"/>
+    <g fill="none" stroke="#000" stroke-width=".9" stroke-linecap="round">
+      <path id="f" d="M7 18.9V22.1M5.61 19.7 8.39 21.3M5.61 21.3 8.39 19.7"/>
+      <use href="#f" transform="translate(5 1.4)"/><use href="#f" transform="translate(10 0)"/>
+    </g>`),
+  // book -> Santa's list
+  'svg[data-icon="mdi:book-information-variant"]': svg("0 0 24 24", `
+    <mask id="m"><rect width="24" height="24" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.8 8.6l.9.9 1.6-1.8M7.8 12.6l.9.9 1.6-1.8M7.8 16.6l.9.9 1.6-1.8M12.2 8.6H16.2M12.2 12.6H16.2M12.2 16.6H16.2"/>
+        <path stroke-width=".7" d="M4 5.4H20M4 19.6H20"/>
+      </g></mask>
+    <g mask="url(#m)"><rect x="6" y="3" width="12" height="18"/><rect x="4" y="1.5" width="16" height="4" rx="2"/><rect x="4" y="19.5" width="16" height="4" rx="2"/></g>`),
+  // magic wand -> candy-cane wand, same sparkles
+  ".fa-solid.fa-wand-magic-sparkles": svg("0 0 576 512", `
+    <pattern id="p" width="56" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><rect width="20" height="10"/></pattern>
+    <mask id="m"><path d="M100 478 420 100A60 60 0 0 1 511.7 177.5l-19.4 22.9" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round"/><rect width="576" height="512" fill="url(#p)"/></mask>
+    <rect width="576" height="512" mask="url(#m)"/>
+    <path transform="matrix(1 0 0 -1 0 448)" d="M249 443Q251 448 256 448Q261 448 263 443L277 405L315 391Q320 389 320 384Q320 379 315 377L277 363L263 325Q261 320 256 320Q251 320 249 325L235 363L196 377Q192 379 192 384Q192 389 196 391L235 405L249 443ZM7 331 64 352 85 409Q88 416 96 416Q104 416 107 409L128 352L185 331Q192 328 192 320Q192 312 185 309L128 288L107 231Q104 224 96 224Q88 224 85 231L64 288L7 309Q0 312 0 320Q0 328 7 331ZM360 75 416 96 437 152Q440 160 448 160Q456 160 459 152L480 96L537 75Q544 72 544 64Q544 56 537 53L480 32L459 -25Q456 -32 448 -32Q440 -32 437 -25L416 32L360 53Q352 56 352 64Q352 72 360 75Z"/>`),
+  // factory -> Santa's workshop: snow on the roofs, Santa stuck in the chimney, kicking after 5s then every 10s
+  'svg[data-icon="industry-alt"]': workshop(5),
+
+  // users -> carollers in a Santa hat and two elf hats, each hat cut out of the head below it
+  'svg[data-icon="users"]': svg("0 0 640 512", `
+    <defs>
+      <g id="elf-hat"><path d="M86 166Q96 90 40 52Q150 76 190 166Z"/><rect x="78" y="152" width="116" height="26" rx="13"/></g>
+      <g id="elf"><path opacity=".6" d="M86 166Q96 90 40 52Q150 76 190 166Z"/><rect x="78" y="152" width="116" height="26" rx="13"/><circle cx="40" cy="52" r="17"/></g>
+    </defs>
+    <mask id="hat"><rect width="640" height="512" fill="#fff"/>
+      <g stroke="#000" stroke-width="10" stroke-linejoin="round"><path d="M232 112Q282 8 414 30Q376 62 410 112Z"/><rect x="214" y="100" width="212" height="42" rx="21"/>
+        <use href="#elf-hat" transform="translate(0 28)"/><use href="#elf-hat" transform="matrix(-1 0 0 1 640 28)"/></g>
+    </mask>
+      <g mask="url(#hat)"><path transform="translate(320 480) scale(.82) translate(-320 -480)" opacity=".4" d="M96 224a64 64 0 1 0-64-64 64.06 64.06 0 0 0 64 64zm480 32h-64a63.81 63.81 0 0 0-45.1 18.6A146.270 146.27 0 0 1 542 384h66a32 32 0 0 0 32-32v-32a64.06 64.06 0 0 0-64-64zm-512 0a64.06 64.06 0 0 0-64 64v32a32 32 0 0 0 32 32h65.9a146.64 146.64 0 0 1 75.2-109.4A63.810 63.81 0 0 0 128 256zm480-32a64 64 0 1 0-64-64 64.06 64.06 0 0 0 64 64z"/></g>
+      <g mask="url(#hat)"><path transform="translate(320 480) scale(.82) translate(-320 -480)" d="M396.8 288h-8.3a157.53 157.53 0 0 1-68.5 16c-24.6 0-47.6-6-68.5-16h-8.3A115.23 115.23 0 0 0 128 403.2V432a48 48 0 0 0 48 48h288a48 48 0 0 0 48-48v-28.8A115.23 115.23 0 0 0 396.8 288zM320 256a112 112 0 1 0-112-112 111.94 111.94 0 0 0 112 112z"/></g>
+
+    <use href="#elf" transform="translate(0 28)"/><use href="#elf" transform="matrix(-1 0 0 1 640 28)"/>
+    <path opacity=".6" d="M232 112Q282 8 414 30Q376 62 410 112Z"/><rect x="214" y="100" width="212" height="42" rx="21"/><circle cx="420" cy="32" r="24"/>`),
+  // laptop -> a Christmas tree drawn in the same chunky chevrons as the code brackets
+  'svg[data-icon="laptop-code"]': svg("0 0 640 512", `
+    <mask id="m"><rect width="640" height="512" fill="#fff"/>
+      <path d="M272 132 320 92 368 132M248 196 320 140 392 196M224 260 320 188 416 260M320 214V298" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+    <path opacity=".4" d="M528 0H112a48.14 48.14 0 0 0-48 48v336h512V48a48.14 48.14 0 0 0-48-48zm-16 320H128V64h384z"/>
+    <path mask="url(#m)" d="M624 416H381.54c-.74 19.81-14.71 32-32.74 32H288c-18.69 0-33-17.470-32.77-32H16a16 16 0 0 0-16 16v16a64.19 64.19 0 0 0 64 64h512a64.19 64.19 0 0 0 64-64v-16a16 16 0 0 0-16-16zM512 64H128v256h384z"/>`),
+};
+const maskUrl = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
 const style = document.createElement("style");
 style.id = "xmas-style";
 style.textContent = `
@@ -34,7 +169,8 @@ style.textContent = `
 
     /* Drop the fixed navbar below the lights, and everything under it by the same amount */
     html.xmas-on { --xmas-drop: 26px; }
-    html.xmas-on .navbar.fixed-top { padding-top: var(--xmas-drop) !important; }
+    /* A border, not padding: the navbar has its own padding at xl, which padding here would replace */
+    html.xmas-on .navbar.fixed-top { border-top: var(--xmas-drop) solid transparent; }
     html.xmas-on body { padding-top: var(--xmas-drop); }
     html.xmas-on .sticky-top-under { top: calc(4rem + var(--xmas-drop)); }
     /* The search modal goes above the taller navbar and all the decorations */
@@ -94,11 +230,40 @@ style.textContent = `
     @keyframes xmas-swing      { from { rotate: -7deg; } to { rotate: 7deg; } }
     @keyframes xmas-swing-flip { from { rotate: 7deg; } to { rotate: -7deg; } }
 
-    /* CSS-only candy-cane bits: horizontal rules and the scrollbar */
+    /* Horizontal rules: a pine garland with baubles hanging every 24px */
     html.xmas-on hr {
-      border: 0; height: 6px; opacity: 1; border-radius: 3px;
-      background: repeating-linear-gradient(135deg, #e53935 0 6px, #fff 6px 12px);
+      border: 0; height: 14px; opacity: 1;
+      background:
+        linear-gradient(#2e7d32, #2e7d32) top / 100% 3px no-repeat,
+        linear-gradient(90deg, transparent 11.5px, #9e9e9e 11.5px 12.5px, transparent 12.5px) 0 0 / 24px 6px repeat-x,
+        radial-gradient(circle at 50% 9px, #e53935 4px, transparent 4.5px) 0 0 / 72px 14px repeat-x,
+        radial-gradient(circle at 50% 9px, #fdd835 4px, transparent 4.5px) 24px 0 / 72px 14px repeat-x,
+        radial-gradient(circle at 50% 9px, #1e88e5 4px, transparent 4.5px) 48px 0 / 72px 14px repeat-x;
     }
+
+    /* "Develop with the community" icon: elves carrying a present. The hidden ::after keeps the icon's size;
+       the box is taller than the glyph so the hats fit above the heads */
+    html.xmas-on .fa-duotone.fa-people-carry::after { opacity: 0; }
+    html.xmas-on .fa-duotone.fa-people-carry::before {
+      content: ""; top: ${-110 / 512}em; left: 0; width: 1.25em; height: ${622 / 512}em; opacity: 1;
+      background: currentColor;
+      mask: ${maskUrl(ELVES_SVG)} 0 0 / 100% 100% no-repeat;
+    }
+
+    ${Object.entries(ICONS)
+      .map(
+        ([sel, svg]) => `
+    html.xmas-on ${sel} { background: currentColor; mask: ${maskUrl(svg)} center / contain no-repeat; }
+    html.xmas-on ${sel} > use, html.xmas-on ${sel}::before { visibility: hidden; }`,
+      )
+      .join("")}
+
+    /* Clicking the workshop swaps in a copy that kicks straight away (alternating copies, so every click restarts it) */
+    html.xmas-on svg[data-icon="industry-alt"] { cursor: pointer; }
+    html.xmas-on.xmas-kick-a svg[data-icon="industry-alt"] { mask-image: ${maskUrl(workshop(0, "a"))}; }
+    html.xmas-on.xmas-kick-b svg[data-icon="industry-alt"] { mask-image: ${maskUrl(workshop(0, "b"))}; }
+
+    /* Candy-cane scrollbar */
     html.xmas-on ::-webkit-scrollbar { width: 12px; }
     html.xmas-on ::-webkit-scrollbar-thumb {
       border-radius: 6px; border: 2px solid transparent; background-clip: padding-box;
@@ -182,9 +347,7 @@ function placeCanvas() {
 }
 // --- Settling snow: some flakes stop when they fall onto something solid, and pile up there ---
 const LANDING_SHARE = 0.3;
-const BLIZZARD_LANDING_SHARE = 0.15; // lower, as every landing flake costs a hit-test per frame
 const CELL = 3; // px grid that settled flakes snap to
-const MAX_SETTLED = 20000;
 const settled = new Map(); // grid cell -> settled flake in page coordinates, oldest first
 const cellKey = (c, r) => c * 1e6 + r;
 // Fixed things don't scroll with the page, so snow can't sit on them
@@ -219,15 +382,16 @@ function landsOn(el, prev) {
   const l = look(el);
   return l.solid || (l.bg !== null && l.bg !== backdrop(prev));
 }
+let navBottom = 0;
 function addSettled(c, r, radius) {
   const k = cellKey(c, r);
-  if (settled.has(k)) return;
+  // Snow behind the navbar can't be seen, so none settles there
+  if (settled.has(k) || r * CELL - scrollY < navBottom) return;
   settled.set(k, { x: c * CELL, y: r * CELL, r: Math.max(radius, 2) });
-  if (settled.size > MAX_SETTLED) settled.delete(settled.keys().next().value);
 }
 function settle(f, c, r) {
   addSettled(c, r, f.r);
-  if (f.loose || (f.blizzard && performance.now() > blizzardUntil)) f.gone = true;
+  if (f.loose || (f.blizzard && performance.now() > f.until)) f.gone = true;
   else {
     f.y = -5;
     f.x = Math.random() * canvas.width;
@@ -266,7 +430,6 @@ let pending = []; // strips owed one flake each
 const floors = new Map(); // (column, strip) -> row a flake comes to rest on, or -1; reset after each catch-up
 function catchUp() {
   const now = performance.now();
-  const navBottom = document.querySelector(".navbar")?.getBoundingClientRect().bottom ?? 0;
   const first = Math.ceil((scrollY + navBottom) / STRIP);
   const last = Math.floor((scrollY + innerHeight) / STRIP) - 1;
   // Landing flakes per ms crossing any line across the page, at the normal snowfall rate
@@ -335,7 +498,8 @@ const flake = (blizzard) => ({
   s: blizzard ? Math.random() * 3 + 2 : Math.random() + 0.4,
   slant: blizzard ? 1 + Math.random() : 0,
   blizzard,
-  lands: Math.random() < (blizzard ? BLIZZARD_LANDING_SHARE : LANDING_SHARE),
+  until: blizzard ? waves.at(-1) : 0,
+  lands: Math.random() < LANDING_SHARE,
   over: null,
   wait: 0,
   d: Math.random() * Math.PI * 2,
@@ -345,13 +509,15 @@ const flake = (blizzard) => ({
 });
 let flakes = Array.from({ length: 120 }, () => flake(false));
 
-// Every second snowball the snowman throws sets off a blizzard: extra fast, slanting snow that builds up, then falls away
+// Every second snowball the snowman throws sets off a blizzard: extra fast, slanting snow that builds up, then falls away.
+// Each further pair of snowballs adds another wave of 2800 flakes that lasts its own 30s. The more waves are
+// blowing, the faster and more slanted all the blizzard snow goes, so the storm eases off as each wave ends.
 const BLIZZARD_FLAKES = 2800;
-let blizzardUntil = 0,
+let waves = [], // end times of the waves still blowing
   blizzardToAdd = 0;
 function blizzard() {
-  blizzardUntil = performance.now() + 30000;
-  blizzardToAdd = BLIZZARD_FLAKES - flakes.filter((f) => f.blizzard).length;
+  waves.push(performance.now() + 30000);
+  blizzardToAdd += BLIZZARD_FLAKES;
 }
 // Moving the cursor quickly blows nearby flakes along with it, curling them into eddies
 const WIND_RADIUS = 140;
@@ -385,10 +551,14 @@ function snow() {
   ctx.fillStyle = root.dataset.bsTheme === "dark" ? "rgba(255,255,255,0.85)" : "rgba(170,190,225,0.85)";
   ctx.beginPath();
   // Spread the arrivals over one fall's worth of time (~4s), so the storm fills evenly instead of in a wave
-  const perFrame = Math.ceil((BLIZZARD_FLAKES * 3.5) / innerHeight);
+  waves = waves.filter((t) => t > performance.now());
+  if (!waves.length) blizzardToAdd = 0;
+  const boost = Math.min(waves.length, 6);
+  const perFrame = Math.ceil((BLIZZARD_FLAKES * Math.max(1, waves.length) * 3.5) / innerHeight);
   for (let i = 0; i < perFrame && blizzardToAdd > 0; i++, blizzardToAdd--) flakes.push(flake(true));
   const gust = Math.min(1, Math.max(0, Math.hypot(wind.vx, wind.vy) - WIND_MIN_SPEED) / 40);
   if (gust) disturb(wind.x, wind.y, 50, 1);
+  navBottom = document.querySelector(".navbar")?.getBoundingClientRect().bottom ?? 0;
   catchUp();
   if (root.dataset.bsTheme !== looksTheme) {
     looks = new WeakMap();
@@ -416,8 +586,9 @@ function snow() {
     // Eddies can slow a flake's fall but never lift it
     f.vy = Math.max(-f.s * 0.8, Math.min(4, f.vy * 0.985));
     const pageYBefore = f.y + lastScrollY - scrolled;
-    f.y += f.s - scrolled + f.vy;
-    f.x += Math.sin(f.d) * 0.5 + f.vx + f.slant;
+    const speed = f.blizzard ? 0.8 + boost * 0.2 : 1;
+    f.y += f.s * speed - scrolled + f.vy;
+    f.x += Math.sin(f.d) * 0.5 + f.vx + f.slant * (0.7 + boost * 0.3);
     if (f.lands && f.y >= 0 && f.y < innerHeight) {
       const c = Math.round(f.x / CELL);
       // Resting on settled snow? Slide down off a peak if there's room, else settle on top
@@ -448,7 +619,7 @@ function snow() {
     if (f.x < -5) f.x += canvas.width + 10;
     else if (f.x > canvas.width + 5) f.x -= canvas.width + 10;
     if (f.y > innerHeight) {
-      if (f.blizzard && performance.now() > blizzardUntil) f.gone = true;
+      if (f.blizzard && performance.now() > f.until) f.gone = true;
       f.y = -5;
       f.x = Math.random() * canvas.width;
     } else if (f.y < -5) {
@@ -565,7 +736,13 @@ addEventListener(
   { passive: true },
 );
 
-// --- Toys: click the canes, hat or snowman ---
+// --- Toys: click the canes, hat, snowman or Santa's legs ---
+document.addEventListener("click", (e) => {
+  if (!e.target.closest?.('svg[data-icon="industry-alt"]')) return;
+  const a = root.classList.contains("xmas-kick-a");
+  root.classList.toggle("xmas-kick-a", !a);
+  root.classList.toggle("xmas-kick-b", a);
+});
 for (const c of canes) {
   c.onclick = () => {
     if (calm.matches) return;
