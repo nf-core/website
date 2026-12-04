@@ -73248,8 +73248,9 @@
     {
       "name": "checkqc",
       "path": "modules/nf-core/checkqc/meta.yml",
-      "tree_sha": "343217346bec39e1aca9efb9e0146143c9fadb88",
+      "tree_sha": "21251a53e4ba85edef6dd983b5d290d8ff4a9da4",
       "files": [
+        "modules/nf-core/checkqc/.conda-lock/linux_amd64-bd-112535348dbb3453_1.txt",
         "modules/nf-core/checkqc/environment.yml",
         "modules/nf-core/checkqc/main.nf",
         "modules/nf-core/checkqc/meta.yml",
@@ -73282,7 +73283,7 @@
               "licence": [
                 "GPL v3"
               ],
-              "identifier": ""
+              "identifier": "biotools:checkqc"
             }
           }
         ],
@@ -73393,9 +73394,30 @@
         },
         "authors": [
           "@matrulda"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/sample-sheet_click_numpy_pandas_pruned:112535348dbb3453",
+              "build_id": "bd-112535348dbb3453_1",
+              "scan_id": "sc-585b4b623a2eeefe_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/sample-sheet_click_numpy_pandas_pruned:08c96beacd667e78",
+              "build_id": "bd-08c96beacd667e78_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f0/f0c3892a98ebac73556ad7378a3d7b9cea1168ce13eae78a42895df249d7494d/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/checkqc/.conda-lock/linux_amd64-bd-112535348dbb3453_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "a12295ea92ceb7156e0efa3a7ab2d54a52b6cf44",
+      "git_sha": "57c48d29382fe3100c4edc3e6964ce453744a328",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -110842,6 +110864,10 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -122984,7 +123010,7 @@
     {
       "name": "dupradar",
       "path": "modules/nf-core/dupradar/meta.yml",
-      "tree_sha": "e3ecb182a971f37413164db5b3fa90f1af123d63",
+      "tree_sha": "934fe52037ab7d5992cbbcb3c0a7a939ece4ccc1",
       "files": [
         "modules/nf-core/dupradar/.conda-lock/linux_amd64-bd-cc2940427d502366_1.txt",
         "modules/nf-core/dupradar/.conda-lock/linux_arm64-bd-db4acd08470d4a74_1.txt",
@@ -123247,7 +123273,7 @@
           }
         }
       },
-      "git_sha": "0208c4450a50d479a93428d995989e6bae6f9dc0",
+      "git_sha": "422155b5978d8ad62b04784aed60846bcc018251",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -125695,7 +125721,7 @@
     {
       "name": "edger_diffsplice",
       "path": "modules/nf-core/edger/diffsplice/meta.yml",
-      "tree_sha": "414df856ede4eb73a2af66a67cdd0c39e84ffca4",
+      "tree_sha": "338f63d867a29688309db756f5268d42d1ddd260",
       "files": [
         "modules/nf-core/edger/diffsplice/.conda-lock/linux_amd64-bd-9157ebf19fbdc614_1.txt",
         "modules/nf-core/edger/diffsplice/.conda-lock/linux_arm64-bd-c4f388435e97989b_1.txt",
@@ -126133,7 +126159,7 @@
           }
         }
       },
-      "git_sha": "550a039da7b835ca05fb1061194778a3c24f5c7e"
+      "git_sha": "80ef5842642a4ee562e07aa303a2f64050e68014"
     },
     {
       "name": "eggnogmapper",
@@ -324364,6 +324390,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -324671,6 +324701,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -453648,10 +453682,10 @@
     {
       "name": "truvari_bench",
       "path": "modules/nf-core/truvari/bench/meta.yml",
-      "tree_sha": "8d103d907bdc7e880c1be7d12f3be6da75bcd223",
+      "tree_sha": "62a587e7e139408e6997481efbb15befabdcbef9",
       "files": [
-        "modules/nf-core/truvari/bench/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt",
-        "modules/nf-core/truvari/bench/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt",
+        "modules/nf-core/truvari/bench/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt",
+        "modules/nf-core/truvari/bench/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt",
         "modules/nf-core/truvari/bench/environment.yml",
         "modules/nf-core/truvari/bench/main.nf",
         "modules/nf-core/truvari/bench/meta.yml",
@@ -454035,39 +454069,39 @@
         "containers": {
           "docker": {
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--a783dff809870f2f",
-              "build_id": "bd-a783dff809870f2f_1",
-              "scan_id": "sc-27c33c4b01d2c7c1_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--eb90b8d9424b3057",
+              "build_id": "bd-eb90b8d9424b3057_1",
+              "scan_id": "sc-85e7121ef0ec252a_1"
             },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--cbc97b037887e8ec",
-              "build_id": "bd-cbc97b037887e8ec_1",
-              "scan_id": "sc-1750cf0f1e6a7659_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--ec6997f9a3406e64",
+              "build_id": "bd-ec6997f9a3406e64_1",
+              "scan_id": "sc-246ae7da2fb02a40_1"
             }
           },
           "singularity": {
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--20dbdbec2dce7ea4",
-              "build_id": "bd-20dbdbec2dce7ea4_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bc/bcb554578972eea4ca66731f80a41017d591edf30d34f7b3c4a6ef78b0ef4ff3/data"
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--c813fbcec2a68d5a",
+              "build_id": "bd-c813fbcec2a68d5a_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/13/13629d26a47daa6fa665eddd2a65780ecfd4b0a71c6243bf20d1fe9a3e1d027f/data"
             },
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--2d48ca7fc61cbecb",
-              "build_id": "bd-2d48ca7fc61cbecb_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/24/24d8407c3b7d1ff8fc73dd43063f220636b2a5b973a353cd8ebbc196f2e955c6/data"
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--ae4ae0e2a4236787",
+              "build_id": "bd-ae4ae0e2a4236787_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/9830aaccf58e70308cae4114d4648ec1652e1f786e002cb2cca0f0e74d5a91e5/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/truvari/bench/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt"
+              "lock_file": "modules/nf-core/truvari/bench/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/truvari/bench/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt"
+              "lock_file": "modules/nf-core/truvari/bench/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "31d10c68384df4fc05d2ff8808f2ff7adb1aacff",
       "pipelines": [
         {
           "name": "variantbenchmarking",
@@ -454078,10 +454112,10 @@
     {
       "name": "truvari_consistency",
       "path": "modules/nf-core/truvari/consistency/meta.yml",
-      "tree_sha": "8e31710b5a0849da51d917a70e262af1d3400f9b",
+      "tree_sha": "e3cb7773d4460249a1ad27581050939a392946fc",
       "files": [
-        "modules/nf-core/truvari/consistency/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt",
-        "modules/nf-core/truvari/consistency/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt",
+        "modules/nf-core/truvari/consistency/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt",
+        "modules/nf-core/truvari/consistency/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt",
         "modules/nf-core/truvari/consistency/environment.yml",
         "modules/nf-core/truvari/consistency/main.nf",
         "modules/nf-core/truvari/consistency/meta.yml",
@@ -454216,47 +454250,47 @@
         "containers": {
           "docker": {
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--a783dff809870f2f",
-              "build_id": "bd-a783dff809870f2f_1",
-              "scan_id": "sc-27c33c4b01d2c7c1_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--eb90b8d9424b3057",
+              "build_id": "bd-eb90b8d9424b3057_1",
+              "scan_id": "sc-85e7121ef0ec252a_1"
             },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--cbc97b037887e8ec",
-              "build_id": "bd-cbc97b037887e8ec_1",
-              "scan_id": "sc-1750cf0f1e6a7659_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--ec6997f9a3406e64",
+              "build_id": "bd-ec6997f9a3406e64_1",
+              "scan_id": "sc-246ae7da2fb02a40_1"
             }
           },
           "singularity": {
-            "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--2d48ca7fc61cbecb",
-              "build_id": "bd-2d48ca7fc61cbecb_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/24/24d8407c3b7d1ff8fc73dd43063f220636b2a5b973a353cd8ebbc196f2e955c6/data"
-            },
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--20dbdbec2dce7ea4",
-              "build_id": "bd-20dbdbec2dce7ea4_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bc/bcb554578972eea4ca66731f80a41017d591edf30d34f7b3c4a6ef78b0ef4ff3/data"
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--c813fbcec2a68d5a",
+              "build_id": "bd-c813fbcec2a68d5a_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/13/13629d26a47daa6fa665eddd2a65780ecfd4b0a71c6243bf20d1fe9a3e1d027f/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--ae4ae0e2a4236787",
+              "build_id": "bd-ae4ae0e2a4236787_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/9830aaccf58e70308cae4114d4648ec1652e1f786e002cb2cca0f0e74d5a91e5/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/truvari/consistency/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt"
+              "lock_file": "modules/nf-core/truvari/consistency/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/truvari/consistency/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt"
+              "lock_file": "modules/nf-core/truvari/consistency/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "31d10c68384df4fc05d2ff8808f2ff7adb1aacff"
     },
     {
       "name": "truvari_segment",
       "path": "modules/nf-core/truvari/segment/meta.yml",
-      "tree_sha": "57a5b184abee81d4dfc96f47af08ec02cbbfc298",
+      "tree_sha": "2ddf54f6e1d6523fee906ae8debd4aea865dda54",
       "files": [
-        "modules/nf-core/truvari/segment/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt",
-        "modules/nf-core/truvari/segment/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt",
+        "modules/nf-core/truvari/segment/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt",
+        "modules/nf-core/truvari/segment/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt",
         "modules/nf-core/truvari/segment/environment.yml",
         "modules/nf-core/truvari/segment/main.nf",
         "modules/nf-core/truvari/segment/meta.yml",
@@ -454387,39 +454421,39 @@
         "containers": {
           "docker": {
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--a783dff809870f2f",
-              "build_id": "bd-a783dff809870f2f_1",
-              "scan_id": "sc-27c33c4b01d2c7c1_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--eb90b8d9424b3057",
+              "build_id": "bd-eb90b8d9424b3057_1",
+              "scan_id": "sc-85e7121ef0ec252a_1"
             },
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/truvari:5.4.0--cbc97b037887e8ec",
-              "build_id": "bd-cbc97b037887e8ec_1",
-              "scan_id": "sc-1750cf0f1e6a7659_1"
+              "name": "community.wave.seqera.io/library/truvari:5.5.0--ec6997f9a3406e64",
+              "build_id": "bd-ec6997f9a3406e64_1",
+              "scan_id": "sc-246ae7da2fb02a40_1"
             }
           },
           "singularity": {
-            "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--2d48ca7fc61cbecb",
-              "build_id": "bd-2d48ca7fc61cbecb_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/24/24d8407c3b7d1ff8fc73dd43063f220636b2a5b973a353cd8ebbc196f2e955c6/data"
-            },
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/truvari:5.4.0--20dbdbec2dce7ea4",
-              "build_id": "bd-20dbdbec2dce7ea4_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/bc/bcb554578972eea4ca66731f80a41017d591edf30d34f7b3c4a6ef78b0ef4ff3/data"
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--c813fbcec2a68d5a",
+              "build_id": "bd-c813fbcec2a68d5a_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/13/13629d26a47daa6fa665eddd2a65780ecfd4b0a71c6243bf20d1fe9a3e1d027f/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/truvari:5.5.0--ae4ae0e2a4236787",
+              "build_id": "bd-ae4ae0e2a4236787_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/98/9830aaccf58e70308cae4114d4648ec1652e1f786e002cb2cca0f0e74d5a91e5/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/truvari/segment/.conda-lock/linux_amd64-bd-a783dff809870f2f_1.txt"
+              "lock_file": "modules/nf-core/truvari/segment/.conda-lock/linux_amd64-bd-eb90b8d9424b3057_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/truvari/segment/.conda-lock/linux_arm64-bd-cbc97b037887e8ec_1.txt"
+              "lock_file": "modules/nf-core/truvari/segment/.conda-lock/linux_arm64-bd-ec6997f9a3406e64_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "31d10c68384df4fc05d2ff8808f2ff7adb1aacff"
     },
     {
       "name": "trycycler_cluster",
@@ -501630,6 +501664,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "035bdbcaf1d6d5d4d43b07e23499836671462af4",
-  "updated_at": "2026-12-04T02:15:29.247Z"
+  "commit_sha": "80ef5842642a4ee562e07aa303a2f64050e68014",
+  "updated_at": "2026-12-04T14:17:07.840Z"
 }
