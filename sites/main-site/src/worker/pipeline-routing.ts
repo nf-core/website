@@ -1,9 +1,14 @@
-// Maps nf-co.re/<pipeline>/... URLs to the Worker that serves them. Worker routes can only
-// wildcard the end of a path, so these can't be `routes` in the pipelines' wrangler.jsonc;
-// main-site's Worker matches them and forwards over a service binding instead.
+// Forwards per-pipeline paths and landing pages that miss the exact sub-site routes.
 declare const PIPELINE_ROUTE_NAMES: string[];
 
-export type Binding = "PIPELINES" | "PIPELINE_RESULTS";
+export type Binding = "PIPELINES" | "PIPELINE_RESULTS" | "STICKERS";
+
+const landingPages = new Map<string, Binding>([
+    ["/pipelines", "PIPELINES"],
+    ["/pipeline_health", "PIPELINES"],
+    ["/pipeline_versions", "PIPELINES"],
+    ["/stickers", "STICKERS"],
+]);
 
 type Groups = Record<string, string | undefined>;
 
@@ -21,7 +26,7 @@ const rule = (pathname: string, binding: Binding, to: Rule["to"]): Rule => ({
 });
 
 // Order matters: first match wins, so the specific shortcuts must come before
-// `/:pipeline/:version/*`, which would otherwise read "usage" or "results" as a version.
+// the version catch-all, which would otherwise read "usage" or "results" as a version.
 export const RULES: Rule[] = [
     // /<pipeline>/usage, /<pipeline>/usage/..., /<pipeline>/docs/output/..., etc. `{/*}?` also
     // matches the bare /<pipeline>/usage, which no other rule would catch.
@@ -30,8 +35,7 @@ export const RULES: Rule[] = [
         "PIPELINES",
         (g) => `/${g.pipeline}/latest/docs/${g.kind}${g[0] ? `/${g[0]}` : ""}`,
     ),
-    rule("/:pipeline/parameters", "PIPELINES", (g) => `/${g.pipeline}/latest/parameters`),
-    // `{/*}?`: also match the bare .../results, which would otherwise fall through to `/:pipeline/:version/*`.
+    rule("/:pipeline/parameters{/}?", "PIPELINES", (g) => `/${g.pipeline}/latest/parameters`),
     rule("/:pipeline/results{/*}?", "PIPELINE_RESULTS", (g) => `/${g.pipeline}/latest/results/${g[0] ?? ""}`),
     rule(
         "/:pipeline/:version/results{/*}?",
@@ -49,7 +53,11 @@ export const RULES: Rule[] = [
         (g) => `/${g.pipeline}/${g.version}/docs/output/${g[0]}`,
     ),
     // Previously generated per pipeline in main-site's astro.config.mjs (`pipelineRedirects`).
-    rule("/:pipeline/:version/*", "PIPELINES", (g) => `/${g.pipeline}/${g.version}/${g[0]}`),
+    rule(
+        "/:pipeline/:version{/*}?",
+        "PIPELINES",
+        (g) => `/${g.pipeline}/${g.version}${g[0] === undefined ? "" : `/${g[0]}`}`,
+    ),
     rule("/:pipeline{/}?", "PIPELINES", (g) => `/${g.pipeline}`),
 ];
 
@@ -59,6 +67,14 @@ export const PIPELINE_NAMES: ReadonlySet<string> = new Set(PIPELINE_ROUTE_NAMES)
  * Returns where to forward `url`, or null to let main-site (Astro) handle it.
  */
 export function forwardTarget(url: URL): { binding: Binding; url: URL } | null {
+    const landingPath = url.pathname.replace(/\/$/, "");
+    const landingBinding = landingPages.get(landingPath);
+    if (landingBinding) {
+        const target = new URL(url);
+        target.pathname = landingPath;
+        return { binding: landingBinding, url: target };
+    }
+
     const first = url.pathname.split("/")[1];
     if (!PIPELINE_NAMES.has(first)) return null;
     for (const rule of RULES) {
