@@ -16,26 +16,35 @@ locations:
     city: Sherbrooke
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
-
 _A joint effort by students from the Biology department and the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.usherbrooke.ca/))._
 
-Join us in person for this **entirely free** event! Participants from outside the Université de Sherbrooke are welcome.
-
-**Questions?** Join the [dedicated slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or reach out to one of our [organizers](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#Organisation).
+### All welcome!
+Join us in person for this entirely free event! Participants from outside the Université de Sherbrooke are more than welcome.
 
 # Schedule [Early draft]
 
-- The Hackathon will run from **Monday, March 15th, 9 AM** to **Tuesday March 16th, 5 PM**, with possibly an additional hybrid session on **Wednesday March 17th 9-12 AM**
+The official event agenda will be published shortly.
 
+:::info{title="Key informations"}
+- The Hackathon will run from **Monday, March 15th, 9 AM** to **Tuesday March 16th, 5 PM**,
+- There may be an additional hybrid session on **Wednesday March 17th 9-12 AM**
 - Snacks and lunch will be provided **free of charge** to all registered attendees.
-
-- A Hackathon Social will take place on the first evening
+- A **Hackathon Social** will take place on the first evening (location TBC)
+:::
 
 More details will follow; be sure to join the [slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) to get instant updates!
 
+:::tip{title="Questions?"}
+Reach out on the [dedicated slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or directly to one of our [organizers](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#organisation).
+:::
+
+# Venue
+
+The event will take place at the Health Campus (Campus de la Santé) in the Z10-1002, in Sherbrooke, Québec.
+
 # Tracks
 
-Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a paralell track aimed at people who want to learns how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
+Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a **User-oriented track** in parallel, aimed at people who want to learns how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
 
 Planned, to be confirmed
 - Introduction to Nextflow
@@ -44,13 +53,15 @@ Planned, to be confirmed
 
 More details to come!
 
-# Not one, but _two_ project repositories!
+# _Two_ project repositories
 
 The Sherbrooke hub will have something special: two developer communities colliding !
 
 ## nf-core
 
 Members of the Biology department will work on genomics-oriented pipelines, contributing directly to [the nf-core project](https://nf-co.re/about). Projects include porting a [transposon insertion sequencing (Tn-seq) pipeline](https://nf-co.re/hackathon-projects/hackathon-march-2027/captnseq) from snakemake to nf-core standards, and developing a [barcode-mining](https://nf-co.re/hackathon-projects/hackathon-march-2027/barcodeminer-hackathon) pipeline for reference database generation in amplicon sequencing experiments.
+
+We encourage people from other departments to join us!
 
 ## nf-neuro
 
@@ -68,10 +79,6 @@ We encourage anyone to propose their own project by following the [Hackathon gui
 :::tip
 Don't feel tied to one project - it's fine to move between projects throughout the hackathon !
 :::
-
-# Venue
-
-The event will take place at the Health Campus (Campus de la Santé) in the Z10-1002. 
 
 # Organisation
 
