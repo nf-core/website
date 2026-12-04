@@ -32,7 +32,7 @@ style.textContent = `
       to   { opacity:1;   box-shadow:0 0 8px 2px currentColor; }
     }
 
-    #xmas-snow { position: fixed; inset: 0; z-index: 99998; }
+    #xmas-snow { position: absolute; top: 0; left: 0; z-index: 99998; }
 
     /* Santa hat on the logo's apple core; size is set from the logo's height in JS */
     #xmas-hat {
@@ -156,12 +156,18 @@ const canes = ["left", "left2", "right", "right2"].map(cane);
 // --- Snowfall ---
 const canvas = add('<canvas id="xmas-snow" class="xmas"></canvas>');
 const ctx = canvas.getContext("2d");
-const resize = () => {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-};
-resize();
-addEventListener("resize", resize);
+// The canvas scrolls with the page instead of being fixed: browsers scroll off the main thread, so a fixed canvas
+// redrawn each frame trails the page and jitters. Half a viewport of margin each side covers fast flings.
+let canvasTop = 0;
+function placeCanvas() {
+  // Kept inside the body so it never makes the page longer
+  const pageHeight = Math.max(document.body.getBoundingClientRect().bottom + scrollY, root.clientHeight);
+  const h = Math.min(Math.floor(pageHeight), innerHeight * 2);
+  if (canvas.width !== root.clientWidth) canvas.width = root.clientWidth;
+  if (canvas.height !== h) canvas.height = h;
+  canvasTop = Math.floor(Math.max(0, Math.min(scrollY - innerHeight / 2, pageHeight - h)));
+  canvas.style.top = canvasTop + "px";
+}
 // --- Settling snow: some flakes stop when they fall onto something solid, and pile up there ---
 const LANDING_SHARE = 0.3;
 const BLIZZARD_LANDING_SHARE = 0.15; // lower, as every landing flake costs a hit-test per frame
@@ -359,12 +365,15 @@ let lastScrollY = scrollY;
 function snow() {
   const scrolled = scrollY - lastScrollY;
   lastScrollY = scrollY;
+  placeCanvas();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(1, 0, 0, 1, 0, lastScrollY - canvasTop); // draw in viewport coordinates
   // pale blue on the light theme so flakes show on white; plain white on dark
   ctx.fillStyle = root.dataset.bsTheme === "dark" ? "rgba(255,255,255,0.85)" : "rgba(170,190,225,0.85)";
   ctx.beginPath();
   // Spread the arrivals over one fall's worth of time (~4s), so the storm fills evenly instead of in a wave
-  const perFrame = Math.ceil((BLIZZARD_FLAKES * 3.5) / canvas.height);
+  const perFrame = Math.ceil((BLIZZARD_FLAKES * 3.5) / innerHeight);
   for (let i = 0; i < perFrame && blizzardToAdd > 0; i++, blizzardToAdd--) flakes.push(flake(true));
   const gust = Math.min(1, Math.max(0, Math.hypot(wind.vx, wind.vy) - WIND_MIN_SPEED) / 40);
   if (gust) disturb(wind.x, wind.y, 50, 1);
@@ -397,7 +406,7 @@ function snow() {
     const pageYBefore = f.y + lastScrollY - scrolled;
     f.y += f.s - scrolled + f.vy;
     f.x += Math.sin(f.d) * 0.5 + f.vx + f.slant;
-    if (f.lands && f.y >= 0 && f.y < canvas.height) {
+    if (f.lands && f.y >= 0 && f.y < innerHeight) {
       const c = Math.round(f.x / CELL);
       // Resting on settled snow? Slide down off a peak if there's room, else settle on top
       let rest = -1;
@@ -426,20 +435,20 @@ function snow() {
     }
     if (f.x < -5) f.x += canvas.width + 10;
     else if (f.x > canvas.width + 5) f.x -= canvas.width + 10;
-    if (f.y > canvas.height) {
+    if (f.y > innerHeight) {
       if (f.blizzard && performance.now() > blizzardUntil) f.gone = true;
       f.y = -5;
       f.x = Math.random() * canvas.width;
     } else if (f.y < -5) {
-      f.y += canvas.height + 5;
+      f.y += innerHeight + 5;
       f.x = Math.random() * canvas.width;
     }
     ctx.moveTo(f.x, f.y);
     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
   }
   for (const p of settled.values()) {
+    if (p.y < canvasTop - 5 || p.y > canvasTop + canvas.height + 5) continue;
     const y = p.y - lastScrollY;
-    if (y < -5 || y > canvas.height + 5) continue;
     ctx.moveTo(p.x + p.r, y);
     ctx.arc(p.x, y, p.r, 0, Math.PI * 2);
   }
@@ -477,12 +486,15 @@ function placeHat() {
   const r = { left: box.left + (box.width - cw) / 2, top: box.top + (box.height - ch) / 2, width: cw, height: ch };
   const w = r.height * 0.5,
     h = (w * 304) / 334; // hat scales with the logo
+  // The hero logo scrolls with the page, so the hat must too; the navbar's is fixed
+  const fixed = logo.closest(".fixed-top");
+  hat.style.position = fixed ? "fixed" : "absolute";
   hat.style.visibility = "";
   hat.style.width = w + "px";
   hat.style.height = h + "px";
   // apple core is centred ~89% across the logo with its top ~34% down (checked against a render of the logo SVG)
   hat.style.left = r.left + r.width * 0.895 - w * 0.42 + "px";
-  hat.style.top = r.top + r.height * 0.34 - h * 1.04 + "px";
+  hat.style.top = r.top + (fixed ? 0 : scrollY) + r.height * 0.34 - h * 1.04 + "px";
 }
 
 (function frame() {
