@@ -37,7 +37,12 @@ const config = {
     compatibility_flags: trusted.compatibility_flags,
     workers_dev: true,
     preview_urls: true,
-    observability: trusted.observability,
+    // `wrangler preview` refuses to run without a `previews` block (an empty one is enough). It holds
+    // the Preview's bindings and runtime settings: top-level ones only apply to `wrangler deploy`,
+    // which never runs for these Workers. No bindings, so only observability carries over.
+    previews: {
+        ...(trusted.observability && { observability: trusted.observability }),
+    },
     assets: {
         directory: clientDir,
         ...(trusted.assets?.not_found_handling &&
