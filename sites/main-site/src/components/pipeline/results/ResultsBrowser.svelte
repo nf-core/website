@@ -30,7 +30,9 @@
     const folderUrl = (depth: number) => baseUrl + parts.slice(0, depth).join("/") + "/";
 
     onMount(async () => {
-        let rel = location.pathname.startsWith(baseUrl) ? location.pathname.slice(baseUrl.length) : "";
+        const shortcutUrl = `/${pipeline}/results/`;
+        const resultsUrl = location.pathname.startsWith(shortcutUrl) ? shortcutUrl : baseUrl;
+        let rel = location.pathname.startsWith(resultsUrl) ? location.pathname.slice(resultsUrl.length) : "";
         if (!rel) {
             // Bare /<pipeline>/<version>/results: show the release's results root, keeping the URL scheme.
             rel = `${pipeline}/results-${sha}/`;
