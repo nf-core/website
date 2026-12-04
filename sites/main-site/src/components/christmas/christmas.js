@@ -32,6 +32,14 @@ style.textContent = `
       to   { opacity:1;   box-shadow:0 0 8px 2px currentColor; }
     }
 
+    /* Drop the fixed navbar below the lights, and everything under it by the same amount */
+    html.xmas-on { --xmas-drop: 26px; }
+    html.xmas-on .navbar.fixed-top { padding-top: var(--xmas-drop) !important; }
+    html.xmas-on body { padding-top: var(--xmas-drop); }
+    html.xmas-on .sticky-top-under { top: calc(4rem + var(--xmas-drop)); }
+    /* The search modal goes above the taller navbar and all the decorations */
+    html.xmas-on .DocSearch-Container { z-index: 100002; }
+
     #xmas-snow { position: absolute; top: 0; left: 0; z-index: 99998; }
 
     /* Santa hat on the logo's apple core; size is set from the logo's height in JS */
@@ -59,9 +67,9 @@ style.textContent = `
       box-shadow: 0 0 0 1px #aabbd0, 0 2px 4px rgba(0,0,0,.3);
     }
 
-    /* Clickable toys. Below xl the navbar brand and menu button sit under the canes, so leave those clicks alone */
-    #xmas-snowman, #xmas-hat { pointer-events: auto; cursor: pointer; }
-    @media (min-width: 1200px) { .xmas-cane { pointer-events: auto; cursor: pointer; } }
+    /* Clickable toys. Below xl the navbar brand and menu button would sit under the canes, so no canes there */
+    #xmas-snowman, #xmas-hat, .xmas-cane { pointer-events: auto; cursor: pointer; }
+    @media (max-width: 1199.98px) { .xmas-cane { display: none; } }
 
     /* Candy-cane stripes: shared pattern */
     .xmas-cane-flash {
@@ -102,7 +110,7 @@ style.textContent = `
       background-image: repeating-linear-gradient(135deg,
         rgba(229,57,53,.08) 0 12px, rgba(36,176,100,.08) 12px 24px) !important;
     }
-    html.xmas-on :is(button, .btn):hover { animation: xmas-wiggle .35s ease-in-out; }
+    html.xmas-on :is(button, .btn):not(.DocSearch-Button):hover { animation: xmas-wiggle .35s ease-in-out; }
     @keyframes xmas-wiggle {
       25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); }
     }
@@ -135,7 +143,10 @@ const add = (html, temp) => {
 };
 
 // --- Lights ---
-add(`<div id="xmas-lights" class="xmas">${"<span></span>".repeat(Math.ceil(innerWidth / 40))}</div>`);
+const lights = add('<div id="xmas-lights" class="xmas"></div>');
+const string = () => (lights.innerHTML = "<span></span>".repeat(Math.ceil(innerWidth / 40)));
+string();
+addEventListener("resize", string);
 
 // --- Snowman ---
 const snowman = add('<div id="xmas-snowman" class="xmas" aria-hidden="true">⛄</div>');
@@ -469,9 +480,9 @@ const hat = add(`<svg id="xmas-hat" class="xmas" viewBox="0 0 334 304" aria-hidd
   </svg>`);
 // The logo is on the homepage hero and in the navbar on narrow screens (desktop inner pages have none).
 // Each has a light and a dark copy; the visible one is whichever has a size.
-const LOGOS = ".homepage-header h1 svg, .navbar-brand svg";
+const LOGOS = [".homepage-header h1 svg", ".navbar-brand svg"]; // in order of preference
 function placeHat() {
-  const logo = [...document.querySelectorAll(LOGOS)].find((s) => s.getBoundingClientRect().width);
+  const logo = LOGOS.flatMap((s) => [...document.querySelectorAll(s)]).find((s) => s.getBoundingClientRect().width);
   if (!logo) {
     hat.style.visibility = "hidden";
     return;
