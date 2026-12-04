@@ -79,20 +79,16 @@ const ICONS = {
     <ellipse cx="20.90" cy="12.60" rx="1.9" ry=".95" transform="rotate(115 20.90 12.60)"/><ellipse cx="20.13" cy="16.22" rx="1.9" ry=".95" transform="rotate(139 20.13 16.22)"/><ellipse cx="17.96" cy="19.21" rx="1.9" ry=".95" transform="rotate(163 17.96 19.21)"/><ellipse cx="4.80" cy="17.83" rx="1.9" ry=".95" transform="rotate(259 4.80 17.83)"/><ellipse cx="3.29" cy="14.45" rx="1.9" ry=".95" transform="rotate(283 3.29 14.45)"/><ellipse cx="3.29" cy="10.75" rx="1.9" ry=".95" transform="rotate(307 3.29 10.75)"/><ellipse cx="4.80" cy="7.37" rx="1.9" ry=".95" transform="rotate(331 4.80 7.37)"/><ellipse cx="17.96" cy="5.99" rx="1.9" ry=".95" transform="rotate(427 17.96 5.99)"/><ellipse cx="20.13" cy="8.98" rx="1.9" ry=".95" transform="rotate(451 20.13 8.98)"/>
     <path d="M12 4C9.6 0 5.6.6 6.8 3.2C7.6 4.8 10.6 4.4 12 4ZM12 4C14.4 0 18.4.6 17.2 3.2C16.4 4.8 13.4 4.4 12 4ZM11.2 4.4 9.4 8.2 11 7.6 12 4.8ZM12.8 4.4 14.6 8.2 13 7.6 12 4.8Z"/>
     <circle cx="12" cy="4" r="1.3"/>`),
-  // timeline -> gift tag (the release card) tied to the timeline with a bow
+  // timeline -> the release card holds a present, seen from above
   'svg[data-icon="mdi:timeline-check-outline"]': svg("0 0 24 24", `
-    <mask id="m"><rect width="24" height="24" fill="#fff"/>
-      <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12.8 12.1l2.5 2.6 4.6-4.9" stroke-width="2"/>
-        <path d="M4 11.6C6 9 9.2 8.6 10.6 11" stroke-width="2.4"/>
-      </g>
-      <circle cx="10.6" cy="12" r="1.1"/>
-    </mask>
-    <path mask="url(#m)" d="M22 4H10a2 2 0 0 0-2 2v4l-2 2l2 2v4a2 2 0 0 0 2 2h12c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2Z"/>
-    <path d="M4 7H2V2h2zM2 17h2v5H2z"/>
-    <path d="M4 11.6C6 9 9.2 8.6 10.6 11" fill="none" stroke="#000" stroke-width=".9" stroke-linecap="round"/>
-    <path d="M3 12C1.8 9.4-.3 9.8.3 11.6C.7 12.9 2.2 12.4 3 12ZM3 12C4.2 9.4 6.3 9.8 5.7 11.6C5.3 12.9 3.8 12.4 3 12ZM2.6 12.3 1.5 15.2 2.4 14.9 3 12.7ZM3.4 12.3 4.5 15.2 3.6 14.9 3 12.7Z"/>
-    <circle cx="3" cy="12" r="1"/>`),
+    <path d="M22 4H10a2 2 0 0 0-2 2v4l-2 2l2 2v4a2 2 0 0 0 2 2h12c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2m0 14H10V6h12zM4 8H2V2h2zm-2 8h2v6H2zm3-4c0 1.11-.89 2-2 2a2 2 0 1 1 2-2"/>
+    <defs><path id="bow" d="M16 12C15 10.3 13.3 10.6 13.4 12C13.5 13.4 15 13.2 16 12C17 10.8 18.5 10.6 18.6 12C18.7 13.4 17 13.7 16 12Z"/></defs>
+    <mask id="m"><rect width="24" height="24" fill="#fff"/><use href="#bow" stroke="#000" stroke-width="2" stroke-linejoin="round"/></mask>
+    <g fill="none" stroke="#000" stroke-width="1.2" stroke-linejoin="round">
+      <g mask="url(#m)"><rect x="12.3" y="8.3" width="7.4" height="7.4" rx=".7"/><path d="M16 8.3v7.4M12.3 12h7.4"/></g>
+      <use href="#bow" stroke-width=".9"/>
+    </g>
+    <circle cx="16" cy="12" r=".8"/>`),
   // cloud -> snow cloud
   'svg[data-icon="mdi:cloud-outline"]': svg("0 0 24 24", `
     <path transform="translate(0 -3)" d="M6.5 20q-2.28 0-3.89-1.570Q1 16.85 1 14.58q0-1.95 1.17-3.48q1.18-1.53 3.08-1.95q.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5q1.14 1.28 1.14 3q0 1.88-1.31 3.19T18.5 20m-12-2h12q1.05 0 1.77-.73q.73-.72.73-1.77t-.73-1.77Q19.55 13 18.5 13H17v-2q0-2.07-1.46-3.54Q14.08 6 12 6Q9.93 6 8.46 7.46Q7 8.93 7 11h-.5q-1.45 0-2.47 1.03Q3 13.05 3 14.5T4.03 17q1.02 1 2.47 1"/>
@@ -114,6 +110,12 @@ const ICONS = {
     <mask id="m"><path d="M100 478 420 100A60 60 0 0 1 511.7 177.5l-19.4 22.9" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round"/><rect width="576" height="512" fill="url(#p)"/></mask>
     <rect width="576" height="512" mask="url(#m)"/>
     <path transform="matrix(1 0 0 -1 0 448)" d="M249 443Q251 448 256 448Q261 448 263 443L277 405L315 391Q320 389 320 384Q320 379 315 377L277 363L263 325Q261 320 256 320Q251 320 249 325L235 363L196 377Q192 379 192 384Q192 389 196 391L235 405L249 443ZM7 331 64 352 85 409Q88 416 96 416Q104 416 107 409L128 352L185 331Q192 328 192 320Q192 312 185 309L128 288L107 231Q104 224 96 224Q88 224 85 231L64 288L7 309Q0 312 0 320Q0 328 7 331ZM360 75 416 96 437 152Q440 160 448 160Q456 160 459 152L480 96L537 75Q544 72 544 64Q544 56 537 53L480 32L459 -25Q456 -32 448 -32Q440 -32 437 -25L416 32L360 53Q352 56 352 64Q352 72 360 75Z"/>`),
+  // pull request -> the right-hand branch becomes a candy cane, and both branches get stripes
+  'svg[data-icon="octicon:git-pull-request-16"]': svg("0 0 16 16", `
+    <pattern id="s" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="2" fill="#666"/><rect width="1" height="2" fill="#fff"/></pattern>
+    <mask id="m"><rect width="16" height="16" fill="url(#s)"/></mask>
+    <g fill="none" stroke="#000" stroke-width="1.5"><circle cx="3.75" cy="3.25" r="1.5"/><circle cx="3.75" cy="12.75" r="1.5"/></g>
+    <path mask="url(#m)" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" d="M3.75 5.4v5.2M12.75 15V5A1.75 1.75 0 0 0 11 3.25H9.6"/>`),
   // factory -> Santa's workshop: snow on the roofs, Santa stuck in the chimney, kicking after 5s then every 10s
   'svg[data-icon="industry-alt"]': workshop(5),
 
@@ -121,17 +123,17 @@ const ICONS = {
   'svg[data-icon="users"]': svg("0 0 640 512", `
     <defs>
       <g id="elf-hat"><path d="M86 166Q96 90 40 52Q150 76 190 166Z"/><rect x="78" y="152" width="116" height="26" rx="13"/></g>
-      <g id="elf"><path opacity=".6" d="M86 166Q96 90 40 52Q150 76 190 166Z"/><rect x="78" y="152" width="116" height="26" rx="13"/><circle cx="40" cy="52" r="17"/></g>
+      <g id="elf"><path opacity=".4" d="M86 166Q96 90 40 52Q150 76 190 166Z"/><rect x="78" y="152" width="116" height="26" rx="13"/><circle cx="40" cy="52" r="17"/></g>
     </defs>
     <mask id="hat"><rect width="640" height="512" fill="#fff"/>
-      <g stroke="#000" stroke-width="10" stroke-linejoin="round"><path d="M232 112Q282 8 414 30Q376 62 410 112Z"/><rect x="214" y="100" width="212" height="42" rx="21"/>
+      <g stroke="#000" stroke-width="10" stroke-linejoin="round"><path d="M246 146Q276 76 380 86Q358 108 394 146Z"/><rect x="234" y="140" width="172" height="26" rx="13"/>
         <use href="#elf-hat" transform="translate(0 28)"/><use href="#elf-hat" transform="matrix(-1 0 0 1 640 28)"/></g>
     </mask>
       <g mask="url(#hat)"><path transform="translate(320 480) scale(.82) translate(-320 -480)" opacity=".4" d="M96 224a64 64 0 1 0-64-64 64.06 64.06 0 0 0 64 64zm480 32h-64a63.81 63.81 0 0 0-45.1 18.6A146.270 146.27 0 0 1 542 384h66a32 32 0 0 0 32-32v-32a64.06 64.06 0 0 0-64-64zm-512 0a64.06 64.06 0 0 0-64 64v32a32 32 0 0 0 32 32h65.9a146.64 146.64 0 0 1 75.2-109.4A63.810 63.81 0 0 0 128 256zm480-32a64 64 0 1 0-64-64 64.06 64.06 0 0 0 64 64z"/></g>
       <g mask="url(#hat)"><path transform="translate(320 480) scale(.82) translate(-320 -480)" d="M396.8 288h-8.3a157.53 157.53 0 0 1-68.5 16c-24.6 0-47.6-6-68.5-16h-8.3A115.23 115.23 0 0 0 128 403.2V432a48 48 0 0 0 48 48h288a48 48 0 0 0 48-48v-28.8A115.23 115.23 0 0 0 396.8 288zM320 256a112 112 0 1 0-112-112 111.94 111.94 0 0 0 112 112z"/></g>
 
     <use href="#elf" transform="translate(0 28)"/><use href="#elf" transform="matrix(-1 0 0 1 640 28)"/>
-    <path opacity=".6" d="M232 112Q282 8 414 30Q376 62 410 112Z"/><rect x="214" y="100" width="212" height="42" rx="21"/><circle cx="420" cy="32" r="24"/>`),
+    <path opacity=".4" d="M246 146Q276 76 380 86Q358 108 394 146Z"/><rect x="234" y="140" width="172" height="26" rx="13"/><circle cx="382" cy="84" r="17"/>`),
   // laptop -> a Christmas tree drawn in the same chunky chevrons as the code brackets
   'svg[data-icon="laptop-code"]': svg("0 0 640 512", `
     <mask id="m"><rect width="640" height="512" fill="#fff"/>
@@ -351,7 +353,8 @@ const CELL = 3; // px grid that settled flakes snap to
 const settled = new Map(); // grid cell -> settled flake in page coordinates, oldest first
 const cellKey = (c, r) => c * 1e6 + r;
 // Fixed things don't scroll with the page, so snow can't sit on them
-const IGNORE = ".fixed-top, .sticky-top, .navbar, #xmas-toggle, #xmas-snowman, .xmas-cane";
+// Masked icons fill their whole box, so snow would sit on thin air above the drawing
+const IGNORE = [".fixed-top, .sticky-top, .navbar, #xmas-toggle, #xmas-snowman, .xmas-cane, .fa-people-carry", ...Object.keys(ICONS)].join(", ");
 let looks = new WeakMap();
 let looksTheme = root.dataset.bsTheme;
 const visible = (colour) => !/^transparent$|^rgba\(.*,\s*0\)$/.test(colour);
