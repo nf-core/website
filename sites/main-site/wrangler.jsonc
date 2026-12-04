@@ -11,10 +11,11 @@
     // Catch-all for the apex. Cloudflare picks the most specific matching route, so the
     // sub-site Workers' routes (nf-co.re/docs/*, nf-co.re/_astro-docs/*, ...) win over this one.
     "routes": [{ "pattern": "nf-co.re/*", "zone_name": "nf-co.re" }],
-    // Used by src/worker.ts to forward /<pipeline>/... URLs (see src/worker/pipeline-routing.ts).
+    // Used by src/worker.ts for pipeline pages and links that fall through the exact sub-site routes.
     "services": [
         { "binding": "PIPELINES", "service": "nf-core-pipelines" },
         { "binding": "PIPELINE_RESULTS", "service": "nf-core-pipeline-results" },
+        { "binding": "STICKERS", "service": "nf-core-stickers" },
     ],
     "observability": {
         "enabled": true,
