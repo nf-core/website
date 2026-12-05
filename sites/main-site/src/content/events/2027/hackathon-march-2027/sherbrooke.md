@@ -39,7 +39,7 @@ The Sherbrooke Hub will host two parallel tracks:
 2. a Training track, with introductory trainings to Nextflow and nf-core, talks and hands-on workshops for new users.
 
 :::tip{title="Questions?"}
-Reach out through the [slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or directly to one of our [organizers](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#organisation).
+Reach out through the [slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or our [contact form](https://forms.gle/SwBHhU3gSDkERzfJ6)!.
 :::
 
 # Venue
@@ -86,9 +86,7 @@ Don't feel tied to one project - it's fine to move between projects throughout t
 
 # Organisation
 
-Joint effort from students of the Biology department ([Laforest Lab](https://www.laforestlab.com/) and Jacques Lab) and the . 
-
-Please reach out through our dedicated slack channel for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
+Joint effort from students of the Biology department ([Laforest Lab](https://www.laforestlab.com/) and Jacques Lab) and the SCIL. 
 
 - Arnaud Boré ([SCIL](https://scil.usherbrooke.ca/pages/team/))
 - [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Lab Jacques)
@@ -97,4 +95,5 @@ Please reach out through our dedicated slack channel for any questions, or [thro
 - Félix Racine-Brassard ([Maréchal Lab](https://marechallab.weebly.com/team.html))
 - Anthony Gagnon ([SCIL](https://scil.usherbrooke.ca/pages/team/))
 
+Please reach out through our dedicated slack channel for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
 
