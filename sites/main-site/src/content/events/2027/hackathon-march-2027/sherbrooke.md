@@ -30,7 +30,7 @@ The official event agenda will be published shortly.
 :::info{title="Key informations"}
 - **Monday March 15th, 9 AM** to **Tuesday March 16th, 5 PM**
 - Snacks and lunchs provided to all registered attendees
-- A **Hackathon Social** will take place on the first evening (location TBC)
+- A **Hackathon Social** will take place on the first evening (location TBD)
 - There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
 :::
 
