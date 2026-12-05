@@ -21,37 +21,41 @@ _A joint effort by students from the Biology department and the Sherbrooke Conne
 ### All welcome!
 Join us in person for this entirely free event! Participants from outside the Université de Sherbrooke are more than welcome.
 
+**Registration will open in January**; [sign-up](https://forms.gle/SwBHhU3gSDkERzfJ6) to get notified!
+
 # Schedule [Early draft]
 
 The official event agenda will be published shortly.
 
 :::info{title="Key informations"}
-- The Hackathon will run from **Monday, March 15th, 9 AM** to **Tuesday March 16th, 5 PM**,
-- There may be an additional hybrid session on **Wednesday March 17th 9-12 AM**
-- Snacks and lunch will be provided **free of charge** to all registered attendees.
+- **Monday March 15th, 9 AM** to **Tuesday March 16th, 5 PM**
+- Snacks and lunchs provided to all registered attendees
 - A **Hackathon Social** will take place on the first evening (location TBC)
+- There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
 :::
 
-More details will follow; be sure to join the [slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) to get instant updates!
+The Sherbrooke Hub will host two parallel tracks: 
+1. the Hackathon itself, with two participating groups of interest: **nf-core** and **nf-neuro**
+2. a Training track, with introductory trainings to Nextflow and nf-core, talks and hands-on workshops for new users.
 
 :::tip{title="Questions?"}
-Reach out on the [dedicated slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or directly to one of our [organizers](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#organisation).
+Reach out through the [slack channel](https://nfcore.slack.com/archives/C0CPQN1BJJY) or directly to one of our [organizers](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#organisation).
 :::
 
 # Venue
 
-The event will take place at the Health Campus (Campus de la Santé) in the Z10-1002, in Sherbrooke, Québec.
+The event will take place at the Health Campus (Campus de la Santé) in the Amphithéatre Z10-1002, in Sherbrooke, Québec. This room can accomodate up to 100 persons. The Training/workshsop track will take place in a room nearby.
 
 # Tracks
 
 Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a **User-oriented track** in parallel, aimed at people who want to learns how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
 
 Planned, to be confirmed
-- Introduction to Nextflow
+- Introduction to Nextflow and nf-core
 - Speaker session
 - Hands-on user session
 
-More details to come!
+More details to come. Registration to specific training track events will be passible.
 
 # _Two_ project repositories
 
