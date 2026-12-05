@@ -7,13 +7,27 @@ import { join } from "node:path";
 import { githubFileLoader } from "@utils/loaders";
 import { octokit } from "@components/octokit.js";
 
-// Fetch teams data for team sticker descriptions
-const teams = await octokit.request("GET /orgs/{org}/teams", {
-    org: "nf-core",
-    headers: {
-        "X-GitHub-Api-Version": "2022-11-28",
-    },
-});
+// Fetch teams data for team sticker descriptions. Listing teams needs org read access, which the
+// workflow token of preview builds doesn't have (GitHub answers 403 "Resource not accessible by
+// integration"): build without the descriptions then, they are only shown in the sticker modal.
+const fetchTeams = async () => {
+    try {
+        const { data } = await octokit.request("GET /orgs/{org}/teams", {
+            org: "nf-core",
+            headers: {
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        });
+        return data;
+    } catch (error) {
+        // Any other 403 (e.g. a rate limit) and any other error still fails the build.
+        const { status, message } = error as { status?: number; message?: string };
+        if (status !== 403 || !message?.includes("Resource not accessible by integration")) throw error;
+        console.warn("GITHUB_TOKEN can't list the nf-core teams: building without team sticker descriptions");
+        return [];
+    }
+};
+const teams = await fetchTeams();
 
 const processPng = async (text: string, config: AstroConfig, filepath?: string) => {
     if (!filepath) {
@@ -63,7 +77,7 @@ const processPng = async (text: string, config: AstroConfig, filepath?: string) 
     }
     if (category === "teams") {
         description =
-            teams.data.find(
+            teams.find(
                 (team) => team.name === filepath.split("/").pop()?.replace("nf-core-", "").replace(".png", ""),
             )?.description || description;
     }

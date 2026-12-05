@@ -1,22 +1,48 @@
 ---
+// The AWS results browser for one release, prerendered once per release (plus "latest").
+// Deeper URLs (/<pipeline>/<version>/results/<s3 prefix>) are rewritten to this page in
+// public/_redirects, and ResultsBrowser lists the bucket from the browser. This site used to
+// render those on request, which needed Node (aws-sdk, and satteri for the previews).
+import PipelinePageLayout from "@layouts/PipelinePageLayout.astro";
+import ResultsBrowser from "@components/pipeline/results/ResultsBrowser.svelte";
 import pipelines_json from "@public/pipelines.json";
 
-export const prerender = false;
+export function getStaticPaths() {
+    return pipelines_json.remote_workflows.flatMap((workflow) => {
+        const releases = workflow.releases.filter((r) => r.tag_name !== "dev");
+        const pages = releases.map((release) => ({
+            params: { pipeline: workflow.name, version: release.tag_name },
+            props: { workflow, release },
+        }));
+        // releases are newest first
+        if (releases[0]) {
+            pages.push({
+                params: { pipeline: workflow.name, version: "latest" },
+                props: { workflow, release: releases[0] },
+            });
+        }
+        return pages;
+    });
+}
 
-let { pipeline, version } = Astro.params;
-if (version === "latest") {
-    version = pipelines_json.remote_workflows.find((wf) => wf.name === pipeline)?.releases[0]?.tag_name;
-}
-const releaseSHA = pipelines_json.remote_workflows
-    .find((wf) => wf.name === pipeline)
-    ?.releases.find((r) => r.tag_name === version)?.tag_sha;
-if (releaseSHA) {
-    const prefix = `${pipeline}/results-${releaseSHA}/`;
-    const baseURL = `/${pipeline}/${version}/`;
-    console.log("redirecting to", baseURL + "results/" + prefix);
-    return Astro.redirect(baseURL + "results/" + prefix);
-} else {
-    console.log("redirecting to 404 from results page");
-    return Astro.redirect(`/404`);
-}
+const { pipeline, version } = Astro.params;
+const { workflow, release } = Astro.props;
+const docTabs = release.doc_files.map((file) => file.replace("docs/", "").replace(".mdx", "").replace(".md", ""));
 ---
+
+<PipelinePageLayout
+    {pipeline}
+    meta_title={pipeline + ": Results"}
+    subtitle={workflow.description ?? undefined}
+    version={release.tag_name}
+    versions={workflow.releases.map((r) => r.tag_name)}
+    tabItems={docTabs}
+    viewTransitions={false}
+>
+    <ResultsBrowser
+        client:only="svelte"
+        {pipeline}
+        sha={release.tag_sha}
+        baseUrl={`/${pipeline}/${version}/results/`}
+    />
+</PipelinePageLayout>

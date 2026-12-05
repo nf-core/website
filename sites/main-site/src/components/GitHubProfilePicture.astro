@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-
 interface Props {
     name: string;
     count?: number;
@@ -41,10 +39,10 @@ const avatar_url = image.match(/\?/) ? `${image}&s=${size}` : `${image}?s=${size
         rel="noopener noreferrer"
         style={`--size:${size};`}
     >
-        <Image
+        <img
             src={avatar_url}
-            width={size}
-            height={size}
+            loading="lazy"
+            decoding="async"
             class:list={[imgClasses, { "rounded-circle": circle }]}
             data-bs-placement="bottom"
             data-bs-toggle="tooltip"

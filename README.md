@@ -252,15 +252,12 @@ The following steps are necessary to add a new sub-site to the mono-repo:
 
 - [ ] Copy the `sites/pipelines` directory to a new directory with the name of the new sub-site, e.g. newsite.
 - [ ] Update the following files in the new directory:
-  - [ ] `astro.config.mjs`
-    - [ ] Update the `assetsPrefix` field to point to the new site's netlify URL, e.g. `assetsPrefix: 'https://nf-core-website-newsite.netlify.app/'`.
   - [ ] `package.json` - Update the `name` field to the new site name, e.g. `"name": "newsite"`.
-  - [ ] `netlify.toml` - Update the paths in the `command` and the `ignore` field to point to the new site's source directory, e.g.
+  - [ ] `wrangler.jsonc` - Each sub-site is its own Cloudflare Worker. Set `name` (e.g. `"nf-core-newsite"`) and the `routes` the site serves: its page paths (e.g. `nf-co.re/newsite/*`) and its asset folder `nf-co.re/_astro-newsite/*`.
+- [ ] Add the site to `.github/site-filters.yml` (`*shared`, `sites/newsite/**`, and any data file it is built from, e.g. `public/pipelines.json`), so it is built and deployed when those files change.
+- [ ] Run `npm run generate-types` to regenerate the Worker types.
 
-  ```toml
-  command = "npm run build -w sites/newsite"
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF sites/main-site/src/components sites/main-site/src/layouts sites/newsite"
-  ```
+Builds and deploys run in GitHub Actions (`.github/workflows/deploy-cloudflare.yml`, and `preview-build.yml`/`preview-deploy.yml` for pull requests); see the Deployment section in [`AGENTS.md`](AGENTS.md).
 
 ### Tools API docs
 

@@ -1,0 +1,116 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Space-separated sub-sites to deploy besides main-site (leave empty for all)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Production deploys must not overlap or be cancelled half-way: queue them instead.
+concurrency:
+  group: deploy-cloudflare
+  queue: max
+
+jobs:
+  changes:
+    name: Find sub-sites to deploy
+    runs-on: ubuntu-latest
+    if: github.repository == 'nf-core/website'
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # On a push, compares with the commit before it (every site when there is none).
+      - name: Find changed sub-sites
+        id: filter
+        if: github.event_name == 'push'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/site-filters.yml
+
+      # main-site is deployed on every run (by deploy-main-site); this picks the sub-sites.
+      - name: Select sub-sites
+        id: sites
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANGED: ${{ steps.filter.outputs.changes }}
+          INPUT_SITES: ${{ inputs.sites }}
+          GH_TOKEN: ${{ github.token }}}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # The sites in .github/site-filters.yml are the valid names, so that file stays the one
+            # list of sub-sites. An empty input deploys all of them.
+            all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
+            # Unquoted on purpose: one argument per space-separated name.
+            # shellcheck disable=SC2086
+            sites=$(jq -cn '$ARGS.positional | unique' --args $INPUT_SITES)
+            if [ "$sites" = "[]" ]; then sites=$all; fi
+            # An unknown name stops the run instead of quietly deploying fewer sites than asked for.
+            unknown=$(jq -r --argjson all "$all" '. - $all | join(" ")' <<<"$sites")
+            if [ -n "$unknown" ]; then
+              echo "::error::Unknown sites: $unknown (expected some of: $(jq -r 'join(" ")' <<<"$all"))"
+              exit 1
+            fi
+          else
+            # "shared" is not a site: a change there already matched every site's filter.
+            sites=$(jq -c '. - ["shared"]' <<<"$CHANGED")
+          fi
+          echo "Deploying main-site and: $sites"
+          echo "sites=$sites" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy ${{ matrix.site }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    # RunsOn runner with Magic Cache: actions/cache and setup-node's npm cache go to S3 (see build-site).
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    environment: cloudflare
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.changes.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-site
+        with:
+          site: ${{ matrix.site }}
+          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-main-site:
+    name: Deploy main-site
+    needs: [changes, deploy]
+    # `deploy` is skipped when no sub-site changed, which would skip this job too by default, so
+    # check the results explicitly. A failed sub-site blocks main-site: it keeps serving the last
+    # consistent version until the failure is fixed.
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
+    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    environment: cloudflare
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-site
+        with:
+          site: main-site
+          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

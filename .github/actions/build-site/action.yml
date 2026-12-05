@@ -1,0 +1,55 @@
+name: Build a sub-site
+description: Installs dependencies and builds one sites/<site> workspace with Astro, into sites/<site>/dist.
+
+inputs:
+  site:
+    description: Sub-site directory name under sites/ (e.g. docs)
+    required: true
+  github-token:
+    description: GitHub token for the GitHub API calls made during the build
+    required: true
+  context:
+    description: >-
+      "production" or "preview", exposed to the build as BUILD_CONTEXT. Production builds hide
+      future-dated blog posts; preview builds skip the API-heavy newsletter proposals.
+    required: false
+    default: preview
+
+runs:
+  using: composite
+  steps:
+    # RunsOn Magic Cache (https://runs-on.com/docs/performance/caching/actions/): on a job with the
+    # `extras=s3-cache` label, this points actions/cache and setup-node's cache at S3. It must run
+    # before them, and is a no-op on GitHub-hosted runners.
+    - name: Set up RunsOn
+      uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2.7.1
+
+    - name: Set up node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      with:
+        node-version: 26
+        cache: "npm"
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+
+    # Astro's build cache (incremental build manifest, content data store). astro.config.base.mjs keeps
+    # it under the root node_modules/.astro/<site>; restored after `npm ci`, which empties node_modules.
+    # The key starts with the context so production builds never restore a preview build's cache:
+    # GitHub's cache scopes pull-request caches to the pull request, but RunsOn's S3 cache (used for
+    # pull requests from this repository, see preview-build.yml) doesn't guarantee that.
+    - name: Restore Astro build cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: node_modules/.astro/${{ inputs.site }}
+        key: astro-${{ inputs.context }}-${{ inputs.site }}-${{ github.sha }}
+        restore-keys: astro-${{ inputs.context }}-${{ inputs.site }}-
+
+    - name: Build
+      shell: bash
+      run: npm run build -w "sites/$SITE"
+      env:
+        SITE: ${{ inputs.site }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        BUILD_CONTEXT: ${{ inputs.context }}

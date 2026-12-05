@@ -1,0 +1,5 @@
+# The results browser is one prerendered page per release; ResultsBrowser.svelte reads the S3 prefix
+# from the URL, so every deeper path is served by that page.
+/:pipeline/dev/results       /:pipeline/   302
+/:pipeline/dev/results/*     /:pipeline/   302
+/:pipeline/:version/results/*  /:pipeline/:version/results  200
