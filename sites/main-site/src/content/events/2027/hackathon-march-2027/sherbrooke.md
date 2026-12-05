@@ -11,7 +11,7 @@ locations:
   - name: Université de Sherbrooke (Campus de la Santé)
     address: 3001, 12e Avenue Nord, Sherbrooke (Québec) J1H 5N4
     link: https://www.usherbrooke.ca/
-    geoCoordinates: [45.379917, -71.925806]
+    geoCoordinates: [45.447668, -71.866969]
     country: Canada
     city: Sherbrooke
 layout: "@layouts/events/HackathonMarch2027.astro"
