@@ -110868,6 +110868,10 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -252769,8 +252773,9 @@
     {
       "name": "meningotype",
       "path": "modules/nf-core/meningotype/meta.yml",
-      "tree_sha": "8ea2c78450b4958631cb4b45f81faf8fb2e26454",
+      "tree_sha": "8d227c42e78665349c402d35a7eb0d7af227e992",
       "files": [
+        "modules/nf-core/meningotype/.conda-lock/linux_amd64-bd-621a9ce3ad73b552_1.txt",
         "modules/nf-core/meningotype/environment.yml",
         "modules/nf-core/meningotype/main.nf",
         "modules/nf-core/meningotype/meta.yml",
@@ -252935,9 +252940,30 @@
         ],
         "maintainers": [
           "@rpetit3"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/meningotype_biopython_python_setuptools:621a9ce3ad73b552",
+              "build_id": "bd-621a9ce3ad73b552_1",
+              "scan_id": "sc-4e6eee88b1002a46_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/meningotype_biopython_python_setuptools:4970d1f8f9de77ab",
+              "build_id": "bd-4970d1f8f9de77ab_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c0/c07990a163ac46fcb98851087585e3f43c359e0331867809a87e4592d106524b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/meningotype/.conda-lock/linux_amd64-bd-621a9ce3ad73b552_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "merfin_hist",
@@ -262368,8 +262394,9 @@
     {
       "name": "midas_run",
       "path": "modules/nf-core/midas/run/meta.yml",
-      "tree_sha": "f86f3ce0df3b40a85a44f373b9a479e242f87430",
+      "tree_sha": "d359c880ef21078ab4a1ffaf6292633a6f5d07ed",
       "files": [
+        "modules/nf-core/midas/run/.conda-lock/linux_amd64-bd-b468de9339d55c6c_1.txt",
         "modules/nf-core/midas/run/environment.yml",
         "modules/nf-core/midas/run/main.nf",
         "modules/nf-core/midas/run/meta.yml",
@@ -262513,9 +262540,30 @@
         ],
         "maintainers": [
           "@rpetit3"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/midas:1.3.2--b468de9339d55c6c",
+              "build_id": "bd-b468de9339d55c6c_1",
+              "scan_id": "sc-a8f7c5c4f6348b02_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/midas:1.3.2--47d3106ace6731ff",
+              "build_id": "bd-47d3106ace6731ff_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/91/9110d9c50479520f54657076870f2560e8184c10c28efdfba1b56337a750ac1b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/midas/run/.conda-lock/linux_amd64-bd-b468de9339d55c6c_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "mifaser",
@@ -267595,8 +267643,10 @@
     {
       "name": "mlst",
       "path": "modules/nf-core/mlst/meta.yml",
-      "tree_sha": "8f5062c102521d7e5d538472594b92a2b014d154",
+      "tree_sha": "320a5a17275c7aa7e9115d2edde18b5b330f4bd7",
       "files": [
+        "modules/nf-core/mlst/.conda-lock/linux_amd64-bd-164f936012d50c3d_1.txt",
+        "modules/nf-core/mlst/.conda-lock/linux_arm64-bd-676d572b45193d77_1.txt",
         "modules/nf-core/mlst/environment.yml",
         "modules/nf-core/mlst/main.nf",
         "modules/nf-core/mlst/meta.yml",
@@ -267720,9 +267770,43 @@
         "maintainers": [
           "@lskatz",
           "@tseemann"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/mlst:2.35.0--164f936012d50c3d",
+              "build_id": "bd-164f936012d50c3d_1",
+              "scan_id": "sc-6fd77a27dcd1faf3_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/mlst:2.35.0--676d572b45193d77",
+              "build_id": "bd-676d572b45193d77_1",
+              "scan_id": "sc-d27bf3b08afd7977_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/mlst:2.35.0--130cc3e201314b12",
+              "build_id": "bd-130cc3e201314b12_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7e/7e9d4f980a3a4a764898d2e6899d059f8d766a539cf7c2868b96fabae2530e6a/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/mlst:2.35.0--17ec3f95c5098257",
+              "build_id": "bd-17ec3f95c5098257_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3c/3c59d855778146bac0291778c045bb6138854ee219bad577bbd7a624fcacd623/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/mlst/.conda-lock/linux_amd64-bd-164f936012d50c3d_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/mlst/.conda-lock/linux_arm64-bd-676d572b45193d77_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "mm2plus_align",
@@ -277816,6 +277900,10 @@
         {
           "name": "hicar",
           "version": "1.0.0"
+        },
+        {
+          "name": "histopathology",
+          "version": "dev"
         },
         {
           "name": "hlatyping",
@@ -324394,6 +324482,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -324701,6 +324793,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -333141,8 +333237,9 @@
     {
       "name": "pmdtools_filter",
       "path": "modules/nf-core/pmdtools/filter/meta.yml",
-      "tree_sha": "c819a725be6da6c7ed3e2a9140e120e840925b62",
+      "tree_sha": "81dacea33953f2eaa8cc97c18ff1aa3aad0fbd28",
       "files": [
+        "modules/nf-core/pmdtools/filter/.conda-lock/linux_amd64-bd-712526c15c9cea07_1.txt",
         "modules/nf-core/pmdtools/filter/environment.yml",
         "modules/nf-core/pmdtools/filter/main.nf",
         "modules/nf-core/pmdtools/filter/meta.yml",
@@ -333345,9 +333442,30 @@
         ],
         "maintainers": [
           "@alexandregilardet"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/pmdtools_samtools_python:712526c15c9cea07",
+              "build_id": "bd-712526c15c9cea07_1",
+              "scan_id": "sc-27361175d38d617c_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/pmdtools_samtools_python:f7f32c8001b4b0f1",
+              "build_id": "bd-f7f32c8001b4b0f1_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a2cd6c395a65a750b08cd1ba4bf04adffd3ddb663e25dbd5eda5a3ee388a5e8/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/pmdtools/filter/.conda-lock/linux_amd64-bd-712526c15c9cea07_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "pneumocat",
@@ -373603,8 +373721,10 @@
     {
       "name": "samblaster",
       "path": "modules/nf-core/samblaster/meta.yml",
-      "tree_sha": "e0fe17d2570d1e2d728750c1289842d8f67641e8",
+      "tree_sha": "b76a1e62a5c76c7baa5f8b02021b80d400620c95",
       "files": [
+        "modules/nf-core/samblaster/.conda-lock/linux_amd64-bd-c9b3e69b5150eeb3_1.txt",
+        "modules/nf-core/samblaster/.conda-lock/linux_arm64-bd-b1a69a687e228a3f_1.txt",
         "modules/nf-core/samblaster/environment.yml",
         "modules/nf-core/samblaster/main.nf",
         "modules/nf-core/samblaster/meta.yml",
@@ -373785,9 +373905,43 @@
         "maintainers": [
           "@lescai",
           "@gallvp"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/htslib_samblaster_samtools:c9b3e69b5150eeb3",
+              "build_id": "bd-c9b3e69b5150eeb3_1",
+              "scan_id": "sc-44b0f57a803a649a_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/htslib_samblaster_samtools:b1a69a687e228a3f",
+              "build_id": "bd-b1a69a687e228a3f_1",
+              "scan_id": "sc-61c031d8685716ff_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/htslib_samblaster_samtools:8ff0d407991fcaf6",
+              "build_id": "bd-8ff0d407991fcaf6_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/df/df5bc3e85e358a7c8ca5768204ea3530fbb53a1193dd75d283e2ae5a68320230/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/htslib_samblaster_samtools:6c92f1272ef4e784",
+              "build_id": "bd-6c92f1272ef4e784_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/74/7457d41f185e5cd88ca0d355f474cecfad911b8b2e3eec1dae186ca68139306f/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/samblaster/.conda-lock/linux_amd64-bd-c9b3e69b5150eeb3_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/samblaster/.conda-lock/linux_arm64-bd-b1a69a687e228a3f_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254",
       "pipelines": [
         {
           "name": "rnadnavar",
@@ -420629,7 +420783,7 @@
     {
       "name": "sratools_fasterqdump",
       "path": "modules/nf-core/sratools/fasterqdump/meta.yml",
-      "tree_sha": "a614b9eded9ef461847b66092dc0f4fa50411b5a",
+      "tree_sha": "31e128df4ab2f16936ea2c34b53fca57dd16148c",
       "files": [
         "modules/nf-core/sratools/fasterqdump/.conda-lock/linux_amd64-bd-dd7a0b6dd85ec25a_1.txt",
         "modules/nf-core/sratools/fasterqdump/.conda-lock/linux_arm64-bd-9acd5f161c455e6e_1.txt",
@@ -420849,7 +421003,7 @@
           }
         }
       },
-      "git_sha": "8257045816dd697471f17f14143faaba656a91af",
+      "git_sha": "aeef4ddd55ba2aa181a41ef8547ff581e19b691c",
       "pipelines": [
         {
           "name": "fetchngs",
@@ -498596,6 +498750,10 @@
           "version": "3.0.0"
         },
         {
+          "name": "histopathology",
+          "version": "dev"
+        },
+        {
           "name": "hlatyping",
           "version": "2.2.0"
         },
@@ -499114,6 +499272,10 @@
         {
           "name": "hic",
           "version": "3.0.0"
+        },
+        {
+          "name": "histopathology",
+          "version": "dev"
         },
         {
           "name": "hlatyping",
@@ -499682,6 +499844,10 @@
         {
           "name": "hic",
           "version": "3.0.0"
+        },
+        {
+          "name": "histopathology",
+          "version": "dev"
         },
         {
           "name": "hlatyping",
@@ -501664,6 +501830,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "80ef5842642a4ee562e07aa303a2f64050e68014",
-  "updated_at": "2026-12-04T14:17:07.840Z"
+  "commit_sha": "aeef4ddd55ba2aa181a41ef8547ff581e19b691c",
+  "updated_at": "2026-12-05T02:15:47.103Z"
 }
