@@ -33,12 +33,33 @@ jobs:
         with:
           persist-credentials: false
 
-      # On a push, compares with the commit before it (every site when there is none).
+      # Only use the push diff if the previous commit was fully deployed. A failed
+      # or partial deploy may have already updated some Workers, even if a later
+      # push reverts those changes, so deploy all sub-sites when in doubt.
+      - name: Check production deploy baseline
+        id: baseline
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          previous=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-cloudflare.yml \
+            --status completed --limit 1 --json conclusion,event,headSha \
+            --jq '.[0] | "\(.event) \(.conclusion) \(.headSha)"') || true
+          if [ "$previous" = "push success $BEFORE" ]; then
+            echo "safe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful production push deploy for $BEFORE. Deploying all sub-sites."
+          fi
+
       - name: Find changed sub-sites
         id: filter
-        if: github.event_name == 'push'
+        if: steps.baseline.outputs.safe == 'true'
+        continue-on-error: true
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
+          base: ${{ github.event.before }}
+          ref: ${{ github.sha }}
           filters: .github/site-filters.yml
 
       # main-site is deployed on every run (by deploy-main-site); this picks the sub-sites.
@@ -46,14 +67,13 @@ jobs:
         id: sites
         env:
           EVENT: ${{ github.event_name }}
+          FILTER_OUTCOME: ${{ steps.filter.outcome }}
           CHANGED: ${{ steps.filter.outputs.changes }}
           INPUT_SITES: ${{ inputs.sites }}
-          GH_TOKEN: ${{ github.token }}}
         run: |
+          all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            # The sites in .github/site-filters.yml are the valid names, so that file stays the one
-            # list of sub-sites. An empty input deploys all of them.
-            all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
+            # An empty input deploys all sub-sites.
             # Unquoted on purpose: one argument per space-separated name.
             # shellcheck disable=SC2086
             sites=$(jq -cn '$ARGS.positional | unique' --args $INPUT_SITES)
@@ -64,9 +84,11 @@ jobs:
               echo "::error::Unknown sites: $unknown (expected some of: $(jq -r 'join(" ")' <<<"$all"))"
               exit 1
             fi
-          else
+          elif [ "$FILTER_OUTCOME" = "success" ]; then
             # "shared" is not a site: a change there already matched every site's filter.
             sites=$(jq -c '. - ["shared"]' <<<"$CHANGED")
+          else
+            sites=$all
           fi
           echo "Deploying main-site and: $sites"
           echo "sites=$sites" >> "$GITHUB_OUTPUT"

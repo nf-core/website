@@ -16,12 +16,15 @@ on:
 
 permissions: {}
 
+# One queue per pull-request branch, shared with preview-cleanup.yml: a pull request's runs take turns,
+# and deleting its Previews never overlaps with uploading them. Keyed on the head repository and branch
+# (branch names repeat across forks) because the event carries them, while the pull request's number
+# is only looked up below. Every job runs inside the lock, so the "pr" job's check that the pull request
+# is still open at the built commit holds for the rest of the run. Queued, not cancelled: a cancelled
+# upload may already have reached Cloudflare. preview-test.yml runs the tests outside the lock.
 concurrency:
-  # Branch names repeat across forks (patch-1, main, ...), so include the repository. The action keeps
-  # "started" and "completed" runs apart: a push cancels the previous build, and that build's
-  # "completed" run would otherwise cancel the new build's "started" comment.
-  group: ${{ github.workflow }}-${{ github.event.action }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
-  cancel-in-progress: true
+  group: cloudflare-preview-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  queue: max
 
 jobs:
   # The pull request for the built commit, looked up through the API (workflow_run events from
@@ -59,7 +62,8 @@ jobs:
             });
             const pr = prs.find((p) => p.head.sha === SHA);
             if (!pr) {
-              // Usually a newer push: that commit's own runs will comment.
+              // Usually a newer push, or the pull request was closed while this run waited for the
+              // lock: in either case there is nothing to comment on or upload for this commit.
               core.notice(`No open pull request at ${SHA}; skipping.`);
               return;
             }
@@ -71,9 +75,23 @@ jobs:
     if: github.event.action == 'requested' && needs.pr.outputs.number != ''
     runs-on: ubuntu-latest
     permissions:
+      actions: read # check the build run's status
       pull-requests: write # comment the build status
     steps:
+      # This run may have waited for the lock behind an earlier one: skip announcing a build that has
+      # already finished, whose own "completed" run is queued behind this one and comments the links.
+      - name: Check the build is still running
+        id: current
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
+        with:
+          script: |
+            const { data: build } = await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: Number(process.env.BUILD_RUN_ID) });
+            core.setOutput("eligible", String(build.status !== "completed"));
+
       - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        if: steps.current.outputs.eligible == 'true'
         with:
           header: cloudflare-preview
           number: ${{ needs.pr.outputs.number }}
@@ -201,8 +219,6 @@ jobs:
     permissions:
       actions: read # list the build run's jobs
       pull-requests: write # comment the preview links
-    outputs:
-      main-site-url: ${{ steps.uploads.outputs.main-site-url }}
     steps:
       # For bin/preview-comment.mjs: the trusted checkout's copy, never one from the build.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -231,8 +247,6 @@ jobs:
           shopt -s nullglob
           uploads=$(jq -cs 'add // {}' "$RUNNER_TEMP"/results/*.json < /dev/null)
           echo "uploads=$uploads" >> "$GITHUB_OUTPUT"
-          # For the Playwright job below: the site root, which is what the tests expect.
-          echo "main-site-url=$(jq -r '."main-site" // empty' <<<"$uploads")" >> "$GITHUB_OUTPUT"
 
       - name: Write comment
         id: comment
@@ -272,41 +286,3 @@ jobs:
           header: cloudflare-preview
           number: ${{ needs.pr.outputs.number }}
           message: ${{ steps.comment.outputs.body }}
-
-  test:
-    name: Playwright tests (main-site)
-    needs: comment
-    if: needs.comment.outputs.main-site-url != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      # The default branch's tests, like everything in this workflow: test changes in the pull
-      # request take effect once they are merged.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 26
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-
-      - name: Install Playwright browsers
-        run: npx --no-install playwright install --with-deps
-
-      - name: Run Playwright tests
-        run: npm run test -w sites/main-site
-        env:
-          PLAYWRIGHT_TEST_BASE_URL: ${{ needs.comment.outputs.main-site-url }}
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-results
-          path: sites/main-site/test-results/
-          retention-days: 3
