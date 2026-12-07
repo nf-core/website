@@ -48,6 +48,8 @@ if (version === "latest") {
 }
 
 const url = Astro.url.pathname;
+// The results page is prerendered once per release, so its path is /<pipeline>/<version>/results(/|.html).
+const isResultsPage = url.includes(`/${pipeline}/`) && /\/results(\/|\.html$|$)/.test(url);
 const baseUrl = "/" + pipeline + "/" + tag_name;
 
 const advisories = await getCollection("advisories", ({ data }) => {
@@ -106,7 +108,7 @@ if (version !== "dev") {
     allTabItems.splice(1, 0, {
         label: "Results",
         href: `/${pipeline}/${version}/results/${pipeline}/results-${releaseSHA}/`,
-        active: url.includes(`/${pipeline}/`) && url.includes(`/results/`),
+        active: isResultsPage,
         icon: "fa-brands fa-aws",
     });
 }
@@ -177,7 +179,7 @@ const isDsl2 = pipelineData?.is_DSL2;
                             {versions &&
                                 versions.map((v) => {
                                     let url = Astro.url.pathname.replace(`${pipeline}/${version}`, `${pipeline}/${v}`);
-                                    if (url.includes("/results/")) {
+                                    if (isResultsPage) {
                                         url = `/${pipeline}/${v}/results/`;
                                     }
                                     return (
