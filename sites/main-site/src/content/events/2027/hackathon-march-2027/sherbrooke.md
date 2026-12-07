@@ -40,6 +40,8 @@ The Sherbrooke Hub will host two parallel tracks:
 
 The full schedule will be available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
+Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English and all members of the organisation can speak both languages. We will do our best to accomodate all participants who don't understand or speak French or English.
+
 # Venue
 
 The event will take place at the Health Campus (Campus de la Santé) in the Amphithéatre Z10-1002, in Sherbrooke, Québec. This room can accomodate up to 100 persons. The Training/workshsop track will take place in a room nearby.
