@@ -28,8 +28,8 @@ const extractNfCoreVersion = (content) => {
   return match ? match[1] : null;
 };
 
-// Fetch the full recursive file tree for a given repo ref and cache it, so multiple
-// existence checks against the same ref (branch, tag or "dev") share a single API call
+// Fetch the full recursive file tree for a given repo ref (branch, tag or commit SHA) and cache it,
+// so multiple existence checks against the same ref share a single API call
 // instead of each doing its own raw file request.
 const treeCache = new Map();
 const getGitTreePaths = async (repo, ref) => {
@@ -372,20 +372,16 @@ export const writePipelinesJson = async () => {
       const existing_releases = new Set(old_releases.map((release) => release.tag_name));
       new_releases = new_releases.filter((release) => !existing_releases.has(release.tag_name));
     }
-    // get sha and schema info for each release in parallel
+    // Resolve each tag once so the catalogue describes a single commit per release.
     await Promise.all(
       new_releases.map(async (release) => {
-        // Fetch commit info and the release's file tree in parallel
-        const [commitData, releaseTree] = await Promise.all([
-          octokit.rest.repos.getCommit({
-            owner: "nf-core",
-            repo: name,
-            ref: release.tag_name,
-          }),
-          getGitTreePaths(name, release.tag_name),
-        ]);
-
+        const commitData = await octokit.rest.repos.getCommit({
+          owner: "nf-core",
+          repo: name,
+          ref: release.tag_name,
+        });
         release.tag_sha = commitData.data.sha;
+        const releaseTree = await getGitTreePaths(name, release.tag_sha);
         release.has_schema = releaseTree.has("nextflow_schema.json");
       }),
     );
@@ -393,38 +389,37 @@ export const writePipelinesJson = async () => {
     // Ref used for "current state" checks (DSL2, nf-test) when no releases exist yet
     const defaultRef = releases?.[0]?.tag_name ?? data.default_branch;
 
-    // Parallelize commit fetching and file tree lookups (one recursive tree fetch per ref,
-    // shared by every existence check against that ref, instead of a raw file request each)
-    const [{ data: default_branch }, lastReleaseCommit, { data: dev_branch }, defaultRefTree, devTree] =
-      await Promise.all([
-        // Get default branch commits
-        octokit.rest.repos.listCommits({
-          owner: "nf-core",
-          repo: name,
-          sha: data.default_branch,
-          per_page: 1,
-        }),
-        // Get last release commit (only if releases exist)
-        releases[0]?.tag_name
-          ? octokit.rest.repos.getCommit({
-              owner: "nf-core",
-              repo: name,
-              ref: releases[0].tag_name,
-            })
-          : Promise.resolve(null),
-        // Get dev branch commits
-        octokit.rest.repos
-          .listCommits({
+    const [{ data: default_branch }, lastReleaseCommit, { data: dev_branch }, defaultRefTree] = await Promise.all([
+      // Get default branch commits
+      octokit.rest.repos.listCommits({
+        owner: "nf-core",
+        repo: name,
+        sha: data.default_branch,
+        per_page: 1,
+      }),
+      // Get last release commit (only if releases exist)
+      releases[0]?.tag_name
+        ? octokit.rest.repos.getCommit({
             owner: "nf-core",
             repo: name,
-            sha: "dev",
+            ref: releases[0].tag_name,
           })
-          .catch(() => ({ data: [] })), // Handle case where dev branch doesn't exist
-        // Get the file tree for the default ref, used for DSL2 + nf-test.config checks
-        getGitTreePaths(name, defaultRef),
-        // Get the file tree for the dev branch, used for nf-test.config + schema checks
-        getGitTreePaths(name, "dev"),
-      ]);
+        : Promise.resolve(null),
+      // Get dev branch commits
+      octokit.rest.repos
+        .listCommits({
+          owner: "nf-core",
+          repo: name,
+          sha: "dev",
+        })
+        .catch(() => ({ data: [] })), // Handle case where dev branch doesn't exist
+      // Get the file tree for the default ref, used for DSL2 + nf-test.config checks
+      getGitTreePaths(name, releases[0]?.tag_sha ?? defaultRef),
+    ]);
+
+    const devHead = dev_branch[0];
+    // Fetched after the dev commit list so the tree matches the recorded dev tag_sha
+    const devTree = devHead ? await getGitTreePaths(name, devHead.sha) : new Set();
 
     data["head_sha"] = default_branch[0]?.sha;
     data["last_release_is_head"] = lastReleaseCommit ? data["head_sha"] === lastReleaseCommit.data?.sha : false;
@@ -437,17 +432,14 @@ export const writePipelinesJson = async () => {
     data["has_nf_test"] = defaultRefTree.has("nf-test.config");
     data["has_nf_test_dev"] = devTree.has("nf-test.config");
 
-    if (dev_branch.length > 0) {
-      // Reuse the dev tree fetched above instead of a separate schema request
-      const devSchema = devTree.has("nextflow_schema.json");
-
+    if (devHead) {
       new_releases = [
         ...new_releases,
         {
           tag_name: "dev",
-          published_at: dev_branch[0].commit.author.date,
-          tag_sha: dev_branch[0].sha,
-          has_schema: devSchema,
+          published_at: devHead.commit.author.date,
+          tag_sha: devHead.sha,
+          has_schema: devTree.has("nextflow_schema.json"),
         },
       ];
     } else {
@@ -493,15 +485,14 @@ export const writePipelinesJson = async () => {
       data[`${branch}_uses_params_block`] = mainNf ? /params\s*\{/.test(mainNf) : false;
 
       // Check if the branch has adopted the secure pr-comment.yml workflow (nf-core/tools >= 4.0.3)
-      // Reuses the cached tree fetched above when branch === defaultRef or "dev"
-      const branchTree = await getGitTreePaths(name, branch);
+      const branchTree = branch === "dev" ? devTree : await getGitTreePaths(name, branch);
       data[`${branch}_has_pr_comment_workflow`] = branchTree.has(".github/workflows/pr-comment.yml");
     }
 
     new_releases = await Promise.all(
       new_releases.map(async (release) => {
         const { tag_name, published_at, tag_sha, has_schema } = release;
-        const doc_files = await getDocFiles(name, release.tag_name);
+        const doc_files = await getDocFiles(name, tag_sha);
 
         // Fetch version information
         let nextflow_version = null;
