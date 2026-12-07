@@ -111,6 +111,10 @@ Reference input data with the `modules_testdata_base_path` parameter:
 file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true)
 ```
 
+Compressed test data (`zip`, `tar.*`, `.gz`, `.xz`) that the module needs decompressed SHOULD be decompressed with the `extract()` function of the [nft-utils](https://github.com/nf-core/nft-utils) plugin in the `setup` block, not with the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules.
+Stub tests SHOULD NOT call `extract()`: use dummy inputs instead.
+See [Compressed test data](/docs/developing/tutorials/writing-nf-core-modules/6-testing#compressed-test-data) for an example.
+
 :::info
 CI tests for nf-core modules, subworkflows, or pipeline are **not** required to produce _meaningful_ output.
 

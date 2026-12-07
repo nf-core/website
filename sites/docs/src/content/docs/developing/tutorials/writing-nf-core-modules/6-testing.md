@@ -176,12 +176,12 @@ Make sure each `input[]` matches the channel structure of your module, including
 when {
     process {
         """
-        ch_samplesheet = Channel.of([
+        ch_samplesheet = channel.of([
             [ id:'test' ],
             file(params.modules_testdata_base_path + 'genomics/homo_sapiens/array_expression/GSE38751.csv', checkIfExists: true)
             ]
         )
-        input[0] = ch_samplesheet.join(UNTAR.out.untar)
+        input[0] = ch_samplesheet
         input[1] = [[],[]]
         """
     }
@@ -239,11 +239,17 @@ The setup block is not included by default.
 
 ```nextflow
     setup {
-        run ("UNTAR") {
-            script "../../../untar/main.nf"
+        run ("BCFTOOLS_PLUGINTAG2TAG") {
+            script "../../plugintag2tag/main.nf"
             process {
                 """
-                input[0] = [[],file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/db/kraken2_bracken.tar.gz', checkIfExists: true)]
+                input[0] = [
+                    [ id:'out' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/vcf/test.vcf.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/vcf/test.vcf.gz.tbi', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = []
                 """
             }
         }
@@ -380,6 +386,45 @@ nextflow_process {
 ```
 
 :::
+
+### Compressed test data
+
+To decompress test data, call the `extract()` function of the [nft-utils](https://github.com/nf-core/nft-utils) plugin in the `setup` block.
+Do not run the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules for this: `extract()` needs no extra process, container or tag.
+
+`extract()` handles Zip and Tar archives (`.tar.gz`, `.tar.bz2`, `.tar.xz`, ...) and plain `.gz` and `.xz` files, from a URL or a local path.
+It returns the directory it decompressed into, and fails the test if the download or the decompression fails.
+See the [nft-utils documentation](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md) for all options.
+
+```nextflow
+    test("sarscov2 - fastq") {
+        def db
+        setup {
+            // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+            def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
+            db = extract(modules_testdata_base_path + 'genomics/sarscov2/genome/db/kraken2.tar.gz', path: 'kraken2')
+        }
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test', single_end:true ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)
+                ]
+                input[1] = [ [ id:'db' ], file('${db}') ]
+                """
+            }
+        }
+```
+
+- Declare the variable (`def db`) in the test, before the `setup` block, and assign it inside the `setup` block.
+- Read the test-data base path from the `NXF_MODULES_TESTDATA_BASE` environment variable: `params` are not available outside the process string.
+- Use `path: '<file or folder>'` to get a file or folder inside the directory, for example the single top-level folder of an archive, or `genome.fa` from `genome.fa.gz`.
+- Use `extractDir: "${launchDir}/<dir>"` when the tool output depends on the name of the decompressed folder. Never decompress into `outputDir`.
+- Use `compression: 'zip'` (or `tar.gz`, `gz`, ...) when the file name has no extension.
+- Only use `GUNZIP` and similar modules in a `setup` block to decompress the output of another `setup` module.
+- Stub tests do not need real data: pass dummy inputs such as `file('genome.fa', checkIfExists: false)` instead of calling `extract()`.
 
 ## The `nextflow.config` file (optional)
 
