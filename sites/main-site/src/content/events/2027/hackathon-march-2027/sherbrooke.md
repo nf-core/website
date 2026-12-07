@@ -99,3 +99,10 @@ Joint effort from students of the Biology department ([Laforest Lab](https://www
 
 Please reach out through our dedicated slack channel for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
 
+
+<img src="https://avatars.githubusercontent.com/u/3777753?s=400&u=afd922a70b405c2156df613bacd268ef93c9e120&v=4" alt="Sherbrooke Connectivity Imaging Laboratory" height="180" href="https://scil.usherbrooke.ca/" target="_blank" rel="noopener noreferrer">           <img src="https://github.com/user-attachments/assets/37084c7e-7d9a-4a0a-a040-9557450c212b" alt="Laforest Lab" height="160" href="https://www.laforestlab.com/home" target="_blank" rel="noopener noreferrer">           <img src="https://github.com/user-attachments/assets/38450829-ddb4-4407-8312-14cee989f31f" alt="Faculté des Sciences, USherbrooke" height="180" href="https://www.usherbrooke.ca/sciences" target="_blank" rel="noopener noreferrer">             <img src="" alt="Pierre-Étienne Jacques Lab" height="180"> 
+
+
+
+
+
