@@ -40,7 +40,7 @@ The Sherbrooke Hub will host two parallel tracks:
 
 The full schedule will be available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
-Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English and all members of the organisation can speak both languages. We will do our best to accomodate all participants who don't understand or speak French or English.
+⚜️ Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English. All members of the organisation will be bilingual. We will do our best to accomodate all participants who don't understand or speak French or English.
 
 # Venue
 
