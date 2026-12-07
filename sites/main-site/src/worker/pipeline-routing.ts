@@ -1,13 +1,17 @@
 // Forwards per-pipeline paths and landing pages that miss the exact sub-site routes.
 declare const PIPELINE_ROUTE_NAMES: string[];
 
-export type Binding = "PIPELINES" | "PIPELINE_RESULTS" | "STICKERS";
+export type Binding = "PIPELINES" | "PIPELINE_RESULTS" | "STICKERS" | "DOCS" | "CONFIGS" | "MODULES_SUBWORKFLOWS";
 
 const landingPages = new Map<string, Binding>([
     ["/pipelines", "PIPELINES"],
     ["/pipeline_health", "PIPELINES"],
     ["/pipeline_versions", "PIPELINES"],
     ["/stickers", "STICKERS"],
+    ["/docs", "DOCS"],
+    ["/configs", "CONFIGS"],
+    ["/modules", "MODULES_SUBWORKFLOWS"],
+    ["/subworkflows", "MODULES_SUBWORKFLOWS"],
 ]);
 
 type Groups = Record<string, string | undefined>;
