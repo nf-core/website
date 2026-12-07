@@ -30,15 +30,20 @@
     const folderUrl = (depth: number) => baseUrl + parts.slice(0, depth).join("/") + "/";
 
     onMount(async () => {
-        const shortcutUrl = `/${pipeline}/results/`;
-        const resultsUrl = location.pathname.startsWith(shortcutUrl) ? shortcutUrl : baseUrl;
-        let rel = location.pathname.startsWith(resultsUrl) ? location.pathname.slice(resultsUrl.length) : "";
-        if (!rel) {
-            // Bare /<pipeline>/<version>/results: show the release's results root, keeping the URL scheme.
-            rel = `${pipeline}/results-${sha}/`;
-            history.replaceState(null, "", baseUrl + rel + location.search);
+        const entryUrls = [baseUrl, `/${pipeline}/latest/results/`, `/${pipeline}/results/`];
+        const entryUrl = entryUrls.find((url) => location.pathname.startsWith(url));
+        let rel = entryUrl ? location.pathname.slice(entryUrl.length) : "";
+        if (!rel.endsWith("/")) rel += "/";
+
+        // A saved alias can contain a prefix for a different release after latest moves.
+        const releaseRoot = `${pipeline}/results-${sha}/`;
+        if (!rel.startsWith(releaseRoot)) rel = releaseRoot;
+
+        const canonicalPath = baseUrl + rel;
+        if (location.pathname !== canonicalPath) {
+            history.replaceState(null, "", canonicalPath + location.search + location.hash);
         }
-        prefix = decodeURIComponent(rel.endsWith("/") ? rel : rel + "/");
+        prefix = decodeURIComponent(rel);
         selectedName = new URLSearchParams(location.search).get("file");
         try {
             listing = await listFolder(prefix);
