@@ -32,13 +32,13 @@ The Sherbrooke Hub will host two parallel tracks:
 2. a Training track, with introductory trainings to Nextflow and nf-core, talks and hands-on workshops for new users.
 
 :::info{title="Key informations"}
-- **Monday March 15th, 9 AM** to **Tuesday March 16th, 5 PM**
-- Snacks and lunchs provided to all registered attendees
-- A **Hackathon Social** will take place on the first evening (location TBD)
+- **Monday March 15th** to **Tuesday March 16th**
+- Snacks and lunchs will be provided to all registered participants
+- A **Social Event** will take place on the first evening (location TBD)
 - There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
 :::
 
-The full schedule is available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
+The full schedule will be available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
 # Venue
 
