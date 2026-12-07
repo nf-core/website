@@ -257,7 +257,7 @@ The following steps are necessary to add a new sub-site to the mono-repo:
 - [ ] Add the site to `.github/site-filters.yml` (`*shared`, `sites/newsite/**`, and any data file it is built from, e.g. `public/pipelines.json`), so it is built and deployed when those files change.
 - [ ] Run `npm run generate-types` to regenerate the Worker types.
 
-Builds and deploys run in GitHub Actions (`.github/workflows/deploy-cloudflare.yml`, and `preview-build.yml`/`preview-deploy.yml` for pull requests); see the Deployment section in [`AGENTS.md`](AGENTS.md).
+Builds and deploys run in GitHub Actions (`.github/workflows/deploy-cloudflare.yml`, and `preview-build.yml`/`preview-deploy.yml`/`preview-test.yml`/`preview-cleanup.yml` for pull requests); see the Deployment section in [`AGENTS.md`](AGENTS.md).
 
 ### Tools API docs
 
