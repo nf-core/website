@@ -73,8 +73,8 @@ Members of the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.u
 
 # Projects
 
-[nf-core/BarcodeMiner](https://nf-co.re/hackathon-projects/hackathon-march-2027/barcodeminer-hackathon)
-[nf-core/captnseq](https://nf-co.re/hackathon-projects/hackathon-march-2027/captnseq)
+- [nf-core/BarcodeMiner](https://nf-co.re/hackathon-projects/hackathon-march-2027/barcodeminer-hackathon)
+- [nf-core/captnseq](https://nf-co.re/hackathon-projects/hackathon-march-2027/captnseq)
 
 More incoming!
 
