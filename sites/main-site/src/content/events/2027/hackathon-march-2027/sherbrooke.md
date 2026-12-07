@@ -23,7 +23,7 @@ Join us in person for this entirely free event! Participants from outside the Un
 
 **Registration will open in January**; [sign-up](https://forms.gle/SwBHhU3gSDkERzfJ6) to get notified!
 
-# Schedule [Early draft]
+# General Information
 
 The official event agenda will be published shortly.
 
@@ -31,13 +31,14 @@ The Sherbrooke Hub will host two parallel tracks:
 1. the Hackathon itself, with two participating groups of interest: **nf-core** and **nf-neuro**
 2. a Training track, with introductory trainings to Nextflow and nf-core, talks and hands-on workshops for new users.
 
-
 :::info{title="Key informations"}
 - **Monday March 15th, 9 AM** to **Tuesday March 16th, 5 PM**
 - Snacks and lunchs provided to all registered attendees
 - A **Hackathon Social** will take place on the first evening (location TBD)
 - There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
 :::
+
+The full schedule is available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
 # Venue
 
@@ -80,6 +81,10 @@ We encourage anyone to propose their own project by following the [Hackathon gui
 :::tip
 Don't feel tied to one project - it's fine to move between projects throughout the hackathon !
 :::
+
+# Full schedule
+
+Coming soon !
 
 # Organisation
 
