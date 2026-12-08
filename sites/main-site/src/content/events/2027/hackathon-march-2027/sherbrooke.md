@@ -96,14 +96,18 @@ Coming soon !
 
 # Organisation
 
-Joint effort from students of the Biology department ([Laforest Lab](https://www.laforestlab.com/) and Jacques Lab) and the SCIL.
+Joint effort by students of the Biology department and the [SCIL](https://scil.usherbrooke.ca/pages/team/).
 
-- Arnaud Boré ([SCIL](https://scil.usherbrooke.ca/pages/team/))
-- [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Lab Jacques)
-- Alex Valcourt Caron ([SCIL](https://scil.usherbrooke.ca/pages/team/))
-- Jonathan Rondeau-Leclaire ([Laforest Lab](https://www.laforestlab.com/team/jonathan-rondeau-leclaire))
-- Félix Racine-Brassard ([Maréchal Lab](https://marechallab.weebly.com/team.html))
-- Anthony Gagnon ([SCIL](https://scil.usherbrooke.ca/pages/team/))
+### Team nf-neuro (SCIL)
+- [Arnaud Boré](https://www.linkedin.com/in/arnaud-bor%C3%A9-22a26a1b/) 
+- [Alex Valcourt Caron](https://www.linkedin.com/in/alex-valcourt-caron-545bb72b7/)
+- [Anthony Gagnon](https://www.linkedin.com/in/anthony-gagnon-847338170/)
+- [Stanislas Thoumyre](https://www.linkedin.com/in/stanislas-thoumyre/)
+
+### Team Biology
+- [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Pierre-Étienne Jacques Lab)
+- [Jonathan Rondeau-Lec](https://www.linkedin.com/in/jonathan-rondeau-leclaire-6a7441179/)laire ([Laforest Lab](https://www.laforestlab.com/team/jonathan-rondeau-leclaire))
+- [Félix Racine-Brassard](https://www.linkedin.com/in/f%C3%A9lix-racine-brassard-a315a2207/) ([Maréchal Lab](https://marechallab.weebly.com/team.html))
 
 Please reach out through our dedicated slack channel [#hackathon-sherbrooke-2027](https://nfcore.slack.com/archives/C0CPQN1BJJY) for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
 
