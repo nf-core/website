@@ -7,12 +7,11 @@ import pipelines_json from "@public/pipelines.json";
 import { getEntry, type CollectionEntry } from "astro:content";
 import type { SidebarEntry } from "@utils/types";
 import { addEntriesToSection } from "@utils/functions";
-import { getPipelinePageContentHash, renderPipelineMarkdown } from "@utils/pipelineMarkdown";
+import { getPipelinePageCacheKey, renderPipelineMarkdown } from "@utils/pipelineMarkdown";
 
 import ExpandDetailsButton from "@components/sidebar/ExpandDetailsButton.svelte";
 
 export async function getStaticPaths() {
-    const contentHash = await getPipelinePageContentHash();
     const paths: {
         params: { pipeline: string; version: string; md_file: string };
         props: {
@@ -31,12 +30,11 @@ export async function getStaticPaths() {
         const allVersions = [...releases, { tag_name: "latest", doc_files: releases[0].doc_files }];
 
         for (const release of allVersions) {
-            // release tags are immutable, "latest" resolves to its tag; dev changes, so always render it
             const tag_name = release.tag_name === "latest" ? releases[0].tag_name : release.tag_name;
-            const cacheKey = tag_name !== "dev" ? `${tag_name}:${contentHash}` : undefined;
             // Process each doc file
             for (const file of release.doc_files) {
                 const slug = file.replace("docs/", "").replace(".mdx", "").replace(".md", "");
+                const cacheKey = await getPipelinePageCacheKey(pipeline.name, tag_name, `docs/${slug}`);
 
                 // Create a simplified md_files array with just what we need
                 const md_files = release.doc_files.map((docFile) => ({

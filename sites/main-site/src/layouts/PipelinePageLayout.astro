@@ -4,8 +4,7 @@ import SubHeader from "@components/header/SubHeader.astro";
 import TabBar from "@components/TabBar.astro";
 import pipelines_json from "@public/pipelines.json";
 import type { SidebarEntry } from "@utils/types";
-import { getCollection } from "astro:content";
-import semver from "semver";
+import { getPipelineAdvisories } from "@utils/pipelineMarkdown";
 
 import "katex/dist/katex.min.css";
 
@@ -52,9 +51,7 @@ const url = Astro.url.pathname;
 const isResultsPage = url.includes(`/${pipeline}/`) && /\/results(\/|\.html$|$)/.test(url);
 const baseUrl = "/" + pipeline + "/" + tag_name;
 
-const advisories = await getCollection("advisories", ({ data }) => {
-    return data.pipelines.some((p) => p.name == pipeline && p.versions.includes(semver.valid(semver.coerce(tag_name))));
-});
+const advisories = await getPipelineAdvisories(pipeline, tag_name);
 // "An incompatibility and security", for the banner sentence below.
 const advisoryLabel = ({ data }: (typeof advisories)[number]) => {
     const types = new Intl.ListFormat("en").format(data.type.map((t) => t.replaceAll("_", " ")));

@@ -4,23 +4,21 @@ import pipelines_json from "@public/pipelines.json";
 import { getEntry } from "astro:content";
 import PipelineSidebar from "@components/pipeline/PipelineSidebar.astro";
 import MarkdownWrapper from "@components/markdown/MarkdownWrapper.svelte";
-import { getPipelinePageContentHash, renderPipelineMarkdown } from "@utils/pipelineMarkdown";
+import { getPipelinePageCacheKey, renderPipelineMarkdown } from "@utils/pipelineMarkdown";
 
 export async function getStaticPaths() {
-    const contentHash = await getPipelinePageContentHash();
     var paths: {
         params: { pipeline: string; version: string };
         props: { versions: string[]; md_files; meta };
         cacheKey?: string;
     }[] = [];
-    pipelines_json.remote_workflows.forEach((pipeline) => {
+    for (const pipeline of pipelines_json.remote_workflows) {
         const releases = pipeline.releases;
         const extended_releases = [...releases, { tag_name: "latest", doc_files: releases[0].doc_files }];
-        extended_releases.forEach((release) => {
+        for (const release of extended_releases) {
             const md_files = release.doc_files.map((file) =>
                 file.replace("docs/", "").replace(".mdx", "").replace(".md", ""),
             );
-            // release tags are immutable, "latest" resolves to its tag; dev changes, so always render it
             const tag_name = release.tag_name === "latest" ? releases[0].tag_name : release.tag_name;
             paths.push({
                 params: {
@@ -32,10 +30,10 @@ export async function getStaticPaths() {
                     md_files: md_files,
                     meta: pipeline,
                 },
-                cacheKey: tag_name !== "dev" ? `${tag_name}:${contentHash}` : undefined,
+                cacheKey: await getPipelinePageCacheKey(pipeline.name, tag_name, "README"),
             });
-        });
-    });
+        }
+    }
     return paths;
 }
 let { pipeline, version } = Astro.params;
