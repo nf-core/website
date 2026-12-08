@@ -32,6 +32,9 @@ export const Checkboxes = isBrowser
         },
     })
     : atom<Array<{ id: string; checked: boolean }>>([]);
+export const NarrowTables = isBrowser
+    ? persistentAtom<boolean>("NarrowTables", false, { encode: JSON.stringify, decode: (value) => value === "true" })
+    : atom<boolean>(false);
 export const currentHeading = atom("");
 export const currentPage = atom<number>(1);
 export const SearchQuery = atom<string>("");
