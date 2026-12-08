@@ -7,7 +7,7 @@
 export type TimeWindow = [number, number];
 export type NavbarStatus = Record<"blog" | "event", TimeWindow[]>;
 
-export const NAVBAR_STATUS_URL = "/navbar-status.json";
+const NAVBAR_STATUS_URL = "/navbar-status.json";
 
 const EMPTY_STATUS: NavbarStatus = { blog: [], event: [] };
 

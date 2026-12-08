@@ -11,7 +11,7 @@ import interDataUri from "@assets/fonts/og/inter-400.woff?inline";
 
 const decodeDataUri = (uri: string) => Buffer.from(uri.slice(uri.indexOf(",") + 1), "base64");
 
-export const ogFonts: Font[] = [
+const ogFonts: Font[] = [
     { name: "mavenpro", data: decodeDataUri(mavenproDataUri), weight: 700, style: "normal" },
     { name: "inter", data: decodeDataUri(interDataUri), weight: 400, style: "normal" },
 ];

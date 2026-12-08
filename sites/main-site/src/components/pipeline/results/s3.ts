@@ -24,13 +24,18 @@ export interface S3Listing {
     files: S3File[];
 }
 
-export interface S3Page extends S3Listing {
+interface S3Page extends S3Listing {
     /** Token for the next page, or null if this was the last one. */
     nextToken: string | null;
 }
 
+/** Public download URL of the object `key`. */
+export function fileUrl(key: string): string {
+    return `${BUCKET_URL}/${key}`;
+}
+
 /** URL of one ListObjectsV2 page for the "folder" `prefix` (which must end in "/"). */
-export function listUrl(prefix: string, continuationToken?: string | null): string {
+function listUrl(prefix: string, continuationToken?: string | null): string {
     const url = new URL(BUCKET_URL + "/");
     url.searchParams.set("list-type", "2");
     url.searchParams.set("prefix", prefix);
@@ -40,7 +45,7 @@ export function listUrl(prefix: string, continuationToken?: string | null): stri
 }
 
 /** Parses one ListObjectsV2 XML response. */
-export function parsePage(xml: string, prefix: string): S3Page {
+function parsePage(xml: string, prefix: string): S3Page {
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     const text = (el: Element | Document, tag: string) => el.getElementsByTagName(tag)[0]?.textContent ?? "";
 
