@@ -39,13 +39,25 @@ jobs:
       - name: Check production deploy baseline
         id: baseline
         if: github.event_name == 'push'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
         run: |
-          previous=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-cloudflare.yml \
-            --status completed --limit 1 --json conclusion,event,headSha \
-            --jq '.[0] | "\(.event) \(.conclusion) \(.headSha)"') || true
+          # Reruns keep their original creation time. Cover the 30-day rerun window and
+          # the maximum 35-day duration of each attempt, then order by completion.
+          since=$(date --utc --date='100 days ago' +%F)
+          previous=$(gh api --method GET --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-cloudflare.yml/runs" \
+            -f status=completed -f created=">=$since" -F per_page=100 -F exclude_pull_requests=true |
+            jq -r '
+              # Filtering caps the API at 1,000 runs. An incomplete history is not a safe baseline.
+              select(([.[].total_count] | max // 0) < 1000)
+              | [.[].workflow_runs[]] | group_by(.updated_at) | last | select(length == 1) | .[0]
+              # A rerun may have redeployed only selected jobs, even when it succeeded.
+              | select(.run_attempt == 1)
+              | "\(.event) \(.conclusion) \(.head_sha)"
+            ') || previous=
           if [ "$previous" = "push success $BEFORE" ]; then
             echo "safe=true" >> "$GITHUB_OUTPUT"
           else

@@ -17,13 +17,13 @@ on:
 permissions: {}
 
 # One queue per pull-request branch, shared with preview-cleanup.yml: a pull request's runs take turns,
-# and deleting its Previews never overlaps with uploading them. Keyed on the head repository and branch
-# (branch names repeat across forks) because the event carries them, while the pull request's number
-# is only looked up below. Every job runs inside the lock, so the "pr" job's check that the pull request
+# and deleting its Previews never overlaps with uploading them. Keyed on the head label (owner:branch),
+# which the close event retains even if the fork is gone. The pull request number is looked up below.
+# Every job runs inside the lock, so the "pr" job's check that the pull request
 # is still open at the built commit holds for the rest of the run. Queued, not cancelled: a cancelled
 # upload may already have reached Cloudflare. preview-test.yml runs the tests outside the lock.
 concurrency:
-  group: cloudflare-preview-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  group: cloudflare-preview-${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
   queue: max
 
 jobs:
@@ -189,19 +189,22 @@ jobs:
             npx --no-install wrangler preview -c "$RUNNER_TEMP/wrangler.json" --name "pr-$PR" --ignore-base-config \
             --tag "${SHA:0:7}" --message "PR #$PR at $SHA"
           url=$(jq -r 'select(.type == "preview") | .preview_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
+          deployment_url=$(jq -r 'select(.type == "preview") | .deployment_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "deployment-url=$deployment_url" >> "$GITHUB_OUTPUT"
 
-      # Matrix jobs can't merge their outputs, so each one leaves {"<site>": <result>} for the comment
-      # job: the Preview URL, "" (none in wrangler's output) or null (the upload failed).
+      # Each matrix job records the stable URL for the comment and the deployment URL for tests.
       - name: Record result
         if: ${{ !cancelled() }}
         env:
           SITE: ${{ matrix.site }}
           OUTCOME: ${{ steps.upload.outcome }}
           URL: ${{ steps.upload.outputs.url }}
+          DEPLOYMENT_URL: ${{ steps.upload.outputs.deployment-url }}
         run: |
-          jq -n --arg site "$SITE" --arg outcome "$OUTCOME" --arg url "$URL" \
-            '{($site): (if $outcome == "success" then $url else null end)}' > "$RUNNER_TEMP/$SITE.json"
+          jq -n --arg site "$SITE" --arg outcome "$OUTCOME" --arg url "$URL" --arg deployment "$DEPLOYMENT_URL" \
+            '{($site): (if $outcome == "success" then {preview: $url, deployment: $deployment} else null end)}' \
+            > "$RUNNER_TEMP/$SITE.json"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
@@ -245,7 +248,7 @@ jobs:
         id: uploads
         run: |
           shopt -s nullglob
-          uploads=$(jq -cs 'add // {}' "$RUNNER_TEMP"/results/*.json < /dev/null)
+          uploads=$(jq -cs '(add // {}) | map_values(.preview)' "$RUNNER_TEMP"/results/*.json < /dev/null)
           echo "uploads=$uploads" >> "$GITHUB_OUTPUT"
 
       - name: Write comment

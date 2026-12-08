@@ -6,7 +6,7 @@ name: Preview test
 # the default branch's code and tests, never the pull request's: test changes take effect once merged.
 
 on:
-  # Only the Preview's URL is read from the deploy run, which preview-deploy.yml's trusted jobs wrote.
+  # Only the deployment-specific URL is read from the trusted deploy run.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Preview deploy"]
     types: [completed]
@@ -32,8 +32,19 @@ jobs:
         run: |
           if gh run download "$DEPLOY_RUN_ID" --repo "$GITHUB_REPOSITORY" --name preview-url-main-site \
             --dir "$RUNNER_TEMP/result"; then
-            # The site root, which is what the tests expect; null (failed upload) becomes empty.
-            echo "url=$(jq -r '."main-site" // empty' "$RUNNER_TEMP/result/main-site.json")" >> "$GITHUB_OUTPUT"
+            # The stable PR URL moves on the next upload. Test the exact deployment for this run.
+            result=$(jq -c '."main-site"' "$RUNNER_TEMP/result/main-site.json")
+            if [[ "$result" == null ]]; then
+              echo "The main-site upload failed; nothing to test."
+              exit 0
+            fi
+            url=$(jq -r '.deployment // empty' <<<"$result")
+            if [[ -z "$url" ]]; then
+              # Uploaded, but wrangler's output had no deployment URL (a changed output format?).
+              echo "::error::main-site was uploaded but no deployment URL was recorded: $result"
+              exit 1
+            fi
+            echo "url=$url" >> "$GITHUB_OUTPUT"
           else
             echo "No main-site Preview in this deploy run; nothing to test."
           fi
