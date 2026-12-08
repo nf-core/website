@@ -1,6 +1,6 @@
 #! /usr/bin/env node
 import { octokit, getDocFiles, getGitHubFile } from "../sites/main-site/src/components/octokit.js";
-import { fetchCO2FootprintFiles } from "./s3Utils.js";
+import { fetchCO2FootprintFiles, fetchMegatestStatus } from "./s3Utils.js";
 
 import { promises as fs, writeFileSync, existsSync } from "fs";
 import { load } from "js-yaml";
@@ -344,7 +344,8 @@ export const writePipelinesJson = async () => {
         return { name: contributor.login, count: contributor.contributions, avatar_url: contributor.avatar_url };
       });
 
-    // get all the releases (paginated, as some pipelines have more than the default 30 releases)
+    // get all the releases (paginated: some pipelines have more than the default 30 releases,
+    // and the full list is needed to drop stored releases that are no longer on GitHub below)
     let releases = await octokit.paginate(octokit.rest.repos.listReleases, {
       owner: "nf-core",
       repo: name,
@@ -363,6 +364,7 @@ export const writePipelinesJson = async () => {
     let old_releases = [];
     if (pipelineIndex > -1) {
       // drop releases that were renamed or deleted on GitHub since they were added to pipelines.json
+      // (e.g. bacass 2.6.0, renamed to 2.6.1)
       const current_releases = new Set(releases.map((release) => release.tag_name));
       old_releases = pipelines.remote_workflows[pipelineIndex].releases.filter(
         (release) => release.tag_name !== "dev" && current_releases.has(release.tag_name),
@@ -611,6 +613,17 @@ export const writePipelinesJson = async () => {
         return new Date(b.published_at) - new Date(a.published_at);
       }
     });
+
+    // Get the AWS megatest status of each release (results on S3 + Nextflow run outcome),
+    // reusing the runs already parsed in the previous build
+    await Promise.all(
+      data.releases
+        .filter((release) => release.tag_name !== "dev")
+        .map(async (release) => {
+          release.megatest = await fetchMegatestStatus(name, release.tag_sha, release.megatest);
+        }),
+    );
+
     if (!pipelines.remote_workflows) {
       pipelines.remote_workflows = [];
     }
