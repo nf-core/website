@@ -390,7 +390,7 @@ nextflow_process {
 ### Compressed test data
 
 Decompress test data with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules.
-It handles Zip, Tar (`.tar.gz`, `.tar.bz2`, ...), `.gz` and `.xz` files from a local path or any URL Nextflow can read (`https://`, `ftp://`, `s3://`, ...), and fails the test if it cannot download or decompress them.
+It handles Zip, Tar (`.tar.gz`, `.tar.bz2`, ...), `.gz` and `.xz` files, and fails the test if it cannot download or decompress them.
 See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#extract---extract-an-archive).
 
 ```nextflow
@@ -416,8 +416,8 @@ See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#e
 ```
 
 - Declare the variable (`def db`) before the `setup` block that assigns it: in the test, or at file level for a shared `setup`.
-- `params` are not available outside the process string: read the test-data base path from `NXF_MODULES_TESTDATA_BASE`.
-- `path:` returns a file or folder inside the archive, such as its top-level folder, or `genome.fa` from `genome.fa.gz`.
+- `params` are not available outside the process string ([nf-test#164](https://github.com/askimed/nf-test/issues/164)): read the test-data base path from `NXF_MODULES_TESTDATA_BASE`.
+- `path:` returns a file or folder inside the archive.
 - `extractDir: "${launchDir}/<dir>"` names the folder, for tools whose output depends on it. Never extract into `outputDir`.
 - `compression:` sets the format when the file name has no extension.
 - Use `GUNZIP` and similar modules only to decompress the output of another `setup` module.
