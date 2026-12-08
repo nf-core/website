@@ -192,7 +192,7 @@ Key rules:
 
 - Reference all input files via the [nf-core/test-datasets repository](https://github.com/nf-core/test-datasets), using `params.modules_testdata_base_path` with `checkIfExists`.
 - For optional input channels, pass `[]`, or `[[],[]]` if a meta map is required.
-- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`.
+- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`, or `file('${var}')` for an `extract()` variable.
 
 #### `then` block
 
@@ -389,12 +389,9 @@ nextflow_process {
 
 ### Compressed test data
 
-To decompress test data, call the `extract()` function of the [nft-utils](https://github.com/nf-core/nft-utils) plugin in the `setup` block.
-Do not run the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules for this: `extract()` needs no extra process, container or tag.
-
-`extract()` handles Zip and Tar archives (`.tar.gz`, `.tar.bz2`, `.tar.xz`, ...) and plain `.gz` and `.xz` files, from a URL or a local path.
-It returns the directory it decompressed into, and fails the test if the download or the decompression fails.
-See the [nft-utils documentation](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md) for all options.
+Decompress test data with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules.
+It handles Zip, Tar (`.tar.gz`, `.tar.bz2`, ...), `.gz` and `.xz` files from a URL or a local path, and fails the test if it cannot download or decompress them.
+See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#extract---extract-an-archive).
 
 ```nextflow
     test("sarscov2 - fastq") {
@@ -418,13 +415,13 @@ See the [nft-utils documentation](https://github.com/nf-core/nft-utils/blob/main
         }
 ```
 
-- Declare the variable (`def db`) in the test, before the `setup` block, and assign it inside the `setup` block.
-- Read the test-data base path from the `NXF_MODULES_TESTDATA_BASE` environment variable: `params` are not available outside the process string.
-- Use `path: '<file or folder>'` to get a file or folder inside the directory, for example the single top-level folder of an archive, or `genome.fa` from `genome.fa.gz`.
-- Use `extractDir: "${launchDir}/<dir>"` when the tool output depends on the name of the decompressed folder. Never decompress into `outputDir`.
-- Use `compression: 'zip'` (or `tar.gz`, `gz`, ...) when the file name has no extension.
-- Only use `GUNZIP` and similar modules in a `setup` block to decompress the output of another `setup` module.
-- Stub tests do not need real data: pass dummy inputs such as `file('genome.fa', checkIfExists: false)` instead of calling `extract()`.
+- Declare the variable (`def db`) before the `setup` block that assigns it: in the test, or at file level for a shared `setup`.
+- `params` are not available outside the process string: read the test-data base path from `NXF_MODULES_TESTDATA_BASE`.
+- `path:` returns a file or folder inside the archive, such as its top-level folder, or `genome.fa` from `genome.fa.gz`.
+- `extractDir: "${launchDir}/<dir>"` names the folder, for tools whose output depends on it. Never extract into `outputDir`.
+- `compression:` sets the format when the file name has no extension.
+- Use `GUNZIP` and similar modules only to decompress the output of another `setup` module.
+- Stub tests use dummy inputs, such as `file('genome.fa', checkIfExists: false)`. A shared `setup` may still call `extract()`.
 
 ## The `nextflow.config` file (optional)
 
