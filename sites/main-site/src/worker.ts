@@ -18,10 +18,9 @@ export default {
             const service = env[target.binding];
             if (!service) {
                 // Preview without bindings: say where the page lives instead of a silent 404.
-                const site = target.binding.toLowerCase().replaceAll("_", "-");
                 return new Response(
-                    `${url.pathname} is served by the ${site} site (${target.url.pathname}).\n` +
-                        `Open that path on the ${site} preview; previews don't forward between sites.\n`,
+                    `${url.pathname} is served by the ${target.site} site (${target.url.pathname}).\n` +
+                        `Open that path on the ${target.site} preview; previews don't forward between sites.\n`,
                     { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } },
                 );
             }
