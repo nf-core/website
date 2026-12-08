@@ -23,22 +23,17 @@ export const ogImageHeaders = {
 };
 
 /**
- * The Cache API key for a rendered image. Cached images survive deploys, so whatever this
- * returns decides when a changed template or font actually reaches social-media previews.
- *
- * Only the query params the image is rendered from go into the key, in a fixed order: otherwise
- * reordered or made-up params (?title=x&junk=1) would each miss the cache and force a new render.
+ * Rendered images are cached by a hash of their markup plus this version: og.png in the Workers
+ * Cache API, which survives deploys, and the prerendered newsletter headers in the build cache.
+ * A changed template changes the markup by itself; bump this when the PNGs change without it
+ * (fonts, an @cf-wasm/og upgrade), or the old images keep being served.
  */
-function ogCacheKey(request: Request, params: readonly string[]): string {
-    const OG_TEMPLATE_VERSION = "1";
-    const url = new URL(request.url);
-    const key = new URL(url.pathname, url.origin);
-    for (const name of params) {
-        const value = url.searchParams.get(name);
-        if (value !== null) key.searchParams.set(name, value);
-    }
-    key.searchParams.set("v", OG_TEMPLATE_VERSION);
-    return key.toString();
+const RENDER_VERSION = "1";
+
+/** Hex SHA-256 of `markup` and RENDER_VERSION: the cache key of the image rendered from it. */
+export async function ogImageHash(markup: string): Promise<string> {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(RENDER_VERSION + markup));
+    return Buffer.from(digest).toString("hex");
 }
 
 /** Renders satori-compatible HTML to a PNG response. Works in the Worker and in the Node prerender. */
@@ -49,20 +44,17 @@ export async function renderOgImage(size: { width: number; height: number }, mar
 
 /**
  * Serves a PNG rendered from satori-compatible HTML, from the edge cache when possible.
- * `params` must list every query param `buildMarkup` reads: they (and only they) make up the cache key.
- * `buildMarkup` only runs on a cache miss, so put expensive data loading inside it.
+ * The cache key is a hash of the markup, so reordered or unused query params share one entry.
  */
 export async function serveOgImage(
     request: Request,
     ctx: ExecutionContext | undefined,
     size: { width: number; height: number },
-    params: readonly string[],
-    buildMarkup: () => string | Promise<string>,
+    markup: string,
 ): Promise<Response> {
     // Lets cache.serve() write to the cache after the response is sent (ctx.waitUntil).
     // Without it (e.g. `astro dev`), it just renders every time.
     if (ctx) cache.setExecutionContext(ctx);
-    return cache.serve(ogCacheKey(request, params), async () => renderOgImage(size, await buildMarkup()), {
-        overwriteCacheControl: false,
-    });
+    const key = new URL(`${new URL(request.url).pathname}?h=${await ogImageHash(markup)}`, request.url);
+    return cache.serve(key.toString(), () => renderOgImage(size, markup), { overwriteCacheControl: false });
 }
