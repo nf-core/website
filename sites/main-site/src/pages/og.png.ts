@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { serveOgImage } from "@utils/og-image";
 
-// The only query params the image uses; also the edge cache key (see serveOgImage).
+// The query params the image is rendered from.
 const PARAMS = ["title", "subtitle", "authors", "category"] as const;
 
 export const GET: APIRoute = async ({ request, locals }) => {
@@ -89,7 +89,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
             </div>
     </div>`;
 
-    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, PARAMS, () => html_string);
+    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, html_string);
 };
 
 export const prerender = false;
