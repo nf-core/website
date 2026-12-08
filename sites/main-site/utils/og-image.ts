@@ -1,6 +1,6 @@
-// Shared rendering for the on-demand PNG endpoints (og.png, newsletter header.png).
-// Runs inside the Cloudflare Worker: satori + resvg come as wasm modules from @cf-wasm/og,
-// because sharp (native addon) and harfbuzz's fs-loaded hb.wasm can't run in workerd.
+// Shared rendering for the PNG endpoints: og.png, rendered on demand in the Cloudflare Worker,
+// and the newsletter header.png, prerendered in Node. satori + resvg come as wasm modules from
+// @cf-wasm/og, because sharp (native addon) and harfbuzz's fs-loaded hb.wasm can't run in workerd.
 // Fonts are inlined into the bundle with Vite's `?inline` (a base64 data URI) instead of
 // being fetched on every request. Satori can't read woff2, so these are woff.
 import { cache, render, type Font } from "@cf-wasm/og";
@@ -36,10 +36,10 @@ export async function ogImageHash(markup: string): Promise<string> {
     return Buffer.from(digest).toString("hex");
 }
 
-/** Renders satori-compatible HTML to a PNG response. Works in the Worker and in the Node prerender. */
-export async function renderOgImage(size: { width: number; height: number }, markup: string): Promise<Response> {
+/** Renders satori-compatible HTML to PNG bytes. Works in the Worker and in the Node prerender. */
+export async function renderOgImage(size: { width: number; height: number }, markup: string): Promise<Uint8Array<ArrayBuffer>> {
     const { image } = await render(html(markup), { ...size, fonts: ogFonts }).asPng();
-    return new Response(image, { headers: ogImageHeaders });
+    return image;
 }
 
 /**
@@ -56,5 +56,9 @@ export async function serveOgImage(
     // Without it (e.g. `astro dev`), it just renders every time.
     if (ctx) cache.setExecutionContext(ctx);
     const key = new URL(`${new URL(request.url).pathname}?h=${await ogImageHash(markup)}`, request.url);
-    return cache.serve(key.toString(), () => renderOgImage(size, markup), { overwriteCacheControl: false });
+    return cache.serve(
+        key.toString(),
+        async () => new Response(await renderOgImage(size, markup), { headers: ogImageHeaders }),
+        { overwriteCacheControl: false },
+    );
 }

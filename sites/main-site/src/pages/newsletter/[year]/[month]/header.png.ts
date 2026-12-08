@@ -57,7 +57,7 @@ export const GET: APIRoute = async ({ params }) => {
     const cached = await readFile(file).catch(() => null);
     if (cached) return new Response(cached, { headers: ogImageHeaders });
 
-    const png = Buffer.from(await (await renderOgImage({ width: 1920, height: 1080 }, html_string)).arrayBuffer());
+    const png = await renderOgImage({ width: 1920, height: 1080 }, html_string);
     await mkdir(CACHE_DIR, { recursive: true });
     await writeFile(file, png);
     return new Response(png, { headers: ogImageHeaders });

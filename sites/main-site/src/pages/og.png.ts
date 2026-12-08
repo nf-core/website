@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
 import { serveOgImage } from "@utils/og-image";
+// Inlined as a base64 data URI at build time, so a render doesn't fetch it from GitHub.
+import backgroundUri from "@public/images/og-img-bg.png?inline";
 
 // The query params the image is rendered from.
 const PARAMS = ["title", "subtitle", "authors", "category"] as const;
@@ -43,7 +45,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
 
         color: #F8F9FA;
         background-color: #212528;
-        background-image: url('https://raw.githubusercontent.com/nf-core/website/main/public/images/og-img-bg.png');">
+        background-image: url('${backgroundUri}');">
             <div style="display: flex;
             width: 100%;
             height: 100%;
