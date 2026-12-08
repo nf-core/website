@@ -1,9 +1,9 @@
 <script lang="ts">
     import CopyButton from "@components/CopyButton.svelte";
-    import { BUCKET, BUCKET_URL } from "./s3";
+    import { BUCKET, fileUrl } from "./s3";
 
     let { key }: { key: string } = $props();
-    let href = $derived(`${BUCKET_URL}/${key}`);
+    let href = $derived(fileUrl(key));
 </script>
 
 <div class="btn-group" role="group">
