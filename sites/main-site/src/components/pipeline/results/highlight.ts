@@ -1,9 +1,8 @@
 // Syntax highlighting for result file previews, in the browser. Loaded lazily (only when a preview
 // opens) and limited to the grammars the previews need, with Shiki's pure-JS regex engine so no
-// wasm is downloaded. Same themes as the site's Expressive Code blocks (bin/satteri/expressive-code-config.ts).
+// wasm is downloaded. Same themes as the site's other code blocks.
 import type { HighlighterCore } from "shiki/core";
-
-const THEMES = { light: "github-light-default", dark: "github-dark-default" } as const;
+import { THEMES } from "@root/bin/satteri/./expressive-code-config.ts";
 
 /** File extension -> Shiki language. Anything else is shown as plain text. */
 const LANG_BY_EXTENSION: Record<string, string> = {
