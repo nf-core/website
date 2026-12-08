@@ -111,7 +111,7 @@ Reference input data with the `modules_testdata_base_path` parameter:
 file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true)
 ```
 
-Compressed test data SHOULD be decompressed with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules.
+Compressed test data SHOULD be decompressed with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules.
 Stub tests SHOULD use dummy inputs; a `setup` block shared with other tests MAY call `extract()`.
 See [Compressed test data](/docs/developing/tutorials/writing-nf-core-modules/6-testing#compressed-test-data) for an example.
 

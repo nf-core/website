@@ -389,8 +389,8 @@ nextflow_process {
 
 ### Compressed test data
 
-Decompress test data with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `UNTAR`, `UNZIP`, `GUNZIP` or `XZ_DECOMPRESS` modules.
-It handles Zip, Tar (`.tar.gz`, `.tar.bz2`, ...), `.gz` and `.xz` files, and fails the test if it cannot download or decompress them.
+Decompress test data with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules.
+It handles `.gz`, `.tar`, `.tar.*`, `.xz` and `.zip` files, and fails the test if it cannot download or decompress them.
 See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#extract---extract-an-archive).
 
 ```nextflow
