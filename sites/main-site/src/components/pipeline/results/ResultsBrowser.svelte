@@ -30,9 +30,12 @@
     const folderUrl = (depth: number) => baseUrl + parts.slice(0, depth).join("/") + "/";
 
     onMount(async () => {
-        const entryUrls = [baseUrl, `/${pipeline}/latest/results/`, `/${pipeline}/results/`];
-        const entryUrl = entryUrls.find((url) => location.pathname.startsWith(url));
-        let rel = entryUrl ? location.pathname.slice(entryUrl.length) : "";
+        // The S3 prefix follows the `results` segment, at index 3 in this page's URL and its
+        // /<pipeline>/latest/results/ alias, at 2 in /<pipeline>/results/ (aliases: main-site's
+        // src/worker/pipeline-routing.ts). Searching from 2 skips a pipeline named "results".
+        const segments = location.pathname.split("/");
+        const resultsAt = segments.indexOf("results", 2);
+        let rel = resultsAt === -1 ? "" : segments.slice(resultsAt + 1).join("/");
         if (!rel.endsWith("/")) rel += "/";
 
         // A saved alias can contain a prefix for a different release after latest moves.
