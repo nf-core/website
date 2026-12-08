@@ -87,7 +87,9 @@ More incoming!
 We encourage anyone to propose their own project by following the [Hackathon guidelines](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project); make sure you add `location: Sherbrooke` in the markdown header. You don't need to be a seasoned/advanced Nextflow developer, [trust me](https://forms.gle/SwBHhU3gSDkERzfJ6)!
 
 :::tip
+
 Don't feel tied to one project - it's fine to move between projects throughout the hackathon !
+
 :::
 
 # Full schedule
@@ -98,7 +100,7 @@ Coming soon !
 
 Joint effort by students of the Biology department and the [SCIL](https://scil.usherbrooke.ca/pages/team/).
 
-:::warning{title="Key information"}
+:::warning{title="Questions?"}
 
 Please reach out through our dedicated slack channel [#hackathon-sherbrooke-2027](https://nfcore.slack.com/archives/C0CPQN1BJJY) for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
 
