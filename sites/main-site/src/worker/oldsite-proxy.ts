@@ -3,7 +3,7 @@
 // POST to them, so a 301 would break them) and the /assets/ CSS, JS and images their pages load.
 // Cloudflare's _redirects can't rewrite (200) to another origin, so main-site's Worker fetches them.
 
-export const OLDSITE_ORIGIN = "https://oldsite.nf-co.re";
+const OLDSITE_ORIGIN = "https://oldsite.nf-co.re";
 
 const PREFIXES = ["/launch", "/pipeline_schema_builder", "/assets"];
 

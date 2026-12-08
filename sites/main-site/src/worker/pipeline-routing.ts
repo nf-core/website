@@ -3,10 +3,7 @@ declare const PIPELINE_ROUTE_NAMES: string[];
 /** Main-site's service bindings, built from the wrangler configs in astro.config.mjs (`subsiteServices`). */
 declare const SUBSITE_SERVICES: Record<string, { site: string; landingPages: string[] }>;
 
-/** The name of one of main-site's service bindings (`services` in its wrangler.jsonc). */
-export type Binding = string;
-
-const landingPages = new Map<string, Binding>(
+const landingPages = new Map<string, string>(
     Object.entries(SUBSITE_SERVICES).flatMap(([binding, { landingPages }]) =>
         landingPages.map((path) => [path, binding] as const),
     ),
@@ -16,12 +13,13 @@ type Groups = Record<string, string | undefined>;
 
 interface Rule {
     pattern: URLPattern;
-    binding: Binding;
+    /** One of main-site's service bindings (`services` in its wrangler.jsonc). */
+    binding: string;
     /** Path on the target Worker. `groups["0"]` is the `*` splat. */
     to: (g: Groups) => string;
 }
 
-const rule = (pathname: string, binding: Binding, to: Rule["to"]): Rule => ({
+const rule = (pathname: string, binding: string, to: Rule["to"]): Rule => ({
     pattern: new URLPattern({ pathname }),
     binding,
     to,
@@ -29,7 +27,7 @@ const rule = (pathname: string, binding: Binding, to: Rule["to"]): Rule => ({
 
 // Order matters: first match wins, so the specific shortcuts must come before
 // the version catch-all, which would otherwise read "usage" or "results" as a version.
-export const RULES: Rule[] = [
+const RULES: Rule[] = [
     // /<pipeline>/usage, /<pipeline>/usage/..., /<pipeline>/docs/output/..., etc. `{/*}?` also
     // matches the bare /<pipeline>/usage, which no other rule would catch.
     rule(
@@ -61,17 +59,17 @@ export const RULES: Rule[] = [
     rule("/:pipeline{/}?", "PIPELINES", (g) => `/${g.pipeline}`),
 ];
 
-export const PIPELINE_NAMES: ReadonlySet<string> = new Set(PIPELINE_ROUTE_NAMES);
+const PIPELINE_NAMES: ReadonlySet<string> = new Set(PIPELINE_ROUTE_NAMES);
 
 /** The sub-site folder behind a binding, e.g. "pipeline-results" for PIPELINE_RESULTS. */
-function siteOf(binding: Binding): string {
+function siteOf(binding: string): string {
     return SUBSITE_SERVICES[binding]?.site ?? binding;
 }
 
 /**
  * Returns where to forward `url`, or null to let main-site (Astro) handle it.
  */
-export function forwardTarget(url: URL): { binding: Binding; site: string; url: URL } | null {
+export function forwardTarget(url: URL): { binding: string; site: string; url: URL } | null {
     const landingPath = url.pathname.replace(/\/$/, "");
     const landingBinding = landingPages.get(landingPath);
     if (landingBinding) {
