@@ -29,6 +29,7 @@ const megatest = (p) => {
     const { tag_name: tag, tag_sha: sha, megatest: m } = p.releases?.find((r) => r.tag_name !== "dev") ?? {};
     const release = `${tag} (commit ${sha?.slice(0, 7)})`;
     const workflow = p.repository_url + "/actions/workflows/awsfulltest.yml";
+    const results = `/${p.name}/${tag}/results/${p.name}/results-${sha}/`;
     if (m === undefined) return { status: "unknown", link: workflow, message: "no AWS megatest information" };
     if (m === null) {
         return {
@@ -40,7 +41,7 @@ const megatest = (p) => {
     if (m.status === "no_report") {
         return {
             status: "no_report",
-            link: `/${p.name}/${tag}/results/`,
+            link: results,
             message: `AWS megatest results for ${release}, but no Nextflow execution report yet: still running, or stopped before writing it`,
         };
     }
@@ -50,15 +51,15 @@ const megatest = (p) => {
     return {
         status: m.status,
         // results viewer, opened on the execution report of the first failed run, else of the first run
-        link:
-            `/${p.name}/${tag}/results/${p.name}/results-${sha}/` +
-            (failed ?? m.runs[0]).report.replace(/[^/]*$/, "?file=$&"),
+        link: results + (failed ?? m.runs[0]).report.replace(/[^/]*$/, "?file=$&"),
         message:
             `AWS megatest for ${release}${started ? `, run ${started}` : ""}: ` +
             `${succeeded}/${m.runs.length} runs completed successfully` +
             (failed ? `. Error: ${failed.error}` : ""),
     };
 };
+// computed once, for the table rows and the footer total
+const megatests = new Map(pipelines.map((p) => [p, megatest(p)]));
 ---
 
 <PageLayout
@@ -272,8 +273,13 @@ const megatest = (p) => {
             <tbody>
                 {pipelines.map((pipeline) => {
                     const mainOrMasterBranch = pipeline.main_branch_exists ? "main" : "master";
-                    const awsMegatest = megatest(pipeline);
-                    const getCell = (condition?: any, link?: string, tooltip?: string, classes?: string) => (
+                    const getCell = (
+                        condition?: any,
+                        link?: string,
+                        tooltip?: string,
+                        classes?: string,
+                        icon?: string,
+                    ) => (
                         <td
                             class={
                                 "text-center status " +
@@ -293,11 +299,28 @@ const megatest = (p) => {
                                 </a>
                             ) : (
                                 <a href={link} target="_blank">
-                                    {condition ? <i class="fas fa-check" /> : <i class="fas fa-times" />}
+                                    <i class={icon ?? (condition ? "fas fa-check" : "fas fa-times")} />
                                 </a>
                             )}
                         </td>
                     );
+                    const naCell = (reason: string, classes = "") => (
+                        <td
+                            class={"text-center status status--unknown " + classes}
+                            data-bs-toggle="tooltip"
+                            title={`${pipeline.name}: ${reason}, check not applicable`}
+                        >
+                            <span class="text-secondary">-</span>
+                        </td>
+                    );
+                    const megatestCell = () => {
+                        if (pipeline.archived) return naCell("archived");
+                        if (!(pipeline.releases?.length > 1)) return naCell("not yet released");
+                        const { status, link, message } = megatests.get(pipeline);
+                        const warningIcon = { not_tested: "fas fa-minus", no_report: "fas fa-hourglass-half" }[status];
+                        if (warningIcon) return getCell(true, link, message, "status--warning", warningIcon);
+                        return getCell({ success: true, failed: false }[status] ?? -1, link, message);
+                    };
                     return (
                         <tr class:list={[{ archived: pipeline.archived, collapse: pipeline.archived }]}>
                             <td class="text-nowrap d-flex align-items-center justify-content-between">
@@ -368,43 +391,7 @@ const megatest = (p) => {
                             {/* nf-test in dev */}
                             {getCell(pipeline.has_nf_test_dev, pipeline.repository_url, "uses nf-test in dev branch")}
                             {/* AWS megatest */}
-                            {pipeline.releases?.length > 1 && !pipeline.archived ? (
-                                ["not_tested", "no_report"].includes(awsMegatest.status) ? (
-                                    <td
-                                        class="text-center status status--warning"
-                                        data-bs-toggle="tooltip"
-                                        title={pipeline.name + ": " + awsMegatest.message}
-                                    >
-                                        <a href={awsMegatest.link} target="_blank">
-                                            <i
-                                                class={
-                                                    awsMegatest.status === "not_tested"
-                                                        ? "fas fa-minus"
-                                                        : "fas fa-hourglass-half"
-                                                }
-                                            />
-                                        </a>
-                                    </td>
-                                ) : (
-                                    getCell(
-                                        awsMegatest.status === "unknown" ? -1 : awsMegatest.status === "success",
-                                        awsMegatest.link,
-                                        awsMegatest.message,
-                                    )
-                                )
-                            ) : (
-                                <td
-                                    class="text-center status status--unknown"
-                                    data-bs-toggle="tooltip"
-                                    title={
-                                        pipeline.name +
-                                        (pipeline.archived ? ": archived" : ": not yet released") +
-                                        ", check not applicable"
-                                    }
-                                >
-                                    <span class="text-secondary">-</span>
-                                </td>
-                            )}
+                            {megatestCell()}
                             {/* wikis */}
                             {getCell(!pipeline.has_wiki, pipeline.repository_url + "/settings", "disable wiki")}
                             {/* issues */}
@@ -569,23 +556,15 @@ const megatest = (p) => {
                                 "root main.nf declares a `params {}` block in dev",
                             )}
                             {/* Secure pr-comment.yml workflow */}
-                            {pipeline.releases?.length > 1 ? (
-                                getCell(
-                                    pipeline[`${mainOrMasterBranch}_has_pr_comment_workflow`],
-                                    pipeline.repository_url +
-                                        `/blob/${mainOrMasterBranch}/.github/workflows/pr-comment.yml`,
-                                    `uses the secure pr-comment.yml workflow in ${mainOrMasterBranch}`,
-                                    "border-start",
-                                )
-                            ) : (
-                                <td
-                                    class="text-center status status--unknown border-start"
-                                    data-bs-toggle="tooltip"
-                                    title={pipeline.name + ": not yet released, check not applicable"}
-                                >
-                                    <span class="text-secondary">-</span>
-                                </td>
-                            )}
+                            {pipeline.releases?.length > 1
+                                ? getCell(
+                                      pipeline[`${mainOrMasterBranch}_has_pr_comment_workflow`],
+                                      pipeline.repository_url +
+                                          `/blob/${mainOrMasterBranch}/.github/workflows/pr-comment.yml`,
+                                      `uses the secure pr-comment.yml workflow in ${mainOrMasterBranch}`,
+                                      "border-start",
+                                  )
+                                : naCell("not yet released", "border-start")}
                             {getCell(
                                 pipeline["dev_has_pr_comment_workflow"],
                                 pipeline.repository_url + "/blob/dev/.github/workflows/pr-comment.yml",
@@ -606,7 +585,7 @@ const megatest = (p) => {
                     <td class="text-center">{countTrue((p) => p.is_DSL2)}</td>
                     <td class="text-center">{countTrue((p) => p.has_nf_test)}</td>
                     <td class="text-center">{countTrue((p) => p.has_nf_test_dev)}</td>
-                    <td class="text-center">{countTrue((p) => megatest(p).status === "success")}</td>
+                    <td class="text-center">{countTrue((p) => megatests.get(p).status === "success")}</td>
                     <td class="text-center">{countTrue((p) => !p.has_wiki)}</td>
                     <td class="text-center">{countTrue((p) => p.has_issues)}</td>
                     <td class="text-center">{countTrue((p) => p.allow_merge_commit)}</td>
