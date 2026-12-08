@@ -110,20 +110,21 @@ jobs:
     needs: changes
     if: needs.changes.outputs.sites != '[]'
     # RunsOn runner with Magic Cache: actions/cache and setup-node's npm cache go to S3 (see build-site).
-    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    runs-on: &runner runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
     environment: cloudflare
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         site: ${{ fromJSON(needs.changes.outputs.sites) }}
-    steps:
+    # Shared with deploy-main-site, which has no matrix: there `matrix.site` is empty.
+    steps: &deploy-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: ./.github/actions/deploy-site
         with:
-          site: ${{ matrix.site }}
+          site: ${{ matrix.site || 'main-site' }}
           github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -135,16 +136,7 @@ jobs:
     # check the results explicitly. A failed sub-site blocks main-site: it keeps serving the last
     # consistent version until the failure is fixed.
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
-    runs-on: runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    runs-on: *runner
     environment: cloudflare
     timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/deploy-site
-        with:
-          site: main-site
-          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
-          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps: *deploy-steps
