@@ -1,8 +1,8 @@
 <script lang="ts">
-    import * as icons from "file-icons-js";
-    import { BUCKET_URL, type S3File } from "./s3";
+    import { fileUrl, type S3File } from "./s3";
     import { highlight } from "./highlight";
     import ExportButtons from "./ExportButtons.svelte";
+    import FileIcon from "./FileIcon.svelte";
 
     let { file }: { file: S3File } = $props();
 
@@ -11,8 +11,7 @@
     const COMPRESSED = ["bam", "bai", "gz", "zip"];
 
     let extension = $derived(file.name.split(".").pop()?.toLowerCase() ?? "");
-    let href = $derived(`${BUCKET_URL}/${file.key}`);
-    let fileIcon = $derived(icons.getClass(file.name));
+    let href = $derived(fileUrl(file.key));
     let hasPreview = $derived([...IMAGES, ...CODE, "html", "pdf"].includes(extension));
     // Same limits as the old server-rendered preview.
     let tooBig = $derived(["csv", "tsv", "log", "txt"].includes(extension) ? file.size > 1000 : file.size > 5_500_000);
@@ -44,11 +43,7 @@
 <div id="file-preview" class="card mt-3" bind:this={card}>
     <div class="card-header d-flex flex-column flex-lg-row align-items-center">
         <span class="fs-bold d-flex align-items-center">
-            {#if fileIcon}
-                <span class={fileIcon + " file-icon me-2"}></span>
-            {:else}
-                <i class="fa-solid fa-file me-2"></i>
-            {/if}
+            <FileIcon name={file.name} />
             {file.name}
         </span>
         <div class="ms-auto"><ExportButtons key={file.key} /></div>
@@ -92,9 +87,6 @@
 <style lang="scss">
     @import "@styles/_variables.scss";
 
-    .file-icon {
-        vertical-align: middle;
-    }
     .img-wrapper {
         background-color: $white;
     }

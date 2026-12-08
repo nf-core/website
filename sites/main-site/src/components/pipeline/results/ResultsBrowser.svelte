@@ -3,12 +3,11 @@
     // once per release; every deeper URL (/<pipeline>/<version>/results/<s3 prefix>) is rewritten to
     // that page in pipeline-results' public/_redirects, so the S3 prefix is read from the URL here.
     import { onMount } from "svelte";
-    import * as icons from "file-icons-js";
-    import "file-icons-js/css/style.css";
     import { formatDistanceToNow } from "date-fns";
     import prettyBytes from "pretty-bytes";
     import { BUCKET, listFolder, type S3Listing } from "./s3";
     import ExportButtons from "./ExportButtons.svelte";
+    import FileIcon from "./FileIcon.svelte";
     import ResultsFilePreview from "./ResultsFilePreview.svelte";
 
     interface Props {
@@ -105,16 +104,11 @@
                 </a>
             {/each}
             {#each listing.files as file (file.key)}
-                {@const fileIcon = icons.getClass(file.name)}
                 <span class="list-group-item list-group-item-action">
                     <div class="row align-items-center">
                         <div class="col overflow-x-scroll">
                             <a href={"?file=" + encodeURIComponent(file.name)} class="text-decoration-none text-nowrap">
-                                {#if fileIcon}
-                                    <span class={fileIcon + " file-icon me-2"}></span>
-                                {:else}
-                                    <i class="fa-regular fa-file me-2"></i>
-                                {/if}
+                                <FileIcon name={file.name} />
                                 <span class="file-name">{file.name}</span>
                             </a>
                         </div>
@@ -132,9 +126,6 @@
 </div>
 
 <style>
-    .file-icon {
-        vertical-align: middle;
-    }
     a:hover .file-name {
         text-decoration: underline;
         text-underline-offset: 0.2em;

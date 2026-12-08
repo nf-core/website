@@ -3,7 +3,7 @@ import { S3Client, ListObjectsV2Command, GetObjectCommand } from "@aws-sdk/clien
 /**
  * Creates an anonymous S3 client for public bucket access
  */
-export function createS3Client() {
+function createS3Client() {
   return new S3Client({
     region: "eu-west-1",
     signer: { sign: async (request) => request },
@@ -66,15 +66,15 @@ async function listS3Objects(bucketName, prefix, delimiter) {
  * Fetches all objects with a given prefix from S3, returning empty arrays on S3 errors
  * @param {string} bucketName - S3 bucket name
  * @param {string} prefix - Object key prefix
- * @param {string} [delimiter] - Optional delimiter for folder-like structure
- * @returns {Promise<{bucketContents: Array, commonPrefixes: Array}>} Object containing Contents and CommonPrefixes arrays
+ * @returns {Promise<{bucketContents: Array}>} Object containing the Contents array
  */
-export async function fetchS3Objects(bucketName, prefix, delimiter) {
+async function fetchS3Objects(bucketName, prefix) {
   try {
-    return await listS3Objects(bucketName, prefix, delimiter);
+    const { bucketContents } = await listS3Objects(bucketName, prefix);
+    return { bucketContents };
   } catch (error) {
     console.warn(`Failed to fetch S3 objects for prefix ${prefix}:`, error);
-    return { bucketContents: [], commonPrefixes: [] };
+    return { bucketContents: [] };
   }
 }
 
