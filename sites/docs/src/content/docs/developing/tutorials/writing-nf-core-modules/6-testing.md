@@ -192,7 +192,7 @@ Key rules:
 
 - Reference all input files via the [nf-core/test-datasets repository](https://github.com/nf-core/test-datasets), using `params.modules_testdata_base_path` with `checkIfExists`.
 - For optional input channels, pass `[]`, or `[[],[]]` if a meta map is required.
-- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`. For data decompressed with `extract()`, use `file('${db}')`, where `db` is the variable you assigned the result of `extract()` to (see [Compressed test data](#compressed-test-data)).
+- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`. For [`extract()`](#compressed-test-data) data, use `file('${db}')`.
 
 #### `then` block
 
