@@ -104,11 +104,11 @@ Joint effort by students of the Biology department and the [SCIL](https://scil.u
 
 Please reach out through our dedicated slack channel [#hackathon-sherbrooke-2027](https://nfcore.slack.com/archives/C0CPQN1BJJY) for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
 
-::: 
+:::
 
 ### Team nf-neuro (SCIL)
 
-- [Arnaud Boré](https://www.linkedin.com/in/arnaud-bor%C3%A9-22a26a1b/) 
+- [Arnaud Boré](https://www.linkedin.com/in/arnaud-bor%C3%A9-22a26a1b/)
 - [Alex Valcourt Caron](https://www.linkedin.com/in/alex-valcourt-caron-545bb72b7/)
 - [Anthony Gagnon](https://www.linkedin.com/in/anthony-gagnon-847338170/)
 - [Stanislas Thoumyre](https://www.linkedin.com/in/stanislas-thoumyre/)
@@ -118,6 +118,5 @@ Please reach out through our dedicated slack channel [#hackathon-sherbrooke-2027
 - [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Pierre-Étienne Jacques Lab)
 - [Jonathan Rondeau-Lec](https://www.linkedin.com/in/jonathan-rondeau-leclaire-6a7441179/)laire ([Laforest Lab](https://www.laforestlab.com/team/jonathan-rondeau-leclaire))
 - [Félix Racine-Brassard](https://www.linkedin.com/in/f%C3%A9lix-racine-brassard-a315a2207/) ([Maréchal Lab](https://marechallab.weebly.com/team.html))
-
 
 <img src="https://avatars.githubusercontent.com/u/3777753?s=400&u=afd922a70b405c2156df613bacd268ef93c9e120&v=4" alt="Sherbrooke Connectivity Imaging Laboratory" height="180" href="https://scil.usherbrooke.ca/" target="_blank" rel="noopener noreferrer"> <img src="https://github.com/user-attachments/assets/37084c7e-7d9a-4a0a-a040-9557450c212b" alt="Laforest Lab" height="160" href="https://www.laforestlab.com/home" target="_blank" rel="noopener noreferrer"> <img src="https://github.com/user-attachments/assets/38450829-ddb4-4407-8312-14cee989f31f" alt="Faculté des Sciences, USherbrooke" height="180" href="https://www.usherbrooke.ca/sciences" target="_blank" rel="noopener noreferrer"> <img src="https://github.com/user-attachments/assets/0c220fd8-31e6-4077-8b65-4ceeef07c435" alt="Pierre-Étienne Jacques Lab" height="160">
