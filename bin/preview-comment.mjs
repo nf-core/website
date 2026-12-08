@@ -1,9 +1,7 @@
 // The pull-request preview comment (see .github/workflows/preview-deploy.yml).
 // Runs in that trusted workflow, on data it got from the GitHub API and its own uploads, never from
 // the build. No API calls here: renderComment() is a pure function, so it can be tried out locally.
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { unstable_readConfig } from "wrangler";
+import { exactRoutePaths } from "./site-routes.mjs";
 
 // Sites without an exact route to land on. "latest" exists for every pipeline, so this doesn't go stale.
 const LANDING_OVERRIDES = { "pipeline-results": "/rnaseq/latest/results" };
@@ -14,12 +12,7 @@ const LANDING_OVERRIDES = { "pipeline-results": "/rnaseq/latest/results" };
  * workers.dev root of most sites is a 404.
  */
 export function landingPath(site) {
-    if (LANDING_OVERRIDES[site]) return LANDING_OVERRIDES[site];
-    const config = fileURLToPath(new URL(`../sites/${site}/wrangler.jsonc`, import.meta.url));
-    if (!/^[a-z0-9-]+$/.test(site) || !existsSync(config)) return "/";
-    const { routes = [] } = unstable_readConfig({ config }, { hideWarnings: true });
-    const route = routes.map((r) => (typeof r === "string" ? r : r.pattern)).find((p) => !p.includes("*"));
-    return route ? route.slice(route.indexOf("/")) : "/";
+    return LANDING_OVERRIDES[site] ?? exactRoutePaths(site)[0] ?? "/";
 }
 
 // Content collections that become pages: repo folder -> [site, URL prefix] (the glob() bases in content.config.ts).
