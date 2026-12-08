@@ -952,7 +952,7 @@
     {
       "name": "abra2",
       "path": "modules/nf-core/abra2/meta.yml",
-      "tree_sha": "4125e0805da5b8d453cd67f5c3bd1ff1711467bd",
+      "tree_sha": "6d22363441906312d4a45236c81527f822099d0d",
       "files": [
         "modules/nf-core/abra2/environment.yml",
         "modules/nf-core/abra2/main.nf",
@@ -1223,7 +1223,7 @@
           "@adamrtalbot"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "abricate_run",
@@ -2782,7 +2782,13 @@
           }
         }
       },
-      "git_sha": "4ea7b31dd73d67911b58bfe27506add235457808"
+      "git_sha": "4ea7b31dd73d67911b58bfe27506add235457808",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "affy_justrma",
@@ -25432,7 +25438,7 @@
     {
       "name": "bases2fastq",
       "path": "modules/nf-core/bases2fastq/meta.yml",
-      "tree_sha": "339ac2512acfe21e137573613e2d5779bddd69bb",
+      "tree_sha": "c92de34fb6c708e24dd60145add732700ff3b67d",
       "files": [
         "modules/nf-core/bases2fastq/main.nf",
         "modules/nf-core/bases2fastq/meta.yml",
@@ -25708,7 +25714,7 @@
           "@edmundmiller"
         ]
       },
-      "git_sha": "a12295ea92ceb7156e0efa3a7ab2d54a52b6cf44",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -26348,7 +26354,7 @@
     {
       "name": "bbmap_align",
       "path": "modules/nf-core/bbmap/align/meta.yml",
-      "tree_sha": "338df0565d3fdc02ff5196faed5fcc72a4e2a1db",
+      "tree_sha": "1c4b4597b3a84aa8c70bb38638800b0ffefc5924",
       "files": [
         "modules/nf-core/bbmap/align/.conda-lock/linux_amd64-bd-5e1b6b53d1deccb4_1.txt",
         "modules/nf-core/bbmap/align/.conda-lock/linux_arm64-bd-ab6fb7a73620bbe0_1.txt",
@@ -27077,7 +27083,7 @@
           }
         }
       },
-      "git_sha": "ee55ab9bfdcbe175b9f60e5c35588a9fabcdd527",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "magmap",
@@ -28058,7 +28064,7 @@
     {
       "name": "bbmap_bbnorm",
       "path": "modules/nf-core/bbmap/bbnorm/meta.yml",
-      "tree_sha": "d5b94cc0a84027ab77edf6a3741d084f3a45fa7f",
+      "tree_sha": "f67079c504f9c02b3ef1d9f63e840314cc02b939",
       "files": [
         "modules/nf-core/bbmap/bbnorm/.conda-lock/linux_amd64-bd-5e1b6b53d1deccb4_1.txt",
         "modules/nf-core/bbmap/bbnorm/.conda-lock/linux_arm64-bd-ab6fb7a73620bbe0_1.txt",
@@ -28468,7 +28474,7 @@
           }
         }
       },
-      "git_sha": "9e323f2f0297a15816387a5d58e4c0273acf7f8c",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "mag",
@@ -28782,7 +28788,7 @@
     {
       "name": "bbmap_clumpify",
       "path": "modules/nf-core/bbmap/clumpify/meta.yml",
-      "tree_sha": "d80e52cdcb04f401753393c9bb0aeb61818776ba",
+      "tree_sha": "4768ee6348ae5098876d40d01ef56d8f1f72ee58",
       "files": [
         "modules/nf-core/bbmap/clumpify/.conda-lock/linux_amd64-bd-5e1b6b53d1deccb4_1.txt",
         "modules/nf-core/bbmap/clumpify/.conda-lock/linux_arm64-bd-ab6fb7a73620bbe0_1.txt",
@@ -28981,7 +28987,7 @@
           }
         }
       },
-      "git_sha": "f91081e2394d0fddf4109942b3b5265d82f8215d",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "seqinspector",
@@ -30242,7 +30248,7 @@
     {
       "name": "bbmap_sendsketch",
       "path": "modules/nf-core/bbmap/sendsketch/meta.yml",
-      "tree_sha": "3e52def545911af1d2711fbfe15ebd4c0ee6398b",
+      "tree_sha": "3b2b7727791b0c4014c082e2ded4d575e085af87",
       "files": [
         "modules/nf-core/bbmap/sendsketch/.conda-lock/linux_amd64-bd-5e1b6b53d1deccb4_1.txt",
         "modules/nf-core/bbmap/sendsketch/.conda-lock/linux_arm64-bd-ab6fb7a73620bbe0_1.txt",
@@ -30446,7 +30452,7 @@
           }
         }
       },
-      "git_sha": "18c8c1b1af0536aad27f53336bdfa824ec90d400",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "pathogensurveillance",
@@ -37284,6 +37290,10 @@
           "version": "dev"
         },
         {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
           "name": "pathogenepidemiology",
           "version": "dev"
         },
@@ -40839,10 +40849,6 @@
           "version": "dev"
         },
         {
-          "name": "methylseq",
-          "version": "4.2.0"
-        },
-        {
           "name": "nascent",
           "version": "2.3.0"
         },
@@ -41842,6 +41848,10 @@
         {
           "name": "radseq",
           "version": "dev"
+        },
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
         },
         {
           "name": "tfactivity",
@@ -43058,6 +43068,10 @@
           "version": "3.12.0"
         },
         {
+          "name": "smrnaseq",
+          "version": "3.0.0"
+        },
+        {
           "name": "ssds",
           "version": "dev"
         },
@@ -43618,7 +43632,7 @@
     {
       "name": "bff",
       "path": "modules/nf-core/bff/meta.yml",
-      "tree_sha": "5fdaf5d804a843557d45d714607e4a2d2ed12fba",
+      "tree_sha": "4e8241c52015efc3ed0af49d5ee4fada14297f93",
       "files": [
         "modules/nf-core/bff/environment.yml",
         "modules/nf-core/bff/main.nf",
@@ -43793,7 +43807,7 @@
           "@LuisHeinzlmeier"
         ]
       },
-      "git_sha": "8257045816dd697471f17f14143faaba656a91af",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "hadge",
@@ -44708,9 +44722,10 @@
     {
       "name": "binette",
       "path": "modules/nf-core/binette/meta.yml",
-      "tree_sha": "b4cd1f554fa4b64f7435fd6e3d55f40d52075bca",
+      "tree_sha": "eeaaee84796c4c34b298de768fabc61e75c3d3f3",
       "files": [
-        "modules/nf-core/binette/.conda-lock/linux_amd64-bd-3dad8d26ac1fc14c_1.txt",
+        "modules/nf-core/binette/.conda-lock/linux_amd64-bd-70bda44e5a093609_1.txt",
+        "modules/nf-core/binette/.conda-lock/linux_arm64-bd-0769f3e14e904778_1.txt",
         "modules/nf-core/binette/environment.yml",
         "modules/nf-core/binette/main.nf",
         "modules/nf-core/binette/meta.yml",
@@ -44964,27 +44979,40 @@
         ],
         "containers": {
           "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/binette_findutils_gzip:0769f3e14e904778",
+              "build_id": "bd-0769f3e14e904778_1",
+              "scan_id": "sc-8fc833c7766955a7_1"
+            },
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/binette_gzip:3dad8d26ac1fc14c",
-              "build_id": "bd-3dad8d26ac1fc14c_1",
-              "scan_id": "sc-527eef64381060b8_1"
+              "name": "community.wave.seqera.io/library/binette_findutils_gzip:70bda44e5a093609",
+              "build_id": "bd-70bda44e5a093609_1",
+              "scan_id": "sc-be6f5829ce89ba2b_1"
             }
           },
           "singularity": {
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/binette_gzip:7c802b093c215096",
-              "build_id": "bd-7c802b093c215096_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f4/f49d890620286da8d7663f73091c2caa1b7186ae05da2e885ef039f07d628a96/data"
+              "name": "oras://community.wave.seqera.io/library/binette_findutils_gzip:5ea662fb1f2f28e5",
+              "build_id": "bd-5ea662fb1f2f28e5_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/ed/edfd257721aac280c9f719661eb1957f5c7129d0c064299565984447b32d4c90/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/binette_findutils_gzip:bfcb9b442250113b",
+              "build_id": "bd-bfcb9b442250113b_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7e/7e013077f0cca196ac0af0dccdae73188b0c4ca38688169a98f90b9e9025133a/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/binette/.conda-lock/linux_amd64-bd-3dad8d26ac1fc14c_1.txt"
+              "lock_file": "modules/nf-core/binette/.conda-lock/linux_amd64-bd-70bda44e5a093609_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/binette/.conda-lock/linux_arm64-bd-0769f3e14e904778_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "30efc8f211043dee7b3c3ebc6c87cac00b44ffc4"
     },
     {
       "name": "bio2zarr_vcf2zarrconvert",
@@ -45634,7 +45662,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -49139,7 +49167,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -49389,7 +49417,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -49583,7 +49611,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -49757,7 +49785,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -50021,7 +50049,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -50220,7 +50248,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -50411,7 +50439,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -51618,7 +51646,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -52791,7 +52819,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxprofiler",
@@ -53054,7 +53082,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxprofiler",
@@ -53383,7 +53411,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -53544,7 +53572,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -53876,7 +53904,7 @@
     {
       "name": "bracken_bracken",
       "path": "modules/nf-core/bracken/bracken/meta.yml",
-      "tree_sha": "59ed2fcb88ae85a1d41e755a3fd0efec8be247cf",
+      "tree_sha": "d73cd18c3ffb2cc4330b42df5291acec9d329a42",
       "files": [
         "modules/nf-core/bracken/bracken/.conda-lock/linux_amd64-bd-6021086a4063653d_1.txt",
         "modules/nf-core/bracken/bracken/.conda-lock/linux_arm64-bd-3287c99a4d3dc4df_1.txt",
@@ -54085,7 +54113,7 @@
           }
         }
       },
-      "git_sha": "fa545ab4780df8ba58369b9bda664eee1178b9b3",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -54409,7 +54437,7 @@
     {
       "name": "bracken_combinebrackenoutputs",
       "path": "modules/nf-core/bracken/combinebrackenoutputs/meta.yml",
-      "tree_sha": "184b1fa9d73c810b9d0929bbac2b8321af9e3fb4",
+      "tree_sha": "5d8228b11e9ed0ec422fc5194fb98b6cdb8f90a3",
       "files": [
         "modules/nf-core/bracken/combinebrackenoutputs/.conda-lock/linux_amd64-bd-6021086a4063653d_1.txt",
         "modules/nf-core/bracken/combinebrackenoutputs/.conda-lock/linux_arm64-bd-3287c99a4d3dc4df_1.txt",
@@ -54581,7 +54609,7 @@
           }
         }
       },
-      "git_sha": "12386b010226aa1cac79ee22dd41d0363c07c81c",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -55270,6 +55298,207 @@
         }
       },
       "git_sha": "ed980491ca81929e5adc438923e7beef7e251d14"
+    },
+    {
+      "name": "bullseye_glm",
+      "path": "modules/nf-core/bullseye/glm/meta.yml",
+      "tree_sha": "e31e01a52673ef9c39a2187e83f45a3af053ae72",
+      "files": [
+        "modules/nf-core/bullseye/glm/.conda-lock/linux_amd64-bd-9ffd4135c7f94fe4_1.txt",
+        "modules/nf-core/bullseye/glm/environment.yml",
+        "modules/nf-core/bullseye/glm/main.nf",
+        "modules/nf-core/bullseye/glm/meta.yml",
+        "modules/nf-core/bullseye/glm/templates/bullseye_glm.R",
+        "modules/nf-core/bullseye/glm/tests/main.nf.test",
+        "modules/nf-core/bullseye/glm/tests/main.nf.test.snap",
+        "modules/nf-core/bullseye/glm/tests/nextflow.config"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "bullseye_glm",
+        "description": "Test RNA-editing sites for differential editing between sample groups with bullseyeR's beta-binomial (or binomial/quasibinomial) GLM",
+        "keywords": [
+          "bullseye",
+          "rna editing",
+          "dart-seq",
+          "differential editing",
+          "glm"
+        ],
+        "tools": [
+          {
+            "bullseyer": {
+              "description": "Site-level differential RNA-editing analysis: binomial, quasibinomial and beta-binomial GLMs with fixed-effect multifactor designs, numeric covariates, interactions and user-defined linear contrasts.",
+              "homepage": "https://github.com/mflamand/bullseyeR",
+              "documentation": "https://github.com/mflamand/bullseyeR",
+              "tool_dev_url": "https://github.com/mflamand/bullseyeR",
+              "licence": [
+                "MIT"
+              ],
+              "identifier": ""
+            }
+          },
+          {
+            "aod": {
+              "description": "Analysis of Overdispersed Data - provides the beta-binomial GLM (betabin) used for the default test.",
+              "homepage": "https://cran.r-project.org/package=aod",
+              "documentation": "https://cran.r-project.org/web/packages/aod/aod.pdf",
+              "licence": [
+                "GPL (>= 2)"
+              ],
+              "identifier": ""
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing information about the comparison\ne.g. `[ id:'all_sites' ]`\n"
+              }
+            },
+            {
+              "coverage": {
+                "type": "file",
+                "description": "Tab-separated site x sample coverage matrix. Must contain `#chr`, `start`, `end`\nand `strand` columns plus one column per sample, with the same columns and\nsites (in the same order) as `mutations`.\n",
+                "pattern": "*.{tsv,txt}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  }
+                ]
+              }
+            },
+            {
+              "mutations": {
+                "type": "file",
+                "description": "Tab-separated site x sample mutation-count matrix, same layout as `coverage`.",
+                "pattern": "*.{tsv,txt}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  }
+                ]
+              }
+            },
+            {
+              "samplesheet": {
+                "type": "file",
+                "description": "Sample annotation with a `sample` column (matching the matrix column names) and\nthe column(s) used in the design formula. Group labels must not occur inside\nother group or sample names.\n",
+                "pattern": "*.{tsv,csv}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_3752"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "output": {
+          "results": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing information about the comparison\ne.g. `[ id:'all_sites' ]`\n"
+                }
+              },
+              {
+                "*.glm.tsv": {
+                  "type": "file",
+                  "description": "Per-site results from `bullseyeR::bullseye()`: `site`, `n`, pooled editing rate\nper group, `<level>_log2FoldChange` of each non-reference group against the\nreference level (`--reference_level` in `ext.args`, otherwise the first level\nalphabetically; `--group_var` picks the grouping column explicitly, otherwise\nthe design formula's first variable), `baseEdit`, and `fit_status`. Each tested\ncoefficient (by default every non-intercept design column) adds four columns:\n`<label>_coefficient`, `<label>_SE`, `<label>_pvalue` and `<label>_FDR`\n(Benjamini-Hochberg, per coefficient). `<label>` inserts an underscore between\nfactor variable and level, e.g. `group_kd_pvalue`. `--all_values true` in\n`ext.args` additionally reports per-group coverage/mutation sums, called-site\ncounts and average called editing; `--diagnostics true` adds per-site\nmodel-fitting diagnostics (optimizer code, dispersion, warnings, etc.).\n\nNote: `<level>_log2FoldChange` is computed directly from the raw pooled editing\nrates (unlike the coefficient/p-value, which are pseudocount-protected), so it is\n`Inf` whenever the reference level has zero mutations at a site - seen on roughly\na quarter of sites in this module's own test data. The coefficient/SE/pvalue/FDR\ncolumns are unaffected and remain valid for those sites.\n",
+                  "pattern": "*.glm.tsv",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "session_info": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing information about the comparison\ne.g. `[ id:'all_sites' ]`\n"
+                }
+              },
+              {
+                "*.R_sessionInfo.log": {
+                  "type": "file",
+                  "description": "R session information",
+                  "pattern": "*.R_sessionInfo.log",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "versions_bullseye_glm": [
+            {
+              "versions.yml": {
+                "type": "file",
+                "description": "File containing software versions",
+                "pattern": "versions.yml",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3750"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "topics": {
+          "versions": [
+            {
+              "versions.yml": {
+                "type": "file",
+                "description": "File containing software versions",
+                "pattern": "versions.yml",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3750"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authors": [
+          "@brovolia"
+        ],
+        "maintainers": [
+          "@brovolia"
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/r-bullseyer_r-data.table_r-nfcore.utils:9ffd4135c7f94fe4",
+              "build_id": "bd-9ffd4135c7f94fe4_1",
+              "scan_id": "sc-875720f6b293bb68_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/r-bullseyer_r-data.table_r-nfcore.utils:14ff466e943f1ff1",
+              "build_id": "bd-14ff466e943f1ff1_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/9b/9b90929d6833262434c14eba487b661f9935e69a9d042ab4606626e4b33c05d9/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/bullseye/glm/.conda-lock/linux_amd64-bd-9ffd4135c7f94fe4_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "e2c31358ab25349ee709d087a8c8db10ad899fec"
     },
     {
       "name": "bullseye_parsebam",
@@ -56901,7 +57130,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -57322,7 +57551,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -59186,6 +59415,10 @@
       "git_sha": "eaaf8f5b5ba8109409de9d5a8240f58a6002bd41",
       "pipelines": [
         {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
           "name": "pathogenepidemiology",
           "version": "dev"
         }
@@ -59509,6 +59742,10 @@
       },
       "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
       "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
         {
           "name": "pathogenepidemiology",
           "version": "dev"
@@ -60229,7 +60466,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -60408,7 +60645,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -63481,7 +63718,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -63533,7 +63770,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxprofiler",
@@ -68153,7 +68390,7 @@
     {
       "name": "cellranger_mkfastq",
       "path": "modules/nf-core/cellranger/mkfastq/meta.yml",
-      "tree_sha": "c56243dfd9a46fcf1d8c955a1e3d0e5cf3e1db45",
+      "tree_sha": "153858765d59e245e23e4a278fb468a2b91e69f9",
       "files": [
         "modules/nf-core/cellranger/mkfastq/Dockerfile.manual",
         "modules/nf-core/cellranger/mkfastq/README.md",
@@ -68402,7 +68639,7 @@
           "@RHReynolds"
         ]
       },
-      "git_sha": "b5a8968cfdaadfc11dff93453f26358ef7547e22",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -69756,7 +69993,7 @@
     {
       "name": "cellrangerarc_mkfastq",
       "path": "modules/nf-core/cellrangerarc/mkfastq/meta.yml",
-      "tree_sha": "0f2235cc14f6c05abce4885101e3017abda8cc0c",
+      "tree_sha": "35094d1eb9bc260149684d06e3dd9092aaef1c67",
       "files": [
         "modules/nf-core/cellrangerarc/mkfastq/Dockerfile",
         "modules/nf-core/cellrangerarc/mkfastq/README.md",
@@ -69894,7 +70131,7 @@
           "@heylf"
         ]
       },
-      "git_sha": "b5a8968cfdaadfc11dff93453f26358ef7547e22"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "cellrangerarc_mkgtf",
@@ -70335,7 +70572,7 @@
     {
       "name": "cellrangeratac_mkfastq",
       "path": "modules/nf-core/cellrangeratac/mkfastq/meta.yml",
-      "tree_sha": "45ae9db8d7444ce4c2e8b47cb2f0457fb2d60efb",
+      "tree_sha": "cd3476bdec112b315e8366886bf67a72b1d10010",
       "files": [
         "modules/nf-core/cellrangeratac/mkfastq/Dockerfile",
         "modules/nf-core/cellrangeratac/mkfastq/README.md",
@@ -70466,7 +70703,7 @@
           "@heylf"
         ]
       },
-      "git_sha": "ab771f1da1b7c3b4fde356f82ed20d01c95fd1c5"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "cellrangeratac_mkref",
@@ -71473,7 +71710,7 @@
     {
       "name": "centrifuge_centrifuge",
       "path": "modules/nf-core/centrifuge/centrifuge/meta.yml",
-      "tree_sha": "39c209e5e2b21d3fe451ba4e1e7ac9bf0fd16946",
+      "tree_sha": "44f03a37467d06849456b462c601a7a39c0f8716",
       "files": [
         "modules/nf-core/centrifuge/centrifuge/.conda-lock/linux_amd64-bd-d96245be9f9eb1f0_1.txt",
         "modules/nf-core/centrifuge/centrifuge/.conda-lock/linux_arm64-bd-5d25d5d2bc276367_1.txt",
@@ -71737,7 +71974,7 @@
           }
         }
       },
-      "git_sha": "330756ea968211d5ac57569a1701c3ff1ffd298e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -71748,7 +71985,7 @@
     {
       "name": "centrifuge_kreport",
       "path": "modules/nf-core/centrifuge/kreport/meta.yml",
-      "tree_sha": "831f112fa4e76e8c28654e3b2a56b4f491103926",
+      "tree_sha": "179fdea0c1a20e03a80e77c79b95baed1fcf26ed",
       "files": [
         "modules/nf-core/centrifuge/kreport/.conda-lock/linux_amd64-bd-d96245be9f9eb1f0_1.txt",
         "modules/nf-core/centrifuge/kreport/.conda-lock/linux_arm64-bd-5d25d5d2bc276367_1.txt",
@@ -71917,7 +72154,7 @@
           }
         }
       },
-      "git_sha": "330756ea968211d5ac57569a1701c3ff1ffd298e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -73248,7 +73485,7 @@
     {
       "name": "checkqc",
       "path": "modules/nf-core/checkqc/meta.yml",
-      "tree_sha": "21251a53e4ba85edef6dd983b5d290d8ff4a9da4",
+      "tree_sha": "8cac80afb6e99c9d42b70a1fb33c8031aba5707f",
       "files": [
         "modules/nf-core/checkqc/.conda-lock/linux_amd64-bd-112535348dbb3453_1.txt",
         "modules/nf-core/checkqc/environment.yml",
@@ -73417,7 +73654,7 @@
           }
         }
       },
-      "git_sha": "57c48d29382fe3100c4edc3e6964ce453744a328",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -73553,7 +73790,7 @@
     {
       "name": "checkv_endtoend",
       "path": "modules/nf-core/checkv/endtoend/meta.yml",
-      "tree_sha": "dc9ccf866a2391cd3937a9f836d39816fe26bc76",
+      "tree_sha": "1c5308952c726f2955d41dd762b3c20b4dac804a",
       "files": [
         "modules/nf-core/checkv/endtoend/.conda-lock/linux_amd64-bd-49f136fbaa08f899_1.txt",
         "modules/nf-core/checkv/endtoend/environment.yml",
@@ -73800,7 +74037,7 @@
           }
         }
       },
-      "git_sha": "317ea09c781ad4cf3c6f0081ccedd024f0dd12b6",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "phageannotator",
@@ -73815,7 +74052,7 @@
     {
       "name": "checkv_updatedatabase",
       "path": "modules/nf-core/checkv/updatedatabase/meta.yml",
-      "tree_sha": "9161d99d806e7e4d67ae6f9aad3e4d7e3b77889c",
+      "tree_sha": "42191a421e49710a79879d6b6b2af8781c06b005",
       "files": [
         "modules/nf-core/checkv/updatedatabase/.conda-lock/linux_amd64-bd-49f136fbaa08f899_1.txt",
         "modules/nf-core/checkv/updatedatabase/environment.yml",
@@ -73970,7 +74207,7 @@
           }
         }
       },
-      "git_sha": "317ea09c781ad4cf3c6f0081ccedd024f0dd12b6"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "chelae_trim",
@@ -74203,6 +74440,10 @@
         {
           "name": "seqinspector",
           "version": "1.1.2"
+        },
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
         }
       ]
     },
@@ -77010,7 +77251,7 @@
     {
       "name": "clair3",
       "path": "modules/nf-core/clair3/meta.yml",
-      "tree_sha": "58295f0c04df819e2ac510ec7d4155f5b18049d0",
+      "tree_sha": "ab3721d3eaa14d82d97884f96ec95fe918887861",
       "files": [
         "modules/nf-core/clair3/.conda-lock/linux_amd64-bd-af64dfa2c8f0b388_1.txt",
         "modules/nf-core/clair3/.conda-lock/linux_arm64-bd-d716697d8603446d_1.txt",
@@ -77342,7 +77583,7 @@
           }
         }
       },
-      "git_sha": "26158711fff073dc363a93d192962119b5dec21e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "abotyper",
@@ -80356,7 +80597,7 @@
     {
       "name": "cnvkit_batch",
       "path": "modules/nf-core/cnvkit/batch/meta.yml",
-      "tree_sha": "64b364c8fd7a4a386c7353814b6b194ad1b223a1",
+      "tree_sha": "02ed9294009ad5db2411d5f05e4e017262fe102a",
       "files": [
         "modules/nf-core/cnvkit/batch/.conda-lock/linux_amd64-bd-10abfe6987f6efe6_1.txt",
         "modules/nf-core/cnvkit/batch/.conda-lock/linux_arm64-bd-9cce2aad3f7d51c9_1.txt",
@@ -80818,7 +81059,7 @@
           }
         }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+      "git_sha": "af1112a9d19f7edc1ff4c98905b6426d68899ed2",
       "pipelines": [
         {
           "name": "createpanelrefs",
@@ -83751,7 +83992,7 @@
     {
       "name": "cobrameta",
       "path": "modules/nf-core/cobrameta/meta.yml",
-      "tree_sha": "ec27945eeace0e088dd473bbd17e2976abe55c50",
+      "tree_sha": "36bdd0cf964ea83c4a3b2fcd2268f5142052a6de",
       "files": [
         "modules/nf-core/cobrameta/environment.yml",
         "modules/nf-core/cobrameta/main.nf",
@@ -84086,7 +84327,7 @@
           "@CarsonJM"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "phageannotator",
@@ -87679,7 +87920,7 @@
     {
       "name": "conifer",
       "path": "modules/nf-core/conifer/meta.yml",
-      "tree_sha": "b07328dc7ad70e2d04efc7e46e12c4adc9973e9a",
+      "tree_sha": "4439b2eb85aaf989f95aeb66122d9563bb8e1cc0",
       "files": [
         "modules/nf-core/conifer/.conda-lock/linux_amd64-bd-d9e7201487c31241_1.txt",
         "modules/nf-core/conifer/environment.yml",
@@ -87842,12 +88083,12 @@
           }
         }
       },
-      "git_sha": "866b70cf240d3b24f2ef42ff080f29a527f01492"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "controlfreec_assesssignificance",
       "path": "modules/nf-core/controlfreec/assesssignificance/meta.yml",
-      "tree_sha": "b09dc45e335ae736038683fdca03f1211533db09",
+      "tree_sha": "50e29b3a1a6c07426a8253d843df55379744d306",
       "files": [
         "modules/nf-core/controlfreec/assesssignificance/.conda-lock/linux_amd64-bd-44126e4b3b49c589_1.txt",
         "modules/nf-core/controlfreec/assesssignificance/environment.yml",
@@ -88009,7 +88250,7 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "sarek",
@@ -88020,7 +88261,7 @@
     {
       "name": "controlfreec_freec",
       "path": "modules/nf-core/controlfreec/freec/meta.yml",
-      "tree_sha": "7aeaefa44d837b4e519a795a114b31555f90c53a",
+      "tree_sha": "61c9a64667beeb9890c15cf71b6a690be251920a",
       "files": [
         "modules/nf-core/controlfreec/freec/.conda-lock/linux_amd64-bd-6482bd27b629122a_1.txt",
         "modules/nf-core/controlfreec/freec/.conda-lock/linux_arm64-bd-a702c93b198e1a99_1.txt",
@@ -88441,7 +88682,7 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "sarek",
@@ -88452,7 +88693,7 @@
     {
       "name": "controlfreec_freec2bed",
       "path": "modules/nf-core/controlfreec/freec2bed/meta.yml",
-      "tree_sha": "f79a8d31cb1d0b02c97655d95e5f96c2ee3325bc",
+      "tree_sha": "60fe2f62349a4ecd2268ef726e4f8244fef46760",
       "files": [
         "modules/nf-core/controlfreec/freec2bed/.conda-lock/linux_amd64-bd-6482bd27b629122a_1.txt",
         "modules/nf-core/controlfreec/freec2bed/.conda-lock/linux_arm64-bd-a702c93b198e1a99_1.txt",
@@ -88620,7 +88861,7 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "sarek",
@@ -88631,7 +88872,7 @@
     {
       "name": "controlfreec_freec2circos",
       "path": "modules/nf-core/controlfreec/freec2circos/meta.yml",
-      "tree_sha": "09fe3d519182999e872008b7d93826c1294ac380",
+      "tree_sha": "80df0bc10262848513d11b2fb1a2fab8a6d11db8",
       "files": [
         "modules/nf-core/controlfreec/freec2circos/.conda-lock/linux_amd64-bd-6482bd27b629122a_1.txt",
         "modules/nf-core/controlfreec/freec2circos/.conda-lock/linux_arm64-bd-a702c93b198e1a99_1.txt",
@@ -88799,7 +89040,7 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "sarek",
@@ -88810,7 +89051,7 @@
     {
       "name": "controlfreec_makegraph",
       "path": "modules/nf-core/controlfreec/makegraph/meta.yml",
-      "tree_sha": "e6d659d0e31e8e6c87f451aa0ae408d1c88bf889",
+      "tree_sha": "423ac8b5bd97157c1fb276a441d08dfe30533a46",
       "files": [
         "modules/nf-core/controlfreec/makegraph/.conda-lock/linux_amd64-bd-6482bd27b629122a_1.txt",
         "modules/nf-core/controlfreec/makegraph/.conda-lock/linux_arm64-bd-a702c93b198e1a99_1.txt",
@@ -89028,12 +89269,12 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "controlfreec_makegraph2",
       "path": "modules/nf-core/controlfreec/makegraph2/meta.yml",
-      "tree_sha": "b1eef473c66d1ebcbc1faa712a8dc0977194d51f",
+      "tree_sha": "3e6350dc0e234a24dafe07b2971261c483dc4e01",
       "files": [
         "modules/nf-core/controlfreec/makegraph2/.conda-lock/linux_amd64-bd-6482bd27b629122a_1.txt",
         "modules/nf-core/controlfreec/makegraph2/.conda-lock/linux_arm64-bd-a702c93b198e1a99_1.txt",
@@ -89242,7 +89483,7 @@
           }
         }
       },
-      "git_sha": "7dbd81b6c31058da7b300fbadb82d29ed8b596c0",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "sarek",
@@ -91730,7 +91971,7 @@
     {
       "name": "coverm_genome",
       "path": "modules/nf-core/coverm/genome/meta.yml",
-      "tree_sha": "f11adefe958adf7d32e4220653780b61913e334b",
+      "tree_sha": "21bca5344c10d76c1e8315198b57331800c069ec",
       "files": [
         "modules/nf-core/coverm/genome/environment.yml",
         "modules/nf-core/coverm/genome/main.nf",
@@ -91933,7 +92174,7 @@
           "@vinisalazar"
         ]
       },
-      "git_sha": "317ea09c781ad4cf3c6f0081ccedd024f0dd12b6",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "seqsubmit",
@@ -98551,7 +98792,7 @@
     {
       "name": "custom_orfcollapse",
       "path": "modules/nf-core/custom/orfcollapse/meta.yml",
-      "tree_sha": "382501549be1dd9734b716f360818454955bde03",
+      "tree_sha": "2b7a18b88f403a3ec695d1947b7d8cb487d66c66",
       "files": [
         "modules/nf-core/custom/orfcollapse/.conda-lock/linux_amd64-bd-26e261815660ec9d_1.txt",
         "modules/nf-core/custom/orfcollapse/.conda-lock/linux_arm64-bd-ad5611754f1bd430_1.txt",
@@ -98899,7 +99140,7 @@
           }
         }
       },
-      "git_sha": "d3f96059541d73ad6143b4c8a8cab102d33b17a6",
+      "git_sha": "8eb1b249d0c2e23febbde237f47d0da21bd8b454",
       "pipelines": [
         {
           "name": "riboseq",
@@ -98910,7 +99151,7 @@
     {
       "name": "custom_orfmerge",
       "path": "modules/nf-core/custom/orfmerge/meta.yml",
-      "tree_sha": "98d4905ad1ae5c26fae15f8ad6569f3407bb96aa",
+      "tree_sha": "12e26bedeba831f11176e344556de00ad96c2c1d",
       "files": [
         "modules/nf-core/custom/orfmerge/.conda-lock/linux_amd64-bd-14e95bf7fff3fa6c_1.txt",
         "modules/nf-core/custom/orfmerge/.conda-lock/linux_arm64-bd-264783d6b9f9a7b5_1.txt",
@@ -99201,7 +99442,7 @@
           }
         }
       },
-      "git_sha": "d3f96059541d73ad6143b4c8a8cab102d33b17a6",
+      "git_sha": "8eb1b249d0c2e23febbde237f47d0da21bd8b454",
       "pipelines": [
         {
           "name": "riboseq",
@@ -99212,7 +99453,7 @@
     {
       "name": "custom_orfnormalise",
       "path": "modules/nf-core/custom/orfnormalise/meta.yml",
-      "tree_sha": "1cb1263d8d6e2a46c83b53e3dddf2450f98d6263",
+      "tree_sha": "50405ac8f92246b1fbb17071ff68c273c90b9bdb",
       "files": [
         "modules/nf-core/custom/orfnormalise/.conda-lock/linux_amd64-bd-14e95bf7fff3fa6c_1.txt",
         "modules/nf-core/custom/orfnormalise/.conda-lock/linux_arm64-bd-264783d6b9f9a7b5_1.txt",
@@ -99227,7 +99468,7 @@
       "type": "module",
       "meta": {
         "name": "custom_orfnormalise",
-        "description": "Convert one ORF caller's per-sample output table into a unified BED12 plus a\nsidecar metadata TSV, ready for cross-caller merging.\n\nAn \"ORF caller\" is a tool that scans ribosome-profiling (Ribo-seq) data and\npredicts which open reading frames are being translated. Each caller writes\nits own table format and uses its own location encoding, classification\nvocabulary, and confidence score. This module reconciles five callers into\none harmonised schema. The `caller` val input selects the parser;\nsupported values:\n\n  - ribocode    (RiboCode predicted ORF table; transcript-coord input,\n                 lifted to genomic blocks against the GTF)\n  - ribotish    (Ribo-TISH predict output; GenomePos + optional Blocks)\n  - ribotricer  (Ribotricer detect-orfs translating ORFs TSV; ORF span\n                 parsed from ORF_ID, multi-exon blocks recovered by\n                 intersecting with host-transcript exon structure from\n                 the GTF)\n  - rpbp        (Rp-Bp predicted-orfs BED12 with extra columns)\n  - price       (PRICE orfs.tsv; Gedi-style Location field, already genomic)\n\nOutput BED12 column order:\n  chrom start end name score strand thickStart thickEnd itemRgb\n  blockCount blockSizes blockStarts\nThe BED `name` column carries `<caller>|<caller-native-id>`. The BED `score`\ncolumn is the caller's native score rescaled to 0-1000 (higher == more\nconfident regardless of native direction).\n\nOutput sidecar TSV columns:\n  orf_id caller sample_id chrom start end strand gene_id transcript_id\n  orf_class aa_length score orf_type_native is_smorf orf_class_genomic\n  gffcompare_class_code\n\n`orf_type_native` carries the caller's own ORF-type label verbatim, so every\nharmonisation decision below stays auditable without re-running the caller.\nORF-type tokens are matched exactly (casefolded) against each caller's closed\nvocabulary, on the part before any colon so that a qualified label such as\nRibo-TISH's `Novel:CDSFrameOverlap` matches on `Novel`. Tokens whose location\nmatches no entry cause the process to fail; successful outputs report\n`unmapped_orf_type=0` on the `# parser_columns:` provenance line.\n\n`orf_class` is purely positional: it records where the ORF sits relative to\nthe annotated CDS and never encodes its length. Select small ORFs with the\n`is_smorf` column (`aa_length` <= `--smorf-max-aa`, default 100).\n\n`aa_length` is derived as `(nucleotide_length - 3) // 3` for every caller\nexcept Ribo-TISH, whose `AALen` column is taken verbatim. If `AALen` counts\nthe stop codon, `is_smorf` is caller-dependent by one residue exactly at the\n`--smorf-max-aa` boundary. Not reconciled: it needs a Ribo-TISH run whose\nnucleotide lengths can be compared against `AALen` directly.\n\nHarmonised `orf_class` vocabulary written into the sidecar TSV:\n\n  - canonical_cds: ORF maps to an annotated CDS (including truncated /\n                   extended variants of one).\n  - uORF:          upstream ORF, not overlapping the CDS.\n  - uoORF:         upstream ORF overlapping the CDS out of frame.\n  - dORF:          downstream ORF, not overlapping the CDS.\n  - doORF:         downstream ORF overlapping the CDS out of frame.\n  - intORF:        ORF contained within the CDS, out of frame.\n  - novel_u:       novel / intergenic ORF not assigned to an annotated CDS.\n  - other:         anything a caller cannot place.\n\nNot every caller can report every class, so the absence of a class for one\ncaller is a tool limitation rather than evidence about the ORF:\n\n  - Ribo-TISH's `5'UTR` covers both uORF and uoORF, and `3'UTR` both dORF\n    and doORF: `tisType()` tests only the start position.\n  - PRICE's vocabulary has no doORF.\n  - ribotricer's `internal` is the terminal fall-through of\n    `check_orf_type()` rather than a positive out-of-frame call, so it maps\n    to `other`; mapping it to intORF would assert a frame relationship\n    ribotricer never tested.\n\nPer-caller mapping notes (lossy collapses):\n\n  - PRICE's `Gene` column concatenates every gene overlapping an ORF's\n    genomic span, so `gene_id` is resolved from the GTF via the ORF's\n    transcript id; the `Gene` column is used only for transcripts absent\n    from the annotation, and can then carry a multi-gene value.\n  - PRICE `iORF` maps to `intORF` and `orphan` to `novel_u` (it is both the\n    not-transcript-consistent label and PRICE's fall-through). `intronic`\n    has no positional equivalent and maps to `other`. The exact PRICE\n    sub-type is preserved in `orf_type_native`.\n  - Rp-Bp's predicted-orfs BED carries no ORF-type column; each ORF's type\n    comes from the orfs-labels input, joined on the ORF id. `CDS` and\n    `altCDS` map to `canonical_cds`, `ncORF` and `Novel` to `novel_u`,\n    `Overlap` and `Suspect` to `other`, and the other labels to the class\n    of the same name; an Rp-Bp ORF without a label aborts.\n\n`orf_class_genomic` places each ORF against the reference annotation in the\nGTF, independently of the caller and of the transcript it was called on;\nthe rules are in the template docstring. Reference transcripts are those\nwithout the novel marker (ext.arg `--novel-attribute`, default\n`class_code`). Transcripts whose biotype is listed in\n`--noncoding-biotypes` (default `nonsense_mediated_decay,non_stop_decay`;\n`''` counts every CDS) are treated as non-coding, so an ORF equal to an NMD\nCDS usually reads `cds_inframe`, not `canonical_cds`. Vocabulary:\ncanonical_cds, cds_variant, cds_inframe, intORF, uoORF, doORF, uORF, dORF,\nncORF, other, intronic, antisense, intergenic. `gffcompare_class_code` is\nthe novel marker of the ORF's own transcript (e.g. `u`, `j`). Both columns\nare empty when no GTF is given, for rows on a chromosome without GTF rows,\nand for rows whose blocks could not be placed on their transcript's exons.\nThe process aborts when every GTF transcript carries the novel marker, or\nwhen no ORF chromosome appears in the GTF.\n\nEach caller's native confidence score has a \"direction\" - some are\nlower-is-better (p-values), some are higher-is-better (Bayes factors,\nphase scores):\n\n  ribocode:   min  (combined p-value)\n  ribotish:   min  (combined p-value)\n  ribotricer: max  (phase_score)\n  rpbp:       max  (Bayes factor mean)\n  price:      min  (p-value)\n\nDownstream merging uses this to pick the best per-ORF call.\n",
+        "description": "Convert one ORF caller's per-sample output table into a unified BED12 plus a\nsidecar metadata TSV, ready for cross-caller merging.\n\nAn \"ORF caller\" is a tool that scans ribosome-profiling (Ribo-seq) data and\npredicts which open reading frames are being translated. Each caller writes\nits own table format and uses its own location encoding, classification\nvocabulary, and confidence score. This module reconciles five callers into\none harmonised schema. The `caller` val input selects the parser;\nsupported values:\n\n  - ribocode    (RiboCode predicted ORF table; transcript-coord input,\n                 lifted to genomic blocks against the GTF)\n  - ribotish    (Ribo-TISH predict output; GenomePos + optional Blocks)\n  - ribotricer  (Ribotricer detect-orfs translating ORFs TSV; ORF span\n                 parsed from ORF_ID, multi-exon blocks recovered by\n                 intersecting with host-transcript exon structure from\n                 the GTF)\n  - rpbp        (Rp-Bp predicted-orfs BED12 with extra columns)\n  - price       (PRICE orfs.tsv; Gedi-style Location field, already genomic)\n\nOutput BED12 column order:\n  chrom start end name score strand thickStart thickEnd itemRgb\n  blockCount blockSizes blockStarts\nThe BED `name` column carries `<caller>|<caller-native-id>`. The BED `score`\ncolumn is the caller's native score rescaled to 0-1000 (higher == more\nconfident regardless of native direction).\n\nOutput sidecar TSV columns:\n  orf_id caller sample_id chrom start end strand gene_id transcript_id\n  orf_class aa_length score orf_type_native is_smorf orf_class_genomic\n  gffcompare_class_code\n\n`orf_type_native` carries the caller's own ORF-type label verbatim, so every\nharmonisation decision below stays auditable without re-running the caller.\nORF-type tokens are matched exactly (casefolded) against each caller's closed\nvocabulary, on the part before any colon so that a qualified label such as\nRibo-TISH's `Novel:CDSFrameOverlap` matches on `Novel`. Tokens whose location\nmatches no entry cause the process to fail; successful outputs report\n`unmapped_orf_type=0` on the `# parser_columns:` provenance line.\n\n`orf_class` is purely positional: it records where the ORF sits relative to\nthe annotated CDS and never encodes its length. Select small ORFs with the\n`is_smorf` column (`aa_length` <= `--smorf-max-aa`, default 100).\n\n`aa_length` is derived as `(nucleotide_length - 3) // 3` for every caller\nexcept Ribo-TISH, whose `AALen` column is taken verbatim. If `AALen` counts\nthe stop codon, `is_smorf` is caller-dependent by one residue exactly at the\n`--smorf-max-aa` boundary. Not reconciled: it needs a Ribo-TISH run whose\nnucleotide lengths can be compared against `AALen` directly.\n\nHarmonised `orf_class` vocabulary written into the sidecar TSV:\n\n  - canonical_cds: ORF maps to an annotated CDS (including truncated /\n                   extended variants of one).\n  - uORF:          upstream ORF, not overlapping the CDS.\n  - uoORF:         upstream ORF overlapping the CDS out of frame.\n  - dORF:          downstream ORF, not overlapping the CDS.\n  - doORF:         downstream ORF overlapping the CDS out of frame.\n  - intORF:        ORF contained within the CDS, out of frame.\n  - novel_u:       novel / intergenic ORF not assigned to an annotated CDS.\n  - other:         anything a caller cannot place.\n\nNot every caller can report every class, so the absence of a class for one\ncaller is a tool limitation rather than evidence about the ORF:\n\n  - Ribo-TISH's `5'UTR` covers both uORF and uoORF, and `3'UTR` both dORF\n    and doORF: `tisType()` tests only the start position.\n  - PRICE's vocabulary has no doORF.\n  - ribotricer's `internal` is the terminal fall-through of\n    `check_orf_type()` rather than a positive out-of-frame call, so it maps\n    to `other`; mapping it to intORF would assert a frame relationship\n    ribotricer never tested.\n\nPer-caller mapping notes (lossy collapses):\n\n  - PRICE's `Gene` column concatenates every gene overlapping an ORF's\n    genomic span, so `gene_id` is resolved from the GTF via the ORF's\n    transcript id; the `Gene` column is used only for transcripts absent\n    from the annotation, and can then carry a multi-gene value.\n  - PRICE `iORF` maps to `intORF` and `orphan` to `novel_u` (it is both the\n    not-transcript-consistent label and PRICE's fall-through). `intronic`\n    has no positional equivalent and maps to `other`. The exact PRICE\n    sub-type is preserved in `orf_type_native`.\n  - Rp-Bp's predicted-orfs BED carries no ORF-type column; each ORF's type\n    comes from the orfs-labels input, joined on the ORF id. `CDS` and\n    `altCDS` map to `canonical_cds`, `ncORF` and `Novel` to `novel_u`,\n    `Overlap` and `Suspect` to `other`, and the other labels to the class\n    of the same name; an Rp-Bp ORF without a label aborts.\n\n`orf_class_genomic` places each ORF against the reference annotation in the\nGTF, independently of the caller and of the transcript it was called on;\nthe rules are in the template docstring. Reference transcripts are those\nwithout the novel marker (ext.arg `--novel-attribute`, default\n`class_code`). Transcripts whose biotype is listed in\n`--noncoding-biotypes` (default `nonsense_mediated_decay,non_stop_decay`;\n`''` counts every CDS) are treated as non-coding, so an ORF equal to an NMD\nCDS usually reads `cds_inframe`, not `canonical_cds`. Vocabulary:\ncanonical_cds, cds_variant, cds_inframe, intORF, uoORF, doORF, uORF, dORF,\nncORF, other, intronic, antisense, intergenic. `gffcompare_class_code` is\nthe novel marker of the ORF's own transcript (e.g. `u`, `j`). Both columns\nare empty when no GTF is given, for rows on a chromosome without GTF rows,\nfor rows whose blocks could not be placed on their transcript's exons, and\nfor rows without a strand.\nThe process aborts when every GTF transcript carries the novel marker, or\nwhen no ORF chromosome appears in the GTF.\n\nEach caller's native confidence score has a \"direction\" - some are\nlower-is-better (p-values), some are higher-is-better (Bayes factors,\nphase scores):\n\n  ribocode:   min  (combined p-value)\n  ribotish:   min  (combined p-value)\n  ribotricer: max  (phase_score)\n  rpbp:       max  (Bayes factor mean)\n  price:      min  (p-value)\n\nDownstream merging uses this to pick the best per-ORF call.\n",
         "keywords": [
           "orf",
           "ribo-seq",
@@ -99506,7 +99747,7 @@
           }
         }
       },
-      "git_sha": "d3f96059541d73ad6143b4c8a8cab102d33b17a6",
+      "git_sha": "45b7f611d74a57f6235d3a4ae80a3b52e992ed00",
       "pipelines": [
         {
           "name": "riboseq",
@@ -101088,7 +101329,7 @@
     {
       "name": "custom_tx2gene",
       "path": "modules/nf-core/custom/tx2gene/meta.yml",
-      "tree_sha": "51d3bdff989264701306f01a86b506853680fec1",
+      "tree_sha": "2302d89cd7001d0b797cadbd04d1196c008197da",
       "files": [
         "modules/nf-core/custom/tx2gene/.conda-lock/linux_amd64-bd-b5b45c494792cf95_1.txt",
         "modules/nf-core/custom/tx2gene/.conda-lock/linux_arm64-bd-960a3ac1dc8fceb8_1.txt",
@@ -101260,7 +101501,7 @@
           }
         }
       },
-      "git_sha": "e50d1344ef15a129d152ea6bf26b732d2e64d0e4",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "circrna",
@@ -110852,6 +111093,34 @@
         {
           "name": "pacvar",
           "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         },
         {
           "name": "variantcatalogue",
@@ -122805,7 +123074,13 @@
           }
         }
       },
-      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf"
+      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "duphold",
@@ -128353,7 +128628,7 @@
     {
       "name": "emu_abundance",
       "path": "modules/nf-core/emu/abundance/meta.yml",
-      "tree_sha": "cd0869df97ffe7a4f6d21ad80dceeaa39b9e85a8",
+      "tree_sha": "5b29e8623deccb0f72eea9ae18226e11fa84ac01",
       "files": [
         "modules/nf-core/emu/abundance/environment.yml",
         "modules/nf-core/emu/abundance/main.nf",
@@ -128547,7 +128822,7 @@
           "@sofstam"
         ]
       },
-      "git_sha": "ee958e94181fa9a150d567294807b38e08f0fe06"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "endorspy",
@@ -131264,7 +131539,7 @@
     {
       "name": "eukcc_single",
       "path": "modules/nf-core/eukcc/single/meta.yml",
-      "tree_sha": "792c1604e3a4dc0810c74146c0782dcfce708651",
+      "tree_sha": "8b7272e60d37e9df2ee6ef7705fe67226436fc1b",
       "files": [
         "modules/nf-core/eukcc/single/.conda-lock/linux_amd64-bd-594e6049c8db4277_1.txt",
         "modules/nf-core/eukcc/single/environment.yml",
@@ -131767,7 +132042,7 @@
           }
         }
       },
-      "git_sha": "317ea09c781ad4cf3c6f0081ccedd024f0dd12b6"
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400"
     },
     {
       "name": "evigene_tr2aacds",
@@ -134574,7 +134849,7 @@
     {
       "name": "fargene",
       "path": "modules/nf-core/fargene/meta.yml",
-      "tree_sha": "0f73dd3bb4d26f935c2275ebb7c5547c9ad9a056",
+      "tree_sha": "a6d26c2dd473b11778800833115f01264e9e6fb6",
       "files": [
         "modules/nf-core/fargene/environment.yml",
         "modules/nf-core/fargene/main.nf",
@@ -134959,7 +135234,7 @@
           "@louperelo"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2950860aab2ec99fe4bab5c3424493bd32aef51f",
       "pipelines": [
         {
           "name": "funcscan",
@@ -134970,8 +135245,10 @@
     {
       "name": "fast2q",
       "path": "modules/nf-core/fast2q/meta.yml",
-      "tree_sha": "38bd16632b8a68e86c77a9c9d94515a5c01d77c9",
+      "tree_sha": "c7900fb5c48c8478678681957e6160ee8bccdb95",
       "files": [
+        "modules/nf-core/fast2q/.conda-lock/linux_amd64-bd-53345cdb37a247a8_1.txt",
+        "modules/nf-core/fast2q/.conda-lock/linux_arm64-bd-3130dc298c615ace_1.txt",
         "modules/nf-core/fast2q/environment.yml",
         "modules/nf-core/fast2q/main.nf",
         "modules/nf-core/fast2q/meta.yml",
@@ -134991,7 +135268,7 @@
         "tools": [
           {
             "2FAST2Q": {
-              "description": "2FAST2Q is ideal for CRISPRi-Seq, and for extracting and counting any kind of information from reads in the fastq format, such as barcodes in Bar-seq experiments.\n2FAST2Q can work with sequence mismatches, Phred-score, and be used to find and extract unknown sequences delimited by known sequences.\n2FAST2Q can extract multiple features per read using either fixed positions or delimiting search sequences.\n",
+              "description": "2FAST2Q is a Python program for extracting and counting sequence features in FASTQ files. It was designed for CRISPRi-Seq and also supports tasks such as counting barcodes in Bar-seq experiments.\nThe program can extract multiple features from each read, match them to reference sequences with a configurable number of mismatches, and filter reads by Phred quality. Features can be extracted from fixed positions or from regions bounded by known sequences.\n",
               "homepage": "https://github.com/afombravo/2FAST2Q",
               "doi": "10.7717/peerj.14041",
               "licence": [
@@ -135011,9 +135288,14 @@
             },
             {
               "fastq": {
-                "type": "directory",
-                "description": "Folder with FASTQ file(s). 2FAST2Q automatically picks up all the FASTQ files inside the provided folder.",
-                "pattern": "*.{fastq,gz}"
+                "type": "file",
+                "description": "FASTQ file(s) (.fastq or .fastq.gz), or a folder with them. Each file is a sample; all samples are counted into one count matrix.",
+                "pattern": "*.{fastq,gz}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1930"
+                  }
+                ]
               }
             }
           ],
@@ -135021,7 +135303,7 @@
             {
               "meta2": {
                 "type": "map",
-                "description": "Groovy Map containing sample information\ne.g. [ id:'library_name', multiple_features_per_read:false ]\n"
+                "description": "Groovy Map containing library information\ne.g. [ id:'library_name' ]\n"
               }
             },
             {
@@ -135051,7 +135333,11 @@
                 "${prefix}.csv": {
                   "type": "file",
                   "description": "Count matrix csv file\n",
-                  "ontologies": []
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3752"
+                    }
+                  ]
                 }
               }
             ]
@@ -135067,13 +135353,17 @@
               {
                 "${prefix}_stats.csv": {
                   "type": "file",
-                  "description": "File containing all the relevant statistics such as quality passing reads, aligned reads, total reads, and sample run times.\n",
-                  "ontologies": []
+                  "description": "Run settings and one row per sample: total reads, reads aligned with and without mismatches, reads not aligned, reads failing quality, reads where the feature was not found, and library metrics (features with zero reads, Gini index, median reads per feature).\n",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3752"
+                    }
+                  ]
                 }
               }
             ]
           ],
-          "distribution_plot": [
+          "read_summary": [
             [
               {
                 "meta": {
@@ -135082,15 +135372,15 @@
                 }
               },
               {
-                "${prefix}_distribution_plot.png": {
+                "${prefix}_read_summary.png": {
                   "type": "file",
-                  "description": "Violin plot of the distribution of reads per feature across all samples.\n",
+                  "description": "Reads per sample, and the share of each sample's reads that aligned without or with mismatches, did not align, failed quality filtering, or had no feature found.\n",
                   "ontologies": []
                 }
               }
             ]
           ],
-          "reads_plot": [
+          "reads_per_feature": [
             [
               {
                 "meta": {
@@ -135099,15 +135389,15 @@
                 }
               },
               {
-                "${prefix}_reads_plot.png": {
+                "${prefix}_reads_per_feature.png": {
                   "type": "file",
-                  "description": "Bar plot with the distribution of reads, in absolute numbers, binned to the different quality metrics indicated in the statistics.csv\n",
+                  "description": "Distribution of reads per feature in each sample (log scale), with the median and the middle 50% of features marked.\n",
                   "ontologies": []
                 }
               }
             ]
           ],
-          "reads_plot_percentage": [
+          "library_qc": [
             [
               {
                 "meta": {
@@ -135116,10 +135406,49 @@
                 }
               },
               {
-                "${prefix}_reads_plot_percentage.png": {
+                "${prefix}_library_qc.png": {
                   "type": "file",
-                  "description": "Bar plot with the distribution of reads, in percentage, binned to the different quality metrics indicated in the statistics.csv\n",
+                  "description": "Per sample: percentage of features with zero reads, Gini index and median reads per feature.\n",
                   "ontologies": []
+                }
+              }
+            ]
+          ],
+          "sample_correlation": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing output name.\ne.g. [ id:'test' ]\n"
+                }
+              },
+              {
+                "${prefix}_sample_correlation.png": {
+                  "type": "file",
+                  "description": "Pearson correlation between samples of log-transformed reads per million, clustered by similarity. Only produced with two or more samples.\n",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "multiqc": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing output name.\ne.g. [ id:'test' ]\n"
+                }
+              },
+              {
+                "multiqc/*_mqc.json": {
+                  "type": "file",
+                  "description": "Custom-content files for MultiQC: General Statistics columns, read fate and library QC sections.\n",
+                  "pattern": "*_mqc.json",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3464"
+                    }
+                  ]
                 }
               }
             ]
@@ -135176,9 +135505,43 @@
         ],
         "maintainers": [
           "@afombravo"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/fast2q_python:3130dc298c615ace",
+              "build_id": "bd-3130dc298c615ace_1",
+              "scan_id": "sc-65c76b6234ae11c3_1"
+            },
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/fast2q_python:53345cdb37a247a8",
+              "build_id": "bd-53345cdb37a247a8_1",
+              "scan_id": "sc-ce32f99f4a844ad3_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/fast2q_python:80310c57c94da619",
+              "build_id": "bd-80310c57c94da619_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/8e/8e0e847f2078f0d5a74cf85f44b8427d8864f7e8e385448c077e60a786014ff8/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/fast2q_python:ca8def5f60bd1fb6",
+              "build_id": "bd-ca8def5f60bd1fb6_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/64/64f9303b360ed2d43379b704590391905f46fa388f069f3c441966c3963e7a6f/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/fast2q/.conda-lock/linux_amd64-bd-53345cdb37a247a8_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/fast2q/.conda-lock/linux_arm64-bd-3130dc298c615ace_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "1e485a52d9752ab432322a969043e603442f3eae"
     },
     {
       "name": "fastaguard",
@@ -137764,7 +138127,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxprofiler",
@@ -138033,7 +138396,7 @@
     {
       "name": "fastqc",
       "path": "modules/nf-core/fastqc/meta.yml",
-      "tree_sha": "ef97937fdc951fca21cdb8b271e17abc7727cffb",
+      "tree_sha": "bd97e01e4f38a0484629b81edb80d622444ef0ff",
       "files": [
         "modules/nf-core/fastqc/.conda-lock/linux_amd64-bd-b342db7b694c9af4_1.txt",
         "modules/nf-core/fastqc/.conda-lock/linux_arm64-bd-7c8a53b986d9a000_1.txt",
@@ -138041,7 +138404,8 @@
         "modules/nf-core/fastqc/main.nf",
         "modules/nf-core/fastqc/meta.yml",
         "modules/nf-core/fastqc/tests/main.nf.test",
-        "modules/nf-core/fastqc/tests/main.nf.test.snap"
+        "modules/nf-core/fastqc/tests/main.nf.test.snap",
+        "modules/nf-core/fastqc/tests/nextflow.config"
       ],
       "type": "module",
       "meta": {
@@ -138214,7 +138578,7 @@
           }
         }
       },
-      "git_sha": "f3a7fb3aca1320fcd5e607c36c8c3a4133f2680b",
+      "git_sha": "ef0ffa81900702c73082dcc73d0d4a441006afcb",
       "pipelines": [
         {
           "name": "airrflow",
@@ -138378,7 +138742,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mitodetect",
@@ -138482,7 +138846,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "spatialvi",
@@ -141560,7 +141924,7 @@
     {
       "name": "fgbio_callduplexconsensusreads",
       "path": "modules/nf-core/fgbio/callduplexconsensusreads/meta.yml",
-      "tree_sha": "f716f2e230d39f7363d7afebd2818ad1294fde00",
+      "tree_sha": "da4d0837e54636d759b51376e3575d74aa115f8d",
       "files": [
         "modules/nf-core/fgbio/callduplexconsensusreads/environment.yml",
         "modules/nf-core/fgbio/callduplexconsensusreads/main.nf",
@@ -141694,7 +142058,7 @@
           "@lescai"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -141705,7 +142069,7 @@
     {
       "name": "fgbio_callmolecularconsensusreads",
       "path": "modules/nf-core/fgbio/callmolecularconsensusreads/meta.yml",
-      "tree_sha": "aed622b1744f6c2f3d9065056eaf9cbe3e458544",
+      "tree_sha": "2692b0b1e35c14b4b13a4f6804eb7b93d2e79c06",
       "files": [
         "modules/nf-core/fgbio/callmolecularconsensusreads/environment.yml",
         "modules/nf-core/fgbio/callmolecularconsensusreads/main.nf",
@@ -141839,7 +142203,7 @@
           "@sruthipsuresh"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -141854,7 +142218,7 @@
     {
       "name": "fgbio_collectduplexseqmetrics",
       "path": "modules/nf-core/fgbio/collectduplexseqmetrics/meta.yml",
-      "tree_sha": "33605e7b4fbae16d346b9e0b72d1633e6cd298fa",
+      "tree_sha": "1caaaac6e93074ddd5eb2eae83358a7ec1a8b0b1",
       "files": [
         "modules/nf-core/fgbio/collectduplexseqmetrics/environment.yml",
         "modules/nf-core/fgbio/collectduplexseqmetrics/main.nf",
@@ -142129,12 +142493,12 @@
           "@georgiakes"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3"
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713"
     },
     {
       "name": "fgbio_copyumifromreadname",
       "path": "modules/nf-core/fgbio/copyumifromreadname/meta.yml",
-      "tree_sha": "c98b994f5ab5bb2e1beefcc3df4e82b10a8085c2",
+      "tree_sha": "90e3862925523f49d62ee3c360da1a7683856645",
       "files": [
         "modules/nf-core/fgbio/copyumifromreadname/environment.yml",
         "modules/nf-core/fgbio/copyumifromreadname/main.nf",
@@ -142312,7 +142676,7 @@
           "@sppearce"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "sarek",
@@ -142323,7 +142687,7 @@
     {
       "name": "fgbio_fastqtobam",
       "path": "modules/nf-core/fgbio/fastqtobam/meta.yml",
-      "tree_sha": "04a896a6efba7326c84dc0e411b65a0d204bc1b7",
+      "tree_sha": "ff165f9239283e85d2a3ef4531488a5546514034",
       "files": [
         "modules/nf-core/fgbio/fastqtobam/environment.yml",
         "modules/nf-core/fgbio/fastqtobam/main.nf",
@@ -142460,7 +142824,7 @@
           "@nvnieuwk"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -142475,7 +142839,7 @@
     {
       "name": "fgbio_filterconsensusreads",
       "path": "modules/nf-core/fgbio/filterconsensusreads/meta.yml",
-      "tree_sha": "d790fee725add202d22995a6375cb9e191f1aafb",
+      "tree_sha": "4b0bc04e240403811700ab3643330fb826ba8dae",
       "files": [
         "modules/nf-core/fgbio/filterconsensusreads/environment.yml",
         "modules/nf-core/fgbio/filterconsensusreads/main.nf",
@@ -142651,7 +143015,7 @@
           "@lescai"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -142662,7 +143026,7 @@
     {
       "name": "fgbio_groupreadsbyumi",
       "path": "modules/nf-core/fgbio/groupreadsbyumi/meta.yml",
-      "tree_sha": "1627477bd68c146b7b96e218f82c1069115ed320",
+      "tree_sha": "0b9a46246f0af1d002229c27c4d7c292b1f41fb2",
       "files": [
         "modules/nf-core/fgbio/groupreadsbyumi/environment.yml",
         "modules/nf-core/fgbio/groupreadsbyumi/main.nf",
@@ -142832,7 +143196,7 @@
           "@lescai"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -142847,7 +143211,7 @@
     {
       "name": "fgbio_sortbam",
       "path": "modules/nf-core/fgbio/sortbam/meta.yml",
-      "tree_sha": "7a09f706be3a0bb6774c95b34550e70bb0afb359",
+      "tree_sha": "c07ea5dcde581cecb92547f02223779219dc6f0b",
       "files": [
         "modules/nf-core/fgbio/sortbam/environment.yml",
         "modules/nf-core/fgbio/sortbam/main.nf",
@@ -142968,12 +143332,12 @@
           "@sruthipsuresh"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3"
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713"
     },
     {
       "name": "fgbio_zipperbams",
       "path": "modules/nf-core/fgbio/zipperbams/meta.yml",
-      "tree_sha": "261b5cc7bc0a3861b40ffb32a2a3e13096973bbf",
+      "tree_sha": "89bc6f0382d5e803fc0a72a2392854ed3b634e2a",
       "files": [
         "modules/nf-core/fgbio/zipperbams/environment.yml",
         "modules/nf-core/fgbio/zipperbams/main.nf",
@@ -143138,7 +143502,7 @@
           "@lescai"
         ]
       },
-      "git_sha": "3c23b0c6537dbc9219157c12c0ba2e828a3cf1a3",
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
       "pipelines": [
         {
           "name": "radseq",
@@ -143775,7 +144139,13 @@
           }
         }
       },
-      "git_sha": "c104aa46b61d752c839d73194c3be7bd9c31804a"
+      "git_sha": "c104aa46b61d752c839d73194c3be7bd9c31804a",
+      "pipelines": [
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_correct",
@@ -144216,7 +144586,17 @@
           }
         }
       },
-      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd"
+      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_downsample",
@@ -145126,7 +145506,13 @@
           }
         }
       },
-      "git_sha": "04f6a7b799fbaef3ee6185792d381425a75b266f"
+      "git_sha": "04f6a7b799fbaef3ee6185792d381425a75b266f",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_fastq",
@@ -145343,7 +145729,17 @@
           }
         }
       },
-      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd"
+      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_filter",
@@ -146301,7 +146697,13 @@
           }
         }
       },
-      "git_sha": "7952a1fb5413f72d63d5d59e2a89141496bb96e0"
+      "git_sha": "7952a1fb5413f72d63d5d59e2a89141496bb96e0",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_simplex",
@@ -146950,7 +147352,17 @@
           }
         }
       },
-      "git_sha": "2cd27071b64049675070e55d777af0aaaae9ea78"
+      "git_sha": "2cd27071b64049675070e55d777af0aaaae9ea78",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
+          "name": "smrnaseq",
+          "version": "3.0.0"
+        }
+      ]
     },
     {
       "name": "fgumi_zipper",
@@ -147175,7 +147587,13 @@
           }
         }
       },
-      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd"
+      "git_sha": "afdd1fb41a3f90edf93b841b60da300905eaa6fd",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "fibertoolsrs_addnucleosomes",
@@ -150679,7 +151097,7 @@
     {
       "name": "foldmason_createdb",
       "path": "modules/nf-core/foldmason/createdb/meta.yml",
-      "tree_sha": "43da1db0b1eebeadfc746d78c6686cee6395a226",
+      "tree_sha": "f5821775a6e4a36f71de7b6173c7d807643c50be",
       "files": [
         "modules/nf-core/foldmason/createdb/environment.yml",
         "modules/nf-core/foldmason/createdb/main.nf",
@@ -150803,7 +151221,7 @@
           "@luisas"
         ]
       },
-      "git_sha": "fd434dd1938d342ee4278fce0f1d348317d0161e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "multiplesequencealign",
@@ -150814,7 +151232,7 @@
     {
       "name": "foldmason_easymsa",
       "path": "modules/nf-core/foldmason/easymsa/meta.yml",
-      "tree_sha": "2a5bff02f9da552c0e05dad14c8d86728a2801d4",
+      "tree_sha": "2716056ca123f6149a4f07f91b84d8589d2eb031",
       "files": [
         "modules/nf-core/foldmason/easymsa/environment.yml",
         "modules/nf-core/foldmason/easymsa/main.nf",
@@ -151054,7 +151472,7 @@
           "@luisas"
         ]
       },
-      "git_sha": "fd434dd1938d342ee4278fce0f1d348317d0161e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "multiplesequencealign",
@@ -151065,7 +151483,7 @@
     {
       "name": "foldmason_msa2lddtreport",
       "path": "modules/nf-core/foldmason/msa2lddtreport/meta.yml",
-      "tree_sha": "cd21791d00592e8cd94e8742ac6379861d27dbb7",
+      "tree_sha": "0ba699e5046b814a2ebabce625d3d05d161d8c14",
       "files": [
         "modules/nf-core/foldmason/msa2lddtreport/environment.yml",
         "modules/nf-core/foldmason/msa2lddtreport/main.nf",
@@ -151237,7 +151655,7 @@
           "@luisas"
         ]
       },
-      "git_sha": "fd434dd1938d342ee4278fce0f1d348317d0161e",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "multiplesequencealign",
@@ -163858,7 +164276,7 @@
     {
       "name": "gatk4_createsomaticpanelofnormals",
       "path": "modules/nf-core/gatk4/createsomaticpanelofnormals/meta.yml",
-      "tree_sha": "783c4853998dbed4508d838ebe129b414214ee40",
+      "tree_sha": "9075f0ccaa534800a09062d935cb83b8938c629f",
       "files": [
         "modules/nf-core/gatk4/createsomaticpanelofnormals/.conda-lock/linux_amd64-bd-79918b8b2632f4b1_1.txt",
         "modules/nf-core/gatk4/createsomaticpanelofnormals/environment.yml",
@@ -164074,7 +164492,7 @@
           }
         }
       },
-      "git_sha": "ab771f1da1b7c3b4fde356f82ed20d01c95fd1c5",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "createpanelrefs",
@@ -165990,7 +166408,7 @@
     {
       "name": "gatk4_genomicsdbimport",
       "path": "modules/nf-core/gatk4/genomicsdbimport/meta.yml",
-      "tree_sha": "6c6205b5261e730b45c9fd16d1e1b1c31052deb8",
+      "tree_sha": "1a538b38e440fd6b3bb18929db4fa6e4a2105d5f",
       "files": [
         "modules/nf-core/gatk4/genomicsdbimport/.conda-lock/linux_amd64-bd-79918b8b2632f4b1_1.txt",
         "modules/nf-core/gatk4/genomicsdbimport/environment.yml",
@@ -166224,7 +166642,7 @@
           }
         }
       },
-      "git_sha": "ab771f1da1b7c3b4fde356f82ed20d01c95fd1c5",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "createpanelrefs",
@@ -166247,7 +166665,7 @@
     {
       "name": "gatk4_genotypegvcfs",
       "path": "modules/nf-core/gatk4/genotypegvcfs/meta.yml",
-      "tree_sha": "b308a550215e8b214cf6b7693fb3414df0468415",
+      "tree_sha": "3f9d2b7fa2fe246cb3144af45cf01fc359e6c9de",
       "files": [
         "modules/nf-core/gatk4/genotypegvcfs/.conda-lock/linux_amd64-bd-79918b8b2632f4b1_1.txt",
         "modules/nf-core/gatk4/genotypegvcfs/environment.yml",
@@ -166533,7 +166951,7 @@
           }
         }
       },
-      "git_sha": "ab771f1da1b7c3b4fde356f82ed20d01c95fd1c5",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "genomicrelatedness",
@@ -175699,7 +176117,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "tfactivity",
@@ -179007,7 +179425,7 @@
     {
       "name": "gedi_indexgenome",
       "path": "modules/nf-core/gedi/indexgenome/meta.yml",
-      "tree_sha": "70b52a74cd63cd53fa6a12b7363386413272c520",
+      "tree_sha": "eb9d74a2c095111724a3d7a7680e9fd72e60fef2",
       "files": [
         "modules/nf-core/gedi/indexgenome/environment.yml",
         "modules/nf-core/gedi/indexgenome/main.nf",
@@ -179148,7 +179566,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -179159,7 +179577,7 @@
     {
       "name": "gedi_price",
       "path": "modules/nf-core/gedi/price/meta.yml",
-      "tree_sha": "adb949eca14f7513fe08817726114b1d504dab36",
+      "tree_sha": "35dc69598913e54ebaf4094084c3ced15ff059fa",
       "files": [
         "modules/nf-core/gedi/price/environment.yml",
         "modules/nf-core/gedi/price/main.nf",
@@ -179432,7 +179850,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -181793,7 +182211,7 @@
     {
       "name": "genomad_endtoend",
       "path": "modules/nf-core/genomad/endtoend/meta.yml",
-      "tree_sha": "3fdc9710f1a4ad0f71faed80872808ae2d61231d",
+      "tree_sha": "36b10bcd3428e58fc3b3fc240db30aec427558ea",
       "files": [
         "modules/nf-core/genomad/endtoend/.conda-lock/linux_amd64-bd-82a58f1eca0eabc7_1.txt",
         "modules/nf-core/genomad/endtoend/.conda-lock/linux_arm64-bd-6944faa57785b9d4_1.txt",
@@ -182306,7 +182724,7 @@
           }
         }
       },
-      "git_sha": "f980e72206cf944a45d50a5b484f695740ad6331",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "mag",
@@ -187752,7 +188170,7 @@
     {
       "name": "gmmdemux",
       "path": "modules/nf-core/gmmdemux/meta.yml",
-      "tree_sha": "cce69335cbe710827d4fd80e52a3dbecda76ac66",
+      "tree_sha": "de249e72c47c27808ba71228ddc87a86d8946975",
       "files": [
         "modules/nf-core/gmmdemux/environment.yml",
         "modules/nf-core/gmmdemux/main.nf",
@@ -188023,7 +188441,7 @@
           "@Zethson"
         ]
       },
-      "git_sha": "c61610bec2683d626671ac70d4a69516d1cb515b",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "hadge",
@@ -195598,7 +196016,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mhcquant",
@@ -196712,7 +197130,7 @@
     {
       "name": "hamronization_fargene",
       "path": "modules/nf-core/hamronization/fargene/meta.yml",
-      "tree_sha": "7eded673b7a7230405dc3d5f7c7545b0e539dabf",
+      "tree_sha": "03e1ea3dedfc4855b46262632d0abbc736eaa2ab",
       "files": [
         "modules/nf-core/hamronization/fargene/environment.yml",
         "modules/nf-core/hamronization/fargene/main.nf",
@@ -196884,7 +197302,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2950860aab2ec99fe4bab5c3424493bd32aef51f",
       "pipelines": [
         {
           "name": "funcscan",
@@ -199332,7 +199750,7 @@
     {
       "name": "hasheddrops",
       "path": "modules/nf-core/hasheddrops/meta.yml",
-      "tree_sha": "2580896782126c039e956970627eb59f60b134ca",
+      "tree_sha": "2fbea3f22966585f0736f4f12f9656f92bcf6167",
       "files": [
         "modules/nf-core/hasheddrops/environment.yml",
         "modules/nf-core/hasheddrops/main.nf",
@@ -199602,7 +200020,7 @@
           "@LuisHeinzlmeier"
         ]
       },
-      "git_sha": "c61610bec2683d626671ac70d4a69516d1cb515b",
+      "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
       "pipelines": [
         {
           "name": "hadge",
@@ -211144,7 +211562,7 @@
     {
       "name": "hostile_clean",
       "path": "modules/nf-core/hostile/clean/meta.yml",
-      "tree_sha": "03ec3ea401e61f804f9df19c4be081bbc8726246",
+      "tree_sha": "be1b2a3a9c14b56e9a2abbcc2f6e7cecdc4427d3",
       "files": [
         "modules/nf-core/hostile/clean/environment.yml",
         "modules/nf-core/hostile/clean/main.nf",
@@ -211232,7 +211650,7 @@
               {
                 "*.fastq.gz": {
                   "type": "file",
-                  "description": "Cleaned FASTQ files with host reads removed\n",
+                  "description": "Cleaned FASTQ files with host reads removed, named `<prefix>.clean.fastq.gz` (single-end) or `<prefix>.clean_{1,2}.fastq.gz` (paired-end)\n",
                   "pattern": "*.{fastq,fq,fastq.gz,fq.gz}",
                   "ontologies": [
                     {
@@ -211319,7 +211737,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "b60d049d9990d7c86cb15b8be51f1c110f787041"
+      "git_sha": "80469512865567aee270efbf832fc53e304f62e8"
     },
     {
       "name": "hostile_fetch",
@@ -221907,7 +222325,7 @@
     {
       "name": "islandpath",
       "path": "modules/nf-core/islandpath/meta.yml",
-      "tree_sha": "bd6e00daa77ab15b1d070d65bab598483fbe1457",
+      "tree_sha": "e972107e6562dc37892ff3ad5ea6b56aab2b4e43",
       "files": [
         "modules/nf-core/islandpath/.conda-lock/linux_amd64-bd-c32becedc0fee4c8_1.txt",
         "modules/nf-core/islandpath/.conda-lock/linux_arm64-bd-5b48ca2be8900c48_1.txt",
@@ -222077,7 +222495,7 @@
           }
         }
       },
-      "git_sha": "69f63b55129f611d7660159fbaba13affc48eea8"
+      "git_sha": "2950860aab2ec99fe4bab5c3424493bd32aef51f"
     },
     {
       "name": "ismapper",
@@ -226805,7 +227223,7 @@
     {
       "name": "kaiju_kaiju",
       "path": "modules/nf-core/kaiju/kaiju/meta.yml",
-      "tree_sha": "edb8ebc0b0c4a6863ca30b7e039600a83f9de7ae",
+      "tree_sha": "4026d801f4c0373223fee6b830ee949c9a87fa41",
       "files": [
         "modules/nf-core/kaiju/kaiju/.conda-lock/linux_amd64-bd-8b4a2069cc29ac7a_1.txt",
         "modules/nf-core/kaiju/kaiju/.conda-lock/linux_arm64-bd-47fcff356cad6412_1.txt",
@@ -226983,7 +227401,7 @@
           }
         }
       },
-      "git_sha": "d45f3e3cf5f3f7c60ca56ad03d41e58cb755a282",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -226998,7 +227416,7 @@
     {
       "name": "kaiju_kaiju2krona",
       "path": "modules/nf-core/kaiju/kaiju2krona/meta.yml",
-      "tree_sha": "2f76d45f73229ba2a36762e76f61a491fdc3018e",
+      "tree_sha": "201bec76945437331b99b7af96913f148f4732d5",
       "files": [
         "modules/nf-core/kaiju/kaiju2krona/.conda-lock/linux_amd64-bd-8b4a2069cc29ac7a_1.txt",
         "modules/nf-core/kaiju/kaiju2krona/.conda-lock/linux_arm64-bd-47fcff356cad6412_1.txt",
@@ -227169,7 +227587,7 @@
           }
         }
       },
-      "git_sha": "d45f3e3cf5f3f7c60ca56ad03d41e58cb755a282",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -227184,7 +227602,7 @@
     {
       "name": "kaiju_kaiju2table",
       "path": "modules/nf-core/kaiju/kaiju2table/meta.yml",
-      "tree_sha": "3d94a3e3853b8c7ce0fbd82018b9140e17702220",
+      "tree_sha": "730f0fcecdc85d1e0028bffd967b3994e4f5be65",
       "files": [
         "modules/nf-core/kaiju/kaiju2table/.conda-lock/linux_amd64-bd-8b4a2069cc29ac7a_1.txt",
         "modules/nf-core/kaiju/kaiju2table/.conda-lock/linux_arm64-bd-47fcff356cad6412_1.txt",
@@ -227359,7 +227777,7 @@
           }
         }
       },
-      "git_sha": "d45f3e3cf5f3f7c60ca56ad03d41e58cb755a282",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -230590,7 +231008,7 @@
     {
       "name": "kmcp_compute",
       "path": "modules/nf-core/kmcp/compute/meta.yml",
-      "tree_sha": "ed801a9bb80b3da11d3fac21622bcb4c40fc1a2c",
+      "tree_sha": "b5eeb48cc2f98419d3242aa79ee88b421e0a1952",
       "files": [
         "modules/nf-core/kmcp/compute/environment.yml",
         "modules/nf-core/kmcp/compute/main.nf",
@@ -230742,7 +231160,7 @@
           "@sofstam"
         ]
       },
-      "git_sha": "1f02f1b6e29e953e8447fb3f7c71b31e59f48324",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "createtaxdb",
@@ -231977,7 +232395,7 @@
     {
       "name": "kraken2_add",
       "path": "modules/nf-core/kraken2/add/meta.yml",
-      "tree_sha": "6e7d5bb770cfcd280c29a49ede0331892fac6ee8",
+      "tree_sha": "1b70ec5903d0f14eae937022daca4c477b240b96",
       "files": [
         "modules/nf-core/kraken2/add/.conda-lock/linux_amd64-bd-b111fc3860b64b23_1.txt",
         "modules/nf-core/kraken2/add/.conda-lock/linux_arm64-bd-7d7b46e5b5cc0202_1.txt",
@@ -232267,7 +232685,7 @@
           }
         }
       },
-      "git_sha": "4d02065b26572fd812c93a2a5cd069ecc52cc4d4",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "createtaxdb",
@@ -232278,7 +232696,7 @@
     {
       "name": "kraken2_build",
       "path": "modules/nf-core/kraken2/build/meta.yml",
-      "tree_sha": "1e15afa7664246bca805d73c0c447eca5a59738c",
+      "tree_sha": "4584f4b5bb84d360a2212976678443291f3b4173",
       "files": [
         "modules/nf-core/kraken2/build/.conda-lock/linux_amd64-bd-b111fc3860b64b23_1.txt",
         "modules/nf-core/kraken2/build/.conda-lock/linux_arm64-bd-7d7b46e5b5cc0202_1.txt",
@@ -232585,7 +233003,7 @@
           }
         }
       },
-      "git_sha": "4d02065b26572fd812c93a2a5cd069ecc52cc4d4",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "createtaxdb",
@@ -237602,7 +238020,7 @@
     {
       "name": "leviosam2_index",
       "path": "modules/nf-core/leviosam2/index/meta.yml",
-      "tree_sha": "25e8f54fa99b79529702ba6d24dd1e91e9dd2855",
+      "tree_sha": "053f94c57c4c632aa4b67fa5eab08ed35a296f2b",
       "files": [
         "modules/nf-core/leviosam2/index/environment.yml",
         "modules/nf-core/leviosam2/index/main.nf",
@@ -237735,12 +238153,12 @@
           "@lgrochowalski"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "leviosam2_lift",
       "path": "modules/nf-core/leviosam2/lift/meta.yml",
-      "tree_sha": "01794331c85ceebc2e38ef04398cf2b8fe6fcd14",
+      "tree_sha": "394fda1f0f61d5f1c1710e9ebd9a9518e67bbbd0",
       "files": [
         "modules/nf-core/leviosam2/lift/environment.yml",
         "modules/nf-core/leviosam2/lift/main.nf",
@@ -237877,7 +238295,7 @@
           "@lgrochowalski"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "liftoff",
@@ -242873,7 +243291,7 @@
     {
       "name": "ltrretriever_lai",
       "path": "modules/nf-core/ltrretriever/lai/meta.yml",
-      "tree_sha": "b285fa0b612600e675b7351654b7ab901283c096",
+      "tree_sha": "d3d2ee9c5ac8f44fec41de4ca868c40ac5c90d4a",
       "files": [
         "modules/nf-core/ltrretriever/lai/environment.yml",
         "modules/nf-core/ltrretriever/lai/main.nf",
@@ -243043,12 +243461,12 @@
           "@GallVp"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "f4376715851e1f09c32e22bbf099956df77be8d9"
     },
     {
       "name": "ltrretriever_ltrretriever",
       "path": "modules/nf-core/ltrretriever/ltrretriever/meta.yml",
-      "tree_sha": "77592ce7ea7f8574fc261eea7262591c6bf3ecad",
+      "tree_sha": "003b49ed474bd4b3356e456a011dd4a7d267d87c",
       "files": [
         "modules/nf-core/ltrretriever/ltrretriever/environment.yml",
         "modules/nf-core/ltrretriever/ltrretriever/main.nf",
@@ -243296,7 +243714,7 @@
           "@GallVp"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "f4376715851e1f09c32e22bbf099956df77be8d9"
     },
     {
       "name": "macrel_contigs",
@@ -246335,7 +246753,13 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "malt_build",
@@ -252769,8 +253193,9 @@
     {
       "name": "meningotype",
       "path": "modules/nf-core/meningotype/meta.yml",
-      "tree_sha": "8ea2c78450b4958631cb4b45f81faf8fb2e26454",
+      "tree_sha": "8d227c42e78665349c402d35a7eb0d7af227e992",
       "files": [
+        "modules/nf-core/meningotype/.conda-lock/linux_amd64-bd-621a9ce3ad73b552_1.txt",
         "modules/nf-core/meningotype/environment.yml",
         "modules/nf-core/meningotype/main.nf",
         "modules/nf-core/meningotype/meta.yml",
@@ -252935,9 +253360,30 @@
         ],
         "maintainers": [
           "@rpetit3"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/meningotype_biopython_python_setuptools:621a9ce3ad73b552",
+              "build_id": "bd-621a9ce3ad73b552_1",
+              "scan_id": "sc-4e6eee88b1002a46_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/meningotype_biopython_python_setuptools:4970d1f8f9de77ab",
+              "build_id": "bd-4970d1f8f9de77ab_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c0/c07990a163ac46fcb98851087585e3f43c359e0331867809a87e4592d106524b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/meningotype/.conda-lock/linux_amd64-bd-621a9ce3ad73b552_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "merfin_hist",
@@ -259743,7 +260189,13 @@
           "@edogiuili"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "methurator_plot",
@@ -259882,7 +260334,13 @@
           "@edogiuili"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "methyldackel_extract",
@@ -260106,7 +260564,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -260314,7 +260772,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -260597,7 +261055,13 @@
           }
         }
       },
-      "git_sha": "22babda95e2dffbab6a5d9feb53a78c818cfcf0e"
+      "git_sha": "22babda95e2dffbab6a5d9feb53a78c818cfcf0e",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "mgatk_call",
@@ -262368,8 +262832,9 @@
     {
       "name": "midas_run",
       "path": "modules/nf-core/midas/run/meta.yml",
-      "tree_sha": "f86f3ce0df3b40a85a44f373b9a479e242f87430",
+      "tree_sha": "d359c880ef21078ab4a1ffaf6292633a6f5d07ed",
       "files": [
+        "modules/nf-core/midas/run/.conda-lock/linux_amd64-bd-b468de9339d55c6c_1.txt",
         "modules/nf-core/midas/run/environment.yml",
         "modules/nf-core/midas/run/main.nf",
         "modules/nf-core/midas/run/meta.yml",
@@ -262513,9 +262978,30 @@
         ],
         "maintainers": [
           "@rpetit3"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/midas:1.3.2--b468de9339d55c6c",
+              "build_id": "bd-b468de9339d55c6c_1",
+              "scan_id": "sc-a8f7c5c4f6348b02_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/midas:1.3.2--47d3106ace6731ff",
+              "build_id": "bd-47d3106ace6731ff_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/91/9110d9c50479520f54657076870f2560e8184c10c28efdfba1b56337a750ac1b/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/midas/run/.conda-lock/linux_amd64-bd-b468de9339d55c6c_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "mifaser",
@@ -265177,7 +265663,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -265394,7 +265880,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -265571,7 +266057,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -265783,7 +266269,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -265955,7 +266441,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -266107,7 +266593,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -266338,7 +266824,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -267595,8 +268081,10 @@
     {
       "name": "mlst",
       "path": "modules/nf-core/mlst/meta.yml",
-      "tree_sha": "8f5062c102521d7e5d538472594b92a2b014d154",
+      "tree_sha": "320a5a17275c7aa7e9115d2edde18b5b330f4bd7",
       "files": [
+        "modules/nf-core/mlst/.conda-lock/linux_amd64-bd-164f936012d50c3d_1.txt",
+        "modules/nf-core/mlst/.conda-lock/linux_arm64-bd-676d572b45193d77_1.txt",
         "modules/nf-core/mlst/environment.yml",
         "modules/nf-core/mlst/main.nf",
         "modules/nf-core/mlst/meta.yml",
@@ -267720,9 +268208,43 @@
         "maintainers": [
           "@lskatz",
           "@tseemann"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/mlst:2.35.0--164f936012d50c3d",
+              "build_id": "bd-164f936012d50c3d_1",
+              "scan_id": "sc-6fd77a27dcd1faf3_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/mlst:2.35.0--676d572b45193d77",
+              "build_id": "bd-676d572b45193d77_1",
+              "scan_id": "sc-d27bf3b08afd7977_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/mlst:2.35.0--130cc3e201314b12",
+              "build_id": "bd-130cc3e201314b12_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/7e/7e9d4f980a3a4a764898d2e6899d059f8d766a539cf7c2868b96fabae2530e6a/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/mlst:2.35.0--17ec3f95c5098257",
+              "build_id": "bd-17ec3f95c5098257_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3c/3c59d855778146bac0291778c045bb6138854ee219bad577bbd7a624fcacd623/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/mlst/.conda-lock/linux_amd64-bd-164f936012d50c3d_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/mlst/.conda-lock/linux_arm64-bd-676d572b45193d77_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "mm2plus_align",
@@ -270740,7 +271262,7 @@
     {
       "name": "mobsuite_cluster",
       "path": "modules/nf-core/mobsuite/cluster/meta.yml",
-      "tree_sha": "ba58d3cc5f72664a7697dd808ebc3881df7eff0a",
+      "tree_sha": "2a008ab66ef91683a3ae9384e082a3ea46010abf",
       "files": [
         "modules/nf-core/mobsuite/cluster/.conda-lock/linux_amd64-bd-eaef3d58d6b4b3f2_1.txt",
         "modules/nf-core/mobsuite/cluster/.conda-lock/linux_arm64-bd-34c920b7a3839a73_1.txt",
@@ -271041,7 +271563,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f"
     },
     {
       "name": "mobsuite_recon",
@@ -277818,6 +278340,10 @@
           "version": "1.0.0"
         },
         {
+          "name": "histopathology",
+          "version": "dev"
+        },
+        {
           "name": "hlatyping",
           "version": "2.2.0"
         },
@@ -277879,7 +278405,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mhcquant",
@@ -277956,6 +278482,10 @@
         {
           "name": "phyloplace",
           "version": "2.4.0"
+        },
+        {
+          "name": "popgenetics",
+          "version": "dev"
         },
         {
           "name": "proteinannotator",
@@ -278063,7 +278593,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "spatialaxe",
@@ -288230,7 +288760,7 @@
     {
       "name": "nonpareil_nonpareil",
       "path": "modules/nf-core/nonpareil/nonpareil/meta.yml",
-      "tree_sha": "17fce9b238fbd51d2a433470e4a4c34d355398d6",
+      "tree_sha": "42135770820bd3e697f2c586b36502c542ed85e4",
       "files": [
         "modules/nf-core/nonpareil/nonpareil/environment.yml",
         "modules/nf-core/nonpareil/nonpareil/main.nf",
@@ -288429,7 +288959,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "taxprofiler",
@@ -304653,6 +305183,10 @@
       "git_sha": "d84dc1818f806eab210e870abe8c162205aa6855",
       "pipelines": [
         {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
           "name": "sarek",
           "version": "3.12.0"
         }
@@ -304884,7 +305418,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -315992,7 +316526,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "pathogensurveillance",
@@ -316188,7 +316722,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -316802,7 +317336,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "raredisease",
@@ -318120,7 +318654,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "pathogenepidemiology",
@@ -319648,7 +320182,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "pathogensurveillance",
@@ -324394,6 +324928,34 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -324701,6 +325263,34 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -326404,7 +326994,13 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink2_het",
@@ -327414,7 +328010,13 @@
           }
         }
       },
-      "git_sha": "87879cb1d7c39c6d131ccb8ddcd1cfbdb1ba89e0"
+      "git_sha": "87879cb1d7c39c6d131ccb8ddcd1cfbdb1ba89e0",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink2_pca",
@@ -327627,7 +328229,13 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink2_pmerge",
@@ -329848,7 +330456,13 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink_fastepistasis",
@@ -330758,7 +331372,13 @@
           }
         }
       },
-      "git_sha": "b65ed91c4031ebf813dcd937608479c4f3ab62cc"
+      "git_sha": "b65ed91c4031ebf813dcd937608479c4f3ab62cc",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink_hwe",
@@ -331362,7 +331982,13 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "pipelines": [
+        {
+          "name": "popgenetics",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "plink_ld",
@@ -333141,8 +333767,9 @@
     {
       "name": "pmdtools_filter",
       "path": "modules/nf-core/pmdtools/filter/meta.yml",
-      "tree_sha": "c819a725be6da6c7ed3e2a9140e120e840925b62",
+      "tree_sha": "81dacea33953f2eaa8cc97c18ff1aa3aad0fbd28",
       "files": [
+        "modules/nf-core/pmdtools/filter/.conda-lock/linux_amd64-bd-712526c15c9cea07_1.txt",
         "modules/nf-core/pmdtools/filter/environment.yml",
         "modules/nf-core/pmdtools/filter/main.nf",
         "modules/nf-core/pmdtools/filter/meta.yml",
@@ -333345,9 +333972,30 @@
         ],
         "maintainers": [
           "@alexandregilardet"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/pmdtools_samtools_python:712526c15c9cea07",
+              "build_id": "bd-712526c15c9cea07_1",
+              "scan_id": "sc-27361175d38d617c_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/pmdtools_samtools_python:f7f32c8001b4b0f1",
+              "build_id": "bd-f7f32c8001b4b0f1_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/3a/3a2cd6c395a65a750b08cd1ba4bf04adffd3ddb663e25dbd5eda5a3ee388a5e8/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/pmdtools/filter/.conda-lock/linux_amd64-bd-712526c15c9cea07_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f"
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254"
     },
     {
       "name": "pneumocat",
@@ -335874,7 +336522,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -336966,8 +337614,9 @@
     {
       "name": "pretextmap",
       "path": "modules/nf-core/pretextmap/meta.yml",
-      "tree_sha": "4f4b364347db98fc2162a432da0fc033a37d677a",
+      "tree_sha": "edf6a61f1c954b24910906edfcdd34f1caa83bae",
       "files": [
+        "modules/nf-core/pretextmap/.conda-lock/linux_amd64-bd-48318fb13fe81255_1.txt",
         "modules/nf-core/pretextmap/environment.yml",
         "modules/nf-core/pretextmap/main.nf",
         "modules/nf-core/pretextmap/meta.yml",
@@ -337171,9 +337820,30 @@
         "maintainers": [
           "@marrip",
           "@getrudeln"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/htslib_pretextmap_samtools:48318fb13fe81255",
+              "build_id": "bd-48318fb13fe81255_1",
+              "scan_id": "sc-d61bb5dd75b3668f_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/htslib_pretextmap_samtools:4d00d9674633e9c9",
+              "build_id": "bd-4d00d9674633e9c9_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6f/6f721f97b4bce9f8e4b281d5e4b540f605a246f5a88a9b8b5c434e01e3d8da89/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/pretextmap/.conda-lock/linux_amd64-bd-48318fb13fe81255_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f"
+      "git_sha": "080a517a914c54c32d210adab4e21471b0305079"
     },
     {
       "name": "pretextsnapshot",
@@ -344244,7 +344914,7 @@
     {
       "name": "pygenprop_build",
       "path": "modules/nf-core/pygenprop/build/meta.yml",
-      "tree_sha": "d71c7dd44d068c28874fba6a3521f7563a537144",
+      "tree_sha": "66febae1c314936928bf8658eb6e5b7a8546dd76",
       "files": [
         "modules/nf-core/pygenprop/build/environment.yml",
         "modules/nf-core/pygenprop/build/main.nf",
@@ -344430,12 +345100,12 @@
           "@vagkaratzas"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "2950860aab2ec99fe4bab5c3424493bd32aef51f"
     },
     {
       "name": "pygenprop_info",
       "path": "modules/nf-core/pygenprop/info/meta.yml",
-      "tree_sha": "db72c3721a9922aad7be69c2bb4a4c363cb6c79c",
+      "tree_sha": "7f9327fe369f7b0e936e72b96df6c01980190399",
       "files": [
         "modules/nf-core/pygenprop/info/environment.yml",
         "modules/nf-core/pygenprop/info/main.nf",
@@ -344610,7 +345280,7 @@
           "@vagkaratzas"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "2950860aab2ec99fe4bab5c3424493bd32aef51f"
     },
     {
       "name": "pypgx_computecontrolstatistics",
@@ -346430,7 +347100,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -346691,7 +347361,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -351302,7 +351972,13 @@
           }
         }
       },
-      "git_sha": "f5909a88bd4dd1ec5e754382f8353c88637fde4e"
+      "git_sha": "f5909a88bd4dd1ec5e754382f8353c88637fde4e",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "rastair2_mbias",
@@ -351546,7 +352222,13 @@
           }
         }
       },
-      "git_sha": "0f229656d4350689c7e85b956a17b31742f1f42c"
+      "git_sha": "0f229656d4350689c7e85b956a17b31742f1f42c",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "rastair_call",
@@ -351756,7 +352438,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -351942,7 +352624,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -352255,7 +352937,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -352397,7 +353079,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -360095,7 +360777,7 @@
     {
       "name": "ribocode_prepare",
       "path": "modules/nf-core/ribocode/prepare/meta.yml",
-      "tree_sha": "5aa8f0f8c90a6976ccc8807c535de78626e249f8",
+      "tree_sha": "eb3a572f3cc9c746c7bf82350476f6962941f0ab",
       "files": [
         "modules/nf-core/ribocode/prepare/environment.yml",
         "modules/nf-core/ribocode/prepare/main.nf",
@@ -360230,7 +360912,7 @@
           "@JackCurragh"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -360684,7 +361366,7 @@
     {
       "name": "ribotish_predict",
       "path": "modules/nf-core/ribotish/predict/meta.yml",
-      "tree_sha": "476f9ea1568a7d396eaedf4155b140c02b104434",
+      "tree_sha": "97130c5dc6dc215dc621ee8c0a17dcde39e95935",
       "files": [
         "modules/nf-core/ribotish/predict/.conda-lock/linux_amd64-bd-1c79bdef455d9487_1.txt",
         "modules/nf-core/ribotish/predict/.conda-lock/linux_arm64-bd-14054c8883fca40a_1.txt",
@@ -361011,7 +361693,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -361252,10 +361934,10 @@
     {
       "name": "ribotricer_detectorfs",
       "path": "modules/nf-core/ribotricer/detectorfs/meta.yml",
-      "tree_sha": "e7e1093df82767cab0b1cece1c47ec854a56f247",
+      "tree_sha": "680a3b14572c6a213d22593bfff50217fee9207a",
       "files": [
-        "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_amd64-bd-5721a090d55db3f6_1.txt",
-        "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_arm64-bd-982ff8a8eaff104b_1.txt",
+        "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_amd64-bd-a41880d9bb652035_1.txt",
+        "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_arm64-bd-6a61d324610d6632_1.txt",
         "modules/nf-core/ribotricer/detectorfs/environment.yml",
         "modules/nf-core/ribotricer/detectorfs/main.nf",
         "modules/nf-core/ribotricer/detectorfs/meta.yml",
@@ -361589,39 +362271,39 @@
         "containers": {
           "docker": {
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:982ff8a8eaff104b",
-              "build_id": "bd-982ff8a8eaff104b_1",
-              "scan_id": "sc-966104943928a88d_1"
+              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:6a61d324610d6632",
+              "build_id": "bd-6a61d324610d6632_1",
+              "scan_id": "sc-f8f16bb735f8c502_1"
             },
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:5721a090d55db3f6",
-              "build_id": "bd-5721a090d55db3f6_1",
-              "scan_id": "sc-ea04e61b367b5023_1"
+              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:a41880d9bb652035",
+              "build_id": "bd-a41880d9bb652035_1",
+              "scan_id": "sc-a2ee73d3e0bd7373_1"
             }
           },
           "singularity": {
-            "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:4e9d014bf68eb4bb",
-              "build_id": "bd-4e9d014bf68eb4bb_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d2/d257272deeae36dfab76d4afdfa0f3b795230ecf1525834b3d7ae44260f197b8/data"
-            },
             "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:37a7eb0c8ba098c5",
-              "build_id": "bd-37a7eb0c8ba098c5_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f6/f634421ff566b498d7c9d065bdcce907e7cb62022f519417cabea6c3a921b41d/data"
+              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:8e3f2717af0b52c7",
+              "build_id": "bd-8e3f2717af0b52c7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4d/4db4b15e38e623e3052b132710263c71c830f646dcc37d4c827aff4f47feb439/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:71cb7d725cb28424",
+              "build_id": "bd-71cb7d725cb28424_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/45eb4be18922b8f6f41fa002d22d44f23666254c31ad4b3e74157c7897ff8f9f/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_amd64-bd-5721a090d55db3f6_1.txt"
+              "lock_file": "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_amd64-bd-a41880d9bb652035_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_arm64-bd-982ff8a8eaff104b_1.txt"
+              "lock_file": "modules/nf-core/ribotricer/detectorfs/.conda-lock/linux_arm64-bd-6a61d324610d6632_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -361632,10 +362314,10 @@
     {
       "name": "ribotricer_prepareorfs",
       "path": "modules/nf-core/ribotricer/prepareorfs/meta.yml",
-      "tree_sha": "14079ac2d0f0343ca4d06aeaab4e212abfcebecd",
+      "tree_sha": "a24840f0b7dabdfe3497d4ed114280746026078f",
       "files": [
-        "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_amd64-bd-5721a090d55db3f6_1.txt",
-        "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_arm64-bd-982ff8a8eaff104b_1.txt",
+        "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_amd64-bd-a41880d9bb652035_1.txt",
+        "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_arm64-bd-6a61d324610d6632_1.txt",
         "modules/nf-core/ribotricer/prepareorfs/environment.yml",
         "modules/nf-core/ribotricer/prepareorfs/main.nf",
         "modules/nf-core/ribotricer/prepareorfs/meta.yml",
@@ -361771,39 +362453,39 @@
         "containers": {
           "docker": {
             "linux/arm64": {
-              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:982ff8a8eaff104b",
-              "build_id": "bd-982ff8a8eaff104b_1",
-              "scan_id": "sc-966104943928a88d_1"
+              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:6a61d324610d6632",
+              "build_id": "bd-6a61d324610d6632_1",
+              "scan_id": "sc-f8f16bb735f8c502_1"
             },
             "linux/amd64": {
-              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:5721a090d55db3f6",
-              "build_id": "bd-5721a090d55db3f6_1",
-              "scan_id": "sc-ea04e61b367b5023_1"
+              "name": "community.wave.seqera.io/library/ribotricer_python_scipy:a41880d9bb652035",
+              "build_id": "bd-a41880d9bb652035_1",
+              "scan_id": "sc-a2ee73d3e0bd7373_1"
             }
           },
           "singularity": {
-            "linux/amd64": {
-              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:37a7eb0c8ba098c5",
-              "build_id": "bd-37a7eb0c8ba098c5_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f6/f634421ff566b498d7c9d065bdcce907e7cb62022f519417cabea6c3a921b41d/data"
-            },
             "linux/arm64": {
-              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:4e9d014bf68eb4bb",
-              "build_id": "bd-4e9d014bf68eb4bb_1",
-              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d2/d257272deeae36dfab76d4afdfa0f3b795230ecf1525834b3d7ae44260f197b8/data"
+              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:71cb7d725cb28424",
+              "build_id": "bd-71cb7d725cb28424_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/45/45eb4be18922b8f6f41fa002d22d44f23666254c31ad4b3e74157c7897ff8f9f/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/ribotricer_python_scipy:8e3f2717af0b52c7",
+              "build_id": "bd-8e3f2717af0b52c7_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4d/4db4b15e38e623e3052b132710263c71c830f646dcc37d4c827aff4f47feb439/data"
             }
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_amd64-bd-5721a090d55db3f6_1.txt"
+              "lock_file": "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_amd64-bd-a41880d9bb652035_1.txt"
             },
             "linux/arm64": {
-              "lock_file": "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_arm64-bd-982ff8a8eaff104b_1.txt"
+              "lock_file": "modules/nf-core/ribotricer/prepareorfs/.conda-lock/linux_arm64-bd-6a61d324610d6632_1.txt"
             }
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -362988,6 +363670,10 @@
       },
       "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
       "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
         {
           "name": "raredisease",
           "version": "4.0.0"
@@ -364771,7 +365457,7 @@
     {
       "name": "rpbp_preparegenome",
       "path": "modules/nf-core/rpbp/preparegenome/meta.yml",
-      "tree_sha": "68c587553c0ab00428fce967a2a0d2ad543257b2",
+      "tree_sha": "3917872d4e9fdce76b5685aedff325e2ef89e76c",
       "files": [
         "modules/nf-core/rpbp/preparegenome/environment.yml",
         "modules/nf-core/rpbp/preparegenome/main.nf",
@@ -364945,7 +365631,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -364956,7 +365642,7 @@
     {
       "name": "rpbp_selectfinalpredictionset",
       "path": "modules/nf-core/rpbp/selectfinalpredictionset/meta.yml",
-      "tree_sha": "a439c4bc3558c25344e451fda135256c8a850261",
+      "tree_sha": "c602aea02650d898551e9b07a5ec1311ad9596ee",
       "files": [
         "modules/nf-core/rpbp/selectfinalpredictionset/environment.yml",
         "modules/nf-core/rpbp/selectfinalpredictionset/main.nf",
@@ -365134,7 +365820,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "8608af5590363e4b6afc59fd37447b8f300863c9",
       "pipelines": [
         {
           "name": "riboseq",
@@ -373603,8 +374289,10 @@
     {
       "name": "samblaster",
       "path": "modules/nf-core/samblaster/meta.yml",
-      "tree_sha": "e0fe17d2570d1e2d728750c1289842d8f67641e8",
+      "tree_sha": "b76a1e62a5c76c7baa5f8b02021b80d400620c95",
       "files": [
+        "modules/nf-core/samblaster/.conda-lock/linux_amd64-bd-c9b3e69b5150eeb3_1.txt",
+        "modules/nf-core/samblaster/.conda-lock/linux_arm64-bd-b1a69a687e228a3f_1.txt",
         "modules/nf-core/samblaster/environment.yml",
         "modules/nf-core/samblaster/main.nf",
         "modules/nf-core/samblaster/meta.yml",
@@ -373785,9 +374473,43 @@
         "maintainers": [
           "@lescai",
           "@gallvp"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/htslib_samblaster_samtools:c9b3e69b5150eeb3",
+              "build_id": "bd-c9b3e69b5150eeb3_1",
+              "scan_id": "sc-44b0f57a803a649a_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/htslib_samblaster_samtools:b1a69a687e228a3f",
+              "build_id": "bd-b1a69a687e228a3f_1",
+              "scan_id": "sc-61c031d8685716ff_1"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/htslib_samblaster_samtools:8ff0d407991fcaf6",
+              "build_id": "bd-8ff0d407991fcaf6_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/df/df5bc3e85e358a7c8ca5768204ea3530fbb53a1193dd75d283e2ae5a68320230/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/htslib_samblaster_samtools:6c92f1272ef4e784",
+              "build_id": "bd-6c92f1272ef4e784_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/74/7457d41f185e5cd88ca0d355f474cecfad911b8b2e3eec1dae186ca68139306f/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/samblaster/.conda-lock/linux_amd64-bd-c9b3e69b5150eeb3_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/samblaster/.conda-lock/linux_arm64-bd-b1a69a687e228a3f_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+      "git_sha": "a89d2ca0f26d6fdecfc016958f9c153a345d3254",
       "pipelines": [
         {
           "name": "rnadnavar",
@@ -376798,6 +377520,10 @@
       "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
       "pipelines": [
         {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
           "name": "raredisease",
           "version": "4.0.0"
         }
@@ -378371,6 +379097,10 @@
           "version": "2.0.0"
         },
         {
+          "name": "methylseq",
+          "version": "5.0.0"
+        },
+        {
           "name": "oncoanalyser",
           "version": "3.0.1"
         },
@@ -378681,7 +379411,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -379844,7 +380574,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -379904,7 +380634,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralmetagenome",
@@ -380323,7 +381053,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -380383,7 +381113,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "ssds",
@@ -380904,7 +381634,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -381000,7 +381730,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "ssds",
@@ -383076,7 +383806,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -383152,7 +383882,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralintegration",
@@ -383673,7 +384403,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nanoseq",
@@ -383745,7 +384475,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxprofiler",
@@ -397940,7 +398670,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -398757,7 +399487,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -399150,7 +399880,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "taxmarker",
@@ -399554,7 +400284,7 @@
     {
       "name": "seqkit_replace",
       "path": "modules/nf-core/seqkit/replace/meta.yml",
-      "tree_sha": "5c555aca7e0af230fbc6d360f6b228dc9a451ef9",
+      "tree_sha": "d5a24c9de8b34ec3789c97c660661633aaeb42d7",
       "files": [
         "modules/nf-core/seqkit/replace/.conda-lock/linux_amd64-bd-3bacfb68370dd835_1.txt",
         "modules/nf-core/seqkit/replace/.conda-lock/linux_arm64-bd-2c3127bb2c908a0f_1.txt",
@@ -399733,7 +400463,7 @@
           }
         }
       },
-      "git_sha": "b37c02fb23e80372e4857dc6695b699d62fea612",
+      "git_sha": "2412631b4da7ad19a1e186b69deafbab543d1c8d",
       "pipelines": [
         {
           "name": "proteinannotator",
@@ -399753,7 +400483,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -412532,7 +413262,7 @@
     {
       "name": "sniffles",
       "path": "modules/nf-core/sniffles/meta.yml",
-      "tree_sha": "56a45c410df0bbb9e00841c1fde2a11f98dba57d",
+      "tree_sha": "6c649fd065733365f996648dca05fc7dc475fc07",
       "files": [
         "modules/nf-core/sniffles/.conda-lock/linux_amd64-bd-14a95caca8d8452b_1.txt",
         "modules/nf-core/sniffles/.conda-lock/linux_arm64-bd-0caddb2114424a6f_1.txt",
@@ -412820,7 +413550,7 @@
           }
         }
       },
-      "git_sha": "d25165ced4e544afaa3ef0223d643343b9ba2112",
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2",
       "pipelines": [
         {
           "name": "longraredisease",
@@ -416717,7 +417447,7 @@
     {
       "name": "sourcepredict",
       "path": "modules/nf-core/sourcepredict/meta.yml",
-      "tree_sha": "86551a8cbce8b509fe3195cdcad8ba6e0caed2e2",
+      "tree_sha": "c3da1ffdbb22753e52d4f50bbfa4cd57eec26df5",
       "files": [
         "modules/nf-core/sourcepredict/.conda-lock/linux_amd64-bd-fe896723faac7034_1.txt",
         "modules/nf-core/sourcepredict/.conda-lock/linux_arm64-bd-a8834d8139c79e9b_1.txt",
@@ -417009,7 +417739,7 @@
           }
         }
       },
-      "git_sha": "9a5198eaa811f962257f1cb6171ae2f34a3ccf8a",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "coproid",
@@ -420629,7 +421359,7 @@
     {
       "name": "sratools_fasterqdump",
       "path": "modules/nf-core/sratools/fasterqdump/meta.yml",
-      "tree_sha": "a614b9eded9ef461847b66092dc0f4fa50411b5a",
+      "tree_sha": "31e128df4ab2f16936ea2c34b53fca57dd16148c",
       "files": [
         "modules/nf-core/sratools/fasterqdump/.conda-lock/linux_amd64-bd-dd7a0b6dd85ec25a_1.txt",
         "modules/nf-core/sratools/fasterqdump/.conda-lock/linux_arm64-bd-9acd5f161c455e6e_1.txt",
@@ -420849,7 +421579,7 @@
           }
         }
       },
-      "git_sha": "8257045816dd697471f17f14143faaba656a91af",
+      "git_sha": "aeef4ddd55ba2aa181a41ef8547ff581e19b691c",
       "pipelines": [
         {
           "name": "fetchngs",
@@ -427370,7 +428100,7 @@
     {
       "name": "strdrop_build",
       "path": "modules/nf-core/strdrop/build/meta.yml",
-      "tree_sha": "acf40c5ddb2cda4d4f9460edca9ca52b8af3f417",
+      "tree_sha": "96610868321ea1cfe333128bdcc6f08046d1d67d",
       "files": [
         "modules/nf-core/strdrop/build/.conda-lock/linux_amd64-bd-de2d4e2fcc806913_1.txt",
         "modules/nf-core/strdrop/build/.conda-lock/linux_arm64-bd-95f1c5459d42f2f0_1.txt",
@@ -427539,12 +428269,12 @@
           }
         }
       },
-      "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "strdrop_call",
       "path": "modules/nf-core/strdrop/call/meta.yml",
-      "tree_sha": "e0a9bcfd7757863daf70628aa37cae548e8edfbc",
+      "tree_sha": "582bd624ff0a16d8e9d7ffcc86b0ea5fa9d37475",
       "files": [
         "modules/nf-core/strdrop/call/.conda-lock/linux_amd64-bd-de2d4e2fcc806913_1.txt",
         "modules/nf-core/strdrop/call/.conda-lock/linux_arm64-bd-95f1c5459d42f2f0_1.txt",
@@ -427755,12 +428485,12 @@
           }
         }
       },
-      "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "strdust",
       "path": "modules/nf-core/strdust/meta.yml",
-      "tree_sha": "fcd7542ca6345ec775edbab17321f80e7578f6c6",
+      "tree_sha": "e6d7588dcca6fc5855f76f6d713e6278097fd1db",
       "files": [
         "modules/nf-core/strdust/environment.yml",
         "modules/nf-core/strdust/main.nf",
@@ -428041,7 +428771,7 @@
           "@Schmytzi"
         ]
       },
-      "git_sha": "efe94a0ea5cad01b5cad21f7112644bfab4ea2b7"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "strelka_germline",
@@ -449695,7 +450425,7 @@
     {
       "name": "traitar_run",
       "path": "modules/nf-core/traitar/run/meta.yml",
-      "tree_sha": "a1db6188b9a23770942fac6704ddc40c3b6b6d16",
+      "tree_sha": "1d581477163ae086986a87f6733d3feec70ca836",
       "files": [
         "modules/nf-core/traitar/run/environment.yml",
         "modules/nf-core/traitar/run/main.nf",
@@ -449920,7 +450650,7 @@
           "@brovolia"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "5e206f9b54e375acf955ff002a7315fa591b155f",
       "pipelines": [
         {
           "name": "bacmodel",
@@ -450702,7 +451432,7 @@
     {
       "name": "trgt_genotype",
       "path": "modules/nf-core/trgt/genotype/meta.yml",
-      "tree_sha": "b5ba511f7c8ec18c4703099a04206bde3d40920f",
+      "tree_sha": "d29b35214cb6e672aaa043f28d03d7271d0ee7f7",
       "files": [
         "modules/nf-core/trgt/genotype/environment.yml",
         "modules/nf-core/trgt/genotype/main.nf",
@@ -450933,7 +451663,7 @@
           "@Schmytzi"
         ]
       },
-      "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e",
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2",
       "pipelines": [
         {
           "name": "longraredisease",
@@ -450948,7 +451678,7 @@
     {
       "name": "trgt_merge",
       "path": "modules/nf-core/trgt/merge/meta.yml",
-      "tree_sha": "9d3db3af68f17c0a5235b350c539fb60da423e46",
+      "tree_sha": "96ddf470516482fbe2455f1ada541da2d7191329",
       "files": [
         "modules/nf-core/trgt/merge/environment.yml",
         "modules/nf-core/trgt/merge/main.nf",
@@ -451129,12 +451859,12 @@
           "@Schmytzi"
         ]
       },
-      "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e"
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2"
     },
     {
       "name": "trgt_plot",
       "path": "modules/nf-core/trgt/plot/meta.yml",
-      "tree_sha": "441d855cc3cea09c272e5138e62846ca25d9d16c",
+      "tree_sha": "72331474f1a28bac7abc13c1653b5b875bcf0c77",
       "files": [
         "modules/nf-core/trgt/plot/environment.yml",
         "modules/nf-core/trgt/plot/main.nf",
@@ -451342,7 +452072,7 @@
           "@Schmytzi"
         ]
       },
-      "git_sha": "a09b8547c2ee560d45e55f79f1557f45548cf39e",
+      "git_sha": "2b4ea6905632284794d1f18b2d9faa2924b946b2",
       "pipelines": [
         {
           "name": "pacvar",
@@ -452132,7 +452862,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "riboseq",
@@ -457772,7 +458502,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -458253,7 +458983,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralmetagenome",
@@ -459267,7 +459997,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mspepid",
@@ -459359,7 +460089,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "sopa",
@@ -485130,7 +485860,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -486254,7 +486984,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -486302,7 +487032,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralrecon",
@@ -486458,7 +487188,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -486568,7 +487298,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -486616,7 +487346,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralmetagenome",
@@ -486950,7 +487680,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -488023,7 +488753,7 @@
     {
       "name": "bcl_demultiplex",
       "path": "subworkflows/nf-core/bcl_demultiplex/meta.yml",
-      "tree_sha": "58e491ababd3174197c577c15a2bb3b0e978b7ed",
+      "tree_sha": "579ded1d2e753b1ab1fdd25f298c00673481a2b6",
       "files": [
         "subworkflows/nf-core/bcl_demultiplex/main.nf",
         "subworkflows/nf-core/bcl_demultiplex/meta.yml",
@@ -488147,7 +488877,7 @@
           "@matthdsm"
         ]
       },
-      "git_sha": "a7c651939ea878bffee4f65baea8c142483eaad9",
+      "git_sha": "4838cd8c5570aff51470ffcb5bd66a5d79b9f273",
       "pipelines": [
         {
           "name": "demultiplex",
@@ -489289,7 +490019,7 @@
     {
       "name": "fasta_build_add_kraken2",
       "path": "subworkflows/nf-core/fasta_build_add_kraken2/meta.yml",
-      "tree_sha": "e38936dd6885ddd378495d6620977473fb0f061e",
+      "tree_sha": "2f29f60a039376ed0c6c0f4761b8a4b6afd47924",
       "files": [
         "subworkflows/nf-core/fasta_build_add_kraken2/main.nf",
         "subworkflows/nf-core/fasta_build_add_kraken2/meta.yml",
@@ -489364,12 +490094,12 @@
           "@jfy133"
         ]
       },
-      "git_sha": "4d02065b26572fd812c93a2a5cd069ecc52cc4d4"
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116"
     },
     {
       "name": "fasta_build_add_kraken2_bracken",
       "path": "subworkflows/nf-core/fasta_build_add_kraken2_bracken/meta.yml",
-      "tree_sha": "14a1f6ca9c2c8954d63dcc48ab9049e1fcfb0e98",
+      "tree_sha": "8d593081a25049666ffcc74fd63dfbaca15504b6",
       "files": [
         "subworkflows/nf-core/fasta_build_add_kraken2_bracken/main.nf",
         "subworkflows/nf-core/fasta_build_add_kraken2_bracken/meta.yml",
@@ -489453,7 +490183,7 @@
           "@jfy133"
         ]
       },
-      "git_sha": "f48ff0cd5b18816d3ea10281b74dd9c452ef6624",
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116",
       "pipelines": [
         {
           "name": "createtaxdb",
@@ -490036,7 +490766,7 @@
     {
       "name": "fasta_gtf_bam_rpbp",
       "path": "subworkflows/nf-core/fasta_gtf_bam_rpbp/meta.yml",
-      "tree_sha": "227783879d4463e70b1c408949666b64b0464a69",
+      "tree_sha": "d758eef2424d27dc9be01a9a9fc5a5746176de38",
       "files": [
         "subworkflows/nf-core/fasta_gtf_bam_rpbp/main.nf",
         "subworkflows/nf-core/fasta_gtf_bam_rpbp/meta.yml",
@@ -490151,7 +490881,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "3d0645a287f35bec8acd50dc37ad35052bed3624",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -490512,7 +491242,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -490727,7 +491457,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -491357,7 +492087,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "nascent",
@@ -491765,7 +492495,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -491922,7 +492652,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -492063,7 +492793,13 @@
           "@eduard-watchmaker"
         ]
       },
-      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf"
+      "git_sha": "d95d1eb885ce47f9a390f081368b8ad94ffe71bf",
+      "pipelines": [
+        {
+          "name": "methylseq",
+          "version": "5.0.0"
+        }
+      ]
     },
     {
       "name": "fastq_align_dedup_bwameth",
@@ -492194,7 +492930,7 @@
       "pipelines": [
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ]
     },
@@ -492956,7 +493692,7 @@
     {
       "name": "fastq_create_umi_consensus_fgbio",
       "path": "subworkflows/nf-core/fastq_create_umi_consensus_fgbio/meta.yml",
-      "tree_sha": "e8e745c15918bfb3d27584f7152570f559cac1f9",
+      "tree_sha": "ab14d88f65bb39bf4d471feb8e66f14c44966dd6",
       "files": [
         "subworkflows/nf-core/fastq_create_umi_consensus_fgbio/main.nf",
         "subworkflows/nf-core/fastq_create_umi_consensus_fgbio/meta.yml",
@@ -493099,7 +493835,7 @@
           "@lescai"
         ]
       },
-      "git_sha": "f5408179d4b14af7c2429fa5cf8ef1075b3a4071"
+      "git_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713"
     },
     {
       "name": "fastq_decontaminate_deacon",
@@ -493173,7 +493909,7 @@
     {
       "name": "fastq_decontaminate_deacon_hostile",
       "path": "subworkflows/nf-core/fastq_decontaminate_deacon_hostile/meta.yml",
-      "tree_sha": "5cd61b10ff9f02307397bb9e9d87f33c27f2219e",
+      "tree_sha": "f69c2e5abfd84e5d4de142b4d4a20b0b1de98396",
       "files": [
         "subworkflows/nf-core/fastq_decontaminate_deacon_hostile/main.nf",
         "subworkflows/nf-core/fastq_decontaminate_deacon_hostile/meta.yml",
@@ -493284,7 +494020,7 @@
           "@Baksic-Ivan"
         ]
       },
-      "git_sha": "01c364c6a13710d5be97b3db536012c79aba7dfd"
+      "git_sha": "80469512865567aee270efbf832fc53e304f62e8"
     },
     {
       "name": "fastq_download_prefetch_fasterqdump_sratools",
@@ -493643,7 +494379,7 @@
         },
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         },
         {
           "name": "viralmetagenome",
@@ -493847,7 +494583,7 @@
     {
       "name": "fastq_fetch_clean_hostile",
       "path": "subworkflows/nf-core/fastq_fetch_clean_hostile/meta.yml",
-      "tree_sha": "13db7ab658d1235d388ed6aaa8f4961aecc09208",
+      "tree_sha": "ed4ed9e8b9bdf55ab2b44afd7bbecbc0ea487759",
       "files": [
         "subworkflows/nf-core/fastq_fetch_clean_hostile/main.nf",
         "subworkflows/nf-core/fastq_fetch_clean_hostile/meta.yml",
@@ -493922,7 +494658,7 @@
           "@vagkaratzas"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "80469512865567aee270efbf832fc53e304f62e8"
     },
     {
       "name": "fastq_find_mirna_mirdeep2",
@@ -494002,7 +494738,7 @@
       "pipelines": [
         {
           "name": "smrnaseq",
-          "version": "2.4.1"
+          "version": "3.0.0"
         }
       ]
     },
@@ -495406,7 +496142,7 @@
     {
       "name": "fastq_shortreads_preprocess_qc",
       "path": "subworkflows/nf-core/fastq_shortreads_preprocess_qc/meta.yml",
-      "tree_sha": "631c6ac3bb47687b435703595a271811c391e0fb",
+      "tree_sha": "417aa06ef7e52ae37c426657aba402b658610b13",
       "files": [
         "subworkflows/nf-core/fastq_shortreads_preprocess_qc/main.nf",
         "subworkflows/nf-core/fastq_shortreads_preprocess_qc/meta.yml",
@@ -495810,7 +496546,7 @@
           "@vagkaratzas"
         ]
       },
-      "git_sha": "6ad94aaeaf197531616a2785cfc460b6b144ba02"
+      "git_sha": "80469512865567aee270efbf832fc53e304f62e8"
     },
     {
       "name": "fastq_subsample_fq_salmon",
@@ -496142,7 +496878,7 @@
     {
       "name": "gtf_hybridmerge_gffcompare",
       "path": "subworkflows/nf-core/gtf_hybridmerge_gffcompare/meta.yml",
-      "tree_sha": "a0b49ae6f0364d8be9b963614403f1d5d1823f09",
+      "tree_sha": "d248b342592cd70ba7cc907befe8219021f4c7d1",
       "files": [
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/awk/concat.awk",
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/awk/filter.awk",
@@ -496242,7 +496978,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "83fc559e2c8d174f3f75ca7a9a4a87af82f47a5b",
+      "git_sha": "54445f4e15f24df85deb895cdd606ede8f4f39fd",
       "pipelines": [
         {
           "name": "riboseq",
@@ -496502,7 +497238,7 @@
     {
       "name": "mmseqs_contig_taxonomy",
       "path": "subworkflows/nf-core/mmseqs_contig_taxonomy/meta.yml",
-      "tree_sha": "ed57d75329ae1bdfa8c8bb64feec445e84d2b843",
+      "tree_sha": "981675a6c2be41316f6dbc09392672985c4c1331",
       "files": [
         "subworkflows/nf-core/mmseqs_contig_taxonomy/main.nf",
         "subworkflows/nf-core/mmseqs_contig_taxonomy/meta.yml",
@@ -496586,7 +497322,7 @@
           "@darcy220606"
         ]
       },
-      "git_sha": "867d17300172a04a28e3efe1817ca7188f7c3ee2"
+      "git_sha": "fdabdba38bcadc464ff4f85cdbfa3c952a2af116"
     },
     {
       "name": "mmseqs_fasta_cluster",
@@ -496821,7 +497557,7 @@
     {
       "name": "orftable_fasta_gtf_buildorfcatalogue",
       "path": "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/meta.yml",
-      "tree_sha": "9d4bc0feec0e169dc9b23ecf9b15724ebd6fe322",
+      "tree_sha": "269f1088a7d5c92785133a5c4864e21783d6a359",
       "files": [
         "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/main.nf",
         "subworkflows/nf-core/orftable_fasta_gtf_buildorfcatalogue/meta.yml",
@@ -496924,7 +497660,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "d3f96059541d73ad6143b4c8a8cab102d33b17a6",
+      "git_sha": "2786399d585ddff7fcc6747f0c80d196ec611591",
       "pipelines": [
         {
           "name": "riboseq",
@@ -498596,6 +499332,10 @@
           "version": "3.0.0"
         },
         {
+          "name": "histopathology",
+          "version": "dev"
+        },
+        {
           "name": "hlatyping",
           "version": "2.2.0"
         },
@@ -498653,7 +499393,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mhcquant",
@@ -498738,6 +499478,10 @@
         {
           "name": "plasmodiumdrugres",
           "version": "1.0.0"
+        },
+        {
+          "name": "popgenetics",
+          "version": "dev"
         },
         {
           "name": "proteinannotator",
@@ -498830,10 +499574,6 @@
         {
           "name": "seqsubmit",
           "version": "1.0.0"
-        },
-        {
-          "name": "smrnaseq",
-          "version": "2.4.1"
         },
         {
           "name": "sopa",
@@ -499116,6 +499856,10 @@
           "version": "3.0.0"
         },
         {
+          "name": "histopathology",
+          "version": "dev"
+        },
+        {
           "name": "hlatyping",
           "version": "2.2.0"
         },
@@ -499173,7 +499917,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mhcquant",
@@ -499258,6 +500002,10 @@
         {
           "name": "plasmodiumdrugres",
           "version": "1.0.0"
+        },
+        {
+          "name": "popgenetics",
+          "version": "dev"
         },
         {
           "name": "proteinannotator",
@@ -499350,10 +500098,6 @@
         {
           "name": "seqsubmit",
           "version": "1.0.0"
-        },
-        {
-          "name": "smrnaseq",
-          "version": "2.4.1"
         },
         {
           "name": "sopa",
@@ -499684,6 +500428,10 @@
           "version": "3.0.0"
         },
         {
+          "name": "histopathology",
+          "version": "dev"
+        },
+        {
           "name": "hlatyping",
           "version": "2.2.0"
         },
@@ -499733,7 +500481,7 @@
         },
         {
           "name": "methylseq",
-          "version": "4.2.0"
+          "version": "5.0.0"
         },
         {
           "name": "mhcquant",
@@ -499818,6 +500566,10 @@
         {
           "name": "plasmodiumdrugres",
           "version": "1.0.0"
+        },
+        {
+          "name": "popgenetics",
+          "version": "dev"
         },
         {
           "name": "proteinannotator",
@@ -499906,10 +500658,6 @@
         {
           "name": "seqsubmit",
           "version": "1.0.0"
-        },
-        {
-          "name": "smrnaseq",
-          "version": "2.4.1"
         },
         {
           "name": "sopa",
@@ -501664,6 +502412,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "80ef5842642a4ee562e07aa303a2f64050e68014",
-  "updated_at": "2026-12-04T14:17:07.840Z"
+  "commit_sha": "4cb805963cc84ad6c8cfddbb64c35f639ec81713",
+  "updated_at": "2026-12-08T02:16:11.379Z"
 }
