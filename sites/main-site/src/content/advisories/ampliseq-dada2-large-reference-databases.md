@@ -9,7 +9,7 @@ reporter:
   - pragermh
   - erikrikarddaniel
 reviewer:
-  - d4straub
+  - mashehu
 pipelines:
   - name: ampliseq
     versions:
