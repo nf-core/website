@@ -1,10 +1,8 @@
 import baseConfig from "../../astro.config.base.mjs";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
-import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { unstable_readConfig } from "wrangler";
+import { readdirSync } from "node:fs";
+import { exactRoutePaths, readSiteConfig, SITES_DIR } from "../../bin/site-routes.mjs";
 import pipelines from "./public/pipelines.json";
 
 /**
@@ -13,23 +11,18 @@ import pipelines from "./public/pipelines.json";
  * wrangler configs so main-site's `services` and each sub-site's `routes` stay the only lists of them.
  */
 function subsiteServices() {
-    const sitesDir = fileURLToPath(new URL("..", import.meta.url));
-    const readConfig = (site) =>
-        unstable_readConfig({ config: join(sitesDir, site, "wrangler.jsonc") }, { hideWarnings: true });
     const siteByWorker = new Map(
-        readdirSync(sitesDir)
-            .filter((site) => existsSync(join(sitesDir, site, "wrangler.jsonc")))
-            .map((site) => [readConfig(site).name, site]),
+        readdirSync(SITES_DIR).flatMap((site) => {
+            const config = readSiteConfig(site);
+            return config ? [[config.name, site]] : [];
+        }),
     );
 
     const services = {};
-    for (const { binding, service } of readConfig("main-site").services) {
+    for (const { binding, service } of readSiteConfig("main-site").services) {
         const site = siteByWorker.get(service);
         if (!site) throw new Error(`main-site binding ${binding}: no sites/*/wrangler.jsonc names Worker ${service}`);
-        const paths = readConfig(site)
-            .routes.map((route) => (typeof route === "string" ? route : route.pattern))
-            .filter((pattern) => !pattern.endsWith("*"))
-            .map((pattern) => pattern.slice(pattern.indexOf("/")).replace(/(.)\/$/, "$1"));
+        const paths = exactRoutePaths(site).map((path) => path.replace(/(.)\/$/, "$1"));
         services[binding] = { site, landingPages: [...new Set(paths)] };
     }
     return services;
