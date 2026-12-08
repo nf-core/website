@@ -2,11 +2,11 @@
 // before this runs; it proxies the remaining old-site tools, forwards per-pipeline URLs to the
 // pipelines Workers and hands everything else to Astro.
 import { handle } from "@astrojs/cloudflare/handler";
-import { forwardTarget, type Binding } from "./worker/pipeline-routing";
+import { forwardTarget } from "./worker/pipeline-routing";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
 
 // Optional: pull-request previews have no service bindings (see bin/preview-wrangler-config.mjs).
-type Env = Partial<Record<Binding, Fetcher>>;
+type Env = Partial<Record<string, Fetcher>>;
 
 export default {
     async fetch(request, env, ctx) {

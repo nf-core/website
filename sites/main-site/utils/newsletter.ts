@@ -378,11 +378,19 @@ export function getFutureEvents<T extends { id: string; data: { start: Date } }>
     return itemsInAdjacentMonths<T>(events, eventDate, year, month, monthsAhead, 1, "asc");
 }
 
+let allProposalsPromise: Promise<RawProposal[]> | undefined;
+
 /**
  * Fetch approved proposals from nf-core/proposals GitHub repo.
- * Returns all proposals, to be filtered per-month in the page.
+ * Returns all proposals, to be filtered per-month in the page. Fetched once per build: several
+ * newsletter routes, the listing page and the RSS feed all ask for them.
  */
-async function fetchAllProposals(): Promise<RawProposal[]> {
+function fetchAllProposals(): Promise<RawProposal[]> {
+    allProposalsPromise ??= fetchAllProposalsUncached();
+    return allProposalsPromise;
+}
+
+async function fetchAllProposalsUncached(): Promise<RawProposal[]> {
     try {
         const issues = await octokit.paginate(octokit.rest.issues.listForRepo, {
             owner: "nf-core",

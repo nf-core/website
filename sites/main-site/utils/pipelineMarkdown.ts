@@ -29,6 +29,25 @@ export function getPipelineEvents(pipeline: string | undefined) {
     return getCollection("events", ({ data }) => data.embedAt === pipeline);
 }
 
+// Hash of the advisories and events a release's pages show, by "<pipeline>/<tag>". Shared by the
+// release's README and every docs page, so each release scans the two collections once per build.
+const shownEntriesHashes = new Map<string, Promise<string>>();
+
+function shownEntriesHash(pipeline: string, tag: string): Promise<string> {
+    const release = `${pipeline}/${tag}`;
+    let hash = shownEntriesHashes.get(release);
+    if (!hash) {
+        hash = Promise.all([getPipelineAdvisories(pipeline, tag), getPipelineEvents(pipeline)]).then(
+            ([advisories, events]) => {
+                const shown = [...advisories, ...events].map(({ collection, id, digest }) => `${collection}/${id}:${digest}`);
+                return createHash("sha256").update(JSON.stringify(shown.sort())).digest("hex");
+            },
+        );
+        shownEntriesHashes.set(release, hash);
+    }
+    return hash;
+}
+
 export async function getPipelinePageCacheKey(pipeline: string, tag: string, file: string): Promise<string | undefined> {
     if (tag === "dev") return;
 
@@ -37,10 +56,7 @@ export async function getPipelinePageCacheKey(pipeline: string, tag: string, fil
     if (!entry?.digest) return;
 
     // Release content is immutable, but the page's advisory banners and sidebar event can change.
-    const [advisories, events] = await Promise.all([getPipelineAdvisories(pipeline, tag), getPipelineEvents(pipeline)]);
-    const shown = [...advisories, ...events].map(({ collection, id, digest }) => `${collection}/${id}:${digest}`);
-    const contentHash = createHash("sha256").update(JSON.stringify(shown.sort())).digest("hex");
-    return `${tag}:${contentHash}:${entry.digest}`;
+    return `${tag}:${await shownEntriesHash(pipeline, tag)}:${entry.digest}`;
 }
 
 export async function renderPipelineMarkdown(
