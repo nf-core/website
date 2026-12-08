@@ -220,7 +220,7 @@ jobs:
     if: ${{ !cancelled() && github.event.action == 'completed' && needs.pr.outputs.number != '' }}
     runs-on: ubuntu-latest
     permissions:
-      actions: read # list the build run's jobs
+      actions: read # list the build run's and this run's jobs
       pull-requests: write # comment the preview links
     steps:
       # For bin/preview-comment.mjs: the trusted checkout's copy, never one from the build.
@@ -264,13 +264,17 @@ jobs:
         with:
           script: |
             const { renderComment } = await import(`${process.env.GITHUB_WORKSPACE}/bin/preview-comment.mjs`);
-            const [jobs, files] = await Promise.all([
+            const listJobs = (runId) =>
               github.paginate(github.rest.actions.listJobsForWorkflowRun, {
                 ...context.repo,
-                run_id: Number(process.env.BUILD_RUN_ID),
+                run_id: runId,
                 filter: "latest",
                 per_page: 100,
-              }),
+              });
+            // This run's own jobs too, so a failed upload links to its "Deploy <site>" log.
+            const [jobs, deployJobs, files] = await Promise.all([
+              listJobs(Number(process.env.BUILD_RUN_ID)),
+              listJobs(context.runId),
               github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: Number(process.env.PR), per_page: 100 }),
             ]);
             const body = renderComment({
@@ -279,6 +283,7 @@ jobs:
               buildRunUrl: process.env.BUILD_RUN_URL,
               uploads: JSON.parse(process.env.UPLOADS),
               jobs,
+              deployJobs,
               files,
             });
             core.setOutput("body", body);
