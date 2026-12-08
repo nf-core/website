@@ -16,9 +16,11 @@ locations:
     city: Sherbrooke
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
+
 _A joint effort by students from the Biology department and the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.usherbrooke.ca/))._
 
 ### All welcome!
+
 Join us in person for this entirely free event! Participants from outside the Université de Sherbrooke are more than welcome.
 
 **Registration will open in January**; [sign-up](https://forms.gle/SwBHhU3gSDkERzfJ6) to get notified!
@@ -27,35 +29,39 @@ Join us in person for this entirely free event! Participants from outside the Un
 
 The official event agenda will be published shortly.
 
-The Sherbrooke Hub will host two parallel tracks: 
+The Sherbrooke Hub will host two parallel tracks:
+
 1. the Hackathon itself, with two participating groups of interest: **nf-core** and **nf-neuro**
 2. a Training track, with introductory trainings to Nextflow and nf-core, talks and hands-on workshops for new users.
 
-:::info{title="Key informations"}
+:::info{title="Key information"}
+
 - **Monday March 15th** to **Tuesday March 16th**
-- Snacks and lunchs will be provided to all registered participants
+- Snacks and lunches will be provided to all registered participants
 - A **Social Event** will take place on the first evening (location TBD)
 - There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
+
 :::
 
 The full schedule will be available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
-⚜️ Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English. All members of the organisation will be bilingual. We will do our best to accomodate all participants who don't understand or speak French or English.
+⚜️ Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English. All members of the organisation will be bilingual. We will do our best to accommodate all participants who don't understand or speak French or English.
 
 # Venue
 
-The event will take place at the Health Campus (Campus de la Santé) in the Amphithéatre Z10-1002, in Sherbrooke, Québec. This room can accomodate up to 100 persons. The Training/workshsop track will take place in a room nearby.
+The event will take place at the Health Campus (Campus de la Santé) in the Amphithéatre Z10-1002, in Sherbrooke, Québec. This room can accommodate up to 100 persons. The Training/workshop track will take place in a room nearby.
 
 # Tracks
 
-Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a **User-oriented track** in parallel, aimed at people who want to learns how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
+Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a **User-oriented track** in parallel, aimed at people who want to learn how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
 
 Planned, to be confirmed
+
 - Introduction to Nextflow and nf-core
 - Speaker session
 - Hands-on user session
 
-More details to come. Registration to specific training track events will be passible.
+More details to come. Registration to specific training track events will be possible.
 
 # _Two_ project repositories
 
@@ -78,7 +84,7 @@ Members of the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.u
 
 More incoming!
 
-We encourage anyone to propose their own project by following the [Hackathon guidelines](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project); make sure you add `location: Sherbrooke` in the markdown header. You don't need to be a seasoned/advanced Nextflow developer, [trust me](https://forms.gle/SwBHhU3gSDkERzfJ6)! 
+We encourage anyone to propose their own project by following the [Hackathon guidelines](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project); make sure you add `location: Sherbrooke` in the markdown header. You don't need to be a seasoned/advanced Nextflow developer, [trust me](https://forms.gle/SwBHhU3gSDkERzfJ6)!
 
 :::tip
 Don't feel tied to one project - it's fine to move between projects throughout the hackathon !
@@ -90,7 +96,7 @@ Coming soon !
 
 # Organisation
 
-Joint effort from students of the Biology department ([Laforest Lab](https://www.laforestlab.com/) and Jacques Lab) and the SCIL. 
+Joint effort from students of the Biology department ([Laforest Lab](https://www.laforestlab.com/) and Jacques Lab) and the SCIL.
 
 - Arnaud Boré ([SCIL](https://scil.usherbrooke.ca/pages/team/))
 - [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Lab Jacques)
@@ -100,5 +106,3 @@ Joint effort from students of the Biology department ([Laforest Lab](https://www
 - Anthony Gagnon ([SCIL](https://scil.usherbrooke.ca/pages/team/))
 
 Please reach out through our dedicated slack channel for any questions, or [through this contact form](https://forms.gle/SwBHhU3gSDkERzfJ6).
-
-
