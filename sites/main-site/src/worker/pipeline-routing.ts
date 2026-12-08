@@ -1,18 +1,16 @@
 // Forwards per-pipeline paths and landing pages that miss the exact sub-site routes.
 declare const PIPELINE_ROUTE_NAMES: string[];
+/** Main-site's service bindings, built from the wrangler configs in astro.config.mjs (`subsiteServices`). */
+declare const SUBSITE_SERVICES: Record<string, { site: string; landingPages: string[] }>;
 
-export type Binding = "PIPELINES" | "PIPELINE_RESULTS" | "STICKERS" | "DOCS" | "CONFIGS" | "MODULES_SUBWORKFLOWS";
+/** The name of one of main-site's service bindings (`services` in its wrangler.jsonc). */
+export type Binding = string;
 
-const landingPages = new Map<string, Binding>([
-    ["/pipelines", "PIPELINES"],
-    ["/pipeline_health", "PIPELINES"],
-    ["/pipeline_versions", "PIPELINES"],
-    ["/stickers", "STICKERS"],
-    ["/docs", "DOCS"],
-    ["/configs", "CONFIGS"],
-    ["/modules", "MODULES_SUBWORKFLOWS"],
-    ["/subworkflows", "MODULES_SUBWORKFLOWS"],
-]);
+const landingPages = new Map<string, Binding>(
+    Object.entries(SUBSITE_SERVICES).flatMap(([binding, { landingPages }]) =>
+        landingPages.map((path) => [path, binding] as const),
+    ),
+);
 
 type Groups = Record<string, string | undefined>;
 
@@ -46,15 +44,13 @@ export const RULES: Rule[] = [
         "PIPELINE_RESULTS",
         (g) => `/${g.pipeline}/${g.version}/results/${g[0] ?? ""}`,
     ),
-    rule(
-        "/:pipeline/:version/docs/usage/usage/*",
-        "PIPELINES",
-        (g) => `/${g.pipeline}/${g.version}/docs/usage/${g[0]}`,
-    ),
-    rule(
-        "/:pipeline/:version/docs/output/output/*",
-        "PIPELINES",
-        (g) => `/${g.pipeline}/${g.version}/docs/output/${g[0]}`,
+    // Doubled docs/usage/usage/... and docs/output/output/... paths.
+    ...(["usage", "output"] as const).map((kind) =>
+        rule(
+            `/:pipeline/:version/docs/${kind}/${kind}/*`,
+            "PIPELINES",
+            (g) => `/${g.pipeline}/${g.version}/docs/${kind}/${g[0]}`,
+        ),
     ),
     // Previously generated per pipeline in main-site's astro.config.mjs (`pipelineRedirects`).
     rule(
@@ -67,16 +63,21 @@ export const RULES: Rule[] = [
 
 export const PIPELINE_NAMES: ReadonlySet<string> = new Set(PIPELINE_ROUTE_NAMES);
 
+/** The sub-site folder behind a binding, e.g. "pipeline-results" for PIPELINE_RESULTS. */
+function siteOf(binding: Binding): string {
+    return SUBSITE_SERVICES[binding]?.site ?? binding;
+}
+
 /**
  * Returns where to forward `url`, or null to let main-site (Astro) handle it.
  */
-export function forwardTarget(url: URL): { binding: Binding; url: URL } | null {
+export function forwardTarget(url: URL): { binding: Binding; site: string; url: URL } | null {
     const landingPath = url.pathname.replace(/\/$/, "");
     const landingBinding = landingPages.get(landingPath);
     if (landingBinding) {
         const target = new URL(url);
         target.pathname = landingPath;
-        return { binding: landingBinding, url: target };
+        return { binding: landingBinding, site: siteOf(landingBinding), url: target };
     }
 
     const first = url.pathname.split("/")[1];
@@ -88,7 +89,7 @@ export function forwardTarget(url: URL): { binding: Binding; url: URL } | null {
         }
         const target = new URL(rule.to(match.pathname.groups), url);
         target.search = url.search;
-        return { binding: rule.binding, url: target };
+        return { binding: rule.binding, site: siteOf(rule.binding), url: target };
     }
     return null;
 }
