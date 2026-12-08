@@ -70,16 +70,17 @@ export function changedPages(files) {
 }
 
 /**
- * Each site's build job from the "Preview build" run's jobs, as { <site>: job }. Job names come from
- * the PR's copy of preview-build.yml, so only "Build <plain site name>" is used.
+ * Each site's job from a run's jobs, as { <site>: job }: "Build <site>" in the "Preview build" run,
+ * "Deploy <site>" in the "Preview deploy" run. Build job names come from the PR's copy of
+ * preview-build.yml, so only a plain site name is accepted.
  */
-export function buildJobs(jobs) {
-    const builds = {};
+export function siteJobs(jobs, verb) {
+    const bySite = {};
     for (const job of jobs) {
-        const site = /^Build ([a-z0-9-]+)$/.exec(job.name)?.[1];
-        if (site) builds[site] = job;
+        const site = new RegExp(`^${verb} ([a-z0-9-]+)$`).exec(job.name)?.[1];
+        if (site) bySite[site] = job;
     }
-    return builds;
+    return bySite;
 }
 
 const MAX_PAGES = 20;
@@ -92,10 +93,12 @@ const MAX_PAGES = 20;
  * @param {string} p.buildRunUrl    link to that run
  * @param {Record<string, string | null>} p.uploads  per site: Preview URL, "" (none in wrangler's output) or null (failed)
  * @param {object[]} p.jobs         the build run's jobs (actions.listJobsForWorkflowRun)
+ * @param {object[]} [p.deployJobs] the deploy run's own jobs, to link a failed upload's log
  * @param {object[]} p.files        the PR's files (pulls.listFiles)
  */
-export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs, files }) {
-    const builds = buildJobs(jobs);
+export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs, deployJobs = [], files }) {
+    const builds = siteJobs(jobs, "Build");
+    const deploys = siteJobs(deployJobs, "Deploy");
     const link = (site, path) => `[${path}](${uploads[site]}${path === "/" ? "" : path})`;
 
     const buildCell = (job) => {
@@ -108,7 +111,10 @@ export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs
     const previewCell = (site) => {
         if (uploads[site]) return link(site, landingPath(site));
         if (uploads[site] === "") return "deployed, no Preview URL in wrangler output";
-        if (uploads[site] === null) return "❌ upload failed";
+        if (uploads[site] === null) {
+            const log = deploys[site]?.html_url;
+            return log ? `❌ [upload failed](${log})` : "❌ upload failed";
+        }
         return "not updated";
     };
 
