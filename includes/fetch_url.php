@@ -39,6 +39,8 @@ function fetch_url(string $url, $context = null) {
         CURLOPT_MAXREDIRS => 20,
         // Callers check for "HTTP/1.1 200" in the status line
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        // Accept every encoding curl supports (gzip, br, ...) and decode the body
+        CURLOPT_ENCODING => '',
         CURLOPT_HTTPHEADER => $request_headers,
         CURLOPT_CONNECTTIMEOUT => 30,
         CURLOPT_TIMEOUT => (int) ($http['timeout'] ?? (ini_get('default_socket_timeout') ?: 60)),

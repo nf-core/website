@@ -4,8 +4,34 @@ require_once '../includes/functions.php';
 require_once '../includes/parse_md.php';
 $mainpage_container = false;
 $error_msgs = [];
-// Get available pipelines / releases
-$pipelines_json = json_decode(fetch_url('https://nf-co.re/pipelines.json'));
+// Get available pipelines / releases.
+// pipelines.json is several MB, so keep a local copy and refresh it at most once an hour.
+// If the refresh fails, fall back to the old copy.
+function load_pipelines_json() {
+    $cache_fn = dirname(dirname(__FILE__)) . '/api_cache/pipelines.json';
+    $max_age = 3600;
+    if (file_exists($cache_fn) && filemtime($cache_fn) > time() - $max_age) {
+        $cached = json_decode(file_get_contents($cache_fn));
+        if ($cached !== null) {
+            return $cached;
+        }
+    }
+    $body = fetch_url('https://nf-co.re/pipelines.json');
+    $fresh = $body !== false ? json_decode($body) : null;
+    if ($fresh !== null) {
+        if (!is_dir(dirname($cache_fn))) {
+            mkdir(dirname($cache_fn), 0777, true);
+        }
+        // Write to a temp file and rename, so concurrent requests never read a half-written file
+        $tmp_fn = $cache_fn . '.' . getmypid() . '.tmp';
+        if (file_put_contents($tmp_fn, $body) !== false) {
+            rename($tmp_fn, $cache_fn);
+        }
+        return $fresh;
+    }
+    return file_exists($cache_fn) ? json_decode(file_get_contents($cache_fn)) : null;
+}
+$pipelines_json = load_pipelines_json();
 $pipelines = [];
 foreach ($pipelines_json->remote_workflows as $wf) {
     if ($wf->archived) {
