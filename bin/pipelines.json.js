@@ -1,5 +1,5 @@
 #! /usr/bin/env node
-import { octokit, getDocFiles, getGitHubFile } from "../sites/main-site/src/components/octokit.js";
+import { octokit, getGitHubFile } from "../sites/main-site/src/components/octokit.js";
 import { fetchCO2FootprintFiles, fetchMegatestStatus } from "./s3Utils.js";
 
 import { promises as fs, writeFileSync, existsSync } from "fs";
@@ -45,6 +45,19 @@ const getGitTreePaths = async (repo, ref) => {
   }
   return treeCache.get(cacheKey);
 };
+
+// Usage and output docs (markdown under docs/, outside images folders), read from the cached file tree
+const getDocFiles = async (repo, ref) =>
+  [...(await getGitTreePaths(repo, ref))].filter((file) => {
+    const parts = file.split("/");
+    const fileName = parts.pop();
+    return (
+      parts[0] === "docs" &&
+      !parts.includes("images") &&
+      fileName.includes(".md") &&
+      (file.includes("output") || file.includes("usage"))
+    );
+  });
 
 // Get pipeline name from command line argument if provided
 const args = process.argv.slice(2);
