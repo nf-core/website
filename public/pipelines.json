@@ -57636,9 +57636,6 @@
             "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
             "merge_commit_message": "PR_TITLE",
             "merge_commit_title": "MERGE_MESSAGE",
-            "custom_properties": {
-                "slack": "https://nfcore.slack.com/archives/CE8SSJV3N"
-            },
             "security_and_analysis": {
                 "secret_scanning": {
                     "status": "enabled"
@@ -57664,6 +57661,9 @@
                 "secret_scanning_delegated_bypass": {
                     "status": "disabled"
                 }
+            },
+            "custom_properties": {
+                "slack": "https://nfcore.slack.com/archives/CE8SSJV3N"
             },
             "network_count": 912,
             "subscribers_count": 155,
