@@ -1,9 +1,8 @@
 import type { APIRoute } from "astro";
 import { serveOgImage } from "@utils/og-image";
-// Inlined as a base64 data URI at build time, so a render doesn't fetch it from GitHub.
+// Inlined as a base64 data URI so a render doesn't fetch it.
 import backgroundUri from "@public/images/og-img-bg.png?inline";
 
-// The query params the image is rendered from.
 const PARAMS = ["title", "subtitle", "authors", "category"] as const;
 
 export const GET: APIRoute = async ({ request, locals }) => {

@@ -1,10 +1,7 @@
-// Syntax highlighting for result file previews, in the browser. Loaded lazily (only when a preview
-// opens) and limited to the grammars the previews need, with Shiki's pure-JS regex engine so no
-// wasm is downloaded. Same themes as the site's other code blocks.
+// Loaded lazily, with only the needed grammars and Shiki's pure-JS regex engine (no wasm download).
 import type { HighlighterCore } from "shiki/core";
 import { THEMES } from "@root/bin/satteri/./expressive-code-config.ts";
 
-/** File extension -> Shiki language. Anything else is shown as plain text. */
 const LANG_BY_EXTENSION: Record<string, string> = {
     json: "json",
     yaml: "yaml",
@@ -40,7 +37,6 @@ function getHighlighter(): Promise<HighlighterCore> {
     return highlighter;
 }
 
-/** Returns highlighted HTML (a <pre class="shiki">) using CSS variables for both themes. */
 export async function highlight(code: string, extension: string): Promise<string> {
     const lang = LANG_BY_EXTENSION[extension] ?? "text";
     return (await getHighlighter()).codeToHtml(code, { lang, themes: THEMES, defaultColor: false });

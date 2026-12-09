@@ -1,11 +1,5 @@
-// Content collections that live in main-site but are also queried by shared components on other sub-sites:
-// PipelineSidebar (events) and PipelinePageLayout (advisories). A sub-site that renders one of those
-// re-exports the collection it needs from its content.config.ts; otherwise the component silently gets
-// an empty collection. Re-export only what is queried: the entries' MDX is bundled into that sub-site's
-// build, imports and all. The navbar doesn't need any of these, it fetches main-site's /navbar-status.json.
-//
-// The glob `base` is a URL resolved against this file, not a path relative to the building site's root,
-// so the same definition works from any sub-site.
+// Collections queried by shared components on other sub-sites (see AGENTS.md). The glob `base` is a URL,
+// so it resolves from any sub-site.
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
@@ -14,7 +8,6 @@ import { markdown } from "@mashehu/astropub-md";
 
 const contentDir = (name: string) => new URL(`../src/content/${name}`, import.meta.url);
 
-// Define reusable schemas for common validation patterns
 const commonSchemas = {
     // semver lenient allows for 1.0 instead of enforcing 1.0.0
     semver_lenient: z.string().refine((val) => semver.valid(semver.coerce(val)), {
@@ -87,14 +80,12 @@ export const events = defineCollection({
             message: "Please provide alt text for your `headerImage` in `headerImageAlt`.",
         })
         .transform(async (data) => {
-            // Create start and end date objects
             try {
                 data.start = data.start ?? new Date(data.startDate + "T" + data.startTime);
                 data.end = data.end ?? new Date(data.endDate + "T" + data.endTime);
             } catch {
                 throw new Error("startDate and startTime must be in the format YYYY-MM-DD and HH:MM+|-HH:MM");
             }
-            // Validate dates
             if (data.start.getTime() > data.end.getTime()) {
                 throw new Error(`startDate ${data.start} must be before endDate ${data.end}`);
             }
@@ -163,7 +154,6 @@ export const advisories = defineCollection({
                 .array(z.string())
                 .or(z.array(z.record(z.string(), z.string())))
                 .optional(),
-            // pipelines is an array of pipeline names strings or an array of objects with pipeline name and versions
             pipelines: z
                 .nullable(
                     z.union([
@@ -179,29 +169,24 @@ export const advisories = defineCollection({
                 .transform((data) => {
                     if (!data) return data;
 
-                    // If it's an array of pipeline names, sort by name
                     if (data.every((item) => typeof item === "string")) {
                         return (data as string[]).sort();
                     }
 
-                    // If it's an array of pipeline names and versions, sort by name as well
                     return (data as Array<{ name: string; versions: string[] }>).sort((a, b) =>
                         a.name.localeCompare(b.name),
                     );
                 }),
             modules: z.nullable(z.array(z.string())).transform((data) => {
                 if (!data) return data;
-                // sort the modules by name
                 return data?.sort();
             }),
             subworkflows: z.nullable(z.array(z.string())).transform((data) => {
                 if (!data) return data;
-                // sort the subworkflows by name
                 return data?.sort();
             }),
             configuration: z.nullable(z.array(z.string())).transform((data) => {
                 if (!data) return data;
-                // sort the configuration by name
                 return data?.sort();
             }),
             nextflowVersions: z.nullable(
@@ -244,7 +229,6 @@ export const advisories = defineCollection({
                     ]),
                 ),
             ),
-            // software_dependencies is an reference to the commonSchemas.containerRuntime or commonSchemas.environment, optionally with versions.
             softwareDependencies: z.nullable(
                 z.union([
                     z.array(commonSchemas.container),
@@ -312,23 +296,19 @@ export const blog = defineCollection({
             maxHeadingDepth: z.number().optional(),
         })
         .refine((data) => {
-            // Check if headerImageDim is present but headerImage is not present or does not start with /assets/
             if (data.headerImageDim && (!data.headerImage || !data.headerImage.startsWith("/assets/"))) {
                 throw new Error(
                     "Please provide a `headerImage` that starts with `/assets/` if you are providing `headerImageDim`.",
                 );
             }
-            // check that announcement.start is before announcement.end
             if (data.announcement?.start && data.announcement.end) {
                 if (data.announcement.start.getTime() > data.announcement.end.getTime()) {
                     throw new Error("`announcement.start` must be before `announcement.end`");
                 }
             }
-            // check that announcement.start is set if announcement.text is
             if (data.announcement?.text && !data.announcement.start && !data.announcement.end) {
                 throw new Error("`announcement.start` and `announcement.end` must be set if `announcement.text` is");
             }
-            // Return true if the validation should pass
             return true;
         }),
 });

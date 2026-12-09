@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { APIResponse } from "@playwright/test";
 
-// Smoke tests for the on-demand OG image and the prerendered newsletter header.
 async function expectPng(res: APIResponse, width: number, height: number) {
     expect(res.ok(), `status ${res.status()}`).toBeTruthy();
     expect(res.headers()["content-type"]).toBe("image/png");
@@ -13,7 +12,6 @@ async function expectPng(res: APIResponse, width: number, height: number) {
     expect(body.readUInt32BE(20)).toBe(height);
 }
 
-// og.png is rendered on demand, so it must be served with a long-lived cache header.
 async function expectOgPng(res: APIResponse) {
     await expectPng(res, 1200, 630);
     expect(res.headers()["cache-control"]).toContain("immutable");

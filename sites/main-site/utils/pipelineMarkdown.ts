@@ -6,9 +6,7 @@ import { createSatteriPluginSets } from "@root/bin/satteri/markdownConfig.ts";
 import { createGitHubMarkdownPlugin, trimGitHubReadme } from "@root/bin/satteri/mdast-github-markdown.ts";
 import semver from "semver";
 
-// The collection entries a pipeline page renders: its advisory banners (PipelinePageLayout) and the
-// event embedded in its sidebar (PipelineSidebar). Shared with getPipelinePageCacheKey, so a page's
-// build cache is invalidated by exactly the entries it shows.
+// Advisories and events a pipeline page renders; also the inputs of its build cache key.
 
 export function getPipelineAdvisories(pipeline: string | undefined, tag: string | undefined) {
     const releaseVersion = semver.coerce(tag)?.version;
@@ -29,8 +27,7 @@ export function getPipelineEvents(pipeline: string | undefined) {
     return getCollection("events", ({ data }) => data.embedAt === pipeline);
 }
 
-// Hash of the advisories and events a release's pages show, by "<pipeline>/<tag>". Shared by the
-// release's README and every docs page, so each release scans the two collections once per build.
+// Hash of the advisories and events a release's pages show, by "<pipeline>/<tag>"; memoized per release.
 const shownEntriesHashes = new Map<string, Promise<string>>();
 
 function shownEntriesHash(pipeline: string, tag: string): Promise<string> {
@@ -39,7 +36,9 @@ function shownEntriesHash(pipeline: string, tag: string): Promise<string> {
     if (!hash) {
         hash = Promise.all([getPipelineAdvisories(pipeline, tag), getPipelineEvents(pipeline)]).then(
             ([advisories, events]) => {
-                const shown = [...advisories, ...events].map(({ collection, id, digest }) => `${collection}/${id}:${digest}`);
+                const shown = [...advisories, ...events].map(
+                    ({ collection, id, digest }) => `${collection}/${id}:${digest}`,
+                );
                 return createHash("sha256").update(JSON.stringify(shown.sort())).digest("hex");
             },
         );
@@ -48,14 +47,18 @@ function shownEntriesHash(pipeline: string, tag: string): Promise<string> {
     return hash;
 }
 
-export async function getPipelinePageCacheKey(pipeline: string, tag: string, file: string): Promise<string | undefined> {
+export async function getPipelinePageCacheKey(
+    pipeline: string,
+    tag: string,
+    file: string,
+): Promise<string | undefined> {
     if (tag === "dev") return;
 
-    // Missing files can be retried on the next build. Never cache their fallback pages.
+    // Missing files: no key, so their fallback pages are never cached.
     const entry = await getEntry("pipelines", `${pipeline}/${tag}/${file}`);
     if (!entry?.digest) return;
 
-    // Release content is immutable, but the page's advisory banners and sidebar event can change.
+    // Release content is immutable; the banners and sidebar event are not, hence the hash.
     return `${tag}:${await shownEntriesHash(pipeline, tag)}:${entry.digest}`;
 }
 

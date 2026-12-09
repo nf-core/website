@@ -29,9 +29,7 @@ test("listing and month page render", async ({ page }) => {
 test("alternate formats (markdown / simple / rss) render", async ({ request }) => {
     const month = await latestMonthPath(request);
 
-    // NB: assert on the body, not the content-type — the GET handler sets
-    // text/markdown in `astro dev`, but the route is prerendered to a static file
-    // whose content type the host guesses from its name, so the header isn't reliable in prod.
+    // Assert on the body, not the content-type: prerendered files get a host-guessed type in prod.
     const md = await request.get(`${month}/markdown`);
     expect(md.ok()).toBeTruthy();
     expect(await md.text()).toMatch(/^# nf-core\/newsletter,/);

@@ -47,7 +47,6 @@ if (version === "latest") {
 }
 
 const url = Astro.url.pathname;
-// The results page is prerendered once per release, so its path is /<pipeline>/<version>/results(/|.html).
 const isResultsPage = url.includes(`/${pipeline}/`) && /\/results(\/|\.html$|$)/.test(url);
 const baseUrl = "/" + pipeline + "/" + tag_name;
 

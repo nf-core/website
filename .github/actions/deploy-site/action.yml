@@ -25,12 +25,11 @@ runs:
         github-token: ${{ inputs.github-token }}
         context: production
 
-    # Run from the site's folder without -c: the Astro adapter leaves .wrangler/deploy/config.json
-    # there, pointing wrangler at the generated config in dist/ (with `main` and `assets` filled in).
+    # No -c: the Astro adapter leaves .wrangler/deploy/config.json here, pointing at the generated config in dist/.
     - name: Deploy to Cloudflare
       shell: bash
       working-directory: sites/${{ inputs.site }}
-      # --no-install: use the wrangler from package-lock.json, never download one.
+      # --no-install: use the locked wrangler, never download one.
       run: npx --no-install wrangler deploy
       env:
         CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}

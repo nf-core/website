@@ -275,7 +275,6 @@ class GitHubContentFetcher {
             getDates?: boolean;
             additionalData?: Record<string, unknown>;
             noRenderExtensions?: string[];
-            /** Return null instead of failing when the file 404s */
             allowMissing?: boolean;
         } = {},
     ): Promise<string | null | undefined> {
@@ -517,7 +516,6 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
 
             await parallelLimit(
                 allReleases.map(({ pipeline, release }) => async () => {
-                    // The catalogue has the file list for this commit, so no Git Trees API call is needed.
                     const fetcher = new GitHubContentFetcher(
                         "nf-core",
                         pipeline.name,
@@ -555,7 +553,6 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
                             fetcher.processFile(filepath, processors, {
                                 additionalData: metadata,
                                 noRenderExtensions: ["md"],
-                                // Some older releases have no root README.md.
                                 allowMissing: filepath === "README.md",
                             }),
                         ),

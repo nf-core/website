@@ -1,8 +1,6 @@
-// Shared rendering for the PNG endpoints: og.png, rendered on demand in the Cloudflare Worker,
-// and the newsletter header.png, prerendered in Node. satori + resvg come as wasm modules from
-// @cf-wasm/og, because sharp (native addon) and harfbuzz's fs-loaded hb.wasm can't run in workerd.
-// Fonts are inlined into the bundle with Vite's `?inline` (a base64 data URI) instead of
-// being fetched on every request. Satori can't read woff2, so these are woff.
+// Shared by og.png (Worker) and the newsletter header.png (Node prerender). satori + resvg come as wasm
+// from @cf-wasm/og because sharp and harfbuzz's fs-loaded hb.wasm can't run in workerd.
+// Fonts are inlined (`?inline`) rather than fetched per request; satori can't read woff2, so they are woff.
 import { cache, render, type Font } from "@cf-wasm/og";
 // @ts-ignore: no types
 import { html } from "satori-html";
@@ -16,17 +14,15 @@ const ogFonts: Font[] = [
     { name: "inter", data: decodeDataUri(interDataUri), weight: 400, style: "normal" },
 ];
 
-// Browser cache. The edge copy is kept in the Workers Cache API by `serveOgImage` below.
+// Browser cache; the edge copy is handled by `serveOgImage`.
 export const ogImageHeaders = {
     "Content-Type": "image/png",
     "Cache-Control": "public, max-age=31536000, immutable",
 };
 
 /**
- * Rendered images are cached by a hash of their markup plus this version: og.png in the Workers
- * Cache API, which survives deploys, and the prerendered newsletter headers in the build cache.
- * A changed template changes the markup by itself; bump this when the PNGs change without it
- * (fonts, an @cf-wasm/og upgrade), or the old images keep being served.
+ * Cache keys hash the markup plus this version (the Workers Cache API survives deploys). Bump it when
+ * the PNGs change without the markup changing (fonts, an @cf-wasm/og upgrade), or old images keep being served.
  */
 const RENDER_VERSION = "1";
 
@@ -36,7 +32,7 @@ export async function ogImageHash(markup: string): Promise<string> {
     return Buffer.from(digest).toString("hex");
 }
 
-/** Renders satori-compatible HTML to PNG bytes. Works in the Worker and in the Node prerender. */
+/** Renders satori-compatible HTML to PNG bytes. */
 export async function renderOgImage(size: { width: number; height: number }, markup: string): Promise<Uint8Array<ArrayBuffer>> {
     const { image } = await render(html(markup), { ...size, fonts: ogFonts }).asPng();
     return image;
@@ -52,8 +48,7 @@ export async function serveOgImage(
     size: { width: number; height: number },
     markup: string,
 ): Promise<Response> {
-    // Lets cache.serve() write to the cache after the response is sent (ctx.waitUntil).
-    // Without it (e.g. `astro dev`), it just renders every time.
+    // Lets cache.serve() write after the response is sent; without it (`astro dev`) it renders every time.
     if (ctx) cache.setExecutionContext(ctx);
     const key = new URL(`${new URL(request.url).pathname}?h=${await ogImageHash(markup)}`, request.url);
     return cache.serve(

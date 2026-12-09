@@ -6,14 +6,11 @@
 //   1. Drift    — every static file the catalog links to actually exists.
 //   2. Coverage — every static discovery file in public/ is listed in the catalog, so a
 //                 newly-added .json can't end up silently undiscoverable.
-//   3. CORS     — the api-catalog has an Access-Control-Allow-Origin rule in public/_headers, so
-//                 a browser-based agent can fetch it cross-origin. The catalog is the single
-//                 entry point; the resources it lists are served same-origin everywhere and
-//                 read server-side by crawlers, so they don't need their own CORS rules.
+//   3. CORS     — the api-catalog has an Access-Control-Allow-Origin rule in public/_headers
+//                 (see that file for why only the catalog needs one).
 //
-// Only .json/.txt files are checked, since those are the discovery resources that exist as
-// static source. Page routes (/docs/) and build-generated files (sitemap-index.xml) aren't
-// static source, so they're out of scope — the Playwright tests against the preview cover those.
+// Only static .json/.txt files are checked; page routes and build-generated files are
+// covered by the Playwright tests against the preview.
 
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import path from 'path';
@@ -68,8 +65,6 @@ for (const name of readdirSync(PUBLIC)) {
 }
 
 // 3. CORS: the api-catalog must be cross-origin readable so browser-based agents can fetch it.
-// The _headers format: a URL pattern on an unindented line, followed by its headers on
-// indented `Name: value` lines; lines starting with # are comments.
 const corsPaths = new Set();
 const headerLines = existsSync(HEADERS) ? readFileSync(HEADERS, 'utf8').split('\n') : [];
 let pattern = null;

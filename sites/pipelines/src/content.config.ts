@@ -14,7 +14,6 @@ const releases = defineCollection({
 export const collections = {
     pipelines,
     releases,
-    // Queried by the shared PipelineSidebar (events) and PipelinePageLayout (advisories).
     events,
     advisories,
 };

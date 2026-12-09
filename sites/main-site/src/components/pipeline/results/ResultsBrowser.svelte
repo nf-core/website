@@ -1,7 +1,5 @@
 <script lang="ts">
-    // Browses a release's AWS full-test results in the browser. The page around it is prerendered
-    // once per release; every deeper URL (/<pipeline>/<version>/results/<s3 prefix>) is rewritten to
-    // that page in pipeline-results' public/_redirects, so the S3 prefix is read from the URL here.
+    // Deeper URLs are rewritten to the per-release page in pipeline-results' public/_redirects, so the S3 prefix is read from the URL.
     import { onMount } from "svelte";
     import { formatDistanceToNow } from "date-fns";
     import prettyBytes from "pretty-bytes";
@@ -12,7 +10,7 @@
 
     interface Props {
         pipeline: string;
-        /** Commit SHA of the release; its results live under <pipeline>/results-<sha>/. */
+        /** Release commit SHA; results live under <pipeline>/results-<sha>/. */
         sha: string;
         /** Page URL of this release's results, e.g. /rnaseq/3.14.0/results/ */
         baseUrl: string;
@@ -29,15 +27,14 @@
     const folderUrl = (depth: number) => baseUrl + parts.slice(0, depth).join("/") + "/";
 
     onMount(async () => {
-        // The S3 prefix follows the `results` segment, at index 3 in this page's URL and its
-        // /<pipeline>/latest/results/ alias, at 2 in /<pipeline>/results/ (aliases: main-site's
-        // src/worker/pipeline-routing.ts). Searching from 2 skips a pipeline named "results".
+        // The S3 prefix follows the `results` segment (index 2 in /<pipeline>/results/, 3 otherwise);
+        // searching from 2 skips a pipeline named "results".
         const segments = location.pathname.split("/");
         const resultsAt = segments.indexOf("results", 2);
         let rel = resultsAt === -1 ? "" : segments.slice(resultsAt + 1).join("/");
         if (!rel.endsWith("/")) rel += "/";
 
-        // A saved alias can contain a prefix for a different release after latest moves.
+        // A saved /latest/ link may hold another release's prefix after latest moves.
         const releaseRoot = `${pipeline}/results-${sha}/`;
         if (!rel.startsWith(releaseRoot)) rel = releaseRoot;
 

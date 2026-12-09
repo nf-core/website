@@ -1,12 +1,10 @@
 name: Preview test
 
-# Runs main-site's Playwright tests against a pull request's main-site Preview, after "Preview deploy"
-# has uploaded it. A workflow of its own so the tests run outside preview-deploy.yml's per-branch lock:
-# the next push's upload and preview-cleanup.yml don't wait for them. Like preview-deploy.yml, it runs
-# the default branch's code and tests, never the pull request's: test changes take effect once merged.
+# Runs main-site's Playwright tests against the PR's main-site Preview. Separate from preview-deploy.yml
+# so tests run outside its per-branch lock. Runs the default branch's tests, never the PR's.
 
 on:
-  # Only the deployment-specific URL is read from the trusted deploy run.
+  # Only the deployment URL is read from the trusted deploy run.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Preview deploy"]
     types: [completed]
@@ -14,8 +12,7 @@ on:
 permissions: {}
 
 jobs:
-  # The main-site Preview URL the deploy run recorded. There is none when that run only commented that
-  # a build started, skipped the pull request, or failed to upload main-site.
+  # Empty when the deploy run only commented, skipped the PR, or failed to upload main-site.
   url:
     name: Find main-site Preview
     if: github.repository == 'nf-core/website' && github.event.workflow_run.conclusion != 'cancelled'
@@ -32,7 +29,7 @@ jobs:
         run: |
           if gh run download "$DEPLOY_RUN_ID" --repo "$GITHUB_REPOSITORY" --name preview-url-main-site \
             --dir "$RUNNER_TEMP/result"; then
-            # The stable PR URL moves on the next upload. Test the exact deployment for this run.
+            # The stable PR URL moves on the next upload: test this run's exact deployment.
             result=$(jq -c '."main-site"' "$RUNNER_TEMP/result/main-site.json")
             if [[ "$result" == null ]]; then
               echo "The main-site upload failed; nothing to test."
@@ -40,7 +37,6 @@ jobs:
             fi
             url=$(jq -r '.deployment // empty' <<<"$result")
             if [[ -z "$url" ]]; then
-              # Uploaded, but wrangler's output had no deployment URL (a changed output format?).
               echo "::error::main-site was uploaded but no deployment URL was recorded: $result"
               exit 1
             fi

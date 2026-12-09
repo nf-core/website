@@ -2,16 +2,14 @@
     "$schema": "../../node_modules/wrangler/config-schema.json",
     "name": "nf-core-main-site",
     "compatibility_date": "2026-11-23",
-    // nodejs_compat: Buffer (og-image.ts, header.png.ts) and other Node APIs used at runtime.
+    // nodejs_compat: Buffer (og-image.ts, header.png.ts) is used at runtime.
     "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
     "main": "./src/worker.ts",
     "assets": {
         "binding": "ASSETS",
     },
-    // Catch-all for the apex. Cloudflare picks the most specific matching route, so the
-    // sub-site Workers' routes (nf-co.re/docs/*, nf-co.re/_astro-docs/*, ...) win over this one.
+    // Catch-all; the sub-sites' more specific routes win.
     "routes": [{ "pattern": "nf-co.re/*", "zone_name": "nf-co.re" }],
-    // Used by src/worker.ts for pipeline pages and links that fall through the exact sub-site routes.
     "services": [
         { "binding": "PIPELINES", "service": "nf-core-pipelines" },
         { "binding": "PIPELINE_RESULTS", "service": "nf-core-pipeline-results" },

@@ -8,9 +8,8 @@
     },
     "routes": [
         { "pattern": "nf-co.re/_astro-pipelines/*", "zone_name": "nf-co.re" },
-        // Trailing-slash forms too, so this Worker redirects them to the bare path; main-site's
-        // catch-all would only forward them (src/worker/pipeline-routing.ts) and serve the page at
-        // the slash URL. Not `pipelines*`, which would also take main-site's /pipelines.json.
+        // Exact routes (incl. trailing-slash forms) so this Worker redirects them to the bare path.
+        // Not `pipelines*`, which would also take main-site's /pipelines.json.
         { "pattern": "nf-co.re/pipelines", "zone_name": "nf-co.re" },
         { "pattern": "nf-co.re/pipelines/", "zone_name": "nf-co.re" },
         { "pattern": "nf-co.re/pipeline_health", "zone_name": "nf-co.re" },
