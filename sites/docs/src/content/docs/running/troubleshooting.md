@@ -74,7 +74,7 @@ nextflow run nf-core/<pipeline> -r 2.1.0 --input ...
 
 ### Out of memory errors
 
-Exit codes 104, 134, 137, 139, 143, and 247 typically indicate out-of-memory errors. nf-core pipelines automatically retry failed processes with increased resources (default: 3 retries). If retries are exhausted, create a configuration file that adjusts the resource limits for your system and resume:
+Exit codes 104, 134, 137, 139, 143, and 247 typically indicate out-of-memory errors. nf-core pipelines automatically retry failed processes once with double the resources. If the retry also fails, create a configuration file that adjusts the resource limits for your system and resume:
 
 ```bash
 nextflow run nf-core/<pipeline> -c custom.config -resume
@@ -122,6 +122,19 @@ process {
 ```
 
 Note: `containerOptions` is not supported by Kubernetes or Google Life Sciences executors.
+
+### Container start-up failures (exit code 125)
+
+Exit code `125` means Docker (or Podman) could not start the container, so the tool itself never ran. nf-core pipelines retry these tasks once automatically, which covers temporary network or Docker daemon problems.
+
+If the error persists after the retry, check the `.command.err` file in the task work directory. A persistent failure usually means one of the following:
+
+- The container image name or tag is wrong, or the image is not available for your platform.
+- The registry requires authentication. Run `docker login <registry>` before starting the pipeline.
+- The registry rate limit was reached (`toomanyrequests`). Log in to the registry to get a higher pull limit, or pull the images in advance with `docker pull`.
+- A custom `containerOptions` setting contains an invalid option.
+
+Exit code `125` only occurs with Docker and Podman. Singularity and Apptainer, which are common on HPC systems, report container problems differently: Nextflow pulls their images before submitting tasks, so a failed pull stops the pipeline with a Nextflow error instead of a task exit code, and the automatic retry does not apply. On systems without internet access, download the pipeline and its containers in advance with `nf-core pipelines download`.
 
 ## Network errors
 
