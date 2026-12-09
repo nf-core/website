@@ -13,7 +13,6 @@
     let extension = $derived(file.name.split(".").pop()?.toLowerCase() ?? "");
     let href = $derived(fileUrl(file.key));
     let hasPreview = $derived([...IMAGES, ...CODE, "html", "pdf"].includes(extension));
-    // Same limits as the old server-rendered preview.
     let tooBig = $derived(["csv", "tsv", "log", "txt"].includes(extension) ? file.size > 1000 : file.size > 5_500_000);
 
     let content = $state<string | null>(null);
@@ -90,8 +89,7 @@
     .img-wrapper {
         background-color: $white;
     }
-    // Shiki dual-theme output (defaultColor: false) only sets CSS variables; pick the set matching
-    // Bootstrap's data-bs-theme, like the site's Expressive Code blocks do.
+    // Shiki only sets CSS variables for both themes; pick the set matching Bootstrap's data-bs-theme.
     .results-code :global(pre.shiki) {
         margin: 0;
         padding: 0.5rem 1rem;

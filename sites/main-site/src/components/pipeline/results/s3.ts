@@ -1,13 +1,10 @@
-// Browser-side access to the public nf-core-awsmegatests bucket, which allows cross-origin GETs
-// (Access-Control-Allow-Origin: *). Replaces the server-side @aws-sdk/client-s3 listing that
-// ResultsLayout.astro used to run on every request.
+// Browser-side access to the public nf-core-awsmegatests bucket, which allows cross-origin GETs.
 
 export const BUCKET = "nf-core-awsmegatests";
 export const BUCKET_URL = `https://${BUCKET}.s3.eu-west-1.amazonaws.com`;
 
 export interface S3File {
     key: string;
-    /** Name relative to the listed folder. */
     name: string;
     size: number;
     lastModified: Date;
@@ -29,12 +26,10 @@ interface S3Page extends S3Listing {
     nextToken: string | null;
 }
 
-/** Public download URL of the object `key`. */
 export function fileUrl(key: string): string {
     return `${BUCKET_URL}/${key}`;
 }
 
-/** URL of one ListObjectsV2 page for the "folder" `prefix` (which must end in "/"). */
 function listUrl(prefix: string, continuationToken?: string | null): string {
     const url = new URL(BUCKET_URL + "/");
     url.searchParams.set("list-type", "2");
@@ -44,7 +39,6 @@ function listUrl(prefix: string, continuationToken?: string | null): string {
     return url.toString();
 }
 
-/** Parses one ListObjectsV2 XML response. */
 function parsePage(xml: string, prefix: string): S3Page {
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     const text = (el: Element | Document, tag: string) => el.getElementsByTagName(tag)[0]?.textContent ?? "";
@@ -68,10 +62,7 @@ function parsePage(xml: string, prefix: string): S3Page {
     return { folders, files, nextToken: truncated ? text(doc, "NextContinuationToken") : null };
 }
 
-/**
- * Lists everything directly inside `prefix` (a "folder", ending in "/"). S3 returns at most
- * 1000 entries per response, so large folders come back over several pages.
- */
+/** Lists everything directly inside `prefix` (ending in "/"), following S3's 1000-entry pages. */
 export async function listFolder(prefix: string): Promise<S3Listing> {
     const folders: S3Folder[] = [];
     const files: S3File[] = [];

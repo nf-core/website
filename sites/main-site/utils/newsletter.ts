@@ -382,8 +382,7 @@ let allProposalsPromise: Promise<RawProposal[]> | undefined;
 
 /**
  * Fetch approved proposals from nf-core/proposals GitHub repo.
- * Returns all proposals, to be filtered per-month in the page. Fetched once per build: several
- * newsletter routes, the listing page and the RSS feed all ask for them.
+ * Fetched once per build and filtered per month by callers.
  */
 function fetchAllProposals(): Promise<RawProposal[]> {
     allProposalsPromise ??= fetchAllProposalsUncached();
@@ -486,8 +485,7 @@ async function getNewsletterStaticPathsData(
     const advisories = await getCollectionFn("advisories");
 
     let allProposals: RawProposal[] = [];
-    // Proposals cost a lot of GitHub API calls and can stall a preview build for the full rate-limit reset.
-    // BUILD_CONTEXT is set by .github/actions/build-site; local builds (unset) still fetch them.
+    // Skipped in previews: proposals cost many API calls and can stall on rate limits.
     if (process.env.BUILD_CONTEXT !== "preview") {
         try {
             allProposals = await fetchAllProposals();

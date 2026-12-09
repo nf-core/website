@@ -63,8 +63,7 @@ export function changedPages(files) {
 }
 
 /**
- * Each site's job from a run's jobs, as { <site>: job }: "Build <site>" in the "Preview build" run,
- * "Deploy <site>" in the "Preview deploy" run. Build job names come from the PR's copy of
+ * Each site's "<verb> <site>" job as { <site>: job }. Job names come from the PR's copy of
  * preview-build.yml, so only a plain site name is accepted.
  */
 export function siteJobs(jobs, verb) {

@@ -344,8 +344,7 @@ export const writePipelinesJson = async () => {
         return { name: contributor.login, count: contributor.contributions, avatar_url: contributor.avatar_url };
       });
 
-    // get all the releases (paginated: some pipelines have more than the default 30 releases,
-    // and the full list is needed to drop stored releases that are no longer on GitHub below)
+    // Paginated: the full list is needed to drop stored releases no longer on GitHub
     let releases = await octokit.paginate(octokit.rest.repos.listReleases, {
       owner: "nf-core",
       repo: name,
@@ -364,7 +363,7 @@ export const writePipelinesJson = async () => {
     let old_releases = [];
     if (pipelineIndex > -1) {
       // drop releases that were renamed or deleted on GitHub since they were added to pipelines.json
-      // (e.g. bacass 2.6.0, renamed to 2.6.1)
+      // (e.g. bacass 2.6.0 renamed to 2.6.1)
       const current_releases = new Set(releases.map((release) => release.tag_name));
       old_releases = pipelines.remote_workflows[pipelineIndex].releases.filter(
         (release) => release.tag_name !== "dev" && current_releases.has(release.tag_name),
@@ -390,14 +389,12 @@ export const writePipelinesJson = async () => {
     const defaultRef = releases?.[0]?.tag_name ?? data.default_branch;
 
     const [{ data: default_branch }, lastReleaseCommit, { data: dev_branch }, defaultRefTree] = await Promise.all([
-      // Get default branch commits
       octokit.rest.repos.listCommits({
         owner: "nf-core",
         repo: name,
         sha: data.default_branch,
         per_page: 1,
       }),
-      // Get last release commit (only if releases exist)
       releases[0]?.tag_name
         ? octokit.rest.repos.getCommit({
             owner: "nf-core",
@@ -405,7 +402,6 @@ export const writePipelinesJson = async () => {
             ref: releases[0].tag_name,
           })
         : Promise.resolve(null),
-      // Get dev branch commits
       octokit.rest.repos
         .listCommits({
           owner: "nf-core",
@@ -413,12 +409,12 @@ export const writePipelinesJson = async () => {
           sha: "dev",
         })
         .catch(() => ({ data: [] })), // Handle case where dev branch doesn't exist
-      // Get the file tree for the default ref, used for DSL2 + nf-test.config checks
+      // File tree for the DSL2 + nf-test.config checks
       getGitTreePaths(name, releases[0]?.tag_sha ?? defaultRef),
     ]);
 
     const devHead = dev_branch[0];
-    // Fetched after the dev commit list so the tree matches the recorded dev tag_sha
+    // After the dev commit list, so the tree matches the recorded dev tag_sha
     const devTree = devHead ? await getGitTreePaths(name, devHead.sha) : new Set();
 
     data["head_sha"] = default_branch[0]?.sha;
@@ -605,8 +601,7 @@ export const writePipelinesJson = async () => {
       }
     });
 
-    // Get the AWS megatest status of each release (results on S3 + Nextflow run outcome),
-    // reusing the runs already parsed in the previous build
+    // AWS megatest status per release, reusing runs parsed in the previous build
     await Promise.all(
       data.releases
         .filter((release) => release.tag_name !== "dev")

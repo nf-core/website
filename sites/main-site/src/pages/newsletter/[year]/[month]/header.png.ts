@@ -11,16 +11,14 @@ import pipelines_json from "@public/pipelines.json";
 import { getNewsletterContentData } from "@utils/newsletter-content";
 import { getNewsletterStaticPaths } from "@utils/newsletter";
 
-// Prerendered: every month is known at build time, and keeping this route out of the Worker keeps
-// astro:content (and with it the satteri markdown engine, which can't run in workerd) out of its bundle.
+// Prerendered to keep astro:content (and the satteri engine, which can't run in workerd) out of the Worker bundle.
 export async function getStaticPaths() {
     return getNewsletterStaticPaths(getCollection, pipelines_json.remote_workflows);
 }
 
 const TAGLINE = "The monthly nf-core community newsletter";
 
-// Rendering takes ~600ms per image and past months never change, so PNGs from earlier builds are kept
-// in the site's Astro cacheDir (restored in CI, see astro.config.base.mjs), named by `ogImageHash`.
+// Rendering is slow and past months never change, so PNGs are cached across builds in cacheDir by `ogImageHash`.
 const CACHE_DIR = join(fileURLToPath(cacheDir), "newsletter-headers");
 
 // Logo is 2300x1000 (ratio 2.3); render at the card content width.

@@ -1,5 +1,4 @@
 <script lang="ts">
-    // The file-icons-js icon for a file name, or a generic file icon for unknown types.
     import * as icons from "file-icons-js";
     import "file-icons-js/css/style.css";
 

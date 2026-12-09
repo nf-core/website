@@ -18,9 +18,7 @@ inputs:
 runs:
   using: composite
   steps:
-    # RunsOn Magic Cache (https://runs-on.com/docs/performance/caching/actions/): on a job with the
-    # `extras=s3-cache` label, this points actions/cache and setup-node's cache at S3. It must run
-    # before them, and is a no-op on GitHub-hosted runners.
+    # Must run before the cache steps: points them at RunsOn's S3 cache. No-op on GitHub-hosted runners.
     - name: Set up RunsOn
       uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2.7.1
 
@@ -34,11 +32,8 @@ runs:
       shell: bash
       run: npm ci
 
-    # Astro's build cache (incremental build manifest, content data store). astro.config.base.mjs keeps
-    # it under the root node_modules/.astro/<site>; restored after `npm ci`, which empties node_modules.
-    # The key starts with the context so production builds never restore a preview build's cache:
-    # GitHub's cache scopes pull-request caches to the pull request, but RunsOn's S3 cache (used for
-    # pull requests from this repository, see preview-build.yml) doesn't guarantee that.
+    # Restored after `npm ci`, which empties node_modules. The key starts with the context so production
+    # never restores a preview cache: RunsOn's S3 cache doesn't scope pull-request caches like GitHub's.
     - name: Restore Astro build cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:

@@ -1,8 +1,6 @@
 ---
-// The AWS results browser for one release, prerendered once per release (plus "latest").
-// Deeper URLs (/<pipeline>/<version>/results/<s3 prefix>) are rewritten to this page in
-// public/_redirects, and ResultsBrowser lists the bucket from the browser. This site used to
-// render those on request, which needed Node (aws-sdk, and satteri for the previews).
+// Results browser, prerendered once per release (plus "latest"); deeper S3-prefix URLs are rewritten
+// to this page in public/_redirects.
 import PipelinePageLayout from "@layouts/PipelinePageLayout.astro";
 import ResultsBrowser from "@components/pipeline/results/ResultsBrowser.svelte";
 import pipelines_json from "@public/pipelines.json";

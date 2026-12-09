@@ -5,9 +5,8 @@ name: Preview cleanup
 # evicts them. A reopened pull request gets new ones from its next "Preview build".
 
 on:
-  # pull_request_target, so the Cloudflare token is available for pull requests from forks too. That's
-  # safe here because nothing from the pull request is checked out or run: the checkout below is the
-  # default branch, and the event supplies only the pull request identity used for cleanup.
+  # pull_request_target gives forks access to the Cloudflare token. Safe because nothing from the PR
+  # is checked out or run; only its identity is used.
   pull_request_target: # zizmor: ignore[dangerous-triggers]
     types: [closed]
 
@@ -18,8 +17,8 @@ jobs:
     name: Delete previews
     if: github.repository == 'nf-core/website'
     runs-on: ubuntu-latest
-    # preview-deploy.yml's lock for this pull request's branch, so an in-flight upload finishes before
-    # deletion. The head label is still available when a deleted fork has no head repository.
+    # Same lock as preview-deploy.yml, so an in-flight upload finishes first. The head label survives
+    # a deleted fork.
     concurrency:
       group: cloudflare-preview-${{ github.event.pull_request.head.label }}
       queue: max
@@ -28,7 +27,7 @@ jobs:
       contents: read
       pull-requests: write # replace the preview links comment
     steps:
-      # The closed event can be stale after waiting for the lock: skip if the PR was reopened since.
+      # The event can be stale after waiting for the lock: skip if the PR was reopened.
       - name: Check pull request is still closed
         id: pr
         env:
@@ -57,8 +56,7 @@ jobs:
         if: steps.pr.outputs.closed == 'true'
         run: npm ci --ignore-scripts
 
-      # Every site, not just the ones this pull request changed: the changed files may differ from
-      # when a preview was deployed, and a site without a Preview is simply skipped.
+      # Every site, since changed files may differ from when previews were deployed; sites without one are skipped.
       - name: Delete Previews
         if: steps.pr.outputs.closed == 'true'
         env:
@@ -69,8 +67,7 @@ jobs:
           failed=0
           for config in sites/*/wrangler.jsonc; do
             site=$(basename "$(dirname "$config")")
-            # The preview Worker's name, from the same trusted script preview-deploy.yml uses (its
-            # build-folder argument only matters for deploying, so any path will do here).
+            # Same trusted script as preview-deploy.yml; the folder argument is irrelevant here.
             worker=$(node bin/preview-wrangler-config.mjs "$site" "$RUNNER_TEMP/unused" | jq -r .name)
             echo "::group::$worker"
             rc=0
@@ -78,10 +75,9 @@ jobs:
               --skip-confirmation 2>&1) || rc=$?
             echo "$output"
             if ((rc != 0)); then
-              # Nothing to delete is fine: no Preview for this pull request (10025), or no preview
-              # Worker at all because the site was never previewed (10007/10090). Matched on the API's
-              # error codes, which are stabler than the messages. Anything else fails the job, so the
-              # comment below doesn't claim previews were deleted that are still up.
+              # Nothing to delete is fine: no Preview (10025) or no preview Worker (10007/10090).
+              # Matched on error codes, which are stabler than messages. Anything else fails the job
+              # so the comment doesn't claim deleted previews that are still up.
               case "$output" in
                 *"[code: 10025]"* | *"[code: 10007]"* | *"[code: 10090]"*) echo "No Preview pr-$PR on $worker." ;;
                 *) echo "::error::Deleting Preview pr-$PR on $worker failed"; failed=1 ;;

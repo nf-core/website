@@ -6,9 +6,8 @@ import { exactRoutePaths, readSiteConfig, SITES_DIR } from "../../bin/site-route
 import pipelines from "./public/pipelines.json";
 
 /**
- * For each of main-site's service bindings: the sub-site folder it reaches and that sub-site's
- * landing pages (its exact, non-wildcard routes), for src/worker/pipeline-routing.ts. Read from the
- * wrangler configs so main-site's `services` and each sub-site's `routes` stay the only lists of them.
+ * Per service binding: the sub-site folder it reaches and its exact (landing page) routes, for
+ * src/worker/pipeline-routing.ts. Read from the wrangler configs so they stay the only lists.
  */
 function subsiteServices() {
     const siteByWorker = new Map(
@@ -35,7 +34,7 @@ export default defineConfig({
         ...baseConfig.vite,
         define: {
             ...baseConfig.vite?.define,
-            // The Worker only needs the names from the catalogue used to generate pipeline pages.
+            // Only the names are needed in the Worker.
             PIPELINE_ROUTE_NAMES: JSON.stringify(pipelines.remote_workflows.map(({ name }) => name)),
             SUBSITE_SERVICES: JSON.stringify(subsiteServices()),
         },

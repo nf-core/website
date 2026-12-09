@@ -4,9 +4,7 @@ import type { NavbarStatus, TimeWindow } from "@components/navbar/navbarStatus";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// Time windows in which the navbar flags a blog post as new or an event as ongoing. Windows are published
-// for upcoming posts and events too, so the indicators switch on by themselves without a rebuild; windows
-// that already ended at build time are left out.
+// Upcoming windows are included so indicators switch on without a rebuild; ones already over are left out.
 export const GET: APIRoute = async () => {
     const now = Date.now();
     const notOver = ([, end]: TimeWindow) => end > now;

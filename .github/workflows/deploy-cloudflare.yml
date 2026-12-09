@@ -33,9 +33,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # Only use the push diff if the previous commit was fully deployed. A failed
-      # or partial deploy may have already updated some Workers, even if a later
-      # push reverts those changes, so deploy all sub-sites when in doubt.
+      # Only trust the push diff if the previous commit was fully deployed: a failed or partial
+      # deploy may have updated some Workers, so deploy all sub-sites when in doubt.
       - name: Check production deploy baseline
         id: baseline
         if: github.event_name == 'push'
@@ -44,17 +43,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
         run: |
-          # Reruns keep their original creation time. Cover the 30-day rerun window and
-          # the maximum 35-day duration of each attempt, then order by completion.
+          # Reruns keep their creation time: cover the 30-day rerun window plus 35-day max duration.
           since=$(date --utc --date='100 days ago' +%F)
           previous=$(gh api --method GET --paginate --slurp \
             "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-cloudflare.yml/runs" \
             -f status=completed -f created=">=$since" -F per_page=100 -F exclude_pull_requests=true |
             jq -r '
-              # Filtering caps the API at 1,000 runs. An incomplete history is not a safe baseline.
+              # The API caps filtered results at 1,000 runs; an incomplete history is not a safe baseline.
               select(([.[].total_count] | max // 0) < 1000)
               | [.[].workflow_runs[]] | group_by(.updated_at) | last | select(length == 1) | .[0]
-              # A rerun may have redeployed only selected jobs, even when it succeeded.
+              # A rerun may have redeployed only some jobs.
               | select(.run_attempt == 1)
               | "\(.event) \(.conclusion) \(.head_sha)"
             ') || previous=
@@ -74,7 +72,6 @@ jobs:
           ref: ${{ github.sha }}
           filters: .github/site-filters.yml
 
-      # main-site is deployed on every run (by deploy-main-site); this picks the sub-sites.
       - name: Select sub-sites
         id: sites
         env:
@@ -85,19 +82,18 @@ jobs:
         run: |
           all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
           if [ "$EVENT" = "workflow_dispatch" ]; then
-            # An empty input deploys all sub-sites.
-            # Unquoted on purpose: one argument per space-separated name.
+            # Unquoted on purpose: one argument per name.
             # shellcheck disable=SC2086
             sites=$(jq -cn '$ARGS.positional | unique' --args $INPUT_SITES)
             if [ "$sites" = "[]" ]; then sites=$all; fi
-            # An unknown name stops the run instead of quietly deploying fewer sites than asked for.
+            # Fail on unknown names rather than silently deploy fewer sites.
             unknown=$(jq -r --argjson all "$all" '. - $all | join(" ")' <<<"$sites")
             if [ -n "$unknown" ]; then
               echo "::error::Unknown sites: $unknown (expected some of: $(jq -r 'join(" ")' <<<"$all"))"
               exit 1
             fi
           elif [ "$FILTER_OUTCOME" = "success" ]; then
-            # "shared" is not a site: a change there already matched every site's filter.
+            # "shared" is not a site.
             sites=$(jq -c '. - ["shared"]' <<<"$CHANGED")
           else
             sites=$all
@@ -109,7 +105,7 @@ jobs:
     name: Deploy ${{ matrix.site }}
     needs: changes
     if: needs.changes.outputs.sites != '[]'
-    # RunsOn runner with Magic Cache: actions/cache and setup-node's npm cache go to S3 (see build-site).
+    # RunsOn runner; s3-cache enables Magic Cache (see build-site).
     runs-on: &runner runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
     environment: cloudflare
     timeout-minutes: 60
@@ -117,7 +113,7 @@ jobs:
       fail-fast: false
       matrix:
         site: ${{ fromJSON(needs.changes.outputs.sites) }}
-    # Shared with deploy-main-site, which has no matrix: there `matrix.site` is empty.
+    # Shared with deploy-main-site, where `matrix.site` is empty.
     steps: &deploy-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -132,9 +128,8 @@ jobs:
   deploy-main-site:
     name: Deploy main-site
     needs: [changes, deploy]
-    # `deploy` is skipped when no sub-site changed, which would skip this job too by default, so
-    # check the results explicitly. A failed sub-site blocks main-site: it keeps serving the last
-    # consistent version until the failure is fixed.
+    # Checked explicitly because `deploy` is skipped when no sub-site changed. A failed sub-site
+    # blocks main-site so the last consistent version keeps serving.
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
     runs-on: *runner
     environment: cloudflare

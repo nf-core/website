@@ -1,35 +1,28 @@
 name: Preview deploy
 
-# Step 2 of 2 for pull-request previews. Runs after "Preview build", from the default branch, with
-# Cloudflare credentials, and deploys the builds to a Worker Preview named "pr-<number>" on separate
-# "<name>-preview" Workers. It must never run code from the pull request: it only uploads the built
-# files, with a wrangler config written by the trusted bin/preview-wrangler-config.mjs (never the one
-# in the build). preview-cleanup.yml deletes the Previews when the pull request is closed.
+# Step 2 of 2 for PR previews: runs from the default branch with Cloudflare credentials and uploads the
+# builds to a "pr-<number>" Preview on "<name>-preview" Workers. It must never run the PR's code: it
+# only uploads built files, with a wrangler config from the trusted bin/preview-wrangler-config.mjs.
 
 on:
-  # workflow_run is the point of this split: the untrusted build runs without secrets, and this run
-  # only gets its artifacts. Everything here treats them as data (see the header above).
+  # The untrusted build runs without secrets; this run treats its artifacts as data only.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Preview build"]
-    # requested: comment that the build started (job "started"); completed: upload and comment the links.
+    # requested: comment that the build started; completed: upload and comment the links.
     types: [requested, completed]
 
 permissions: {}
 
-# One queue per pull-request branch, shared with preview-cleanup.yml: a pull request's runs take turns,
-# and deleting its Previews never overlaps with uploading them. Keyed on the head label (owner:branch),
-# which the close event retains even if the fork is gone. The pull request number is looked up below.
-# Every job runs inside the lock, so the "pr" job's check that the pull request
-# is still open at the built commit holds for the rest of the run. Queued, not cancelled: a cancelled
-# upload may already have reached Cloudflare. preview-test.yml runs the tests outside the lock.
+# One queue per PR branch, shared with preview-cleanup.yml, so uploads and deletions never overlap and
+# the "pr" job's open-PR check holds for the whole run. Keyed on owner:branch, which the close event
+# keeps even if the fork is gone. Queued, not cancelled: a cancelled upload may already have reached Cloudflare.
 concurrency:
   group: cloudflare-preview-${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
   queue: max
 
 jobs:
-  # The pull request for the built commit, looked up through the API (workflow_run events from
-  # forks carry no pull_requests): the open one from that branch whose head is exactly that commit.
-  # Nothing from the build is needed, so this also works before it has uploaded anything.
+  # Looked up through the API since workflow_run events from forks carry no pull_requests: the open PR
+  # from that branch whose head is exactly the built commit.
   pr:
     name: Find pull request
     runs-on: ubuntu-latest
@@ -38,8 +31,7 @@ jobs:
       && github.event.workflow_run.event == 'pull_request'
       && (github.event.action == 'requested'
         || contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion))
-    # On a failed build, the sites that did build are still uploaded and the comment shows what failed.
-    # Cancelled builds are skipped: a newer push replaced them and its own run will comment.
+    # Failed builds still upload the sites that built. Cancelled ones are skipped: a newer push comments.
     permissions:
       pull-requests: read
     outputs:
@@ -62,8 +54,7 @@ jobs:
             });
             const pr = prs.find((p) => p.head.sha === SHA);
             if (!pr) {
-              // Usually a newer push, or the pull request was closed while this run waited for the
-              // lock: in either case there is nothing to comment on or upload for this commit.
+              // A newer push, or closed while waiting for the lock: nothing to do for this commit.
               core.notice(`No open pull request at ${SHA}; skipping.`);
               return;
             }
@@ -78,8 +69,7 @@ jobs:
       actions: read # check the build run's status
       pull-requests: write # comment the build status
     steps:
-      # This run may have waited for the lock behind an earlier one: skip announcing a build that has
-      # already finished, whose own "completed" run is queued behind this one and comments the links.
+      # After waiting for the lock the build may be done; its "completed" run will comment the links.
       - name: Check the build is still running
         id: current
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -100,8 +90,7 @@ jobs:
 
             ⏳ Building ${{ github.event.workflow_run.head_sha }} ([build log](${{ github.event.workflow_run.html_url }})). The links will be here once it's done.
 
-  # The sites to deploy: those the build uploaded (sites whose build failed have none). Read from the
-  # artifact list through the API, so nothing from the build is downloaded or run here.
+  # Read from the artifact list through the API, so nothing from the build is downloaded or run here.
   sites:
     name: List built sites
     needs: pr
@@ -123,8 +112,8 @@ jobs:
               run_id: Number(process.env.BUILD_RUN_ID),
               per_page: 100,
             });
-            // Artifact names come from the pull request's copy of preview-build.yml: only plain site
-            // names get through (preview-wrangler-config.mjs also rejects sites it has no config for).
+            // Artifact names are PR-controlled: only plain site names pass (preview-wrangler-config.mjs
+            // also rejects unknown sites).
             const sites = artifacts
               .filter((a) => !a.expired)
               .map((a) => /^preview-dist-([a-z0-9-]+)$/.exec(a.name)?.[1])
@@ -145,8 +134,7 @@ jobs:
       matrix:
         site: ${{ fromJSON(needs.sites.outputs.sites) }}
     steps:
-      # The default branch, not the pull request: the scripts below must be the trusted versions.
-      # These three steps are reused by the comment job.
+      # Default branch, not the PR: the scripts below must be trusted.
       - &trusted-checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -162,7 +150,7 @@ jobs:
         name: Install dependencies
         run: npm ci --ignore-scripts
 
-      # Outside the workspace, so nothing in the artifact can overwrite the trusted checkout.
+      # Outside the workspace so the artifact can't overwrite the trusted checkout.
       - name: Download build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -181,13 +169,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Exits on anything but a known site name, so $SITE is safe to use below.
+          # Exits on anything but a known site name, so $SITE is safe below.
           node bin/preview-wrangler-config.mjs "$SITE" "$RUNNER_TEMP/dist" > "$RUNNER_TEMP/wrangler.json"
-          # One Preview per pull request: every push adds a deployment to it, and its URL always serves
-          # the latest one. --ignore-base-config keeps the Preview base config from the dashboard out, so
-          # the trusted config above is all it gets. Wrangler labels the deployment with the commit and
-          # pull request from these variables; otherwise it would label it with this workflow's
-          # (default-branch) commit. Its machine-readable output (NDJSON) carries the Preview's URL.
+          # --ignore-base-config: only the trusted config above applies, not the dashboard's. The env vars
+          # label the deployment with the PR's commit instead of this workflow's. The NDJSON output has the URLs.
           WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler.ndjson" \
             GITHUB_SHA="$SHA" PR_NUMBER="$PR" PR_URL="https://github.com/$REPO/pull/$PR" \
             npx --no-install wrangler preview -c "$RUNNER_TEMP/wrangler.json" --name "pr-$PR" --ignore-base-config \
@@ -197,7 +182,6 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "deployment-url=$deployment_url" >> "$GITHUB_OUTPUT"
 
-      # Each matrix job records the stable URL for the comment and the deployment URL for tests.
       - name: Record result
         if: ${{ !cancelled() }}
         env:
@@ -220,14 +204,14 @@ jobs:
   comment:
     name: Comment preview links
     needs: [pr, sites, deploy]
-    # Also after a failed upload or build, so the comment says what failed instead of going stale.
+    # Also after failures, so the comment doesn't go stale.
     if: ${{ !cancelled() && github.event.action == 'completed' && needs.pr.outputs.number != '' }}
     runs-on: ubuntu-latest
     permissions:
       actions: read # list the build run's and this run's jobs
       pull-requests: write # comment the preview links
     steps:
-      # For bin/preview-comment.mjs: the trusted checkout's copy, never one from the build.
+      # Trusted copy of bin/preview-comment.mjs, never the build's.
       - *trusted-checkout
       - *setup-node
       - *install
@@ -267,7 +251,7 @@ jobs:
                 filter: "latest",
                 per_page: 100,
               });
-            // This run's own jobs too, so a failed upload links to its "Deploy <site>" log.
+            // This run's jobs too, to link failed uploads' logs.
             const [jobs, deployJobs, files] = await Promise.all([
               listJobs(Number(process.env.BUILD_RUN_ID)),
               listJobs(context.runId),

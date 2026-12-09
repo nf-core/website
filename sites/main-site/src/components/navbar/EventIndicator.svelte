@@ -9,7 +9,6 @@
 
     let { type, children }: Props = $props();
 
-    // Hidden until /navbar-status.json says a post or event is current, so nothing flashes on a quiet day.
     let show = $state(false);
     onMount(async () => {
         show = isActive((await getNavbarStatus())[type]);

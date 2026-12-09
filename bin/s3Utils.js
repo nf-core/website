@@ -14,7 +14,7 @@ function createS3Client() {
   });
 }
 
-// One client for all requests, so connections are pooled and reused
+// Shared client, so connections are pooled
 const s3 = createS3Client();
 
 const MEGATESTS_BUCKET = "nf-core-awsmegatests";
@@ -141,9 +141,8 @@ export async function fetchCO2FootprintFiles(pipelineName, commitSha) {
 
 /**
  * Fetches the AWS megatest status of a pipeline release from the Nextflow execution reports on S3.
- * Reports are looked up in `pipeline_info/` of the results folder, or of its direct subfolders if it has none
- * (e.g. rnaseq runs each test configuration with its own outdir). Per folder, only the latest launch is kept.
- * Reports already parsed in `previous` are not downloaded again.
+ * Reports are read from `pipeline_info/` of the results folder or, if absent, of its subfolders
+ * (e.g. rnaseq). Per folder only the latest launch counts; reports already in `previous` are skipped.
  * @param {string} pipelineName - Name of the pipeline (e.g., 'rnaseq')
  * @param {string} commitSha - Git commit SHA of the release
  * @param {MegatestStatus|null} [previous] - Megatest status of the previous build

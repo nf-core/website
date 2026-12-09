@@ -1,11 +1,8 @@
-// Custom Worker entrypoint for main-site (`main` in wrangler.jsonc). Static assets are matched
-// before this runs; it proxies the remaining old-site tools, forwards per-pipeline URLs to the
-// pipelines Workers and hands everything else to Astro.
 import { handle } from "@astrojs/cloudflare/handler";
 import { forwardTarget } from "./worker/pipeline-routing";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
 
-// Optional: pull-request previews have no service bindings (see bin/preview-wrangler-config.mjs).
+// Optional: pull-request previews have no service bindings.
 type Env = Partial<Record<string, Fetcher>>;
 
 export default {
@@ -24,9 +21,7 @@ export default {
                     { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } },
                 );
             }
-            // Copying `request` keeps method, headers and body; only the URL changes. `manual` hands
-            // the target's redirects (e.g. its `_redirects` rules) back to the visitor instead of
-            // following them inside the target Worker, where main-site paths don't exist.
+            // `manual`: pass the target's redirects to the visitor instead of following them in the target Worker.
             return service.fetch(new Request(target.url, request), { redirect: "manual" });
         }
         return handle(request, env, ctx);

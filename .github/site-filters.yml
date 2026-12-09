@@ -1,10 +1,7 @@
-# Which sub-sites a change affects, for dorny/paths-filter in deploy-cloudflare.yml and
-# preview-build.yml. Each key is a sites/<key> folder; a site is built when any of its paths changed.
-# main-site is not listed: the workflows always build it.
-#
-# Adding a sub-site: add an entry with *shared, its own folder, and any data file it is built from.
+# Paths per sites/<key> folder for dorny/paths-filter (deploy-cloudflare.yml, preview-build.yml).
+# main-site is not listed: it is always built.
 
-# Code every site imports: a change here rebuilds all of them. (Not a site: the workflows drop it.)
+# Code every site imports: a change rebuilds all sites. Not a site itself.
 shared: &shared
   - "sites/main-site/src/{components,layouts,styles,icons,assets,config}/**"
   - "sites/main-site/utils/**"

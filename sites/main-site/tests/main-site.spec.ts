@@ -24,8 +24,7 @@ test('nested event pages', async ({ page }) => {
 });
 
 test('pipeline schema builder redirect', async ({ page }) => {
-    // doesn't work on localhost, because the proxy to the old site lives in main-site's Worker
-    // (src/worker/oldsite-proxy.ts), which astro dev doesn't run; skip therefore if localhost
+    // The old-site proxy lives in the Worker, which astro dev doesn't run, so skip on localhost.
 
     if (!process.env.PLAYWRIGHT_TEST_BASE_URL) {
         return;

@@ -19,17 +19,12 @@ import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satt
 export default {
     site: "https://nf-co.re/",
     output: "static",
-    // Each site's build cache (incremental build manifest, content data store, newsletter header PNGs)
-    // lives under the root node_modules, so CI can cache one path per site: node_modules/.astro/<site>
-    // (see .github/actions/build-site). Code that needs it reads `cacheDir` from astro:config/server.
+    // Per-site build cache under the root node_modules, so CI can cache one path per site.
     cacheDir: resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd())),
-    // Prerender (SSG) in Node, not workerd: build-time code like satteri (native markdown
-    // engine) and sharp can't run in workerd. Only on-demand routes are bundled for the Worker.
-    // imageService "compile": optimise images with sharp during the (Node) build, serve them
-    // as static files at runtime. The default ("cloudflare-binding") needs the Images binding.
+    // Prerender in Node: satteri and sharp can't run in workerd. "compile" optimises images at
+    // build time; the default ("cloudflare-binding") needs the Images binding.
     adapter: cloudflare({ prerenderEnvironment: "node", imageService: "compile" }),
-    // No page uses Astro.session. Without this, the Cloudflare adapter enables KV-backed sessions and
-    // adds a SESSION binding to every Worker, which wrangler then provisions as a KV namespace on deploy.
+    // Unused; otherwise the Cloudflare adapter adds a KV SESSION binding to every Worker.
     session: false,
     prefetch: false,
     env: {
@@ -112,9 +107,7 @@ export default {
     build: {
         inlineStylesheets: "auto",
         format: "file",
-        // All sub-sites share the nf-co.re origin (each Worker claims its paths via `routes` in its
-        // wrangler.jsonc), so each needs its own asset folder: a single `/_astro/*` could only be
-        // routed to one Worker. The matching `nf-co.re/_astro-<site>/*` route lives in wrangler.jsonc.
+        // Own asset folder per site: a shared `/_astro/*` could only be routed to one Worker.
         assets: `_astro-${basename(process.cwd())}`,
     },
     vite: {
@@ -172,8 +165,7 @@ export default {
         service: {
             entrypoint: "astro/assets/services/sharp",
         },
-        // Newsletter emails crop every blog header image to a JPG thumbnail (utils/newsletter-content.ts),
-        // including SVG ones. "Dangerous" refers to untrusted SVGs; ours are all committed to the repo.
+        // Newsletter thumbnails are rendered from SVG headers too; ours are all committed, so safe.
         dangerouslyProcessSVG: true,
     },
     markdown: satteriSharedMarkdownConfig(),

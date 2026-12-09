@@ -1,7 +1,5 @@
 ---
-// Prerendered once; /stats/* is rewritten to this page in public/_redirects, and the script
-// below picks the iframe sub-page from the browser URL. (It used to be on-demand, which pulled
-// PageLayout -> Header -> the satteri markdown engine into the Worker bundle.)
+// Prerendered; /stats/* is rewritten to this page in public/_redirects, and the script picks the iframe sub-page from the URL.
 import PageLayout from "@layouts/PageLayout.astro";
 const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
 ---
@@ -28,14 +26,12 @@ const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
     const iframe = document.querySelector<HTMLIFrameElement>(".iframe-container iframe")!;
     const STATS_ORIGIN = iframe.dataset.statsOrigin!;
 
-    /** Maps the page URL (/stats, /stats/foo/bar) to the iframe's URL on the stats site. */
     function statsUrl(pathname: string): string {
         const rest = pathname.replace(/^\/stats\/?/, "");
         return `${STATS_ORIGIN}/${rest}`;
     }
 
-    // Attached here, not as an inline onload: the iframe starts without a src, and the load event
-    // of that initial about:blank would otherwise hide the spinner before the stats page loads.
+    // Not an inline onload: the initial about:blank load would hide the spinner too early.
     iframe.addEventListener(
         "load",
         () => {
