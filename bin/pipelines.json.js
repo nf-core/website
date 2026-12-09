@@ -137,6 +137,18 @@ export const writePipelinesJson = async () => {
   // get ignored_topics from ignored_repos.yml
   const ignored_topics = load(ignoredTopicsYaml).ignore_topics;
 
+  // Expected repo admins: core team members, and org owners (admin of every repo). Resolves to null if unavailable.
+  // Not awaited here: it runs alongside the requests below, and each pipeline awaits it.
+  const expectedAdmins = Promise.all([
+    octokit.paginate(octokit.rest.teams.listMembersInOrg, { org: "nf-core", team_slug: "core", per_page: 100 }),
+    octokit.paginate(octokit.rest.orgs.listMembers, { org: "nf-core", role: "admin", per_page: 100 }),
+  ])
+    .then((lists) => new Set(lists.flat().map((user) => user.login)))
+    .catch((err) => {
+      console.warn("Failed to fetch core team members and org owners", err);
+      return null;
+    });
+
   // Get latest tools release
   const latest_tools_release_date = (
     await octokit.rest.repos.getLatestRelease({
@@ -174,6 +186,27 @@ export const writePipelinesJson = async () => {
     data["allow_rebase_merge"] = data.allow_rebase_merge ?? -1;
     data["allow_squash_merge"] = data.allow_squash_merge ?? -1;
 
+    // Admins (direct, or via a team) who are neither core team members nor org owners; null if unknown.
+    // Started here so it runs alongside the team permission requests.
+    const nonCoreAdmins = expectedAdmins
+      .then(
+        (expected) =>
+          expected &&
+          octokit
+            .paginate(octokit.rest.repos.listCollaborators, {
+              owner: "nf-core",
+              repo: name,
+              affiliation: "all",
+              permission: "admin",
+              per_page: 100,
+            })
+            .then((admins) => admins.map((user) => user.login).filter((login) => !expected.has(login))),
+      )
+      .catch((err) => {
+        console.warn(`Failed to fetch admins of ${name}`, err);
+        return null;
+      });
+
     // Get team permissions
     for (const team of ["contributors", "core"]) {
       try {
@@ -193,6 +226,8 @@ export const writePipelinesJson = async () => {
         console.warn(`Failed to fetch ${team} team permission`, err);
       }
     }
+
+    data["non_core_admins"] = await nonCoreAdmins;
 
     // get all rulesets for the repo with detailed info in parallel
     let ruleSetData = [];

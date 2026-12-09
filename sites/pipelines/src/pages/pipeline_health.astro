@@ -61,6 +61,10 @@ const megatest = (p) => {
 // computed once, for the table rows and the footer total
 const megatests = new Map(pipelines.map((p) => [p, megatest(p)]));
 
+// Admins who are neither nf-core/core members nor org owners: undefined if unknown.
+// A helper because pipelines.json may predate the field, so its inferred type lacks it.
+const nonCoreAdmins = (p): string[] | undefined => p.non_core_admins ?? undefined;
+
 const plugins = ["nf-validation", "nf-schema", "nf-core-utils", "nf-co2footprint", "nf-prov"];
 
 // Header groups, in body-cell order. `span: 2`: each column covers a main | dev cell pair.
@@ -136,6 +140,7 @@ const headerGroups = [
         columns: [
             { label: "contributors", title: "write access for nf-core/contributors" },
             { label: "core", title: "admin access for nf-core/core" },
+            { label: "No other admins", title: "No admins besides nf-core/core members and org owners" },
         ],
     },
     {
@@ -204,6 +209,7 @@ const headerGroups = [
             <tbody>
                 {pipelines.map((pipeline) => {
                     const mainOrMasterBranch = pipeline.main_branch_exists ? "main" : "master";
+                    const otherAdmins = nonCoreAdmins(pipeline);
                     const getCell = (
                         condition?: any,
                         link?: string,
@@ -393,6 +399,14 @@ const headerGroups = [
                                 pipeline.team_core_permission_admin ?? -1,
                                 pipeline.repository_url + "/settings/access",
                                 "admin access for nf-core/core",
+                            )}
+                            {/* Admins outside nf-core/core */}
+                            {getCell(
+                                otherAdmins && otherAdmins.length === 0,
+                                pipeline.repository_url + "/settings/access",
+                                otherAdmins?.length
+                                    ? `admins outside nf-core/core: ${otherAdmins.join(", ")}`
+                                    : "no admins besides nf-core/core members and org owners",
                                 " border-end",
                             )}
                             {/* Branches exist */}
@@ -543,7 +557,8 @@ const headerGroups = [
                     <td class="text-center border-start">
                         {countTrue((p) => p.team_contributors_permission_push === true)}
                     </td>
-                    <td class="text-center border-end">{countTrue((p) => p.team_core_permission_admin === true)}</td>
+                    <td class="text-center">{countTrue((p) => p.team_core_permission_admin === true)}</td>
+                    <td class="text-center border-end">{countTrue((p) => nonCoreAdmins(p)?.length === 0)}</td>
                     <td class="text-center ms-3">{countTrue((p) => p.main_branch_exists || p.master_branch_exists)}</td>
                     <td class="text-center">{countTrue((p) => p.dev_branch_exists)}</td>
                     <td class="text-center border-end">{countTrue((p) => p.TEMPLATE_branch_exists)}</td>
