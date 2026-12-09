@@ -1,5 +1,5 @@
 ---
-title: "Analysing RNA structure-probing data with the rnastructurome nf-core pipeline"
+title: "Webinar: nf-core/rnastructurome"
 subtitle: "A webinar introducing nf-core/rnastructurome for analysing SHAPE and DMS RNA structure-probing data."
 type: "talk"
 startDate: "2027-02-03"
