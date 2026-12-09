@@ -8,12 +8,12 @@ startTime: "09:00-05:00"
 endDate: "2027-03-17"
 endTime: "17:00-05:00"
 locations:
-    - name: Universidad Nacional de Colombia - Instituto de Genética
-      links:
-          - https://unal.edu.co
-      geoCoordinates: [4.642925764790879, -74.08300068877278]
-      country: Colombia
-      city: Bogotá
+  - name: Universidad Nacional de Colombia - Instituto de Genética
+    links:
+      - https://unal.edu.co
+    geoCoordinates: [4.642925764790879, -74.08300068877278]
+    country: Colombia
+    city: Bogotá
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
 
