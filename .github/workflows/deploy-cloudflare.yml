@@ -107,7 +107,10 @@ jobs:
     if: needs.changes.outputs.sites != '[]'
     # RunsOn runner; s3-cache enables Magic Cache (see build-site).
     runs-on: &runner runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
-    environment: cloudflare
+    # The url is the "View deployment" link on the run and in the repo's Deployments list.
+    environment: &environment
+      name: cloudflare
+      url: https://nf-co.re
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -132,6 +135,6 @@ jobs:
     # blocks main-site so the last consistent version keeps serving.
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
     runs-on: *runner
-    environment: cloudflare
+    environment: *environment
     timeout-minutes: 60
     steps: *deploy-steps
