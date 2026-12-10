@@ -6,7 +6,7 @@ import pipelines_json from "./public/pipelines.json";
 // Build redirects from pipelines data
 let latestPipelineReleases = {};
 pipelines_json.remote_workflows.map(
-    (pipeline) => (latestPipelineReleases[pipeline.name] = `/${pipeline.name}/${pipeline.releases[0].tag_name}/`),
+    (pipeline) => (latestPipelineReleases[pipeline.name] = `/${pipeline.name}/${pipeline.releases[0].tag_name}`),
 );
 
 // https://astro.build/config
