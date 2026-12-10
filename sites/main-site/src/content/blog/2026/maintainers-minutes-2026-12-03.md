@@ -151,6 +151,6 @@ Maxime has since discussed it with the outreach and core teams, and [extending t
 
 ### End
 
-That's all folks! See you at the hackathon.
+That's all folks! Stay tuned for the next Maintainers Minutes.
 
 \- :heart: from your #maintainers team!
