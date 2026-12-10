@@ -192,7 +192,7 @@ Key rules:
 
 - Reference all input files via the [nf-core/test-datasets repository](https://github.com/nf-core/test-datasets), using `params.modules_testdata_base_path` with `checkIfExists`.
 - For optional input channels, pass `[]`, or `[[],[]]` if a meta map is required.
-- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`. For [`extract()`](#compressed-test-data) data, use `file('${db}')`.
+- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`. For [`extract()`](#compressed-test-data) data, use `file('${db}'){:nextflow}`.
 
 #### `then` block
 
@@ -389,11 +389,11 @@ nextflow_process {
 
 ### Compressed test data
 
-Decompress test data with the `extract()` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules.
+Decompress test data with the `extract(){:nextflow}` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules.
 It handles `.gz`, `.tar`, `.tar.*`, `.xz` and `.zip` files, and fails the test if it cannot download or decompress them.
 See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#extract---extract-an-archive).
 
-```nextflow
+```nextflow title="main.nf.test"
     test("sarscov2 - fastq") {
         def db
         setup {
@@ -415,13 +415,13 @@ See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#e
         }
 ```
 
-- Declare the variable (`def db`) before the `setup` block that assigns it: in the test, or at file level for a shared `setup`.
+- Declare the variable (`def db{:nextflow}`) before the `setup` block that assigns it: in the test, or at file level for a shared `setup`.
 - `params` are not available outside the process string ([nf-test#164](https://github.com/askimed/nf-test/issues/164)): read the test-data base path from `NXF_MODULES_TESTDATA_BASE`.
-- `path:` returns a file or folder inside the archive.
-- `extractDir: "${launchDir}/<dir>"` names the folder, for tools whose output depends on it. Never extract into `outputDir`.
-- `compression:` sets the format when the file name has no extension.
+- `path:{:nextflow}` returns a file or folder inside the archive.
+- `extractDir: "${launchDir}/<dir>"{:nextflow}` names the folder, for tools whose output depends on it. Never extract into `outputDir`.
+- `compression:{:nextflow}` sets the format when the file name has no extension.
 - Use `GUNZIP` and similar modules only to decompress the output of another `setup` module.
-- Stub tests use dummy inputs, such as `file('genome.fa', checkIfExists: false)`. A shared `setup` may still call `extract()`.
+- Stub tests use dummy inputs, such as `file('genome.fa', checkIfExists: false){:nextflow}`. A shared `setup` may still call `extract(){:nextflow}`.
 
 ## The `nextflow.config` file (optional)
 
