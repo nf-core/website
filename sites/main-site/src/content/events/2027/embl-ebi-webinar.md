@@ -13,7 +13,7 @@ locations:
 
 RNA structure helps determine how RNA molecules function. In this webinar, the RNAcentral team at EMBL-EBI introduces [nf-core/rnastructurome](https://nf-co.re/rnastructurome), a Nextflow pipeline for analysing high-throughput RNA structure-probing data from SHAPE and DMS experiments.
 
-Using example datasets, the webinar will demonstrate how to prepare inputs, run the pipeline, and interpret quality-control reports, nucleotide reactivity profiles, and predicted RNA secondary structures. 
+Using example datasets, the webinar will demonstrate how to prepare inputs, run the pipeline, and interpret quality-control reports, nucleotide reactivity profiles, and predicted RNA secondary structures.
 
 The session is aimed at researchers interested in RNA structure and chemical probing data. Previous nf-core experience is not required.
 
