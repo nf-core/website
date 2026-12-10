@@ -2,8 +2,6 @@
 import BuildTimestamp from "@components/footer/BuildTimestamp.svelte";
 
 const { md_github_url } = Astro.props;
-
-const buildTimestamp = new Date().toISOString();
 ---
 
 <footer class="subfooter bg-body-tertiary py-3">
@@ -18,7 +16,7 @@ const buildTimestamp = new Date().toISOString();
                     </a>
                 </div>
                 <div class="col text-secondary small d-none d-md-inline text-end">
-                    <BuildTimestamp timestamp={buildTimestamp} client:idle />
+                    <BuildTimestamp client:idle />
                 </div>
             </div>
         )}
