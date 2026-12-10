@@ -130,7 +130,7 @@ They also asked how the `nextflow` CLI should handle pipeline composition and pi
 - `install` feels like an odd keyword, and we wonder if it is similar to `nf-core modules install`
 - Most of us only ever use `nextflow run`
 
-We are not super happy with any change, but we think it is going in the right direction.
+Like most people, we are never super happy with change, but we think it is going in the right direction.
 
 ### nf-core-utils and nft-utils
 
