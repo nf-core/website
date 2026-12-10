@@ -23,8 +23,6 @@ Everyone is welcome: students, researchers and people from industry, from Univer
 
 # Logistics
 
-- **Dates:** Monday 15 to Wednesday 17 March 2027
-- **Hours:** 09:00 to 17:00 (COT, UTC-5)
 - **Room:** computer room of the Instituto de Genética
 - **Capacity:** 26 seats with computers. You can also bring your own laptop
 - **Format:** in person, synced with the main event on Slack
