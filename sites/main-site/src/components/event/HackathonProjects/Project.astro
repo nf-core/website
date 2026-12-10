@@ -29,8 +29,14 @@ const border_col = this_color ? { "border-left-color": this_color, "border-left-
             </a>
             {leaders && (
                 <div class="d-flex flex-shrink-0">
-                    {Object.keys(leaders).map((github, i) => (
-                        <Profile name={github} size={50} wrapperClasses={i > 0 ? "ms-n4 ms-sm-0" : ""} />
+                    {Object.keys(leaders).map((github, i, all) => (
+                        <Profile
+                            name={github}
+                            size={50}
+                            wrapperClasses={
+                                `position-relative z-${all.length - 1 - i}` + (i > 0 ? " ms-n4 ms-sm-0" : "")
+                            }
+                        />
                     ))}
                 </div>
             )}
