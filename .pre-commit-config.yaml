@@ -10,7 +10,7 @@ repos:
           - prettier@3.10.1
           - prettier-plugin-svelte@4.2.0
           - prettier-plugin-astro@1.1.2
-        files: \.(astro|svelte|mdx|md|yml|yaml)$
+        files: \.(astro|svelte|mdx|md|yml|yaml|jsonc)$
   - repo: local
     hooks:
       - id: check-api-catalog
@@ -19,7 +19,7 @@ repos:
         entry: node bin/check-api-catalog.js
         language: system
         pass_filenames: false
-        files: ^(sites/main-site/(public/.*|netlify\.toml)|bin/check-api-catalog\.js)$
+        files: ^(sites/main-site/public/.*|bin/check-api-catalog\.js)$
       - id: eslint
         name: Check for dead code (eslint)
         priority: 10

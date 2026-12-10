@@ -1,21 +1,23 @@
 {
-	"$schema": "../../node_modules/wrangler/config-schema.json",
-	"name": "nf-core-pipelines",
-	"compatibility_date": "2026-11-23",
-	"compatibility_flags": [
-		"global_fetch_strictly_public"
-	],
-	"assets": {
-		"not_found_handling": "404-page"
-	},
-	"routes": [
-		{"pattern": "nf-co.re/_astro-pipelines/*", "zone_name": "nf-co.re"},
-        {"pattern": "nf-co.re/pipelines", "zone_name": "nf-co.re"},
-        {"pattern": "nf-co.re/pipeline_health", "zone_name": "nf-co.re"},
-        {"pattern": "nf-co.re/pipeline_versions", "zone_name": "nf-co.re"}
-
-	],
-	"observability": {
-		"enabled": true
-	}
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "name": "nf-core-pipelines",
+    "compatibility_date": "2026-11-23",
+    "compatibility_flags": ["global_fetch_strictly_public"],
+    "assets": {
+        "not_found_handling": "404-page",
+    },
+    "routes": [
+        { "pattern": "nf-co.re/_astro-pipelines/*", "zone_name": "nf-co.re" },
+        // Exact routes (incl. trailing-slash forms) so this Worker redirects them to the bare path.
+        // Not `pipelines*`, which would also take main-site's /pipelines.json.
+        { "pattern": "nf-co.re/pipelines", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipelines/", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_health", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_health/", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_versions", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/pipeline_versions/", "zone_name": "nf-co.re" },
+    ],
+    "observability": {
+        "enabled": true,
+    },
 }

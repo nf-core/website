@@ -4,7 +4,7 @@ import SidebarStatsRow from "@components/sidebar/SidebarStatsRow.astro";
 import { formatDistance } from "date-fns";
 import GitHubProfilePicture from "@components/GitHubProfilePicture.astro";
 import TagSection from "@components/TagSection.svelte";
-import { getCollection } from "astro:content";
+import { getPipelineEvents } from "@utils/pipelineMarkdown";
 import { YouTube } from "@astro-community/astro-embed-youtube";
 
 const { meta, pipeline, version } = Astro.props;
@@ -37,7 +37,7 @@ export interface Props {
     pipeline: string;
     version: string;
 }
-const events = await getCollection("events", ({ data }) => data.embedAt === pipeline);
+const events = await getPipelineEvents(pipeline);
 const event = events[0];
 
 // Get YouTube video URL from event data

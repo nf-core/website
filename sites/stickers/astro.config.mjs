@@ -5,10 +5,6 @@ import { defineConfig } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   ...baseConfig,
-  build: {
-    ...baseConfig.build,
-    assetsPrefix: "https://nf-core-stickers.netlify.app/",
-  },
   integrations: [
     ...baseConfig.integrations.filter((i) => i.name !== "astro-icon"),
     icon({

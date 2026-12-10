@@ -1,0 +1,82 @@
+name: Preview build
+
+# Step 1 of 2 for PR previews: builds changed sites with the PR's code, WITHOUT secrets (also runs
+# for forks), and uploads artifacts. preview-deploy.yml deploys them in a separate, trusted run.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Find sites to preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # paths-filter lists the pull request's files through the API
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Find changed sub-sites
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/site-filters.yml
+
+      # main-site is always previewed. "shared" is not a site.
+      - name: Select sites
+        id: sites
+        env:
+          CHANGED: ${{ steps.filter.outputs.changes }}
+        run: |
+          sites=$(jq -c '["main-site"] + (. - ["shared"])' <<<"$CHANGED")
+          echo "Previewing: $sites"
+          echo "sites=$sites" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.site }}
+    needs: changes
+    # Forks stay on GitHub's runners: RunsOn's cache isolation isn't a boundary for untrusted code,
+    # and a poisoned cache entry could reach a production build.
+    runs-on: >-
+      ${{ github.event.pull_request.head.repo.full_name == github.repository
+      && format('runs-on={0}/runner=4cpu-linux-x64/extras=s3-cache', github.run_id)
+      || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.changes.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Read-only workflow token only: no secrets, since this runs the PR's code. Lower API rate limit.
+      - name: Build
+        uses: ./.github/actions/build-site
+        with:
+          site: ${{ matrix.site }}
+          github-token: ${{ github.token }}
+
+      - name: Upload build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-dist-${{ matrix.site }}
+          # .prerender is a build-time bundle, not deployed.
+          path: |
+            sites/${{ matrix.site }}/dist
+            !sites/${{ matrix.site }}/dist/server/.prerender
+          include-hidden-files: true # .assetsignore
+          retention-days: 3
+          if-no-files-found: error

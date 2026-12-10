@@ -3,7 +3,7 @@ import { S3Client, ListObjectsV2Command, GetObjectCommand } from "@aws-sdk/clien
 /**
  * Creates an anonymous S3 client for public bucket access
  */
-export function createS3Client() {
+function createS3Client() {
   return new S3Client({
     region: "eu-west-1",
     signer: { sign: async (request) => request },
@@ -14,7 +14,7 @@ export function createS3Client() {
   });
 }
 
-// One client for all requests, so connections are pooled and reused
+// Shared client, so connections are pooled
 const s3 = createS3Client();
 
 const MEGATESTS_BUCKET = "nf-core-awsmegatests";
@@ -66,15 +66,15 @@ async function listS3Objects(bucketName, prefix, delimiter) {
  * Fetches all objects with a given prefix from S3, returning empty arrays on S3 errors
  * @param {string} bucketName - S3 bucket name
  * @param {string} prefix - Object key prefix
- * @param {string} [delimiter] - Optional delimiter for folder-like structure
- * @returns {Promise<{bucketContents: Array, commonPrefixes: Array}>} Object containing Contents and CommonPrefixes arrays
+ * @returns {Promise<{bucketContents: Array}>} Object containing the Contents array
  */
-export async function fetchS3Objects(bucketName, prefix, delimiter) {
+async function fetchS3Objects(bucketName, prefix) {
   try {
-    return await listS3Objects(bucketName, prefix, delimiter);
+    const { bucketContents } = await listS3Objects(bucketName, prefix);
+    return { bucketContents };
   } catch (error) {
     console.warn(`Failed to fetch S3 objects for prefix ${prefix}:`, error);
-    return { bucketContents: [], commonPrefixes: [] };
+    return { bucketContents: [] };
   }
 }
 
@@ -141,9 +141,8 @@ export async function fetchCO2FootprintFiles(pipelineName, commitSha) {
 
 /**
  * Fetches the AWS megatest status of a pipeline release from the Nextflow execution reports on S3.
- * Reports are looked up in `pipeline_info/` of the results folder, or of its direct subfolders if it has none
- * (e.g. rnaseq runs each test configuration with its own outdir). Per folder, only the latest launch is kept.
- * Reports already parsed in `previous` are not downloaded again.
+ * Reports are read from `pipeline_info/` of the results folder or, if absent, of its subfolders
+ * (e.g. rnaseq). Per folder only the latest launch counts; reports already in `previous` are skipped.
  * @param {string} pipelineName - Name of the pipeline (e.g., 'rnaseq')
  * @param {string} commitSha - Git commit SHA of the release
  * @param {MegatestStatus|null} [previous] - Megatest status of the previous build

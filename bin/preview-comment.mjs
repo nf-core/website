@@ -1,25 +1,17 @@
 // The pull-request preview comment (see .github/workflows/preview-deploy.yml).
 // Runs in that trusted workflow, on data it got from the GitHub API and its own uploads, never from
 // the build. No API calls here: renderComment() is a pure function, so it can be tried out locally.
-import { existsSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { unstable_readConfig } from "wrangler";
+import { exactRoutePaths } from "./site-routes.mjs";
 
 // Sites without an exact route to land on. "latest" exists for every pipeline, so this doesn't go stale.
 const LANDING_OVERRIDES = { "pipeline-results": "/rnaseq/latest/results" };
 
 /**
  * Where a site's preview link lands: its first exact route in the trusted sites/<site>/wrangler.jsonc
- * (e.g. nf-co.re/docs -> /docs), else "/". A preview Worker only serves its own site, so the bare
- * workers.dev root of most sites is a 404.
+ * (e.g. nf-co.re/docs -> /docs), else "/".
  */
 export function landingPath(site) {
-    if (LANDING_OVERRIDES[site]) return LANDING_OVERRIDES[site];
-    const config = fileURLToPath(new URL(`../sites/${site}/wrangler.jsonc`, import.meta.url));
-    if (!/^[a-z0-9-]+$/.test(site) || !existsSync(config)) return "/";
-    const { routes = [] } = unstable_readConfig({ config }, { hideWarnings: true });
-    const route = routes.map((r) => (typeof r === "string" ? r : r.pattern)).find((p) => !p.includes("*"));
-    return route ? route.slice(route.indexOf("/")) : "/";
+    return LANDING_OVERRIDES[site] ?? exactRoutePaths(site)[0] ?? "/";
 }
 
 // Content collections that become pages: repo folder -> [site, URL prefix] (the glob() bases in content.config.ts).
@@ -70,16 +62,16 @@ export function changedPages(files) {
 }
 
 /**
- * Each site's build job from the "Preview build" run's jobs, as { <site>: job }. Job names come from
- * the PR's copy of preview-build.yml, so only "Build <plain site name>" is used.
+ * Each site's "<verb> <site>" job as { <site>: job }. Job names come from the PR's copy of
+ * preview-build.yml, so only a plain site name is accepted.
  */
-export function buildJobs(jobs) {
-    const builds = {};
+export function siteJobs(jobs, verb) {
+    const bySite = {};
     for (const job of jobs) {
-        const site = /^Build ([a-z0-9-]+)$/.exec(job.name)?.[1];
-        if (site) builds[site] = job;
+        const site = new RegExp(`^${verb} ([a-z0-9-]+)$`).exec(job.name)?.[1];
+        if (site) bySite[site] = job;
     }
-    return builds;
+    return bySite;
 }
 
 const MAX_PAGES = 20;
@@ -92,11 +84,18 @@ const MAX_PAGES = 20;
  * @param {string} p.buildRunUrl    link to that run
  * @param {Record<string, string | null>} p.uploads  per site: Preview URL, "" (none in wrangler's output) or null (failed)
  * @param {object[]} p.jobs         the build run's jobs (actions.listJobsForWorkflowRun)
+ * @param {object[]} [p.deployJobs] the deploy run's own jobs, to link a failed upload's log
  * @param {object[]} p.files        the PR's files (pulls.listFiles)
  */
-export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs, files }) {
-    const builds = buildJobs(jobs);
-    const link = (site, path) => `[${path}](${uploads[site]}${path === "/" ? "" : path})`;
+export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs, deployJobs = [], files }) {
+    const builds = siteJobs(jobs, "Build");
+    const deploys = siteJobs(deployJobs, "Deploy");
+    // Like nf-co.re, every link goes through main-site's preview, which forwards the other sites' paths
+    // to their previews from this run (or production, for sites this pull request didn't rebuild).
+    // If main-site's upload failed, each site's own preview, where only that site's pages work.
+    const throughMainSite = Boolean(uploads["main-site"]);
+    const link = (site, path) =>
+        `[${path}](${throughMainSite ? uploads["main-site"] : uploads[site]}${path === "/" ? "" : path})`;
 
     const buildCell = (job) => {
         if (!job) return "–";
@@ -108,7 +107,10 @@ export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs
     const previewCell = (site) => {
         if (uploads[site]) return link(site, landingPath(site));
         if (uploads[site] === "") return "deployed, no Preview URL in wrangler output";
-        if (uploads[site] === null) return "❌ upload failed";
+        if (uploads[site] === null) {
+            const log = deploys[site]?.html_url;
+            return log ? `❌ [upload failed](${log})` : "❌ upload failed";
+        }
         return "not updated";
     };
 
@@ -117,40 +119,72 @@ export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs
         (a, b) => (b === "main-site") - (a === "main-site") || a.localeCompare(b),
     );
 
-    const status =
-        buildConclusion === "success"
-            ? `✅ [Build passed](${buildRunUrl})`
-            : `❌ [Build failed](${buildRunUrl}): sites marked "not updated" still show their previous preview, if any.`;
-
-    const pages = changedPages(files).filter((p) => uploads[p.site]);
-    const changed = pages.length
+    // Failures go above the fold, in an alert; everything that worked is folded into "Build details".
+    const problems = sites.flatMap((site) => {
+        if (builds[site]?.conclusion === "failure") return [`- **${site}**: [build failed](${builds[site].html_url})`];
+        if (uploads[site] === null) {
+            const log = deploys[site]?.html_url;
+            return [`- **${site}**: ${log ? `[upload failed](${log})` : "upload failed"}`];
+        }
+        return [];
+    });
+    const failed = buildConclusion !== "success" || problems.length > 0;
+    const alert = failed
         ? [
-              "**Changed pages**",
-              "",
-              ...pages.slice(0, MAX_PAGES).map((p) => `- ${link(p.site, p.path)}`),
-              ...(pages.length > MAX_PAGES ? [`- … and ${pages.length - MAX_PAGES} more`] : []),
+              "> [!CAUTION]",
+              buildConclusion === "success"
+                  ? "> Some previews couldn't be updated: they still show their previous deployment, if any."
+                  : `> [Build failed](${buildRunUrl}): sites marked "not updated" still show their previous preview, if any.`,
+              ...(problems.length ? [">", ...problems.map((p) => `> ${p}`)] : []),
               "",
           ]
         : [];
 
-    return [
-        // A bare SHA, which GitHub shortens and links to the commit.
-        `### Cloudflare previews for ${sha}`,
+    // The changed pages, else each updated site's landing page.
+    const pages = changedPages(files).filter((p) => uploads[p.site]);
+    const targets = pages.length
+        ? pages
+        : sites.filter((site) => uploads[site]).map((site) => ({ site, path: landingPath(site) }));
+    const previewLinks = targets.length
+        ? [
+              "| Preview links |",
+              "| -- |",
+              ...targets.slice(0, MAX_PAGES).map((p) => `| ${link(p.site, p.path)} |`),
+              ...(targets.length > MAX_PAGES ? [`| … and ${targets.length - MAX_PAGES} more |`] : []),
+              "",
+          ]
+        : [];
+
+    const details = (summary, lines) => [
+        `<details><summary>${summary}</summary>`,
         "",
-        status,
-        "",
-        ...changed,
-        "| Site | Build | Preview |",
-        "| --- | --- | --- |",
-        ...sites.map((site) => `| ${site} | ${buildCell(builds[site])} | ${previewCell(site)} |`),
-        "",
-        "<details><summary>Links between sites don't work in previews</summary>",
-        "",
-        "Each preview is one site on its own workers.dev host, so a link into another site (e.g. /docs from main-site) 404s there; open it on that site's preview above.",
-        "Per-pipeline pages (/&lt;pipeline&gt;/…) on main-site's preview answer with the path to open on the pipelines or pipeline-results preview instead.",
+        ...lines.map((line) => (line ? `> ${line}` : ">")),
         "",
         "</details>",
         "",
-        "<sub>The previews are deleted when this pull request is closed.</sub>",
+    ];
+
+    return [
+        // A bare SHA, which GitHub shortens and links to the commit.
+        `### ${failed ? "❌" : "✅"} Website previews for ${sha}`,
+        "",
+        ...alert,
+        ...previewLinks,
+        ...(throughMainSite
+            ? details("Links between sub-sites go through main-site's preview", [
+                  "Like on nf-co.re, every link above opens main-site's preview, which forwards other sites' paths (e.g. `/docs`, `/<pipeline>/…`) to their previews from this run, or to nf-co.re for sites this pull request didn't change.",
+              ])
+            : details("Links between sub-sites don't work in these previews", [
+                  "main-site's preview isn't available, so each link opens that site's own preview on its own `workers.dev` host, where links into another site (e.g. `/docs` from `pipelines`) give a 404. Open those on that site's preview instead.",
+              ])),
+        ...details("Build details", [
+            buildConclusion === "success" ? `✅ [Build passed](${buildRunUrl})` : `❌ [Build failed](${buildRunUrl})`,
+            "",
+            "| Site | Build | Preview |",
+            "| --- | --- | --- |",
+            ...sites.map((site) => `| ${site} | ${buildCell(builds[site])} | ${previewCell(site)} |`),
+            "",
+            "Web previews are deleted when this pull request is closed.",
+        ]),
     ].join("\n");
 }

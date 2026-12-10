@@ -1,6 +1,6 @@
 import { basename, resolve } from "node:path";
 import mdx from '@astrojs/mdx';
-import netlify from "@astrojs/netlify";
+import cloudflare from '@astrojs/cloudflare';
 import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
@@ -12,8 +12,6 @@ import icon from "astro-icon";
 import { createEcConfig } from "./bin/satteri/expressive-code-config.ts";
 import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satteri/markdownConfig.ts";
 
-export const netlifyDevFeatures = { edgeFunctions: false };
-
 /**
  * Base Astro configuration shared across all nf-core subsites.
  * Import this and spread it into defineConfig() along with site-specific overrides.
@@ -21,11 +19,13 @@ export const netlifyDevFeatures = { edgeFunctions: false };
 export default {
     site: "https://nf-co.re/",
     output: "static",
-    // Netlify only caches node_modules in the base directory (the repo root), not in the
-    // workspace package dirs, so keep each site's cache (incremental build manifest, content
-    // data store) under the root node_modules to have it survive between deploys.
+    // Per-site build cache under the root node_modules, so CI can cache one path per site.
     cacheDir: resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd())),
-    adapter: netlify({ devFeatures: netlifyDevFeatures }),
+    // Prerender in Node: satteri and sharp can't run in workerd. "compile" optimises images at
+    // build time; the default ("cloudflare-binding") needs the Images binding.
+    adapter: cloudflare({ prerenderEnvironment: "node", imageService: "compile" }),
+    // Unused; otherwise the Cloudflare adapter adds a KV SESSION binding to every Worker.
+    session: false,
     prefetch: false,
     env: {
         schema: {
@@ -107,6 +107,8 @@ export default {
     build: {
         inlineStylesheets: "auto",
         format: "file",
+        // Own asset folder per site: a shared `/_astro/*` could only be routed to one Worker.
+        assets: `_astro-${basename(process.cwd())}`,
     },
     vite: {
         plugins: [yaml()],
@@ -159,12 +161,12 @@ export default {
             "unsplash.com",
             "avatars.githubusercontent.com",
             "github.com",
-            "nf-core-docs.netlify.app",
-            "nf-core-main-site.netlify.app",
         ],
         service: {
             entrypoint: "astro/assets/services/sharp",
         },
+        // Newsletter thumbnails are rendered from SVG headers too; ours are all committed, so safe.
+        dangerouslyProcessSVG: true,
     },
     markdown: satteriSharedMarkdownConfig(),
 };

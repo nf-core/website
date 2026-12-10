@@ -1,0 +1,4 @@
+# One prerendered page per release; ResultsBrowser.svelte reads the S3 prefix from the URL.
+/:pipeline/dev/results       /:pipeline/   302
+/:pipeline/dev/results/*     /:pipeline/   302
+/:pipeline/:version/results/*  /:pipeline/:version/results  200

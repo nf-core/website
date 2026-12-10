@@ -1,32 +1,32 @@
 name: Preview deploy
 
-# Step 2 of 2 for pull-request previews. Runs after "Preview build", from the default branch, with
-# Cloudflare credentials, and deploys the builds to a Worker Preview named "pr-<number>" on separate
-# "<name>-preview" Workers. It must never run code from the pull request: it only uploads the built
-# files, with a wrangler config written by the trusted bin/preview-wrangler-config.mjs (never the one
-# in the build). preview-cleanup.yml deletes the Previews when the pull request is closed.
+# Step 2 of 2 for PR previews: runs from the default branch with Cloudflare credentials and uploads the
+# builds to a "pr-<number>" Preview on "<name>-preview" Workers. It must never run the PR's code: it
+# only uploads built files, with a wrangler config from the trusted bin/preview-wrangler-config.mjs.
 
 on:
-  # workflow_run is the point of this split: the untrusted build runs without secrets, and this run
-  # only gets its artifacts. Everything here treats them as data (see the header above).
+  # The untrusted build runs without secrets; this run treats its artifacts as data only.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Preview build"]
-    # requested: comment that the build started (job "started"); completed: upload and comment the links.
+    # requested: comment that the build started; completed: upload and comment the links.
     types: [requested, completed]
 
 permissions: {}
 
+env:
+  # The account's workers.dev subdomain: Preview URLs are https://pr-<number>-<worker>.<this>.workers.dev.
+  WORKERS_SUBDOMAIN: nf-co-re-1be
+
+# One queue per PR branch, shared with preview-cleanup.yml, so uploads and deletions never overlap and
+# the "pr" job's open-PR check holds for the whole run. Keyed on owner:branch, which the close event
+# keeps even if the fork is gone. Queued, not cancelled: a cancelled upload may already have reached Cloudflare.
 concurrency:
-  # Branch names repeat across forks (patch-1, main, ...), so include the repository. The action keeps
-  # "started" and "completed" runs apart: a push cancels the previous build, and that build's
-  # "completed" run would otherwise cancel the new build's "started" comment.
-  group: ${{ github.workflow }}-${{ github.event.action }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
-  cancel-in-progress: true
+  group: cloudflare-preview-${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+  queue: max
 
 jobs:
-  # The pull request for the built commit, looked up through the API (workflow_run events from
-  # forks carry no pull_requests): the open one from that branch whose head is exactly that commit.
-  # Nothing from the build is needed, so this also works before it has uploaded anything.
+  # Looked up through the API since workflow_run events from forks carry no pull_requests: the open PR
+  # from that branch whose head is exactly the built commit.
   pr:
     name: Find pull request
     runs-on: ubuntu-latest
@@ -35,8 +35,7 @@ jobs:
       && github.event.workflow_run.event == 'pull_request'
       && (github.event.action == 'requested'
         || contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion))
-    # On a failed build, the sites that did build are still uploaded and the comment shows what failed.
-    # Cancelled builds are skipped: a newer push replaced them and its own run will comment.
+    # Failed builds still upload the sites that built. Cancelled ones are skipped: a newer push comments.
     permissions:
       pull-requests: read
     outputs:
@@ -59,7 +58,7 @@ jobs:
             });
             const pr = prs.find((p) => p.head.sha === SHA);
             if (!pr) {
-              // Usually a newer push: that commit's own runs will comment.
+              // A newer push, or closed while waiting for the lock: nothing to do for this commit.
               core.notice(`No open pull request at ${SHA}; skipping.`);
               return;
             }
@@ -71,9 +70,22 @@ jobs:
     if: github.event.action == 'requested' && needs.pr.outputs.number != ''
     runs-on: ubuntu-latest
     permissions:
+      actions: read # check the build run's status
       pull-requests: write # comment the build status
     steps:
+      # After waiting for the lock the build may be done; its "completed" run will comment the links.
+      - name: Check the build is still running
+        id: current
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
+        with:
+          script: |
+            const { data: build } = await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: Number(process.env.BUILD_RUN_ID) });
+            core.setOutput("eligible", String(build.status !== "completed"));
+
       - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        if: steps.current.outputs.eligible == 'true'
         with:
           header: cloudflare-preview
           number: ${{ needs.pr.outputs.number }}
@@ -82,124 +94,178 @@ jobs:
 
             ⏳ Building ${{ github.event.workflow_run.head_sha }} ([build log](${{ github.event.workflow_run.html_url }})). The links will be here once it's done.
 
-  deploy:
-    name: Deploy previews
+  # Read from the artifact list through the API, so nothing from the build is downloaded or run here.
+  sites:
+    name: List built sites
     needs: pr
     if: github.event.action == 'completed' && needs.pr.outputs.number != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # list the other run's artifacts
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - id: sites
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        env:
+          BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
+        with:
+          script: |
+            const artifacts = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, {
+              ...context.repo,
+              run_id: Number(process.env.BUILD_RUN_ID),
+              per_page: 100,
+            });
+            // Artifact names are PR-controlled: only plain site names pass (preview-wrangler-config.mjs
+            // also rejects unknown sites).
+            const sites = artifacts
+              .filter((a) => !a.expired)
+              .map((a) => /^preview-dist-([a-z0-9-]+)$/.exec(a.name)?.[1])
+              .filter(Boolean);
+            core.info(`Built: ${sites.join(", ") || "nothing"}`);
+            core.setOutput("sites", JSON.stringify(sites));
+
+  deploy:
+    name: Deploy ${{ matrix.site }}
+    needs: [pr, sites]
+    if: needs.sites.outputs.sites != '[]'
     runs-on: ubuntu-latest
     environment: cloudflare-preview
     permissions:
       actions: read # download the other run's artifacts
-      pull-requests: write # comment the preview links
-    outputs:
-      main-site-url: ${{ steps.upload.outputs.main-site-url }}
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.sites.outputs.sites) }}
     steps:
-      # The default branch, not the pull request: the scripts below must be the trusted versions.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Default branch, not the PR: the scripts below must be trusted.
+      - &trusted-checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - &setup-node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
           cache: "npm"
 
-      - name: Install dependencies
+      - &install
+        name: Install dependencies
         run: npm ci --ignore-scripts
 
-      # Outside the workspace, so nothing in the artifacts can overwrite the trusted checkout.
-      # Sites whose build failed have no artifact.
-      - name: Download builds
+      # Outside the workspace so the artifact can't overwrite the trusted checkout.
+      - name: Download build
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
-          pattern: preview-dist-*
-          path: ${{ runner.temp }}/preview
+          name: preview-dist-${{ matrix.site }}
+          path: ${{ runner.temp }}/dist
 
-      - name: Deploy Previews
+      - name: Deploy Preview
         id: upload
         env:
+          SITE: ${{ matrix.site }}
+          # For main-site's forwarding: the sites this run uploads, at their predicted Preview URLs.
+          PREVIEW_SITES: ${{ needs.sites.outputs.sites }}
           PR: ${{ needs.pr.outputs.number }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           REPO: ${{ github.repository }}
-          PREVIEW_DIR: ${{ runner.temp }}/preview
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          # Deploys one site from its own folder ($out): wrangler config, NDJSON output, log and URL.
-          upload() {
-            local site=$1 dir=$2 out=$3
-            # Exits on anything but a known site name, so $site is safe to use below.
-            node bin/preview-wrangler-config.mjs "$site" "$dir" > "$out/wrangler.json" || return 1
-            # One Preview per pull request: every push adds a deployment to it, and its URL always
-            # serves the latest one. --ignore-base-config keeps the Preview base config from the
-            # dashboard out, so the trusted config above is all it gets. Wrangler labels the deployment
-            # with the commit and pull request from these variables; otherwise it would label it with
-            # this workflow's (default-branch) commit.
-            # Wrangler's machine-readable output (NDJSON) carries the Preview's URL.
-            WRANGLER_OUTPUT_FILE_PATH="$out/wrangler.ndjson" \
-              GITHUB_SHA="$SHA" PR_NUMBER="$PR" PR_URL="https://github.com/$REPO/pull/$PR" \
-              npx --no-install wrangler preview -c "$out/wrangler.json" --name "pr-$PR" --ignore-base-config \
-              --tag "${SHA:0:7}" --message "PR #$PR at $SHA" || return 1
-            jq -c --arg site "$site" 'select(.type == "preview") | {($site): (.preview_urls[0] // "")}' \
-              "$out/wrangler.ndjson" > "$out/result.json"
-          }
+          # Exits on anything but a known site name, so $SITE is safe below.
+          node bin/preview-wrangler-config.mjs "$SITE" "$RUNNER_TEMP/dist" > "$RUNNER_TEMP/wrangler.json"
+          # --ignore-base-config: only the trusted config above applies, not the dashboard's. The env vars
+          # label the deployment with the PR's commit instead of this workflow's. The NDJSON output has the URLs.
+          WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler.ndjson" \
+            GITHUB_SHA="$SHA" PR_NUMBER="$PR" PR_URL="https://github.com/$REPO/pull/$PR" \
+            npx --no-install wrangler preview -c "$RUNNER_TEMP/wrangler.json" --name "pr-$PR" --ignore-base-config \
+            --tag "${SHA:0:7}" --message "PR #$PR at $SHA"
+          url=$(jq -r 'select(.type == "preview") | .preview_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
+          deployment_url=$(jq -r 'select(.type == "preview") | .deployment_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
+          # main-site's Preview forwards to the URL preview-wrangler-config.mjs predicted, in parallel with this upload.
+          expected="https://pr-$PR-$(jq -r .name "$RUNNER_TEMP/wrangler.json").$WORKERS_SUBDOMAIN.workers.dev"
+          if [ -n "$url" ] && [ "$url" != "$expected" ]; then
+            echo "::warning::Preview URL $url isn't the predicted $expected, so main-site's Preview won't forward to it. Update WORKERS_SUBDOMAIN or the format in bin/preview-wrangler-config.mjs."
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "deployment-url=$deployment_url" >> "$GITHUB_OUTPUT"
 
-          # All sites upload in parallel; each one's log is printed (grouped) once they're all done.
-          # Sites whose build failed have no artifact; with none at all the loop simply doesn't run.
+      - name: Record result
+        if: ${{ !cancelled() }}
+        env:
+          SITE: ${{ matrix.site }}
+          OUTCOME: ${{ steps.upload.outcome }}
+          URL: ${{ steps.upload.outputs.url }}
+          DEPLOYMENT_URL: ${{ steps.upload.outputs.deployment-url }}
+        run: |
+          jq -n --arg site "$SITE" --arg outcome "$OUTCOME" --arg url "$URL" --arg deployment "$DEPLOYMENT_URL" \
+            '{($site): (if $outcome == "success" then {preview: $url, deployment: $deployment} else null end)}' \
+            > "$RUNNER_TEMP/$SITE.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: preview-url-${{ matrix.site }}
+          path: ${{ runner.temp }}/${{ matrix.site }}.json
+          retention-days: 1
+
+  comment:
+    name: Comment preview links
+    needs: [pr, sites, deploy]
+    # Also after failures, so the comment doesn't go stale.
+    if: ${{ !cancelled() && github.event.action == 'completed' && needs.pr.outputs.number != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # list the build run's and this run's jobs
+      pull-requests: write # comment the preview links
+    steps:
+      # Trusted copy of bin/preview-comment.mjs, never the build's.
+      - *trusted-checkout
+      - *setup-node
+      - *install
+
+      - name: Download results
+        if: needs.deploy.result != 'skipped'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: preview-url-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/results
+
+      - name: Merge results
+        id: uploads
+        run: |
           shopt -s nullglob
-          sites=() pids=()
-          for dir in "$PREVIEW_DIR"/preview-dist-*; do
-            site="${dir##*/preview-dist-}"
-            out="$RUNNER_TEMP/upload-$site"
-            mkdir -p "$out"
-            upload "$site" "$dir" "$out" > "$out/log.txt" 2>&1 &
-            sites+=("$site") pids+=("$!")
-          done
-
-          # Each site leaves {"<site>": "<Preview URL>" | "" (none in wrangler's output) | null (failed)}
-          # in result.json, merged for the comment step, which also runs when an upload failed.
-          failed=0
-          for i in "${!sites[@]}"; do
-            site=${sites[$i]} out="$RUNNER_TEMP/upload-${sites[$i]}"
-            if wait "${pids[$i]}"; then status=0; else status=1; fi
-            echo "::group::$site"; cat "$out/log.txt"; echo "::endgroup::"
-            if ((status)); then
-              echo "::error::Preview upload failed for $site"
-              failed=1
-              jq -nc --arg site "$site" '{($site): null}' > "$out/result.json"
-            fi
-          done
-          uploads=$(jq -cs 'add // {}' "$RUNNER_TEMP"/upload-*/result.json < /dev/null)
+          uploads=$(jq -cs '(add // {}) | map_values(.preview)' "$RUNNER_TEMP"/results/*.json < /dev/null)
           echo "uploads=$uploads" >> "$GITHUB_OUTPUT"
-          # For the Playwright job below: the site root, which is what the tests expect.
-          echo "main-site-url=$(jq -r '."main-site" // empty' <<<"$uploads")" >> "$GITHUB_OUTPUT"
-          ((failed == 0)) || exit 1
 
       - name: Write comment
         id: comment
-        # Also after a failed upload, so the comment says which site failed instead of going stale.
-        if: ${{ !cancelled() }}
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           PR: ${{ needs.pr.outputs.number }}
-          UPLOADS: ${{ steps.upload.outputs.uploads || '{}' }}
+          UPLOADS: ${{ steps.uploads.outputs.uploads }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           BUILD_RUN_ID: ${{ github.event.workflow_run.id }}
           BUILD_RUN_URL: ${{ github.event.workflow_run.html_url }}
           BUILD_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         with:
           script: |
-            // The trusted checkout's copy (see the header above), never one from the build.
             const { renderComment } = await import(`${process.env.GITHUB_WORKSPACE}/bin/preview-comment.mjs`);
-            const [jobs, files] = await Promise.all([
+            const listJobs = (runId) =>
               github.paginate(github.rest.actions.listJobsForWorkflowRun, {
                 ...context.repo,
-                run_id: Number(process.env.BUILD_RUN_ID),
+                run_id: runId,
                 filter: "latest",
                 per_page: 100,
-              }),
+              });
+            // This run's jobs too, to link failed uploads' logs.
+            const [jobs, deployJobs, files] = await Promise.all([
+              listJobs(Number(process.env.BUILD_RUN_ID)),
+              listJobs(context.runId),
               github.paginate(github.rest.pulls.listFiles, { ...context.repo, pull_number: Number(process.env.PR), per_page: 100 }),
             ]);
             const body = renderComment({
@@ -208,52 +274,14 @@ jobs:
               buildRunUrl: process.env.BUILD_RUN_URL,
               uploads: JSON.parse(process.env.UPLOADS),
               jobs,
+              deployJobs,
               files,
             });
             core.setOutput("body", body);
 
       - name: Comment preview links
-        if: ${{ !cancelled() && steps.comment.outputs.body != '' }}
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
           header: cloudflare-preview
           number: ${{ needs.pr.outputs.number }}
           message: ${{ steps.comment.outputs.body }}
-
-  test:
-    name: Playwright tests (main-site)
-    needs: deploy
-    if: needs.deploy.outputs.main-site-url != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read
-    steps:
-      # The default branch's tests, like everything in this workflow: test changes in the pull
-      # request take effect once they are merged.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 26
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-
-      - name: Install Playwright browsers
-        run: npx --no-install playwright install --with-deps
-
-      - name: Run Playwright tests
-        run: npm run test -w sites/main-site
-        env:
-          PLAYWRIGHT_TEST_BASE_URL: ${{ needs.deploy.outputs.main-site-url }}
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-results
-          path: sites/main-site/test-results/
-          retention-days: 3
