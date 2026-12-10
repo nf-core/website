@@ -13,6 +13,10 @@ on:
 
 permissions: {}
 
+env:
+  # The account's workers.dev subdomain: Preview URLs are https://pr-<number>-<worker>.<this>.workers.dev.
+  WORKERS_SUBDOMAIN: nf-co-re-1be
+
 # One queue per PR branch, shared with preview-cleanup.yml, so uploads and deletions never overlap and
 # the "pr" job's open-PR check holds for the whole run. Keyed on owner:branch, which the close event
 # keeps even if the fork is gone. Queued, not cancelled: a cancelled upload may already have reached Cloudflare.
@@ -163,6 +167,8 @@ jobs:
         id: upload
         env:
           SITE: ${{ matrix.site }}
+          # For main-site's forwarding: the sites this run uploads, at their predicted Preview URLs.
+          PREVIEW_SITES: ${{ needs.sites.outputs.sites }}
           PR: ${{ needs.pr.outputs.number }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           REPO: ${{ github.repository }}
@@ -179,6 +185,11 @@ jobs:
             --tag "${SHA:0:7}" --message "PR #$PR at $SHA"
           url=$(jq -r 'select(.type == "preview") | .preview_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
           deployment_url=$(jq -r 'select(.type == "preview") | .deployment_urls[0] // empty' "$RUNNER_TEMP/wrangler.ndjson")
+          # main-site's Preview forwards to the URL preview-wrangler-config.mjs predicted, in parallel with this upload.
+          expected="https://pr-$PR-$(jq -r .name "$RUNNER_TEMP/wrangler.json").$WORKERS_SUBDOMAIN.workers.dev"
+          if [ -n "$url" ] && [ "$url" != "$expected" ]; then
+            echo "::warning::Preview URL $url isn't the predicted $expected, so main-site's Preview won't forward to it. Update WORKERS_SUBDOMAIN or the format in bin/preview-wrangler-config.mjs."
+          fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "deployment-url=$deployment_url" >> "$GITHUB_OUTPUT"
 

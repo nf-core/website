@@ -1,11 +1,17 @@
-// Forwards per-pipeline paths and landing pages that miss the exact sub-site routes.
+// Forwards per-pipeline paths, and the sub-sites' own routes when they reach main-site anyway (in
+// production Cloudflare routes those straight to the sub-site; on a preview everything lands here).
 declare const PIPELINE_ROUTE_NAMES: string[];
-declare const SUBSITE_SERVICES: Record<string, { site: string; landingPages: string[] }>;
+declare const SUBSITE_SERVICES: Record<string, { site: string; landingPages: string[]; prefixes: string[] }>;
 
 const landingPages = new Map<string, string>(
     Object.entries(SUBSITE_SERVICES).flatMap(([binding, { landingPages }]) =>
         landingPages.map((path) => [path, binding] as const),
     ),
+);
+
+// Wildcard routes such as /docs/ and /_astro-pipelines/.
+const prefixes: [prefix: string, binding: string][] = Object.entries(SUBSITE_SERVICES).flatMap(
+    ([binding, { prefixes }]) => prefixes.map((prefix) => [prefix, binding] as [string, string]),
 );
 
 type Groups = Record<string, string | undefined>;
@@ -69,6 +75,9 @@ export function forwardTarget(url: URL): { binding: string; site: string; url: U
         target.pathname = landingPath;
         return { binding: landingBinding, site: siteOf(landingBinding), url: target };
     }
+
+    const prefixBinding = prefixes.find(([prefix]) => url.pathname.startsWith(prefix))?.[1];
+    if (prefixBinding) return { binding: prefixBinding, site: siteOf(prefixBinding), url: new URL(url) };
 
     const first = url.pathname.split("/")[1];
     if (!PIPELINE_NAMES.has(first)) return null;

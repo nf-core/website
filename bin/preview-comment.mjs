@@ -8,8 +8,7 @@ const LANDING_OVERRIDES = { "pipeline-results": "/rnaseq/latest/results" };
 
 /**
  * Where a site's preview link lands: its first exact route in the trusted sites/<site>/wrangler.jsonc
- * (e.g. nf-co.re/docs -> /docs), else "/". A preview Worker only serves its own site, so the bare
- * workers.dev root of most sites is a 404.
+ * (e.g. nf-co.re/docs -> /docs), else "/".
  */
 export function landingPath(site) {
     return LANDING_OVERRIDES[site] ?? exactRoutePaths(site)[0] ?? "/";
@@ -91,7 +90,12 @@ const MAX_PAGES = 20;
 export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs, deployJobs = [], files }) {
     const builds = siteJobs(jobs, "Build");
     const deploys = siteJobs(deployJobs, "Deploy");
-    const link = (site, path) => `[${path}](${uploads[site]}${path === "/" ? "" : path})`;
+    // Like nf-co.re, every link goes through main-site's preview, which forwards the other sites' paths
+    // to their previews from this run (or production, for sites this pull request didn't rebuild).
+    // If main-site's upload failed, each site's own preview, where only that site's pages work.
+    const throughMainSite = Boolean(uploads["main-site"]);
+    const link = (site, path) =>
+        `[${path}](${throughMainSite ? uploads["main-site"] : uploads[site]}${path === "/" ? "" : path})`;
 
     const buildCell = (job) => {
         if (!job) return "–";
@@ -142,12 +146,13 @@ export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs
         "| --- | --- | --- |",
         ...sites.map((site) => `| ${site} | ${buildCell(builds[site])} | ${previewCell(site)} |`),
         "",
-        "<details><summary>Links between sites don't work in previews</summary>",
-        "",
-        "Each preview is one site on its own workers.dev host, so a link into another site (e.g. /docs from main-site) 404s there; open it on that site's preview above.",
-        "Per-pipeline pages (/&lt;pipeline&gt;/…) on main-site's preview answer with the path to open on the pipelines or pipeline-results preview instead.",
-        "",
-        "</details>",
+        ...(throughMainSite
+            ? [
+                  "<sub>All links open main-site's preview, which serves the other sites' pages from their previews above, or from nf-co.re for sites this pull request didn't change.</sub>",
+              ]
+            : [
+                  "<sub>main-site's preview isn't available, so each link opens that site's own preview, where links into other sites 404.</sub>",
+              ]),
         "",
         "<sub>The previews are deleted when this pull request is closed.</sub>",
     ].join("\n");
