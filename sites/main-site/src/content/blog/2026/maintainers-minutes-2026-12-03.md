@@ -42,7 +42,7 @@ The [agents RFC](https://github.com/nf-core/proposals/issues/141), led by Igor, 
 #### nf-migrate
 
 [nf-migrate](https://github.com/Skitionek/nf-migrate) was used to open automated template merge PRs on several pipelines.
-We will announce such large automated changes better in the future.
+We will announce such large automated changes in advance.
 
 #### AI-generated PRs, issues and comments
 
@@ -76,7 +76,8 @@ Resource requirements (CPU and memory) and support for subworkflows still need t
 #### Massive module updates
 
 Some contributors, assisted by agents, open a massive number of PRs on nf-core/modules.
-Updating for the sake of updating is not worth a human review, and we don't really want automation there either.
+If we ever want to update modules just for the sake of updating, we will set up an automation for it.
+Opening so many PRs this way is a waste of reviewers' time.
 Kevin has since updated the [modules PR template](https://github.com/nf-core/modules/blob/master/.github/PULL_REQUEST_TEMPLATE.md), which now asks which pipeline the PR is for, and why.
 
 #### Module templates
@@ -126,8 +127,8 @@ We agreed to gather feedback on the coming Nextflow updates, to share with the N
 
 They also asked how the `nextflow` CLI should handle pipeline composition and pipelines in the registry ([nextflow-io/nextflow#8015](https://github.com/nextflow-io/nextflow/pull/8015), [nextflow-io/nextflow#8129](https://github.com/nextflow-io/nextflow/pull/8129)).
 
-- The `-g` flag confused us
-- `install` feels like an odd keyword, and we wonder if it is similar to `nf-core modules install`
+- The purpose of the `-g` flag was unclear to us
+- We wondered whether `install` works like `nf-core modules install`
 - Most of us only ever use `nextflow run`
 
 Like most people, we are never super happy with change, but we think it is going in the right direction.
@@ -145,7 +146,7 @@ The next [hackathon](/events/2027/hackathon-march-2027) is coming in March 2027.
 We discussed projects, local sites and the clean-up before it.
 
 We also discussed how to deal with AI during the hackathon, for example with human-only issues.
-Hackathons should not be a stage for massive AI-generated PRs.
+Hackathons are about people working together, not about generating large numbers of PRs with AI.
 Maxime has since discussed it with the outreach and core teams, and [extending the AI policy](https://github.com/nf-core/website/pull/4609) to cover hackathons is in review.
 
 ### End
