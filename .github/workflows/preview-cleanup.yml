@@ -1,0 +1,99 @@
+name: Preview cleanup
+
+# Deletes a pull request's Worker Previews (see preview-deploy.yml) once it is closed or merged.
+# Cloudflare would otherwise keep them, serving the last build, until the per-Worker Preview limit
+# evicts them. A reopened pull request gets new ones from its next "Preview build".
+
+on:
+  # pull_request_target gives forks access to the Cloudflare token. Safe because nothing from the PR
+  # is checked out or run; only its identity is used.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  delete:
+    name: Delete previews
+    if: github.repository == 'nf-core/website'
+    runs-on: ubuntu-latest
+    # Same lock as preview-deploy.yml, so an in-flight upload finishes first. The head label survives
+    # a deleted fork.
+    concurrency:
+      group: cloudflare-preview-${{ github.event.pull_request.head.label }}
+      queue: max
+    environment: cloudflare-preview
+    permissions:
+      contents: read
+      pull-requests: write # replace the preview links comment
+    steps:
+      # The event can be stale after waiting for the lock: skip if the PR was reopened.
+      - name: Check pull request is still closed
+        id: pr
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .state)
+          if [[ "$state" == closed ]]; then
+            echo "closed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "PR #$PR reopened while waiting for cleanup. Skipping deletion."
+          fi
+
+      - if: steps.pr.outputs.closed == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - if: steps.pr.outputs.closed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          cache: "npm"
+
+      - name: Install dependencies
+        if: steps.pr.outputs.closed == 'true'
+        run: npm ci --ignore-scripts
+
+      # Every site, since changed files may differ from when previews were deployed; sites without one are skipped.
+      - name: Delete Previews
+        if: steps.pr.outputs.closed == 'true'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          failed=0
+          for config in sites/*/wrangler.jsonc; do
+            site=$(basename "$(dirname "$config")")
+            # Same trusted script as preview-deploy.yml; the folder argument is irrelevant here.
+            worker=$(node bin/preview-wrangler-config.mjs "$site" "$RUNNER_TEMP/unused" | jq -r .name)
+            echo "::group::$worker"
+            rc=0
+            output=$(npx --no-install wrangler preview delete --worker-name "$worker" --name "pr-$PR" \
+              --skip-confirmation 2>&1) || rc=$?
+            echo "$output"
+            if ((rc != 0)); then
+              # Nothing to delete is fine: no Preview (10025) or no preview Worker (10007/10090).
+              # Matched on error codes, which are stabler than messages. Anything else fails the job
+              # so the comment doesn't claim deleted previews that are still up.
+              case "$output" in
+                *"[code: 10025]"* | *"[code: 10007]"* | *"[code: 10090]"*) echo "No Preview pr-$PR on $worker." ;;
+                *) echo "::error::Deleting Preview pr-$PR on $worker failed"; failed=1 ;;
+              esac
+            fi
+            echo "::endgroup::"
+          done
+          ((failed == 0)) || exit 1
+
+      - name: Update comment
+        if: steps.pr.outputs.closed == 'true'
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: cloudflare-preview
+          number: ${{ github.event.pull_request.number }}
+          message: |
+            ### Cloudflare previews
+
+            🧹 The previews were deleted when this pull request was closed.

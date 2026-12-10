@@ -1,0 +1,72 @@
+---
+// Prerendered; /stats/* is rewritten to this page in public/_redirects, and the script picks the iframe sub-page from the URL.
+import PageLayout from "@layouts/PageLayout.astro";
+const STATS_ORIGIN = "https://nf-core-stats.netlify.app";
+---
+
+<PageLayout
+    title="nf-core in numbers"
+    subtitle="Measuring activity across the nf-core community"
+    mainpage_container={false}
+>
+    <div class="iframe-container w-100 d-flex align-items-start">
+        <i class="mt-5 m-auto text-success fa-regular fa-spinner-third fa-spin fa-3x"></i>
+        <iframe
+            class="d-none"
+            data-stats-origin={STATS_ORIGIN}
+            title="stats"
+            style="border:none;"
+            width="100%"
+            height="100%"
+        ></iframe>
+    </div>
+</PageLayout>
+
+<script>
+    const iframe = document.querySelector<HTMLIFrameElement>(".iframe-container iframe")!;
+    const STATS_ORIGIN = iframe.dataset.statsOrigin!;
+
+    function statsUrl(pathname: string): string {
+        const rest = pathname.replace(/^\/stats\/?/, "");
+        return `${STATS_ORIGIN}/${rest}`;
+    }
+
+    // Not an inline onload: the initial about:blank load would hide the spinner too early.
+    iframe.addEventListener(
+        "load",
+        () => {
+            iframe.classList.remove("d-none");
+            iframe.previousElementSibling?.classList.add("d-none");
+        },
+        { once: true },
+    );
+    iframe.src = statsUrl(window.location.pathname);
+
+    // Listen for messages from the iframe
+    window.addEventListener("message", function (event) {
+        console.log("event", event);
+        // Verify the origin of the message
+        if (event.origin !== STATS_ORIGIN) return;
+
+        // Check if the message contains URL information
+        if (event.data && event.data.type === "urlChange" && event.data.path) {
+            console.log("event.data.path", event.data.path);
+            // Update the browser URL without reloading the page
+            const newPath = `/stats${event.data.path}`;
+            if (window.location.pathname !== newPath) {
+                window.history.pushState({}, "", newPath);
+            }
+        }
+    });
+
+    // Handle browser back/forward buttons
+    window.addEventListener("popstate", function () {
+        iframe.src = statsUrl(window.location.pathname);
+    });
+</script>
+
+<style>
+    .iframe-container {
+        height: 1600px; /* TODO: Update if longer pages are added */
+    }
+</style>

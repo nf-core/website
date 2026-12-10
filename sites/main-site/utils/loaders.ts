@@ -2,8 +2,6 @@
 import type { AstroConfig, MarkdownHeading } from "astro";
 import type { Loader, LoaderContext } from "astro/loaders";
 import { octokit, getCurrentRateLimitRemaining } from "@components/octokit.js";
-import ProgressBar from "progress";
-import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
 import { optimize } from "svgo";
 
 // ========================================
@@ -67,18 +65,6 @@ interface GithubLoaderConfig {
     path: string | RegExp;
     processors: Processors;
     getDates?: boolean;
-}
-
-interface S3Object {
-    Key: string;
-    LastModified: Date;
-    ETag: string;
-    Size: number;
-    StorageClass: string;
-}
-
-interface S3Prefix {
-    Prefix: string;
 }
 
 // ========================================
@@ -259,26 +245,17 @@ class GitHubContentFetcher {
         private repo: string,
         private ref: string,
         private context: LoaderContext,
+        sourceRef = ref,
     ) {
-        this.baseUrl = `https://raw.githubusercontent.com/${org}/${repo}/${ref}`;
+        this.baseUrl = `https://raw.githubusercontent.com/${org}/${repo}/${sourceRef}`;
     }
 
-    /**
-     * Generic method to fetch data from GitHub
-     */
-    private async fetchData<T extends any>(filepath: string, type: "json" | "text"): Promise<T> {
+    private async fetchGitHubApi<T>(path: string): Promise<T> {
         try {
-            if (filepath.startsWith("https://api.github.com")) {
-                const response = await octokit.request("GET " + filepath.replace("https://api.github.com", ""));
-                return response.data as T;
-            }
-
-            const response = await fetchWithRetry(filepath);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-            return (type === "json" ? await response.json() : await response.text()) as T;
+            const response = await octokit.request(`GET ${path}`);
+            return response.data as T;
         } catch (error) {
-            console.error(`Failed to fetch ${filepath}:`, error);
+            console.error(`Failed to fetch https://api.github.com${path}:`, error);
             throw error;
         }
     }
@@ -289,29 +266,38 @@ class GitHubContentFetcher {
     async processFile(
         filepath: string,
         processors: Processors,
-        getDates: boolean,
-        additionalData: Record<string, unknown> = {},
-        noRenderExtensions: string[] = [],
-    ): Promise<string | undefined> {
+        {
+            getDates = false,
+            additionalData = {},
+            noRenderExtensions = [],
+            allowMissing = false,
+        }: {
+            getDates?: boolean;
+            additionalData?: Record<string, unknown>;
+            noRenderExtensions?: string[];
+            allowMissing?: boolean;
+        } = {},
+    ): Promise<string | null | undefined> {
         const { store, generateDigest, config, logger } = this.context;
         logger.info(`Processing ${this.org}/${this.repo}@${this.ref}/${filepath}`);
 
         // Generate unique ID for this file
-        const [id, extension] = filepath.split(".") ?? [];
+        const [id, extension] = filepath.split(".");
         const fileId = `${this.repo}/${this.ref}/${id}`;
 
         try {
             // Fetch file content
-            const body = await this.fetchData<string>(`${this.baseUrl}/${filepath}`, "text");
-            const digest = generateDigest(body);
+            const response = await fetchWithRetry(`${this.baseUrl}/${filepath}`);
+            if (allowMissing && response.status === 404) return null;
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const body = await response.text();
 
             // Get commit date if requested
             let lastCommit: string | null = null;
             if (getDates) {
                 try {
-                    const commits = await this.fetchData<GitHubCommit[]>(
-                        `https://api.github.com/repos/${this.org}/${this.repo}/commits?path=${filepath}&ref=${this.ref}`,
-                        "json",
+                    const commits = await this.fetchGitHubApi<GitHubCommit[]>(
+                        `/repos/${this.org}/${this.repo}/commits?path=${filepath}&ref=${this.ref}`,
                     );
                     lastCommit = commits[0]?.commit.committer.date || null;
                 } catch {
@@ -334,20 +320,21 @@ class GitHubContentFetcher {
             }
 
             // Store processed file
+            const data = {
+                id: fileId,
+                extension,
+                org: this.org,
+                repo: this.repo,
+                ref: this.ref,
+                lastCommit,
+                ...additionalData,
+            };
             store.set({
                 id: fileId,
-                data: {
-                    id: fileId,
-                    extension,
-                    org: this.org,
-                    repo: this.repo,
-                    ref: this.ref,
-                    lastCommit,
-                    ...additionalData,
-                },
+                data,
                 body,
                 ...(rendered ? { rendered } : {}),
-                digest,
+                digest: generateDigest([body, data]),
             });
 
             return fileId;
@@ -364,24 +351,19 @@ class GitHubContentFetcher {
         path,
         processors,
         getDates = false,
-        additionalData = {},
         concurrency = 5,
-        noRenderExtensions = [],
     }: {
         path: string | RegExp;
         processors: Processors;
         getDates?: boolean;
-        additionalData?: Record<string, unknown>;
         concurrency?: number;
-        noRenderExtensions?: string[];
     }): Promise<void> {
         const { logger, meta, store } = this.context;
         logger.debug(`Loading files from ${this.org}/${this.repo}@${this.ref}`);
 
         // Get tree data from GitHub
-        const treeData = await this.fetchData<{ sha: string; tree: GithubTreeLeaf[] }>(
-            `https://api.github.com/repos/${this.org}/${this.repo}/git/trees/${this.ref}?recursive=1`,
-            "json",
+        const treeData = await this.fetchGitHubApi<{ sha: string; tree: GithubTreeLeaf[] }>(
+            `/repos/${this.org}/${this.repo}/git/trees/${this.ref}?recursive=1`,
         );
 
         // Skip if tree hasn't changed (scope by repo and ref)
@@ -401,7 +383,7 @@ class GitHubContentFetcher {
         const ids = await parallelLimit(
             matchingLeaves.map((leaf) => () => {
                 logger.debug(`Processing ${leaf.path}`);
-                return this.processFile(leaf.path, processors, getDates, additionalData, noRenderExtensions);
+                return this.processFile(leaf.path, processors, { getDates });
             }),
             concurrency,
         );
@@ -422,50 +404,6 @@ class GitHubContentFetcher {
         meta.set(treeShaKey, treeData.sha);
         logger.debug("GitHub file processing completed successfully");
     }
-}
-
-// ========================================
-// AWS S3 HELPERS
-// ========================================
-
-/**
- * Helper function to get keys with prefixes from AWS S3
- */
-async function getS3KeysWithPrefixes(client: S3Client, prefixes: string[]) {
-    const keys: S3Object[] = [];
-    const commonPrefixes: S3Prefix[] = [];
-
-    for (const prefix of prefixes) {
-        let continuationToken: string | undefined = undefined;
-
-        do {
-            const command = new ListObjectsV2Command({
-                Bucket: "nf-core-awsmegatests",
-                Prefix: prefix,
-                ContinuationToken: continuationToken,
-                Delimiter: "/",
-            });
-
-            try {
-                const response = await client.send(command);
-
-                if (response.Contents) {
-                    keys.push(...(response.Contents as unknown as S3Object[]));
-                }
-
-                if (response.CommonPrefixes) {
-                    commonPrefixes.push(...(response.CommonPrefixes as unknown as S3Prefix[]));
-                }
-
-                continuationToken = (response as any).NextContinuationToken;
-            } catch (error) {
-                console.error(`Error retrieving keys for prefix ${prefix}:`, error);
-                return { keys: [], commonPrefixes: [] };
-            }
-        } while (continuationToken);
-    }
-
-    return { keys, commonPrefixes };
 }
 
 // ========================================
@@ -568,7 +506,8 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
         name: "pipeline-loader",
         load: async (context: LoaderContext) => {
             console.log("Starting pipeline loader");
-            getCurrentRateLimitRemaining();
+            const { store, meta, generateDigest } = context;
+            const activeIds = new Set<string>();
 
             // Flatten all pipeline+release combinations and process concurrently
             const allReleases = pipelines_json.remote_workflows.flatMap((pipeline) =>
@@ -577,19 +516,28 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
 
             await parallelLimit(
                 allReleases.map(({ pipeline, release }) => async () => {
-                    const fetcher = new GitHubContentFetcher("nf-core", pipeline.name, release.tag_name, context);
+                    const fetcher = new GitHubContentFetcher(
+                        "nf-core",
+                        pipeline.name,
+                        release.tag_name,
+                        context,
+                        release.tag_sha,
+                    );
 
-                    const filesToProcess = [...release.doc_files, "README.md"];
+                    const filesToProcess = new Set([...release.doc_files, "README.md"]);
                     if (release.has_schema) {
-                        filesToProcess.push("nextflow_schema.json");
+                        filesToProcess.add("nextflow_schema.json");
                     }
 
-                    const filePattern = new RegExp(`^(${filesToProcess.map((f) => f.replace(".", "\\.")).join("|")})$`);
+                    const cacheKey = `pipeline-files:${pipeline.name}:${release.tag_name}`;
+                    const digest = generateDigest([release.tag_sha, [...filesToProcess]]);
+                    const cached = JSON.parse(meta.get(cacheKey) ?? "null") as { digest: string; ids: string[] } | null;
+                    if (cached?.digest === digest && cached.ids.every((id) => store.has(id))) {
+                        for (const id of cached.ids) activeIds.add(id);
+                        return;
+                    }
 
-                    const processors = {
-                        ...createSchemaProcessor(context.renderMarkdown),
-                    };
-
+                    const processors = createSchemaProcessor(context.renderMarkdown);
                     const metadata = {
                         name: pipeline.name,
                         archived: pipeline.archived,
@@ -599,20 +547,31 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
                         stargazers_count: pipeline.stargazers_count,
                     };
 
-                    try {
-                        await fetcher.processFilesFromTree({
-                            path: filePattern,
-                            processors,
-                            getDates: false,
-                            additionalData: metadata,
-                            noRenderExtensions: ["md"],
-                        });
-                    } catch (error) {
-                        context.logger.error(`Error processing ${pipeline.name}@${release.tag_name}: ${error.message}`);
+                    // null = allowed to be missing, undefined = failed
+                    const results = await parallelLimit(
+                        [...filesToProcess].map((filepath) => () =>
+                            fetcher.processFile(filepath, processors, {
+                                additionalData: metadata,
+                                noRenderExtensions: ["md"],
+                                allowMissing: filepath === "README.md",
+                            }),
+                        ),
+                        5,
+                    );
+                    const ids = results.filter((id): id is string => !!id);
+                    for (const id of ids) activeIds.add(id);
+                    if (!results.includes(undefined)) {
+                        meta.set(cacheKey, JSON.stringify({ digest, ids }));
+                    } else {
+                        meta.delete(cacheKey);
                     }
                 }),
                 10,
             );
+
+            for (const id of store.keys()) {
+                if (!activeIds.has(id)) store.delete(id);
+            }
 
             console.log("Pipeline loader completed successfully");
         },
@@ -774,69 +733,3 @@ export function metroMapLoader(pipelines_json: PipelineJson): Loader {
     };
 }
 
-/**
- * AWS Results Loader - Fetches pipeline results from AWS S3
- */
-export function awsResultsLoader(pipelines_json: PipelineJson): Loader {
-    return {
-        name: "aws-results-loader",
-        load: async (context: LoaderContext) => {
-            const { logger, store } = context;
-            logger.info("Starting AWS S3 results loader");
-
-            try {
-                // Create S3 client (anonymous access)
-                const client = new S3Client({
-                    region: "eu-west-1",
-                    signer: { sign: async (request) => request },
-                    credentials: {
-                        accessKeyId: "",
-                        secretAccessKey: "",
-                    },
-                });
-
-                const progressBar = new ProgressBar("Processing pipeline: :pipeline [:bar] :percent :etas", {
-                    total: pipelines_json.remote_workflows.length,
-                });
-
-                // Process each pipeline and its releases
-                for (const pipeline of pipelines_json.remote_workflows) {
-                    progressBar.tick({ pipeline: pipeline.name });
-
-                    for (const release of pipeline.releases.filter((rel) => rel.tag_name !== "dev")) {
-                        const results_path = `results-${release.tag_sha}`;
-                        const version = release.tag_name;
-                        const pipelineName = pipeline.name;
-                        const entryId = `${pipelineName}/${version}/${results_path}`;
-                        const prefix = `${pipelineName}/${results_path}/`;
-
-                        // Fetch data from S3
-                        const { keys: bucketContents, commonPrefixes } = await getS3KeysWithPrefixes(client, [prefix]);
-
-                        // Skip if no content found
-                        if (bucketContents.length === 0 && commonPrefixes.length === 0) {
-                            logger.info(`No data found for ${prefix}`);
-                            continue;
-                        }
-
-                        // Store the entry
-                        store.set({
-                            id: entryId,
-                            data: {
-                                pipeline: pipelineName,
-                                version: version,
-                                results_path: results_path,
-                                content: bucketContents,
-                                commonPrefixes: commonPrefixes,
-                            },
-                        });
-                    }
-                }
-
-                logger.info("AWS results loader completed successfully");
-            } catch (error) {
-                logger.error(`Error in AWS results loader: ${error.message}`);
-            }
-        },
-    };
-}

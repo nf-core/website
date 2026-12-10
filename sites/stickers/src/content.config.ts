@@ -7,13 +7,25 @@ import { join } from "node:path";
 import { githubFileLoader } from "@utils/loaders";
 import { octokit } from "@components/octokit.js";
 
-// Fetch teams data for team sticker descriptions
-const teams = await octokit.request("GET /orgs/{org}/teams", {
-    org: "nf-core",
-    headers: {
-        "X-GitHub-Api-Version": "2022-11-28",
-    },
-});
+// Team descriptions need org read access, which preview-build tokens lack (403 "Resource not accessible
+// by integration"): build without them then.
+const fetchTeams = async () => {
+    try {
+        const { data } = await octokit.request("GET /orgs/{org}/teams", {
+            org: "nf-core",
+            headers: {
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        });
+        return data;
+    } catch (error) {
+        const { status, message } = error as { status?: number; message?: string };
+        if (status !== 403 || !message?.includes("Resource not accessible by integration")) throw error;
+        console.warn("GITHUB_TOKEN can't list the nf-core teams: building without team sticker descriptions");
+        return [];
+    }
+};
+const teams = await fetchTeams();
 
 const processPng = async (text: string, config: AstroConfig, filepath?: string) => {
     if (!filepath) {
@@ -63,9 +75,8 @@ const processPng = async (text: string, config: AstroConfig, filepath?: string) 
     }
     if (category === "teams") {
         description =
-            teams.data.find(
-                (team) => team.name === filepath.split("/").pop()?.replace("nf-core-", "").replace(".png", ""),
-            )?.description || description;
+            teams.find((team) => team.name === filepath.split("/").pop()?.replace("nf-core-", "").replace(".png", ""))
+                ?.description || description;
     }
 
     return {

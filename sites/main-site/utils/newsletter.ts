@@ -378,11 +378,18 @@ export function getFutureEvents<T extends { id: string; data: { start: Date } }>
     return itemsInAdjacentMonths<T>(events, eventDate, year, month, monthsAhead, 1, "asc");
 }
 
+let allProposalsPromise: Promise<RawProposal[]> | undefined;
+
 /**
  * Fetch approved proposals from nf-core/proposals GitHub repo.
- * Returns all proposals, to be filtered per-month in the page.
+ * Fetched once per build and filtered per month by callers.
  */
-async function fetchAllProposals(): Promise<RawProposal[]> {
+function fetchAllProposals(): Promise<RawProposal[]> {
+    allProposalsPromise ??= fetchAllProposalsUncached();
+    return allProposalsPromise;
+}
+
+async function fetchAllProposalsUncached(): Promise<RawProposal[]> {
     try {
         const issues = await octokit.paginate(octokit.rest.issues.listForRepo, {
             owner: "nf-core",
@@ -478,8 +485,8 @@ async function getNewsletterStaticPathsData(
     const advisories = await getCollectionFn("advisories");
 
     let allProposals: RawProposal[] = [];
-    // Proposals cost a lot of GitHub API calls and can stall a preview build for the full rate-limit reset.
-    if (!process.env.CONTEXT || process.env.CONTEXT === "production") {
+    // Skipped in previews: proposals cost many API calls and can stall on rate limits.
+    if (process.env.BUILD_CONTEXT !== "preview") {
         try {
             allProposals = await fetchAllProposals();
         } catch (e) {

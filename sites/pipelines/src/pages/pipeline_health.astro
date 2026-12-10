@@ -24,6 +24,152 @@ const countTrue = (fn) => {
         " (" + Math.round((activePipelines.filter(fn).length / activePipelines.length) * 100) + "%)",
     ];
 };
+
+const megatest = (p) => {
+    const { tag_name: tag, tag_sha: sha, megatest: m } = p.releases?.find((r) => r.tag_name !== "dev") ?? {};
+    const release = `${tag} (commit ${sha?.slice(0, 7)})`;
+    const workflow = p.repository_url + "/actions/workflows/awsfulltest.yml";
+    const results = `/${p.name}/${tag}/results/${p.name}/results-${sha}/`;
+    if (m === undefined) return { status: "unknown", link: workflow, message: "no AWS megatest information" };
+    if (m === null) {
+        return {
+            status: "not_tested",
+            link: workflow,
+            message: `not tested: no AWS megatest results for ${release} (not launched, or still queued)`,
+        };
+    }
+    if (m.status === "no_report") {
+        return {
+            status: "no_report",
+            link: results,
+            message: `AWS megatest results for ${release}, but no Nextflow execution report yet: still running, or stopped before writing it`,
+        };
+    }
+    const failed = m.runs.find((run) => run.status === "failed");
+    const succeeded = m.runs.filter((run) => run.status === "success").length;
+    const started = m.runs[0]?.report.match(/\d{4}-\d\d-\d\d/)?.[0];
+    return {
+        status: m.status,
+        // results viewer, opened on the execution report of the first failed run, else of the first run
+        link: results + (failed ?? m.runs[0]).report.replace(/[^/]*$/, "?file=$&"),
+        message:
+            `AWS megatest for ${release}${started ? `, run ${started}` : ""}: ` +
+            `${succeeded}/${m.runs.length} runs completed successfully` +
+            (failed ? `. Error: ${failed.error}` : ""),
+    };
+};
+// computed once, for the table rows and the footer total
+const megatests = new Map(pipelines.map((p) => [p, megatest(p)]));
+
+// Admins who are neither nf-core/core members nor org owners: undefined if unknown.
+// A helper because pipelines.json may predate the field, so its inferred type lacks it.
+const nonCoreAdmins = (p): string[] | undefined => p.non_core_admins ?? undefined;
+
+const plugins = ["nf-validation", "nf-schema", "nf-core-utils", "nf-co2footprint", "nf-prov"];
+
+// Header groups, in body-cell order. `span: 2`: each column covers a main | dev cell pair.
+// `&shy;` marks where a group name may wrap on small screens.
+const protection = (reviews: number) => {
+    const n = `${reviews} review${reviews > 1 ? "s" : ""}`;
+    return [
+        { label: "Status checks", title: "Minimum set of CI tests must pass" },
+        { label: "Non-stale reviews", title: "Reviews not marked stale after new commits" },
+        { label: "Code owners", title: "Code owner reviews not required" },
+        { label: n, title: `${n} required` },
+        { label: "Admins exempt", title: "Do not enforce rules for admins" },
+    ];
+};
+const headerGroups = [
+    {
+        name: "Re&shy;lease",
+        columns: [
+            { label: "Released", title: "Has at least one release" },
+            {
+                label: "After tools",
+                title: "Last release is after latest tools release (so up to date with template)",
+            },
+            { label: "<code>main</code> = release", title: "Master/Main branch is same commit as the last release" },
+        ],
+    },
+    {
+        name: "Code",
+        columns: [
+            {
+                label: "JSON Schema",
+                title: "Has a nextflow_schema.json file (in last release, dev if no release)",
+            },
+            {
+                label: "Dev activity",
+                title: "Has more than one commit to dev branch (not just initial creation commit)",
+            },
+            {
+                label: "DSL2",
+                title: "Has a modules directory, suggesting that it's a DSL2 pipeline (in last release, dev if no release)",
+            },
+            { label: "nf-test", title: "Uses nf-test" },
+            { label: "nf-test in dev", title: "Uses nf-test in dev branch" },
+            {
+                label: "AWS megatest",
+                title: "Latest release: all AWS megatest runs completed successfully (from the Nextflow execution reports). Yellow: not tested, or no execution report yet (still running, or stopped before writing it)",
+            },
+        ],
+    },
+    {
+        name: "Re&shy;pos&shy;i&shy;tory",
+        columns: [
+            { label: "Wikis", title: "Disable wikis" },
+            { label: "Issues", title: "Enable issues" },
+            { label: "Merge commits", title: "Allow merge commits" },
+            { label: "Rebase merging", title: "Allow rebase merging" },
+            { label: "Squash merges", title: "Do not allow squash merges" },
+            {
+                label: "Default branch",
+                title: "default branch ✅ `main` or ⚠️ `master` (released) or `dev` (no releases)",
+            },
+            {
+                label: "Branch in manifest",
+                title: "`defaultBranch` set in manifest of `nextflow.config` and matches default branch",
+            },
+            { label: "Keywords", title: "Minimum keywords set" },
+            { label: "Description", title: "Description must be set" },
+            { label: "Repo URL", title: "URL should be set to https://nf-co.re/[PIPELINE-NAME]" },
+        ],
+    },
+    {
+        name: "Team ac&shy;cess",
+        columns: [
+            { label: "contributors", title: "write access for nf-core/contributors" },
+            { label: "core", title: "admin access for nf-core/core" },
+            { label: "No other admins", title: "No admins besides nf-core/core members and org owners" },
+        ],
+    },
+    {
+        name: "Bran&shy;ches exist",
+        columns: [
+            { label: "<code>main</code>", title: "master/main branch must exist" },
+            { label: "<code>dev</code>", title: "dev branch must exist" },
+            { label: "<code>TEMPLATE</code>", title: "TEMPLATE branch must exist" },
+        ],
+    },
+    { name: "Pro&shy;tec&shy;tion: <code>main</code>", columns: protection(2) },
+    { name: "Pro&shy;tec&shy;tion: <code>dev</code>", columns: protection(1) },
+    {
+        name: "Plu&shy;gins (<code>main</code> | <code>dev</code>)",
+        span: 2,
+        columns: plugins.map((plugin) => ({
+            label: plugin,
+            title: `${plugin} plugin should be in nextflow.config`,
+        })),
+    },
+    {
+        name: "Tem&shy;plate (<code>main</code> | <code>dev</code>)",
+        span: 2,
+        columns: [
+            { label: "Params block", title: "Root `main.nf` declares a `params {}` block" },
+            { label: "PR-comment workflow", title: "Uses the secure pr-comment.yml workflow (nf-core/tools >= 4.0.3)" },
+        ],
+    },
+];
 ---
 
 <PageLayout
@@ -32,207 +178,48 @@ const countTrue = (fn) => {
     mainpage_container={false}
 >
     <div class="container-fluid main-content w-100 mw-100">
-        <table class="table table-hover table-sm w-100">
-            <thead>
-                <tr class="sticky-top-under z-1">
-                    <th class="small fw-normal p-1">Pipeline Name</th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Has at least one release"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Released
+        <table class="table table-hover table-sm align-middle health-table">
+            <thead class="sticky-top-under z-1">
+                <tr>
+                    <th rowspan="2" class="small fw-normal p-1">
+                        Pipeline Name
                     </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Last release is after latest tools release (so up to date with template)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Released after tools
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Master/Main branch is same commit as the last release"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        <code>master</code>/<code>main</code> = release
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Has a nextflow_schema.json file (in last release, dev if no release)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        JSON Schema
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Has more than one commit to dev branch (not just initial creation commit)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Dev activity
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Has a modules directory, suggesting that it's a DSL2 pipeline (in last release, dev if no release)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        DSL2
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Uses nf-test"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        nf-test
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Uses nf-test in dev branch"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        nf-test in dev
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Disable wikis"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Wikis
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Enable issues"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Issues
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Allow merge commits"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Merge commits
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Allow rebase merging"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Rebase merging
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Do not allow squash merges"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Squash merges
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="default branch ✅ `main` or ⚠️ `master` (released) or `dev` (no releases)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Default branch
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="`defaultBranch` set in manifest of `nextflow.config` and matches default branch"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Branch in manifest
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Minimum keywords set"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Keywords
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="Description must be set"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Description
-                    </th>
-                    <th
-                        class="small fw-normal p-1"
-                        title="URL should be set to https://nf-co.re/[PIPELINE-NAME]"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Repo URL
-                    </th>
-                    <th colspan="2" class="small fw-normal p-1 px-3" data-bs-placement="top">
-                        Team access
-                    </th>
-                    <th colspan="3" class="small fw-normal p-1 px-3" data-bs-placement="top">
-                        Branches exist
-                    </th>
-
-                    <th colspan="5" class="small fw-normal p-1 px-3" data-bs-placement="top">
-                        Branch protection: <code>master</code>/<code>main</code> branch
-                    </th>
-                    <th colspan="5" class="small fw-normal p-1 px-3" data-bs-placement="top">
-                        Branch protection: <code>dev</code>
-                    </th>
-                    {["nf-validation", "nf-schema", "nf-core-utils", "nf-co2footprint", "nf-prov"].map((plugin) => {
-                        return (
+                    {headerGroups.map(({ name, columns, span = 1 }) => (
+                        <th
+                            colspan={columns.length * span}
+                            class="small fw-normal text-center p-1 border-start d-xxl-none d-xxxxl-table-cell"
+                            set:html={name}
+                        />
+                    ))}
+                </tr>
+                <tr class="column-labels d-none d-xxl-table-row">
+                    {headerGroups.map(({ columns, span = 1 }) =>
+                        columns.map(({ label, title }, idx) => (
                             <th
-                                colspan="2"
-                                class="small fw-normal text-center p-1 px-3"
-                                title={`${plugin} plugin should be in nextflow.config`}
+                                colspan={span}
+                                class:list={["small fw-normal p-1", { "border-start": idx === 0 }]}
+                                {title}
                                 data-bs-toggle="tooltip"
-                                data-bs-placement="top"
-                            >
-                                Plugins: {plugin}
-                            </th>
-                        );
-                    })}
-                    <th
-                        colspan="2"
-                        class="small fw-normal text-center p-1 px-3"
-                        title="Root `main.nf` declares a `params {}` block"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        Params block
-                    </th>
-                    <th
-                        colspan="2"
-                        class="small fw-normal text-center p-1 px-3"
-                        title="Uses the secure pr-comment.yml workflow (nf-core/tools >= 4.0.3)"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="top"
-                    >
-                        PR-comment workflow
-                    </th>
+                                set:html={label}
+                            />
+                        )),
+                    )}
                 </tr>
             </thead>
             <tbody>
                 {pipelines.map((pipeline) => {
                     const mainOrMasterBranch = pipeline.main_branch_exists ? "main" : "master";
-                    const getCell = (condition?: any, link?: string, tooltip?: string, classes?: string) => (
+                    const otherAdmins = nonCoreAdmins(pipeline);
+                    const getCell = (
+                        condition?: any,
+                        link?: string,
+                        tooltip?: string,
+                        classes?: string,
+                        icon?: string,
+                    ) => (
                         <td
                             class={
-                                "text-center status " +
+                                "text-center status p-0 p-xxxxl-1 " +
                                 (condition
                                     ? condition === -1 || condition === undefined
                                         ? "status--unknown "
@@ -245,18 +232,40 @@ const countTrue = (fn) => {
                         >
                             {condition === -1 || condition === undefined ? (
                                 <a href={link} class="d-block text-secondary text-decoration-none">
-                                    ?
+                                    <span class="d-none d-xxxxl-inline">?</span>
                                 </a>
                             ) : (
-                                <a href={link} target="_blank">
-                                    {condition ? <i class="fas fa-check" /> : <i class="fas fa-times" />}
+                                <a href={link} target="_blank" class="d-block">
+                                    <i
+                                        class={
+                                            (icon ?? (condition ? "fas fa-check" : "fas fa-times")) +
+                                            " d-none d-xxxxl-inline-block"
+                                        }
+                                    />
                                 </a>
                             )}
                         </td>
                     );
+                    const naCell = (reason: string, classes = "") => (
+                        <td
+                            class={"text-center status status--na p-0 p-xxxxl-1 " + classes}
+                            data-bs-toggle="tooltip"
+                            title={`${pipeline.name}: ${reason}, check not applicable`}
+                        >
+                            <span class="text-secondary d-none d-xxxxl-inline">-</span>
+                        </td>
+                    );
+                    const megatestCell = () => {
+                        if (pipeline.archived) return naCell("archived");
+                        if (!(pipeline.releases?.length > 1)) return naCell("not yet released");
+                        const { status, link, message } = megatests.get(pipeline);
+                        const warningIcon = { not_tested: "fas fa-minus", no_report: "fas fa-hourglass-half" }[status];
+                        if (warningIcon) return getCell(true, link, message, "status--warning", warningIcon);
+                        return getCell({ success: true, failed: false }[status] ?? -1, link, message);
+                    };
                     return (
                         <tr class:list={[{ archived: pipeline.archived, collapse: pipeline.archived }]}>
-                            <td class="text-nowrap d-flex align-items-center justify-content-between">
+                            <td class="text-nowrap d-flex align-items-center justify-content-between py-0 py-xxxxl-1">
                                 {pipeline.name}
                                 <span class="d-flex align-items-center">
                                     {pipeline.archived && (
@@ -323,6 +332,8 @@ const countTrue = (fn) => {
                             {getCell(pipeline.has_nf_test, pipeline.repository_url, "uses nf-test")}
                             {/* nf-test in dev */}
                             {getCell(pipeline.has_nf_test_dev, pipeline.repository_url, "uses nf-test in dev branch")}
+                            {/* AWS megatest */}
+                            {megatestCell()}
                             {/* wikis */}
                             {getCell(!pipeline.has_wiki, pipeline.repository_url + "/settings", "disable wiki")}
                             {/* issues */}
@@ -388,6 +399,14 @@ const countTrue = (fn) => {
                                 pipeline.team_core_permission_admin ?? -1,
                                 pipeline.repository_url + "/settings/access",
                                 "admin access for nf-core/core",
+                            )}
+                            {/* Admins outside nf-core/core */}
+                            {getCell(
+                                otherAdmins && otherAdmins.length === 0,
+                                pipeline.repository_url + "/settings/access",
+                                otherAdmins?.length
+                                    ? `admins outside nf-core/core: ${otherAdmins.join(", ")}`
+                                    : "no admins besides nf-core/core members and org owners",
                                 " border-end",
                             )}
                             {/* Branches exist */}
@@ -455,25 +474,23 @@ const countTrue = (fn) => {
                             )}
 
                             {/* Plugins */}
-                            {["nf-validation", "nf-schema", "nf-core-utils", "nf-co2footprint", "nf-prov"].map(
-                                (name, idx) => [
-                                    getCell(
-                                        pipeline[`${mainOrMasterBranch}_nextflow_config_plugins`]?.some((p) =>
-                                            p.startsWith(name),
-                                        )
-                                            ? 1
-                                            : 0,
-                                        pipeline.repository_url + `/blob/${mainOrMasterBranch}/nextflow.config`,
-                                        `${name} plugin not in nextflow.config in ${mainOrMasterBranch}`,
-                                        idx === 1 ? "border-start" : "",
-                                    ),
-                                    getCell(
-                                        pipeline.dev_nextflow_config_plugins?.some((p) => p.startsWith(name)) ? 1 : 0,
-                                        pipeline.repository_url + "/blob/dev/nextflow.config",
-                                        `${name} plugin not in nextflow.config in dev`,
-                                    ),
-                                ],
-                            )}
+                            {plugins.map((name, idx) => [
+                                getCell(
+                                    pipeline[`${mainOrMasterBranch}_nextflow_config_plugins`]?.some((p) =>
+                                        p.startsWith(name),
+                                    )
+                                        ? 1
+                                        : 0,
+                                    pipeline.repository_url + `/blob/${mainOrMasterBranch}/nextflow.config`,
+                                    `${name} plugin not in nextflow.config in ${mainOrMasterBranch}`,
+                                    idx === 0 ? "border-start" : "",
+                                ),
+                                getCell(
+                                    pipeline.dev_nextflow_config_plugins?.some((p) => p.startsWith(name)) ? 1 : 0,
+                                    pipeline.repository_url + "/blob/dev/nextflow.config",
+                                    `${name} plugin not in nextflow.config in dev`,
+                                ),
+                            ])}
                             {/* Params block in main.nf */}
                             {getCell(
                                 pipeline[`${mainOrMasterBranch}_uses_params_block`],
@@ -487,23 +504,15 @@ const countTrue = (fn) => {
                                 "root main.nf declares a `params {}` block in dev",
                             )}
                             {/* Secure pr-comment.yml workflow */}
-                            {pipeline.releases?.length > 1 ? (
-                                getCell(
-                                    pipeline[`${mainOrMasterBranch}_has_pr_comment_workflow`],
-                                    pipeline.repository_url +
-                                        `/blob/${mainOrMasterBranch}/.github/workflows/pr-comment.yml`,
-                                    `uses the secure pr-comment.yml workflow in ${mainOrMasterBranch}`,
-                                    "border-start",
-                                )
-                            ) : (
-                                <td
-                                    class="text-center status status--unknown border-start"
-                                    data-bs-toggle="tooltip"
-                                    title={pipeline.name + ": not yet released, check not applicable"}
-                                >
-                                    <span class="text-secondary">-</span>
-                                </td>
-                            )}
+                            {pipeline.releases?.length > 1
+                                ? getCell(
+                                      pipeline[`${mainOrMasterBranch}_has_pr_comment_workflow`],
+                                      pipeline.repository_url +
+                                          `/blob/${mainOrMasterBranch}/.github/workflows/pr-comment.yml`,
+                                      `uses the secure pr-comment.yml workflow in ${mainOrMasterBranch}`,
+                                      "border-start",
+                                  )
+                                : naCell("not yet released", "border-start")}
                             {getCell(
                                 pipeline["dev_has_pr_comment_workflow"],
                                 pipeline.repository_url + "/blob/dev/.github/workflows/pr-comment.yml",
@@ -524,6 +533,7 @@ const countTrue = (fn) => {
                     <td class="text-center">{countTrue((p) => p.is_DSL2)}</td>
                     <td class="text-center">{countTrue((p) => p.has_nf_test)}</td>
                     <td class="text-center">{countTrue((p) => p.has_nf_test_dev)}</td>
+                    <td class="text-center">{countTrue((p) => megatests.get(p).status === "success")}</td>
                     <td class="text-center">{countTrue((p) => !p.has_wiki)}</td>
                     <td class="text-center">{countTrue((p) => p.has_issues)}</td>
                     <td class="text-center">{countTrue((p) => p.allow_merge_commit)}</td>
@@ -547,7 +557,8 @@ const countTrue = (fn) => {
                     <td class="text-center border-start">
                         {countTrue((p) => p.team_contributors_permission_push === true)}
                     </td>
-                    <td class="text-center border-end">{countTrue((p) => p.team_core_permission_admin === true)}</td>
+                    <td class="text-center">{countTrue((p) => p.team_core_permission_admin === true)}</td>
+                    <td class="text-center border-end">{countTrue((p) => nonCoreAdmins(p)?.length === 0)}</td>
                     <td class="text-center ms-3">{countTrue((p) => p.main_branch_exists || p.master_branch_exists)}</td>
                     <td class="text-center">{countTrue((p) => p.dev_branch_exists)}</td>
                     <td class="text-center border-end">{countTrue((p) => p.TEMPLATE_branch_exists)}</td>
@@ -581,7 +592,7 @@ const countTrue = (fn) => {
                             return <td class:list={["text-center", { "border-end": idx === 4 }]}>{count}</td>;
                         }),
                     )}
-                    {["nf-validation", "nf-schema", "nf-core-utils", "nf-co2footprint", "nf-prov"].map((name, idx) => [
+                    {plugins.map((name, idx) => [
                         <td class:list={["text-center", { "border-start": idx === 0 }]}>
                             {countTrue((p) =>
                                 p[(p.main_branch_exists ? "main" : "master") + "_nextflow_config_plugins"]?.some((pl) =>
@@ -638,8 +649,10 @@ const countTrue = (fn) => {
 </PageLayout>
 <style lang="scss">
     @import "@styles/_variables.scss";
-    th {
-        max-width: 10rem;
+    @include media-breakpoint-up(xxxxl) {
+        th {
+            max-width: 10rem;
+        }
     }
     tfoot {
         border-top-width: 2pt;
@@ -686,7 +699,8 @@ const countTrue = (fn) => {
             }
         }
     }
-    .status--unknown {
+    .status--unknown,
+    .status--na {
         background-color: transparent;
     }
     .archived {
@@ -694,5 +708,46 @@ const countTrue = (fn) => {
     }
     .btn-row:has(.hide-archived.show) .show-archived {
         display: none;
+    }
+
+    // xxl to xxxxl: no group names, but each column's label, rotated to fit the narrow cells.
+    @include media-breakpoint-between(xxl, xxxxl) {
+        .column-labels th {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg); // read bottom to top
+            white-space: nowrap;
+            text-align: start; // after the rotation: next to the data
+            line-height: 1;
+            padding: 0.25rem 0;
+        }
+    }
+
+    // Below xxxxl: colour-only cells, wrapped group names, vertical totals (cell tooltips name each check).
+    @include media-breakpoint-down(xxxxl) {
+        .health-table {
+            width: auto; // don't stretch to full width
+            th {
+                line-height: 1.2; // wrapped group names
+            }
+            td.status {
+                width: 0.6rem;
+                min-width: 0.6rem;
+                a {
+                    min-height: 1lh; // keep the cell clickable without its icon
+                }
+            }
+            // grey, to tell "unknown" from "not applicable" (empty)
+            td.status--unknown {
+                background-color: var(--bs-secondary-bg);
+            }
+            tfoot td:not(:first-child) {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+                white-space: nowrap;
+                font-size: $small-font-size;
+                line-height: 1;
+                padding: 0.25rem 0;
+            }
+        }
     }
 </style>

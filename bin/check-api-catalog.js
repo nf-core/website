@@ -6,15 +6,11 @@
 //   1. Drift    — every static file the catalog links to actually exists.
 //   2. Coverage — every static discovery file in public/ is listed in the catalog, so a
 //                 newly-added .json can't end up silently undiscoverable.
-//   3. CORS     — the api-catalog has an Access-Control-Allow-Origin rule in netlify.toml, so
-//                 a browser-based agent can fetch it cross-origin. The catalog is the single
-//                 entry point; the resources it lists are served same-origin everywhere and
-//                 read server-side by crawlers, so they don't need their own CORS rules.
+//   3. CORS     — the api-catalog has an Access-Control-Allow-Origin rule in public/_headers
+//                 (see that file for why only the catalog needs one).
 //
-// Only .json/.txt files are checked, since those are the discovery resources that exist as
-// static source. Page routes (/docs/) and build-generated files (sitemap-index.xml) aren't
-// static source, so they're out of scope — verifying those resolve is the live
-// broken-link-checker's job against the Netlify preview.
+// Only static .json/.txt files are checked; page routes and build-generated files are
+// covered by the Playwright tests against the preview.
 
 import { readFileSync, existsSync, readdirSync } from 'fs';
 import path from 'path';
@@ -22,7 +18,7 @@ import path from 'path';
 const SITE = 'https://nf-co.re';
 const PUBLIC = path.join(path.resolve(), 'sites/main-site/public');
 const CATALOG = path.join(PUBLIC, '.well-known/api-catalog');
-const NETLIFY = path.join(PUBLIC, '..', 'netlify.toml');
+const HEADERS = path.join(PUBLIC, '_headers');
 
 // Extensions that exist as static source files in public/, so can be checked on disk.
 const STATIC_EXTS = new Set(['.json', '.txt']);
@@ -70,16 +66,19 @@ for (const name of readdirSync(PUBLIC)) {
 
 // 3. CORS: the api-catalog must be cross-origin readable so browser-based agents can fetch it.
 const corsPaths = new Set();
-const tomlCode = readFileSync(NETLIFY, 'utf8')
-  .split('\n')
-  .filter((l) => !l.trim().startsWith('#')) // drop comments (they mention the header name)
-  .join('\n');
-for (const block of tomlCode.split('[[headers]]').slice(1)) {
-  const forPath = block.match(/for\s*=\s*"([^"]+)"/)?.[1];
-  if (forPath && /Access-Control-Allow-Origin/.test(block)) corsPaths.add(forPath);
+const headerLines = existsSync(HEADERS) ? readFileSync(HEADERS, 'utf8').split('\n') : [];
+let pattern = null;
+for (const line of headerLines) {
+  if (!line.trim() || line.trimStart().startsWith('#')) continue;
+  if (!/^\s/.test(line)) {
+    pattern = line.trim(); // unindented: starts a new URL pattern block
+  } else if (pattern && /^access-control-allow-origin\s*:\s*\S/i.test(line.trim())) {
+    corsPaths.add(pattern); // header names are case-insensitive; an empty value doesn't count
+  }
 }
+
 if (!corsPaths.has(CATALOG_PATH)) {
-  errors.push(`${CATALOG_PATH} has no Access-Control-Allow-Origin rule in netlify.toml; agents can't fetch it cross-origin.`);
+  errors.push(`${CATALOG_PATH} has no Access-Control-Allow-Origin rule in public/_headers; agents can't fetch it cross-origin.`);
 }
 
 if (errors.length) {
@@ -87,4 +86,4 @@ if (errors.length) {
   for (const e of errors) console.error('  • ' + e);
   process.exit(1);
 }
-console.log('✓ api-catalog matches the discovery files in public/ and netlify.toml CORS rules.');
+console.log('✓ api-catalog matches the discovery files in public/ and the _headers CORS rules.');
