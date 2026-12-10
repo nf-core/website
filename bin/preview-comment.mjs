@@ -119,41 +119,72 @@ export function renderComment({ sha, buildConclusion, buildRunUrl, uploads, jobs
         (a, b) => (b === "main-site") - (a === "main-site") || a.localeCompare(b),
     );
 
-    const status =
-        buildConclusion === "success"
-            ? `✅ [Build passed](${buildRunUrl})`
-            : `❌ [Build failed](${buildRunUrl}): sites marked "not updated" still show their previous preview, if any.`;
-
-    const pages = changedPages(files).filter((p) => uploads[p.site]);
-    const changed = pages.length
+    // Failures go above the fold, in an alert; everything that worked is folded into "Build details".
+    const problems = sites.flatMap((site) => {
+        if (builds[site]?.conclusion === "failure") return [`- **${site}**: [build failed](${builds[site].html_url})`];
+        if (uploads[site] === null) {
+            const log = deploys[site]?.html_url;
+            return [`- **${site}**: ${log ? `[upload failed](${log})` : "upload failed"}`];
+        }
+        return [];
+    });
+    const failed = buildConclusion !== "success" || problems.length > 0;
+    const alert = failed
         ? [
-              "**Changed pages**",
-              "",
-              ...pages.slice(0, MAX_PAGES).map((p) => `- ${link(p.site, p.path)}`),
-              ...(pages.length > MAX_PAGES ? [`- … and ${pages.length - MAX_PAGES} more`] : []),
+              "> [!CAUTION]",
+              buildConclusion === "success"
+                  ? "> Some previews couldn't be updated: they still show their previous deployment, if any."
+                  : `> [Build failed](${buildRunUrl}): sites marked "not updated" still show their previous preview, if any.`,
+              ...(problems.length ? [">", ...problems.map((p) => `> ${p}`)] : []),
               "",
           ]
         : [];
 
+    // The changed pages, else each updated site's landing page.
+    const pages = changedPages(files).filter((p) => uploads[p.site]);
+    const targets = pages.length
+        ? pages
+        : sites.filter((site) => uploads[site]).map((site) => ({ site, path: landingPath(site) }));
+    const previewLinks = targets.length
+        ? [
+              "| Preview links |",
+              "| -- |",
+              ...targets.slice(0, MAX_PAGES).map((p) => `| ${link(p.site, p.path)} |`),
+              ...(targets.length > MAX_PAGES ? [`| … and ${targets.length - MAX_PAGES} more |`] : []),
+              "",
+          ]
+        : [];
+
+    const details = (summary, lines) => [
+        `<details><summary>${summary}</summary>`,
+        "",
+        ...lines.map((line) => (line ? `> ${line}` : ">")),
+        "",
+        "</details>",
+        "",
+    ];
+
     return [
         // A bare SHA, which GitHub shortens and links to the commit.
-        `### Cloudflare previews for ${sha}`,
+        `### ${failed ? "❌" : "✅"} Website previews for ${sha}`,
         "",
-        status,
-        "",
-        ...changed,
-        "| Site | Build | Preview |",
-        "| --- | --- | --- |",
-        ...sites.map((site) => `| ${site} | ${buildCell(builds[site])} | ${previewCell(site)} |`),
-        "",
+        ...alert,
+        ...previewLinks,
         ...(throughMainSite
-            ? [
-                  "<sub>All links open main-site's preview, which serves the other sites' pages from their previews above, or from nf-co.re for sites this pull request didn't change.</sub>",
-              ]
-            : [
-                  "<sub>main-site's preview isn't available, so each link opens that site's own preview, where links into other sites 404.</sub>",
-              ]),
-        "",
-        "<sub>The previews are deleted when this pull request is closed.</sub>",
+            ? details("Links between sub-sites go through main-site's preview", [
+                  "Like on nf-co.re, every link above opens main-site's preview, which forwards other sites' paths (e.g. `/docs`, `/<pipeline>/…`) to their previews from this run, or to nf-co.re for sites this pull request didn't change.",
+              ])
+            : details("Links between sub-sites don't work in these previews", [
+                  "main-site's preview isn't available, so each link opens that site's own preview on its own `workers.dev` host, where links into another site (e.g. `/docs` from `pipelines`) give a 404. Open those on that site's preview instead.",
+              ])),
+        ...details("Build details", [
+            buildConclusion === "success" ? `✅ [Build passed](${buildRunUrl})` : `❌ [Build failed](${buildRunUrl})`,
+            "",
+            "| Site | Build | Preview |",
+            "| --- | --- | --- |",
+            ...sites.map((site) => `| ${site} | ${buildCell(builds[site])} | ${previewCell(site)} |`),
+            "",
+            "Web previews are deleted when this pull request is closed.",
+        ]),
     ].join("\n");
 }
