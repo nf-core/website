@@ -187,12 +187,12 @@ const headerGroups = [
                     {headerGroups.map(({ name, columns, span = 1 }) => (
                         <th
                             colspan={columns.length * span}
-                            class="small fw-normal text-center p-1 border-start"
+                            class="small fw-normal text-center p-1 border-start d-xxl-none d-xxxxl-table-cell"
                             set:html={name}
                         />
                     ))}
                 </tr>
-                <tr class="d-none d-xxxxl-table-row">
+                <tr class="column-labels d-none d-xxl-table-row">
                     {headerGroups.map(({ columns, span = 1 }) =>
                         columns.map(({ label, title }, idx) => (
                             <th
@@ -708,6 +708,18 @@ const headerGroups = [
     }
     .btn-row:has(.hide-archived.show) .show-archived {
         display: none;
+    }
+
+    // xxl to xxxxl: no group names, but each column's label, rotated to fit the narrow cells.
+    @include media-breakpoint-between(xxl, xxxxl) {
+        .column-labels th {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg); // read bottom to top
+            white-space: nowrap;
+            text-align: start; // after the rotation: next to the data
+            line-height: 1;
+            padding: 0.25rem 0;
+        }
     }
 
     // Below xxxxl: colour-only cells, wrapped group names, vertical totals (cell tooltips name each check).
