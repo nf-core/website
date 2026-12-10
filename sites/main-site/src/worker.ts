@@ -2,8 +2,13 @@ import { handle } from "@astrojs/cloudflare/handler";
 import { forwardTarget } from "./worker/pipeline-routing";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
 
-// Optional: pull-request previews have no service bindings.
-type Env = Partial<Record<string, Fetcher>>;
+// The service bindings, and on a pull-request preview (which has none) PREVIEW_ORIGINS from
+// bin/preview-wrangler-config.mjs: binding -> origin of that site's Preview from the same run, or
+// production for a site the pull request didn't rebuild.
+type Env = Partial<Record<string, Fetcher>> & { PREVIEW_ORIGINS?: Record<string, string> };
+
+// `manual`: pass the target's redirects to the visitor instead of following them in the target Worker.
+const FORWARD: RequestInit = { redirect: "manual" };
 
 export default {
     async fetch(request, env, ctx) {
@@ -13,16 +18,13 @@ export default {
         const target = forwardTarget(url);
         if (target) {
             const service = env[target.binding];
-            if (!service) {
-                // Preview without bindings: say where the page lives instead of a silent 404.
-                return new Response(
-                    `${url.pathname} is served by the ${target.site} site (${target.url.pathname}).\n` +
-                        `Open that path on the ${target.site} preview; previews don't forward between sites.\n`,
-                    { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } },
-                );
+            if (service) return service.fetch(new Request(target.url, request), FORWARD);
+
+            const origin = env.PREVIEW_ORIGINS?.[target.binding];
+            if (origin) {
+                const previewUrl = new URL(target.url.pathname + target.url.search, origin);
+                return fetch(new Request(previewUrl, request), FORWARD);
             }
-            // `manual`: pass the target's redirects to the visitor instead of following them in the target Worker.
-            return service.fetch(new Request(target.url, request), { redirect: "manual" });
         }
         return handle(request, env, ctx);
     },

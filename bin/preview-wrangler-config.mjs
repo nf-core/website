@@ -10,9 +10,17 @@
 // sites/<site>/wrangler.jsonc on the default branch, restricted to an allow-list of fields, plus the
 // paths of the built files. Previews also go to separate "<name>-preview" Workers, so they never
 // share settings or secrets with the production Workers.
+//
+// For a site with service bindings (main-site), every binding becomes an entry of the PREVIEW_ORIGINS
+// var, so the preview forwards over HTTP instead (see below why it has no bindings): to that site's
+// Preview from this run if it uploads one, otherwise to production, since a site the pull request
+// didn't rebuild is unchanged. The sites upload in parallel, so their Preview URLs are predicted from
+// env vars set by preview-deploy.yml: PREVIEW_SITES (JSON list of the sites this run uploads), PR and
+// WORKERS_SUBDOMAIN. The workflow warns if a site's actual Preview URL differs.
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { unstable_readConfig } from "wrangler";
+import { siteOfWorker } from "./site-routes.mjs";
 
 const [site, distArg] = process.argv.slice(2);
 // A plain folder name (also what keeps $site shell-safe in the workflow) that has a trusted wrangler config.
@@ -31,6 +39,24 @@ const clientDir = join(dist, "client");
 const entry = join(dist, "server", "entry.mjs");
 const hasWorker = existsSync(entry);
 
+const PRODUCTION_ORIGIN = "https://nf-co.re";
+
+// binding -> where it forwards, e.g. PIPELINES -> https://pr-1-nf-core-pipelines-preview.x.workers.dev
+const origins = {};
+if (trusted.services?.length) {
+    const { PR: pr, WORKERS_SUBDOMAIN: subdomain, PREVIEW_SITES } = process.env;
+    if (!/^\d+$/.test(pr ?? "") || !/^[a-z0-9-]+$/.test(subdomain ?? "")) {
+        console.error(`${site} has service bindings: PR and WORKERS_SUBDOMAIN must be set`);
+        process.exit(1);
+    }
+    const uploaded = new Set(JSON.parse(PREVIEW_SITES || "[]"));
+    for (const { binding, service } of trusted.services) {
+        origins[binding] = uploaded.has(siteOfWorker(service))
+            ? `https://pr-${pr}-${service}-preview.${subdomain}.workers.dev`
+            : PRODUCTION_ORIGIN;
+    }
+}
+
 const config = {
     name: `${trusted.name}-preview`,
     compatibility_date: trusted.compatibility_date,
@@ -39,9 +65,10 @@ const config = {
     preview_urls: true,
     // `wrangler preview` refuses to run without a `previews` block (an empty one is enough). It holds
     // the Preview's bindings and runtime settings: top-level ones only apply to `wrangler deploy`,
-    // which never runs for these Workers. No bindings, so only observability carries over.
+    // which never runs for these Workers. No bindings: only observability and PREVIEW_ORIGINS.
     previews: {
         ...(trusted.observability && { observability: trusted.observability }),
+        ...(Object.keys(origins).length > 0 && { vars: { PREVIEW_ORIGINS: origins } }),
     },
     assets: {
         directory: clientDir,
@@ -58,8 +85,8 @@ const config = {
         // No service bindings (trusted.services is deliberately dropped). A binding reaches the target
         // Worker's deployed version, never this pull request's preview of it, so main-site's preview
         // would show production pipeline pages and hide the PR's changes. It would also make every
-        // preview depend on the production Workers existing. main-site's worker.ts answers those
-        // paths with a pointer to the other site's preview instead.
+        // preview depend on the production Workers existing. A binding can't reach another Worker's
+        // Preview either, so main-site's worker.ts fetches PREVIEW_ORIGINS over HTTP instead.
     }),
 };
 

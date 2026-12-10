@@ -1,28 +1,21 @@
 import baseConfig from "../../astro.config.base.mjs";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
-import { readdirSync } from "node:fs";
-import { exactRoutePaths, readSiteConfig, SITES_DIR } from "../../bin/site-routes.mjs";
+import { exactRoutePaths, readSiteConfig, siteOfWorker, wildcardRoutePrefixes } from "../../bin/site-routes.mjs";
 import pipelines from "./public/pipelines.json";
 
 /**
- * Per service binding: the sub-site folder it reaches and its exact (landing page) routes, for
- * src/worker/pipeline-routing.ts. Read from the wrangler configs so they stay the only lists.
+ * Per service binding: the sub-site folder it reaches, its exact (landing page) routes and its
+ * wildcard route prefixes, for src/worker/pipeline-routing.ts. Read from the wrangler configs so
+ * they stay the only lists.
  */
 function subsiteServices() {
-    const siteByWorker = new Map(
-        readdirSync(SITES_DIR).flatMap((site) => {
-            const config = readSiteConfig(site);
-            return config ? [[config.name, site]] : [];
-        }),
-    );
-
     const services = {};
     for (const { binding, service } of readSiteConfig("main-site").services) {
-        const site = siteByWorker.get(service);
+        const site = siteOfWorker(service);
         if (!site) throw new Error(`main-site binding ${binding}: no sites/*/wrangler.jsonc names Worker ${service}`);
         const paths = exactRoutePaths(site).map((path) => path.replace(/(.)\/$/, "$1"));
-        services[binding] = { site, landingPages: [...new Set(paths)] };
+        services[binding] = { site, landingPages: [...new Set(paths)], prefixes: wildcardRoutePrefixes(site) };
     }
     return services;
 }
