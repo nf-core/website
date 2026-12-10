@@ -5,7 +5,7 @@ md_github_url: https://github.com/nf-core/website/blob/main/ai_policy.md
 ---
 
 We support using AI (i.e., LLMs) as tools for coding.
-However, you remain responsible for any code you publish and we are responsible for any code we merge and release.
+However, you remain responsible for any code you or your agents publish and we are responsible for any code we merge and release.
 
 nf-core is also a place to learn.
 We would rather have more people who understand the code than more code.
@@ -16,11 +16,9 @@ If you’re using AI tools, try to stick by these guidelines:
 
 - Keep PRs as small and focussed as possible
 - Avoid any unnecessary changes, such as moving or refactoring code (unless that is the explicit intention of the PR)
-- Review all generated code yourself before opening a PR, and ensure that you understand it
+- Review all generated code yourself, and ensure that you understand it, before opening a PR or marking an agent's draft PR ready for review
 - Only use AI on code you can check yourself; otherwise ask on Slack
-- Review PRs opened by your agents before asking for review, and keep them as drafts until then
-- You are responsible for everything your agents post
-- Mention significant AI-generated code in the PR description
+- In the PR description, say which pipeline or guideline the change is for, and mention significant AI-generated code
 - Engage with the community review process and expect to make revisions
 - Do not flood repositories with many PRs or Issues
 - Do not use LLMs to resolve issues labeled as `good-first-issue`. These are there to help on-board people.
@@ -58,6 +56,6 @@ Following these guides will make your interactions with a wider portion of commu
 ## Hackathons
 
 Hackathons are for learning together, not for mass AI-generated PRs.
-Some issues are kept for humans only, such as `good-first-issue`.
+Some issues are kept for humans only (see `good-first-issue` above), to on-board newcomers.
 
 _This policy is derived from an [earlier statement](https://nf-co.re/blog/2026/statement-on-ai) from the nf-core core team in January 2026._
