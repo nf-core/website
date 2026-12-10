@@ -31989,7 +31989,13 @@
           }
         }
       },
-      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9"
+      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9",
+      "pipelines": [
+        {
+          "name": "pathogenepidemiology",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "bcftools_filter",
@@ -58629,7 +58635,7 @@
     {
       "name": "bwamem2_index",
       "path": "modules/nf-core/bwamem2/index/meta.yml",
-      "tree_sha": "453faf284e1007c61ebee7a81cfee8e2fb132fbd",
+      "tree_sha": "a820331e9e3fe0651e188cbca15cfbf8ed986023",
       "files": [
         "modules/nf-core/bwamem2/index/environment.yml",
         "modules/nf-core/bwamem2/index/main.nf",
@@ -58741,9 +58747,9 @@
                 }
               },
               {
-                "bwa-mem2 version | grep -o -E \"[0-9]+(\\.[0-9]+)+\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "2.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -58771,9 +58777,9 @@
                 }
               },
               {
-                "bwa-mem2 version | grep -o -E \"[0-9]+(\\.[0-9]+)+\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "2.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -58786,7 +58792,7 @@
           "@maxulysse"
         ]
       },
-      "git_sha": "baaeefb43222b8e9b253330d70d95dce2885b40a",
+      "git_sha": "7d3341b9b2090744bde2c498ba49768f5e3c50cd",
       "pipelines": [
         {
           "name": "callingcards",
@@ -58849,7 +58855,7 @@
     {
       "name": "bwamem2_mem",
       "path": "modules/nf-core/bwamem2/mem/meta.yml",
-      "tree_sha": "b698af734f898123d081bdbe3cbd4023d7509a35",
+      "tree_sha": "4c8cda264eaa7d27526790f346d899ed8aeb8646",
       "files": [
         "modules/nf-core/bwamem2/mem/environment.yml",
         "modules/nf-core/bwamem2/mem/main.nf",
@@ -59100,9 +59106,9 @@
                 }
               },
               {
-                "bwa-mem2 version | grep -o -E \"[0-9]+(\\.[0-9]+)+\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "2.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -59146,9 +59152,9 @@
                 }
               },
               {
-                "bwa-mem2 version | grep -o -E \"[0-9]+(\\.[0-9]+)+\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "2.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ],
@@ -59183,7 +59189,7 @@
           "@matthdsm"
         ]
       },
-      "git_sha": "baaeefb43222b8e9b253330d70d95dce2885b40a",
+      "git_sha": "7d3341b9b2090744bde2c498ba49768f5e3c50cd",
       "pipelines": [
         {
           "name": "callingcards",
@@ -68234,6 +68240,10 @@
         {
           "name": "spatialaxe",
           "version": "1.0.1"
+        },
+        {
+          "name": "spatialvi",
+          "version": "dev"
         }
       ]
     },
@@ -111524,6 +111534,10 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -140815,7 +140829,13 @@
           }
         }
       },
-      "git_sha": "a4d631ef346c1fda93106a54053e95e6d0fca1a2"
+      "git_sha": "a4d631ef346c1fda93106a54053e95e6d0fca1a2",
+      "pipelines": [
+        {
+          "name": "pathogenepidemiology",
+          "version": "dev"
+        }
+      ]
     },
     {
       "name": "fastx_collapser",
@@ -194011,6 +194031,266 @@
       ]
     },
     {
+      "name": "gstar",
+      "path": "modules/nf-core/gstar/meta.yml",
+      "tree_sha": "edab418d8085cc6b3c5b139fe9822b3b938a1e26",
+      "files": [
+        "modules/nf-core/gstar/.conda-lock/linux_amd64-bd-8466b559e963fc9a_1.txt",
+        "modules/nf-core/gstar/.conda-lock/linux_arm64-bd-84fc1086c9180ee2_1.txt",
+        "modules/nf-core/gstar/environment.yml",
+        "modules/nf-core/gstar/main.nf",
+        "modules/nf-core/gstar/meta.yml",
+        "modules/nf-core/gstar/tests/main.nf.test",
+        "modules/nf-core/gstar/tests/main.nf.test.snap",
+        "modules/nf-core/gstar/tests/nextflow.config"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "gstar",
+        "description": "Aligns small RNAs (miRNAs, siRNAs) to a transcriptome with RNAplex and scores each site, e.g. to predict small RNA-directed cleavage sites",
+        "keywords": [
+          "small rna",
+          "mirna",
+          "target prediction",
+          "degradome",
+          "cleavage",
+          "rnaplex"
+        ],
+        "tools": [
+          {
+            "gstar": {
+              "description": "GSTAr (Generic Small RNA-Transcriptome Aligner) finds RNAplex hybrids between\nsmall RNAs (15-26 nt) and transcripts and reports the slice site, the minimum\nfree energy ratio and the Allen et al. (2005) score of each site.\n",
+              "homepage": "https://github.com/MikeAxtell/GSTAr",
+              "documentation": "https://github.com/MikeAxtell/GSTAr/blob/master/README",
+              "tool_dev_url": "https://github.com/MikeAxtell/GSTAr",
+              "licence": [
+                "GPL-3.0-or-later"
+              ],
+              "identifier": "",
+              "args_id": "$args"
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing small RNA set information\ne.g. [ id:'mirnas' ]\n"
+              }
+            },
+            {
+              "small_rnas": {
+                "type": "file",
+                "description": "Small RNA sequences, 15-26 nt (uncompressed FASTA)",
+                "pattern": "*.{fa,fasta,fna}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing transcriptome information\ne.g. [ id:'transcripts' ]\n"
+              }
+            },
+            {
+              "transcriptome": {
+                "type": "file",
+                "description": "Transcript sequences (uncompressed FASTA)",
+                "pattern": "*.{fa,fasta,fna}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "output": {
+          "alignments": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing small RNA set information\ne.g. [ id:'mirnas' ]\n"
+                }
+              },
+              {
+                "${prefix}.gstar.txt": {
+                  "type": "file",
+                  "description": "GSTAr alignments after a \"#\" comment header (one site per row with `-t`)",
+                  "pattern": "*.gstar.txt",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "log": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing small RNA set information\ne.g. [ id:'mirnas' ]\n"
+                }
+              },
+              {
+                "${prefix}.gstar.log": {
+                  "type": "file",
+                  "description": "GSTAr log, including warnings for skipped queries",
+                  "pattern": "*.gstar.log",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2330"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "versions_gstar": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "gstar": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "GSTAr.pl -v 2>&1 | sed 's/GSTAr.pl version //' || true": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ],
+          "versions_rnaplex": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "rnaplex": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "RNAplex --version | sed 's/RNAplex //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "gstar": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "GSTAr.pl -v 2>&1 | sed 's/GSTAr.pl version //' || true": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ],
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "rnaplex": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "RNAplex --version | sed 's/RNAplex //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@IceGreb"
+        ],
+        "maintainers": [
+          "@IceGreb"
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/gstar:1.0--8466b559e963fc9a",
+              "build_id": "bd-8466b559e963fc9a_1",
+              "scan_id": "sc-2d15a3cda10dcef1_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/gstar:1.0--84fc1086c9180ee2",
+              "build_id": "bd-84fc1086c9180ee2_1",
+              "scan_id": "sc-e4f9b11a97fb8a47_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/gstar:1.0--3d40d3428586af8d",
+              "build_id": "bd-3d40d3428586af8d_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/85/85ed50ac8752a4bfec13e6401ff8ff70adb3608ecf53240353b0eeec4a29ad8c/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/gstar:1.0--e2ef59dac7c62296",
+              "build_id": "bd-e2ef59dac7c62296_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/15/15f4b60da4e82152f503e5553d6c68a1196ab95fc9e60c4b481f893c509ad62d/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/gstar/.conda-lock/linux_amd64-bd-8466b559e963fc9a_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/gstar/.conda-lock/linux_arm64-bd-84fc1086c9180ee2_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "b2f13b0da68609244171c2ae1601931a7c216980"
+    },
+    {
       "name": "gt_gff3",
       "path": "modules/nf-core/gt/gff3/meta.yml",
       "tree_sha": "d606bae5de42ed40c662b20578b932428f320503",
@@ -233554,7 +233834,7 @@
     {
       "name": "kraken2_kraken2",
       "path": "modules/nf-core/kraken2/kraken2/meta.yml",
-      "tree_sha": "19832c5bd9b7416b1a31c9a4fe1f81b895354b03",
+      "tree_sha": "068532209da4a616c021898dc21d4b11f772927f",
       "files": [
         "modules/nf-core/kraken2/kraken2/.conda-lock/linux_amd64-bd-b111fc3860b64b23_1.txt",
         "modules/nf-core/kraken2/kraken2/.conda-lock/linux_arm64-bd-7d7b46e5b5cc0202_1.txt",
@@ -233892,7 +234172,7 @@
           }
         }
       },
-      "git_sha": "c578dba977c0ce72256de346cde6731045714313",
+      "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
       "pipelines": [
         {
           "name": "ampliseq",
@@ -284463,7 +284743,7 @@
     {
       "name": "nanoplot",
       "path": "modules/nf-core/nanoplot/meta.yml",
-      "tree_sha": "bbcb092dcf1e24420c03c77976e5c3b5b41a3fe9",
+      "tree_sha": "bbc40999b1b24fca7a8a18a6ca535088dd1a6681",
       "files": [
         "modules/nf-core/nanoplot/.conda-lock/linux_amd64-bd-ec07a019f2ec14a8_1.txt",
         "modules/nf-core/nanoplot/.conda-lock/linux_arm64-bd-649a3f677050dd45_1.txt",
@@ -284660,7 +284940,7 @@
           }
         }
       },
-      "git_sha": "9ab17d6c0c6cda0bb4ed8a1ee15173209eb4f881",
+      "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
       "pipelines": [
         {
           "name": "abotyper",
@@ -316530,6 +316810,191 @@
       "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
     },
     {
+      "name": "phyclone_run",
+      "path": "modules/nf-core/phyclone/run/meta.yml",
+      "tree_sha": "efa26ef99150103034932e6da71c7bfa56f0ad77",
+      "files": [
+        "modules/nf-core/phyclone/run/.conda-lock/linux_amd64-bd-4b0e1bf122b4b674_1.txt",
+        "modules/nf-core/phyclone/run/.conda-lock/linux_arm64-bd-3888a7be1a2a7fbf_1.txt",
+        "modules/nf-core/phyclone/run/environment.yml",
+        "modules/nf-core/phyclone/run/main.nf",
+        "modules/nf-core/phyclone/run/meta.yml",
+        "modules/nf-core/phyclone/run/tests/main.nf.test",
+        "modules/nf-core/phyclone/run/tests/main.nf.test.snap",
+        "modules/nf-core/phyclone/run/tests/nextflow.config"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "phyclone_run",
+        "description": "Samples clone trees with PhyClone from the PyClone-VI input table, optionally using the PyClone-VI\nclusters as fixed mutation clusters. Writes the MCMC trace used by phyclone map, phyclone consensus,\nand phyclone topology report.\nThe number of MCMC chains is task.cpus; set `--num-chains` in `ext.args` to keep it fixed.\n",
+        "keywords": [
+          "clonal evolution",
+          "phylogeny",
+          "tumour heterogeneity",
+          "phyclone"
+        ],
+        "tools": [
+          {
+            "phyclone": {
+              "description": "Bayesian method for phylogenetic reconstruction of tumour clones from bulk sequencing,\nusing allele counts, allele-specific copy number and pre-computed mutation clusters.\n",
+              "homepage": "https://github.com/Roth-Lab/PhyClone",
+              "documentation": "https://github.com/Roth-Lab/PhyClone",
+              "tool_dev_url": "https://github.com/Roth-Lab/PhyClone",
+              "licence": [
+                "GPL v3"
+              ],
+              "identifier": ""
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+              }
+            },
+            {
+              "tsv": {
+                "type": "file",
+                "description": "PyClone-VI input table (mutation_id, sample_id, ref_counts, alt_counts, normal_cn,\nmajor_cn, minor_cn, tumour_content and chrom).\n",
+                "pattern": "*.tsv",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  }
+                ]
+              }
+            },
+            {
+              "clusters": {
+                "type": "file",
+                "description": "Optional PyClone-VI results table, used as the cluster file (mutation_id, sample_id, cluster_id, cellular_prevalence). Pass `[]` to run without it.",
+                "pattern": "*.tsv",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_3475"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "output": {
+          "trace": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "${prefix}.phyclone_trace.h5": {
+                  "type": "file",
+                  "description": "MCMC trace of all chains",
+                  "pattern": "*.phyclone_trace.h5",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3590"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "versions_phyclone": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "phyclone": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "phyclone --version | sed 's/.*version //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "phyclone": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "phyclone --version | sed 's/.*version //'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@DylanMHouse"
+        ],
+        "maintainers": [
+          "@DylanMHouse"
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/phyclone:0.8.0--4b0e1bf122b4b674",
+              "build_id": "bd-4b0e1bf122b4b674_1",
+              "scan_id": "sc-84da04c595c1e969_2"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/phyclone:0.8.0--3888a7be1a2a7fbf",
+              "build_id": "bd-3888a7be1a2a7fbf_1",
+              "scan_id": "sc-57936f1c55ce41cf_2"
+            }
+          },
+          "singularity": {
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/phyclone:0.8.0--cc671fc99173fc05",
+              "build_id": "bd-cc671fc99173fc05_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/db/dbfc943e204f71963fe6b088da899cc42d82413e461900067f0df40a12e048f6/data"
+            },
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/phyclone:0.8.0--fc964d360bf10c23",
+              "build_id": "bd-fc964d360bf10c23_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/d5/d5c798b6bd1461dcca776693c5b41bc5f26ce2d1d0fbd5a2094d5878ccb49fd1/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/phyclone/run/.conda-lock/linux_amd64-bd-4b0e1bf122b4b674_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/phyclone/run/.conda-lock/linux_arm64-bd-3888a7be1a2a7fbf_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "c8a8b41c3ad8a9c9236e864b527e549cf7642dc9"
+    },
+    {
       "name": "phyloflash",
       "path": "modules/nf-core/phyloflash/meta.yml",
       "tree_sha": "ebef508971d0900a4f3449d5e6e87e3dc9c2dbe5",
@@ -325347,6 +325812,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -325654,6 +326123,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -366514,7 +366987,7 @@
     {
       "name": "rsem_calculateexpression",
       "path": "modules/nf-core/rsem/calculateexpression/meta.yml",
-      "tree_sha": "0171b5591f973d6c60f30be44ef05cc9177d5168",
+      "tree_sha": "11710f2b2cc60d115c449093ae26eebe9af4e841",
       "files": [
         "modules/nf-core/rsem/calculateexpression/environment.yml",
         "modules/nf-core/rsem/calculateexpression/main.nf",
@@ -366691,9 +367164,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed 's/Current version: RSEM v//'": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -366791,9 +367264,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed 's/Current version: RSEM v//'": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ],
@@ -366828,7 +367301,7 @@
           "@kevinmenden"
         ]
       },
-      "git_sha": "6fea5536ee814e30fc594c437f46c45ea33afb4d",
+      "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -366839,7 +367312,7 @@
     {
       "name": "rsem_preparereference",
       "path": "modules/nf-core/rsem/preparereference/meta.yml",
-      "tree_sha": "c4903c6c5d9405efef7a94c1043ba68324ac1068",
+      "tree_sha": "41a8a753418c78ef9d35f3be1f8f8d458f4f8a1c",
       "files": [
         "modules/nf-core/rsem/preparereference/environment.yml",
         "modules/nf-core/rsem/preparereference/main.nf",
@@ -366947,9 +367420,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -366993,9 +367466,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ],
@@ -367030,7 +367503,7 @@
           "@kevinmenden"
         ]
       },
-      "git_sha": "6fea5536ee814e30fc594c437f46c45ea33afb4d",
+      "git_sha": "748a43190e606b669d26051535e7c1c31b86123d",
       "pipelines": [
         {
           "name": "lncpipe",
@@ -370167,13 +370640,16 @@
     {
       "name": "rtgtools_vcfeval",
       "path": "modules/nf-core/rtgtools/vcfeval/meta.yml",
-      "tree_sha": "6537dc4fb2df066c489c2ac617915548964a8818",
+      "tree_sha": "eb97e40efc516cc0ec95c34d10b91f6c96db100b",
       "files": [
+        "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_amd64-bd-e07d612e8d8be3b1_1.txt",
+        "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_arm64-bd-9e7031577b591a09_1.txt",
         "modules/nf-core/rtgtools/vcfeval/environment.yml",
         "modules/nf-core/rtgtools/vcfeval/main.nf",
         "modules/nf-core/rtgtools/vcfeval/meta.yml",
         "modules/nf-core/rtgtools/vcfeval/tests/main.nf.test",
-        "modules/nf-core/rtgtools/vcfeval/tests/main.nf.test.snap"
+        "modules/nf-core/rtgtools/vcfeval/tests/main.nf.test.snap",
+        "modules/nf-core/rtgtools/vcfeval/tests/nextflow.config"
       ],
       "type": "module",
       "meta": {
@@ -370283,7 +370759,7 @@
               {
                 "*.tp.vcf.gz": {
                   "type": "file",
-                  "description": "A VCF file for the true positive variants",
+                  "description": "A VCF file for the true positive variants.\nOutput modes: split.\n",
                   "pattern": "*.tp.vcf.gz",
                   "ontologies": [
                     {
@@ -370305,7 +370781,7 @@
               {
                 "*.tp.vcf.gz.tbi": {
                   "type": "file",
-                  "description": "The index of the VCF file for the true positive variants",
+                  "description": "The index of the VCF file for the true positive variants.\nOutput modes: split.\n",
                   "pattern": "*.tp.vcf.gz.tbi",
                   "ontologies": []
                 }
@@ -370323,7 +370799,7 @@
               {
                 "*.fn.vcf.gz": {
                   "type": "file",
-                  "description": "A VCF file for the false negative variants",
+                  "description": "A VCF file for the false negative variants.\nOutput modes: split.\n",
                   "pattern": "*.fn.vcf.gz",
                   "ontologies": [
                     {
@@ -370345,7 +370821,7 @@
               {
                 "*.fn.vcf.gz.tbi": {
                   "type": "file",
-                  "description": "The index of the VCF file for the false negative variants",
+                  "description": "The index of the VCF file for the false negative variants.\nOutput modes: split.\n",
                   "pattern": "*.fn.vcf.gz.tbi",
                   "ontologies": []
                 }
@@ -370363,7 +370839,7 @@
               {
                 "*.fp.vcf.gz": {
                   "type": "file",
-                  "description": "A VCF file for the false positive variants",
+                  "description": "A VCF file for the false positive variants.\nOutput modes: split.\n",
                   "pattern": "*.fp.vcf.gz",
                   "ontologies": [
                     {
@@ -370385,7 +370861,7 @@
               {
                 "*.fp.vcf.gz.tbi": {
                   "type": "file",
-                  "description": "The index of the VCF file for the false positive variants",
+                  "description": "The index of the VCF file for the false positive variants.\nOutput modes: split.\n",
                   "pattern": "*.fp.vcf.gz.tbi",
                   "ontologies": []
                 }
@@ -370403,7 +370879,7 @@
               {
                 "*.tp-baseline.vcf.gz": {
                   "type": "file",
-                  "description": "A VCF file for the true positive variants from the baseline",
+                  "description": "A VCF file for the true positive variants from the baseline.\nOutput modes: split.\n",
                   "pattern": "*.tp-baseline.vcf.gz",
                   "ontologies": [
                     {
@@ -370425,8 +370901,128 @@
               {
                 "*.tp-baseline.vcf.gz.tbi": {
                   "type": "file",
-                  "description": "The index of the VCF file for the true positive variants from the baseline",
+                  "description": "The index of the VCF file for the true positive variants from the baseline.\nOutput modes: split.\n",
                   "pattern": "*.tp-baseline.vcf.gz.tbi",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "annotated_baseline_vcf": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.baseline.vcf.gz": {
+                  "type": "file",
+                  "description": "The baseline VCF annotated with the match status of each variant.\nOutput modes: annotate.\n",
+                  "pattern": "*.baseline.vcf.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "annotated_baseline_tbi": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.baseline.vcf.gz.tbi": {
+                  "type": "file",
+                  "description": "The index of the annotated baseline VCF.\nOutput modes: annotate.\n",
+                  "pattern": "*.baseline.vcf.gz.tbi",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "annotated_calls_vcf": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.calls.vcf.gz": {
+                  "type": "file",
+                  "description": "The query VCF annotated with the match status of each variant.\nOutput modes: annotate.\n",
+                  "pattern": "*.calls.vcf.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "annotated_calls_tbi": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.calls.vcf.gz.tbi": {
+                  "type": "file",
+                  "description": "The index of the annotated calls VCF.\nOutput modes: annotate.\n",
+                  "pattern": "*.calls.vcf.gz.tbi",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "output_vcf": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.output.vcf.gz": {
+                  "type": "file",
+                  "description": "A VCF file combining the baseline and the calls.\nOutput modes: combine, ga4gh.\n",
+                  "pattern": "*.output.vcf.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "output_tbi": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.output.vcf.gz.tbi": {
+                  "type": "file",
+                  "description": "The index of the combined VCF file.\nOutput modes: combine, ga4gh.\n",
+                  "pattern": "*.output.vcf.gz.tbi",
                   "ontologies": []
                 }
               }
@@ -370443,7 +371039,7 @@
               {
                 "*.snp_roc.tsv.gz": {
                   "type": "file",
-                  "description": "TSV files containing ROC data for the SNPs",
+                  "description": "TSV files containing ROC data for the SNPs.\nOutput modes: split, annotate, combine, roc-only.\n",
                   "pattern": "*.snp_roc.tsv.gz",
                   "ontologies": [
                     {
@@ -370465,7 +371061,7 @@
               {
                 "*.non_snp_roc.tsv.gz": {
                   "type": "file",
-                  "description": "TSV files containing ROC data for all variants except SNPs",
+                  "description": "TSV files containing ROC data for all variants except SNPs.\nOutput modes: split, annotate, combine, roc-only.\n",
                   "pattern": "*.non_snp_roc.tsv.gz",
                   "ontologies": [
                     {
@@ -370487,8 +371083,74 @@
               {
                 "*.weighted_roc.tsv.gz": {
                   "type": "file",
-                  "description": "TSV files containing weighted ROC data for all variants",
-                  "pattern": "*.weighted_snp_roc.tsv.gz",
+                  "description": "TSV files containing weighted ROC data for all variants.\nOutput modes: split, annotate, combine, roc-only.\n",
+                  "pattern": "*.weighted_roc.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "allele_snp_roc": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.allele_snp_roc.tsv.gz": {
+                  "type": "file",
+                  "description": "TSV files containing allele-level ROC data for the SNPs.\nOutput modes: annotate, combine, roc-only.\n",
+                  "pattern": "*.allele_snp_roc.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "allele_non_snp_roc": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.allele_non_snp_roc.tsv.gz": {
+                  "type": "file",
+                  "description": "TSV files containing allele-level ROC data for all variants except SNPs.\nOutput modes: annotate, combine, roc-only.\n",
+                  "pattern": "*.allele_non_snp_roc.tsv.gz",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3989"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "allele_weighted_roc": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*.allele_weighted_roc.tsv.gz": {
+                  "type": "file",
+                  "description": "TSV files containing weighted allele-level ROC data for all variants.\nOutput modes: annotate, combine, roc-only.\n",
+                  "pattern": "*.allele_weighted_roc.tsv.gz",
                   "ontologies": [
                     {
                       "edam": "http://edamontology.org/format_3989"
@@ -370509,7 +371171,7 @@
               {
                 "*.summary.txt": {
                   "type": "file",
-                  "description": "A TXT file containing the summary of the evaluation",
+                  "description": "A TXT file containing the summary of the evaluation.\nOutput modes: split, annotate, combine, roc-only.\n",
                   "pattern": "*.summary.txt",
                   "ontologies": []
                 }
@@ -370527,7 +371189,7 @@
               {
                 "*.phasing.txt": {
                   "type": "file",
-                  "description": "A TXT file containing the data on the phasing",
+                  "description": "A TXT file containing the data on the phasing.\nOutput modes: split, annotate, combine, roc-only.\n",
                   "pattern": "*.phasing.txt",
                   "ontologies": []
                 }
@@ -370586,9 +371248,43 @@
         ],
         "maintainers": [
           "@nvnieuwk"
-        ]
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/rtg-tools:3.13--e07d612e8d8be3b1",
+              "build_id": "bd-e07d612e8d8be3b1_1",
+              "scan_id": "sc-c620f385fc6bcf3f_1"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/rtg-tools:3.13--9e7031577b591a09",
+              "build_id": "bd-9e7031577b591a09_1",
+              "scan_id": "sc-6c77c79c993f93c8_1"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/rtg-tools:3.13--ec3db23b89dc70de",
+              "build_id": "bd-ec3db23b89dc70de_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/90/90aedb8d467f5c2b417c25647c8bdb7510b573f7b43cb1e0cca55af9e7f8a497/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/rtg-tools:3.13--0d477c5d30d0c7a1",
+              "build_id": "bd-0d477c5d30d0c7a1_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/cf/cf3136ce9214e76e89f42d9641774a4a36df7a41cc55d8a90d973c24ff77ad93/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_amd64-bd-e07d612e8d8be3b1_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_arm64-bd-9e7031577b591a09_1.txt"
+            }
+          }
+        }
       },
-      "git_sha": "c578dba977c0ce72256de346cde6731045714313",
+      "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
       "pipelines": [
         {
           "name": "variantbenchmarking",
@@ -395831,7 +396527,7 @@
     {
       "name": "sentieon_rsemcalculateexpression",
       "path": "modules/nf-core/sentieon/rsemcalculateexpression/meta.yml",
-      "tree_sha": "88f0acb9cf12be22834551ba26aa6f72b2e461bc",
+      "tree_sha": "ec44786db786d75c1747a238bf6417d96accfcf7",
       "files": [
         "modules/nf-core/sentieon/rsemcalculateexpression/environment.yml",
         "modules/nf-core/sentieon/rsemcalculateexpression/main.nf",
@@ -396075,9 +396771,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -396143,9 +396839,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ],
@@ -396198,7 +396894,7 @@
           "@FriederikeHanssen"
         ]
       },
-      "git_sha": "234d789489a7a684e9d9807cc1bc693b2fbab1e9",
+      "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -396209,7 +396905,7 @@
     {
       "name": "sentieon_rsempreparereference",
       "path": "modules/nf-core/sentieon/rsempreparereference/meta.yml",
-      "tree_sha": "fa59905e2e0e03d3109ff3d8548f0f5384a1f66b",
+      "tree_sha": "52f88913dd55d88cb980da65252a61796f08e6ec",
       "files": [
         "modules/nf-core/sentieon/rsempreparereference/environment.yml",
         "modules/nf-core/sentieon/rsempreparereference/main.nf",
@@ -396334,9 +397030,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ]
@@ -396402,9 +397098,9 @@
                 }
               },
               {
-                "rsem-calculate-expression --version | sed -e \"s/Current version: RSEM v//g\"": {
-                  "type": "eval",
-                  "description": "The expression to obtain the version of the tool"
+                "1.3.3": {
+                  "type": "string",
+                  "description": "The hardcoded version of the tool"
                 }
               }
             ],
@@ -396457,7 +397153,7 @@
           "@FriederikeHanssen"
         ]
       },
-      "git_sha": "234d789489a7a684e9d9807cc1bc693b2fbab1e9",
+      "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
       "pipelines": [
         {
           "name": "rnaseq",
@@ -428304,6 +429000,257 @@
         ]
       },
       "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+    },
+    {
+      "name": "straglr",
+      "path": "modules/nf-core/straglr/meta.yml",
+      "tree_sha": "64e674b550cd3aec0ceab826cac8f66dd575e8c3",
+      "files": [
+        "modules/nf-core/straglr/environment.yml",
+        "modules/nf-core/straglr/main.nf",
+        "modules/nf-core/straglr/meta.yml",
+        "modules/nf-core/straglr/tests/main.nf.test",
+        "modules/nf-core/straglr/tests/main.nf.test.snap"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "straglr",
+        "description": "Short-tandem repeat genotyping using long reads",
+        "keywords": [
+          "tandem repeats",
+          "STR",
+          "short tandem repeats",
+          "repeat expansion",
+          "long reads",
+          "genomics",
+          "structural variation"
+        ],
+        "tools": [
+          {
+            "straglr": {
+              "description": "Straglr is a tool that can be used for genome-wide scans for tandem repeat(TR) expansions or targeted genotyping using long-read alignments.",
+              "homepage": "https://github.com/BirolLab/straglr/tree/master",
+              "documentation": "https://github.com/BirolLab/straglr/tree/master/docs",
+              "tool_dev_url": "https://github.com/BirolLab/straglr/tree/master",
+              "doi": "10.1186/s13059-021-02447-3",
+              "licence": [
+                "GPL v3-or-later"
+              ],
+              "identifier": "biotools:straglr"
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing sample information.\nKeys must include 'id'.\n"
+              }
+            },
+            {
+              "bam": {
+                "type": "file",
+                "description": "BAM file containing aligned long reads",
+                "pattern": "*.bam",
+                "ontologies": []
+              }
+            },
+            {
+              "bai": {
+                "type": "file",
+                "description": "BAM index file",
+                "pattern": "*.bam.bai",
+                "ontologies": []
+              }
+            }
+          ],
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing reference information.\n"
+              }
+            },
+            {
+              "reference": {
+                "type": "file",
+                "description": "Reference genome FASTA file",
+                "pattern": "*.{fa,fasta}",
+                "ontologies": []
+              }
+            },
+            {
+              "index": {
+                "type": "file",
+                "description": "Index fai of reference fasta",
+                "pattern": "*.fai"
+              }
+            }
+          ],
+          [
+            {
+              "meta3": {
+                "type": "map",
+                "description": "Groovy Map containing sample information.\n"
+              }
+            },
+            {
+              "loci": {
+                "type": "file",
+                "description": "an optional BED file containing loci to be genotyped. four column BED format chromosome start end repeat",
+                "pattern": "*.bed",
+                "ontologies": []
+              }
+            }
+          ],
+          [
+            {
+              "meta4": {
+                "type": "map",
+                "description": "Groovy Map contining exclude bed sample information.\n"
+              }
+            },
+            {
+              "exclude": {
+                "type": "file",
+                "description": "an optional BED file containing regions to be skipped in genome-scan (e.g. long segmental duplications or pericentromeric regions)",
+                "pattern": "*.bed",
+                "ontologies": []
+              }
+            }
+          ],
+          [
+            {
+              "meta5": {
+                "type": "map",
+                "description": "Groovy Map containing regions bed sample information.\n"
+              }
+            },
+            {
+              "regions": {
+                "type": "file",
+                "description": "an optional BED file containing regions to be used only in genome-scan",
+                "pattern": "*.bed",
+                "ontologies": []
+              }
+            }
+          ]
+        ],
+        "output": {
+          "vcf": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "*.vcf": {
+                  "type": "file",
+                  "description": "VCF file containing Straglr repeat expansion results",
+                  "pattern": "*.vcf",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "tsv": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "*.tsv": {
+                  "type": "file",
+                  "description": "TSV file containing Straglr repeat expansion results",
+                  "pattern": "*.tsv",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "bed": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. `[ id:'sample1' ]`\n"
+                }
+              },
+              {
+                "*.bed": {
+                  "type": "file",
+                  "description": "BED file containing Straglr repeat expansion results",
+                  "pattern": "*.bed",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "versions_straglr": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "straglr": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "straglr.py --version": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "straglr": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "straglr.py --version": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@lukejroche"
+        ],
+        "maintainers": [
+          "@lukejroche"
+        ]
+      },
+      "git_sha": "1b81c29821b53d3ad163ee104ae9ecfed18d03da"
     },
     {
       "name": "stranger",
@@ -470300,7 +471247,7 @@
     {
       "name": "vepyr_annotate",
       "path": "modules/nf-core/vepyr/annotate/meta.yml",
-      "tree_sha": "64e3da80ebfb40c4fb58f32270b48e676004e3c4",
+      "tree_sha": "b8fb115ab404eec847000ef27f1704d162fd4833",
       "files": [
         "modules/nf-core/vepyr/annotate/.conda-lock/linux_amd64-bd-545111e4caf30b93_1.txt",
         "modules/nf-core/vepyr/annotate/.conda-lock/linux_arm64-bd-385be92fa8c5c3ad_1.txt",
@@ -470639,7 +471586,7 @@
           }
         }
       },
-      "git_sha": "595d15e7378f8e673074e6adb38b3b66e5eafe9b"
+      "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f"
     },
     {
       "name": "verifybamid_verifybamid",
@@ -493779,7 +494726,7 @@
     {
       "name": "fastq_align_star",
       "path": "subworkflows/nf-core/fastq_align_star/meta.yml",
-      "tree_sha": "ce81fca9d552b9f5683e1dc27ad3c4f628cf95d9",
+      "tree_sha": "5a8dc47e63c5051823d36b6e0a5d7cd41f7f8434",
       "files": [
         "subworkflows/nf-core/fastq_align_star/main.nf",
         "subworkflows/nf-core/fastq_align_star/meta.yml",
@@ -493949,7 +494896,7 @@
           "@JoseEspinosa"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "78e08c41c571114f6b6e57df666cf89b0eea9e42",
       "pipelines": [
         {
           "name": "lncpipe",
@@ -496589,7 +497536,7 @@
     {
       "name": "fastq_shortreads_preprocess_qc",
       "path": "subworkflows/nf-core/fastq_shortreads_preprocess_qc/meta.yml",
-      "tree_sha": "417aa06ef7e52ae37c426657aba402b658610b13",
+      "tree_sha": "1ab1c4f00c1347684ba9175300ac53c2f87cf6cf",
       "files": [
         "subworkflows/nf-core/fastq_shortreads_preprocess_qc/main.nf",
         "subworkflows/nf-core/fastq_shortreads_preprocess_qc/meta.yml",
@@ -496993,7 +497940,7 @@
           "@vagkaratzas"
         ]
       },
-      "git_sha": "80469512865567aee270efbf832fc53e304f62e8"
+      "git_sha": "96606d4a0009f180b88e8879bca6c06288b64a64"
     },
     {
       "name": "fastq_subsample_fq_salmon",
@@ -502859,6 +503806,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "80480e3b12671f42e9ad3ed07e27e7e51f46027f",
-  "updated_at": "2026-12-09T02:16:32.619Z"
+  "commit_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
+  "updated_at": "2026-12-10T09:56:31.241Z"
 }
