@@ -101074,7 +101074,7 @@
       "pipelines": [
         {
           "name": "fetchngs",
-          "version": "1.13.0"
+          "version": "2.0.0"
         }
       ]
     },
@@ -111540,6 +111540,10 @@
         {
           "name": "pacvar",
           "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         },
         {
           "name": "variantcatalogue",
@@ -139570,7 +139574,7 @@
       "pipelines": [
         {
           "name": "fetchngs",
-          "version": "1.13.0"
+          "version": "2.0.0"
         }
       ]
     },
@@ -325922,6 +325926,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -326229,6 +326237,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -339158,6 +339170,10 @@
       },
       "git_sha": "9a5198eaa811f962257f1cb6171ae2f34a3ccf8a",
       "pipelines": [
+        {
+          "name": "fetchngs",
+          "version": "2.0.0"
+        },
         {
           "name": "mhcquant",
           "version": "3.3.0"
@@ -370754,7 +370770,7 @@
     {
       "name": "rtgtools_vcfeval",
       "path": "modules/nf-core/rtgtools/vcfeval/meta.yml",
-      "tree_sha": "eb97e40efc516cc0ec95c34d10b91f6c96db100b",
+      "tree_sha": "e3a4c37e8e6b19da2b3599f3fa99920248d16a36",
       "files": [
         "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_amd64-bd-e07d612e8d8be3b1_1.txt",
         "modules/nf-core/rtgtools/vcfeval/.conda-lock/linux_arm64-bd-9e7031577b591a09_1.txt",
@@ -371398,7 +371414,7 @@
           }
         }
       },
-      "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
+      "git_sha": "f0c94af1a5141ceb346969c6d4ecb541f7fd4b4a",
       "pipelines": [
         {
           "name": "variantbenchmarking",
@@ -423021,7 +423037,7 @@
       "pipelines": [
         {
           "name": "fetchngs",
-          "version": "1.13.0"
+          "version": "2.0.0"
         },
         {
           "name": "pathogensurveillance",
@@ -423252,7 +423268,7 @@
       "pipelines": [
         {
           "name": "fetchngs",
-          "version": "1.13.0"
+          "version": "2.0.0"
         }
       ]
     },
@@ -426265,7 +426281,7 @@
     {
       "name": "star_starsolo",
       "path": "modules/nf-core/star/starsolo/meta.yml",
-      "tree_sha": "8fbb353be7a4300048a3a8a9166c7db8abcf2f9d",
+      "tree_sha": "dc4c3df5ff7134ba8154f42eb573f5a6f85399be",
       "files": [
         "modules/nf-core/star/starsolo/.conda-lock/linux_amd64-bd-f22f015f7eb1383f_1.txt",
         "modules/nf-core/star/starsolo/.conda-lock/linux_arm64-bd-113eeacc5216db85_1.txt",
@@ -426538,7 +426554,7 @@
               {
                 "${prefix}.Solo.out/Gene/raw": {
                   "type": "directory",
-                  "description": "STARSolo raw counts matrix",
+                  "description": "STARSolo raw counts matrix (only when `--soloFeatures` includes `Gene`)",
                   "pattern": "*.Solo.out/Gene/raw",
                   "ontologies": []
                 }
@@ -426937,7 +426953,7 @@
           }
         }
       },
-      "git_sha": "3c18e32977e2d142af7759b3064402715bc254a8"
+      "git_sha": "bf86fafe56ce34225317ddcd54a3e7649462ec3b"
     },
     {
       "name": "staramr_search",
@@ -454220,7 +454236,7 @@
     {
       "name": "trimgalore",
       "path": "modules/nf-core/trimgalore/meta.yml",
-      "tree_sha": "19dff7047786f703056937e6d7114c8cf1d1d7df",
+      "tree_sha": "470eec6eb90131bd6a29a23a4216be86f714c64c",
       "files": [
         "modules/nf-core/trimgalore/.conda-lock/linux_amd64-bd-3b59d2a395e6fd97_1.txt",
         "modules/nf-core/trimgalore/.conda-lock/linux_arm64-bd-914938a4dd6c5fdc_1.txt",
@@ -454381,10 +454397,10 @@
                 }
               },
               {
-                "*.html": {
+                "*{3prime,5prime,trimmed,val}{,_1,_2}_fastqc.html": {
                   "type": "file",
-                  "description": "FastQC HTML report after trimming when the --fastqc flag is used",
-                  "pattern": "*_fastqc.html",
+                  "description": "FastQC HTML reports on the trimmed reads, with --fastqc in ext.args (or --fastqc_args without --fastqc_raw)",
+                  "pattern": "*{3prime,5prime,trimmed,val}{,_1,_2}_fastqc.html",
                   "ontologies": [
                     {
                       "edam": "http://edamontology.org/format_2331"
@@ -454403,10 +454419,54 @@
                 }
               },
               {
-                "*.zip": {
+                "*{3prime,5prime,trimmed,val}{,_1,_2}_fastqc.zip": {
                   "type": "file",
-                  "description": "FastQC report output zip after trimming when the --fastqc flag is used",
-                  "pattern": "*_fastqc.zip",
+                  "description": "FastQC report output zips on the trimmed reads, with --fastqc in ext.args (or --fastqc_args without --fastqc_raw)",
+                  "pattern": "*{3prime,5prime,trimmed,val}{,_1,_2}_fastqc.zip",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3987"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "raw_html": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*_raw_fastqc.html": {
+                  "type": "file",
+                  "description": "FastQC HTML reports on the input reads, with --fastqc_raw in ext.args",
+                  "pattern": "*_raw_fastqc.html",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_2331"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "raw_zip": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test', single_end:false ]\n"
+                }
+              },
+              {
+                "*_raw_fastqc.zip": {
+                  "type": "file",
+                  "description": "FastQC report output zips on the input reads, with --fastqc_raw in ext.args",
+                  "pattern": "*_raw_fastqc.zip",
                   "ontologies": [
                     {
                       "edam": "http://edamontology.org/format_3987"
@@ -454509,7 +454569,7 @@
           }
         }
       },
-      "git_sha": "c87379b91a0963057715b059c84ce59106a47e83",
+      "git_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
       "pipelines": [
         {
           "name": "atacseq",
@@ -495874,7 +495934,7 @@
       "pipelines": [
         {
           "name": "fetchngs",
-          "version": "1.13.0"
+          "version": "2.0.0"
         }
       ]
     },
@@ -496178,7 +496238,7 @@
     {
       "name": "fastq_fastqc_umitools_trimgalore",
       "path": "subworkflows/nf-core/fastq_fastqc_umitools_trimgalore/meta.yml",
-      "tree_sha": "b25625b696bc19c724cc7a9b354da6d807afde89",
+      "tree_sha": "ff9586d4b33ae127c168292fa2ea3d373a835cba",
       "files": [
         "subworkflows/nf-core/fastq_fastqc_umitools_trimgalore/main.nf",
         "subworkflows/nf-core/fastq_fastqc_umitools_trimgalore/meta.yml",
@@ -496247,6 +496307,12 @@
               "type": "integer",
               "description": "Inputs with fewer than this reads will be filtered out of the \"reads\" output channel\n"
             }
+          },
+          {
+            "trimgalore_fastqc_raw": {
+              "type": "boolean",
+              "description": "When true, FASTQC is skipped whenever Trim Galore sees the raw reads (FastQC and trimming\non, no UMI extraction first), and `fastqc_html`/`fastqc_zip` come from Trim Galore's\n`raw_html`/`raw_zip`. The pipeline must also add `--fastqc_raw` to TRIMGALORE's `ext.args`;\nwithout it, no raw reports are produced. The flag can be added whenever this option is on;\nwhere Trim Galore doesn't see the raw reads, the only cost is an unused raw FastQC pass.\n"
+            }
           }
         ],
         "output": [
@@ -496260,14 +496326,14 @@
           {
             "fastqc_html": {
               "type": "file",
-              "description": "FastQC report.\n\nStructure: [ val(meta), [ path(html) ] ]\n",
+              "description": "FastQC report from FASTQC, or Trim Galore's raw reports with `trimgalore_fastqc_raw`.\n\nStructure: [ val(meta), [ path(html) ] ]\n",
               "pattern": "*_{fastqc.html}"
             }
           },
           {
             "fastqc_zip": {
               "type": "file",
-              "description": "FastQC report archive.\n\nStructure: [ val(meta), [ path(zip) ] ]\n",
+              "description": "FastQC report archive from FASTQC, or Trim Galore's raw reports with `trimgalore_fastqc_raw`.\n\nStructure: [ val(meta), [ path(zip) ] ]\n",
               "pattern": "*_{fastqc.zip}"
             }
           },
@@ -496336,7 +496402,7 @@
           "@KamilMaliszArdigen"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
       "pipelines": [
         {
           "name": "atacseq",
@@ -496983,7 +497049,7 @@
     {
       "name": "fastq_qc_trim_filter_setstrandedness",
       "path": "subworkflows/nf-core/fastq_qc_trim_filter_setstrandedness/meta.yml",
-      "tree_sha": "c03846b23ecdf2d97ba15f2afc28cff2098f5c8e",
+      "tree_sha": "58ce58de49174ff1a69195bad4ad39ac768cd4e3",
       "files": [
         "subworkflows/nf-core/fastq_qc_trim_filter_setstrandedness/main.nf",
         "subworkflows/nf-core/fastq_qc_trim_filter_setstrandedness/meta.yml",
@@ -497200,6 +497266,12 @@
             "unstranded_threshold": {
               "type": "float",
               "description": "The difference in fraction of stranded reads assigned to 'forward' and 'reverse' below which a sample is classified as 'unstranded'."
+            }
+          },
+          {
+            "trimgalore_fastqc_raw": {
+              "type": "boolean",
+              "description": "With trimmer 'trimgalore': skip FASTQC and take the raw reports from Trim Galore whenever\nit sees the raw reads; also needs `--fastqc_raw` in TRIMGALORE's `ext.args`. No effect with\n'fastp'.\n"
             }
           }
         ],
@@ -497437,7 +497509,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "8b45c9210686cb512a5f0e267bdebb4d58756b6e",
+      "git_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
       "pipelines": [
         {
           "name": "lncpipe",
@@ -498666,7 +498738,7 @@
     {
       "name": "gtf_hybridmerge_gffcompare",
       "path": "subworkflows/nf-core/gtf_hybridmerge_gffcompare/meta.yml",
-      "tree_sha": "d248b342592cd70ba7cc907befe8219021f4c7d1",
+      "tree_sha": "1ff1341c7d23a2ff93ce29e45c3a651c42286567",
       "files": [
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/awk/concat.awk",
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/awk/filter.awk",
@@ -498674,12 +498746,14 @@
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/meta.yml",
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/nextflow.config",
         "subworkflows/nf-core/gtf_hybridmerge_gffcompare/tests/main.nf.test",
-        "subworkflows/nf-core/gtf_hybridmerge_gffcompare/tests/main.nf.test.snap"
+        "subworkflows/nf-core/gtf_hybridmerge_gffcompare/tests/main.nf.test.snap",
+        "subworkflows/nf-core/gtf_hybridmerge_gffcompare/tests/nextflow.count.config",
+        "subworkflows/nf-core/gtf_hybridmerge_gffcompare/tests/nextflow.fraction.config"
       ],
       "type": "subworkflow",
       "meta": {
         "name": "gtf_hybridmerge_gffcompare",
-        "description": "Build a hybrid GTF by classifying a novel-transcript GTF against a reference\nannotation with gffcompare, filtering the resulting annotated GTF down to a\nuser-supplied set of class codes (e.g. \"u\" for novel intergenic), optionally\nsubtracting features that overlap a user-supplied blacklist BED, and merging\nthe survivors into an annotation backbone GTF. Gene rows missing from the\nbackbone for surviving novel transcripts are synthesised with coordinates\nspanning the union of their child transcripts so the output is a\nself-consistent GTF.\n\nInput format scope: standard GTF2 with `gene_id` / `transcript_id`\nattributes in column 9 and `gene` / `transcript` (and child `exon` etc.)\nfeature types in column 3. GFF3 dialects (Parent= / ID= attributes) and\nprokaryotic GTFs without transcript rows are out of scope.\n\nResource sizing: GAWK steps hold the full input in memory under\n`process_single`. Fine for annotation-scale GTFs; for >~500 MB inputs\noverride `memory` / `cpus` directly via `withName`.\n",
+        "description": "Build a hybrid GTF by classifying a novel-transcript GTF against a reference\nannotation with gffcompare, filtering the resulting annotated GTF down to a\nuser-supplied set of class codes (e.g. \"u\" for novel intergenic), optionally\ndropping novel transcripts whose exons overlap a user-supplied blacklist BED,\nand merging the survivors into an annotation backbone GTF. Gene rows\nmissing from the backbone for surviving novel transcripts are synthesised\nwith coordinates spanning the union of their child transcripts so the\noutput is a self-consistent GTF.\n\nInput format scope: standard GTF2 with `gene_id` / `transcript_id`\nattributes in column 9 and `gene` / `transcript` (and child `exon` etc.)\nfeature types in column 3. GFF3 dialects (Parent= / ID= attributes) and\nprokaryotic GTFs without transcript rows are out of scope.\n\nResource sizing: GAWK steps hold the full input in memory under\n`process_single`. Fine for annotation-scale GTFs; for >~500 MB inputs\noverride `memory` / `cpus` directly via `withName`.\n",
         "keywords": [
           "gtf",
           "annotation",
@@ -498724,7 +498798,7 @@
           {
             "ch_blacklist_bed": {
               "type": "file",
-              "description": "Optional channel containing a BED file of regions to exclude. Novel\ntranscripts overlapping these regions are dropped via `bedtools\nintersect -v` (the bundled `nextflow.config` sets `ext.args = '-v'`\non `BEDTOOLS_INTERSECT`; consumers can override in their own\n`modules.config` if they want strand-aware subtraction with `-v -s`,\nor positive overlap, etc.). Useful for rRNA loci, repeats, or any\nother interval set the caller wants kept out of the final hybrid GTF.\nPass `channel.empty()` to skip the intersect step entirely.\nStructure: [ val(meta), path(blacklist_bed) ]\n",
+              "description": "Optional channel containing a single BED file of regions to exclude\n(concatenate several first). A novel transcript is dropped, with all\nits rows, when any of its exons overlaps these regions; an overlap\nconfined to an intron keeps it. Overlap is decided per exon by\n`bedtools intersect -v` (the bundled `nextflow.config` sets\n`ext.args = '-v'`); consumers may add options such as `-f` (applied\nto each exon) or `-s` (needs a stranded BED6) but must keep `-v`;\n`-u` is not detected and gives a wrong GTF. Useful for rRNA loci,\nrepeats, or any other interval set the caller wants kept out of the\nfinal hybrid GTF. Pass `channel.empty()` to skip the intersect step.\nStructure: [ val(meta), path(blacklist_bed) ]\n",
               "pattern": "*.{bed}"
             }
           }
@@ -498766,7 +498840,7 @@
           "@pinin4fjords"
         ]
       },
-      "git_sha": "54445f4e15f24df85deb895cdd606ede8f4f39fd",
+      "git_sha": "c3048964df91cc88484e4b84016667ca4cbd8694",
       "pipelines": [
         {
           "name": "riboseq",
@@ -503121,7 +503195,7 @@
     {
       "name": "vcf_extract_relate_somalier",
       "path": "subworkflows/nf-core/vcf_extract_relate_somalier/meta.yml",
-      "tree_sha": "bbec7607752d16037c27f8bd0b81097fe8b391bd",
+      "tree_sha": "4976f3b66839c6783812836d98ec4b8bcf342aa1",
       "files": [
         "subworkflows/nf-core/vcf_extract_relate_somalier/main.nf",
         "subworkflows/nf-core/vcf_extract_relate_somalier/meta.yml",
@@ -503132,23 +503206,25 @@
       "type": "subworkflow",
       "meta": {
         "name": "vcf_extract_relate_somalier",
-        "description": "Perform somalier extraction and relate stats on input VCFs",
+        "description": "Perform somalier extraction, relatedness, and ancestry analyses on input VCFs",
         "keywords": [
           "somalier",
           "stats",
           "vcf",
           "ped",
-          "relatedness"
+          "relatedness",
+          "ancestry"
         ],
         "components": [
           "htslib/bgziptabix",
           "somalier/extract",
-          "somalier/relate"
+          "somalier/relate",
+          "somalier/ancestry"
         ],
         "input": [
           {
             "ch_vcfs": {
-              "description": "The input VCFs to perform the stats on, optionally with their indices.\nThis channel can also contain the number of samples in the same family/group\nto check relatedness. This is advised to add as it can improve the efficiency of your pipeline\nStructure: [ val(meta), path(vcf), path(tbi), val(count) ]\n"
+              "description": "The input VCFs to perform the stats on, optionally with their indices.\nThe count is the expected number of input VCFs in the same family or case group.\nProviding it allows relatedness and ancestry analyses to start as soon as all VCFs in a group arrive.\nStructure: [ val(meta), path(vcf), path(tbi), val(count) ]\n"
             }
           },
           {
@@ -503177,8 +503253,13 @@
             }
           },
           {
+            "ch_ancestry_reference": {
+              "description": "Optional labels and Somalier files for reference samples with known ancestry.\nSupply a single reference tuple, which is reused for every family or case group.\nSupply an empty channel to skip ancestry analysis; do not supply a tuple with empty file values.\nStructure: [ val(meta), path(labels_tsv), path(labelled_somalier_files) ]\n"
+            }
+          },
+          {
             "val_common_id": {
-              "description": "Optional - A common identifier in the meta map.\nThis will be used to determine which VCFs should be used in somalier_relate.\nThis value should be given when using single sample VCFs\n"
+              "description": "Optional - The name of the meta map key used to group VCFs for both relatedness and ancestry,\nfor example family_id or case_id. Its value becomes meta.id in both analyses' outputs.\nInput meta maps for a group must match apart from meta.id, and the PED input must use the resulting grouped meta map.\nWhen no key is supplied, VCFs are grouped using their unchanged meta maps.\n"
             }
           }
         ],
@@ -503202,6 +503283,16 @@
             "samples_tsv": {
               "description": "A TSV file detailing the relatedness between all samples with the same meta\nStructure: [ val(meta), path(tsv) ]\n"
             }
+          },
+          {
+            "ancestry_tsv": {
+              "description": "One TSV file per group containing ancestry information for each query sample and the labelled reference samples.\nThe meta.id and filename prefix use the group identifier when val_common_id is supplied.\nStructure: [ val(meta), path(tsv) ]\n"
+            }
+          },
+          {
+            "ancestry_html": {
+              "description": "One HTML file per group containing an interactive ancestry plot for the query and labelled reference samples.\nThe meta.id and filename prefix use the group identifier when val_common_id is supplied.\nStructure: [ val(meta), path(html) ]\n"
+            }
           }
         ],
         "authors": [
@@ -503211,7 +503302,7 @@
           "@nvnieuwk"
         ]
       },
-      "git_sha": "cb523f66bc092e7e0a64f8b29734f6d1b6a94c0b",
+      "git_sha": "92b60741a454e60d29e6ed21cfcd63a1f5446d5d",
       "pipelines": [
         {
           "name": "raredisease",
@@ -504200,6 +504291,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "30bab2371cec2d310a100082e69d002ab6f91108",
-  "updated_at": "2026-12-11T02:16:10.391Z"
+  "commit_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
+  "updated_at": "2026-12-11T14:15:42.353Z"
 }
