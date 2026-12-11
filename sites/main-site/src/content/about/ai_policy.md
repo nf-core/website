@@ -4,6 +4,9 @@ description: The nf-core policy on use of AI
 md_github_url: https://github.com/nf-core/website/blob/main/ai_policy.md
 ---
 
+_This policy is derived from an [earlier statement](https://nf-co.re/blog/2026/statement-on-ai) from the nf-core core team in January 2026._
+_This policy should and will be revisited as tools and usage change._
+
 We support using AI (i.e., LLMs) as tools for coding.
 However, you remain responsible for any code you or your agents publish and we are responsible for any code we merge and release.
 
@@ -17,7 +20,10 @@ If you’re using AI tools, try to stick by these guidelines:
 - Keep PRs as small and focussed as possible
 - Avoid any unnecessary changes, such as moving or refactoring code (unless that is the explicit intention of the PR)
 - Review all generated code yourself, and ensure that you understand it, before opening a PR or marking an agent's draft PR ready for review
+- Be ready to explain any change in your own words
 - Only use AI on code you can check yourself; otherwise ask on Slack
+- If you are still learning Nextflow, nf-core or nf-test, write it yourself first; you can use AI once you can do it without
+- Use AI for syntax and boilerplate, not for scientific choices: which tools, default parameters or statistical methods a pipeline uses is decided by people, with the pipeline's maintainers
 - In the PR description, say which pipeline or guideline the change is for, and mention significant AI-generated code
 - Engage with the community review process and expect to make revisions
 - Do not flood repositories with many PRs or Issues
@@ -29,6 +35,7 @@ _The nf-core community members reserve the right to reject contributions that do
 
 To maintain the strongly people-centric and friendly atmosphere of the community, we encourage you to communicate with the community in your own words, that includes the content of GitHub issues and pull requests as well as on chat platforms such as Slack.
 _People generally like to communicate with humans, not robots_.
+Do not just relay a chatbot: when someone asks you something, answer yourself, they could have asked the AI.
 
 **If you are opening an issue**, we prefer you to describe the problem in your own words.
 
@@ -57,5 +64,3 @@ Following these guides will make your interactions with a wider portion of commu
 
 Hackathons are for learning together, not for mass AI-generated PRs.
 Some issues are kept for humans only (see `good-first-issue` above), to on-board newcomers.
-
-_This policy is derived from an [earlier statement](https://nf-co.re/blog/2026/statement-on-ai) from the nf-core core team in January 2026._
