@@ -102,6 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read # list the other run's artifacts
+      pull-requests: write # comment that the upload started
     outputs:
       sites: ${{ steps.sites.outputs.sites }}
     steps:
@@ -124,6 +125,17 @@ jobs:
               .filter(Boolean);
             core.info(`Built: ${sites.join(", ") || "nothing"}`);
             core.setOutput("sites", JSON.stringify(sites));
+
+      # Replaces "Building" while the uploads run. With nothing to upload, the "comment" job follows at once.
+      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        if: steps.sites.outputs.sites != '[]'
+        with:
+          header: cloudflare-preview
+          number: ${{ needs.pr.outputs.number }}
+          message: |
+            ### Cloudflare previews
+
+            🚀 Deploying ${{ github.event.workflow_run.head_sha }} (${{ join(fromJSON(steps.sites.outputs.sites), ', ') }}; [deploy log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})). The links will be here once it's done.
 
   deploy:
     name: Deploy ${{ matrix.site }}
