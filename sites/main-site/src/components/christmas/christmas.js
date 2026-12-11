@@ -6,6 +6,9 @@
 const root = document.documentElement;
 let enabled = localStorage.getItem("xmas") !== "off";
 root.classList.toggle("xmas-on", enabled);
+const savedMotion = localStorage.getItem("xmas-motion");
+let motion = savedMotion ? savedMotion === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
+root.classList.toggle("xmas-motion", motion);
 
 // Font Awesome's duotone people-carry glyph, redrawn as two elves carrying a present. Used as a mask so it
 // takes the icon's own colour; full-opacity parts are the glyph's primary layer, 40% parts its secondary.
@@ -28,7 +31,7 @@ const ELVES_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -110 640 6
 
 const svg = (vb, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${body}</svg>`;
 // Other homepage icons redrawn for Christmas, drawn as masks over the originals (keyed by CSS selector)
-// Santa's legs kick `start` seconds after the image loads, then every 10s
+// Santa's legs kick `start` seconds after the image loads, then every 10s; null keeps them still
 const workshop = (start, tag = "") =>
   svg("0 0 576 512", `<!--${tag}-->
     <defs><g id="leg">
@@ -36,14 +39,13 @@ const workshop = (start, tag = "") =>
       <path d="M-20-86V-122Q-20-130-12-130H34Q48-130 48-115Q48-100 34-100H20V-86Z"/>
     </g></defs>
     <style>
-      .kick { animation: kick 10s ${start}s infinite; }
+      .kick { animation: ${start === null ? "none" : `kick 10s ${start}s infinite`}; }
       .kick.late { animation-delay: ${start + 0.2}s; }
       @keyframes kick {
         0%, 8%, 100% { transform: rotate(0); }
         1.5% { transform: rotate(-6deg); } 3% { transform: rotate(5deg); }
         4.5% { transform: rotate(-4deg); } 6% { transform: rotate(3deg); }
       }
-      @media (prefers-reduced-motion: reduce) { .kick { animation: none; } }
     </style>
     <g transform="translate(124 140) rotate(-10) scale(-1 1)"><use class="kick" href="#leg"/></g>
     <g transform="translate(164 140) rotate(10)"><use class="kick late" href="#leg"/></g>
@@ -267,6 +269,7 @@ style.textContent = `
     html.xmas-on svg[data-icon="industry-alt"] { cursor: pointer; }
     html.xmas-on.xmas-kick-a svg[data-icon="industry-alt"] { mask-image: ${maskUrl(workshop(0, "a"))}; }
     html.xmas-on.xmas-kick-b svg[data-icon="industry-alt"] { mask-image: ${maskUrl(workshop(0, "b"))}; }
+    html.xmas-on:not(.xmas-motion) svg[data-icon="industry-alt"] { mask-image: ${maskUrl(workshop(null))}; }
 
     /* Candy-cane scrollbar */
     html.xmas-on ::-webkit-scrollbar { width: 12px; }
@@ -295,13 +298,15 @@ style.textContent = `
     }
     html:not(.xmas-on) #xmas-toggle { background: #6c757d; filter: grayscale(1); opacity: .6; }
     html:not(.xmas-on) #xmas-toggle:hover { opacity: 1; }
-
-    @media (prefers-reduced-motion: reduce) {
-      #xmas-lights span, #xmas-snowman { animation: none; }
-      #xmas-snow, .xmas-spark { display: none; }
-      .xmas-cane, .xmas-cane-flash { animation: none; }
-      html.xmas-on :is(button, .btn):hover { animation: none; }
+    #xmas-motion {
+      position: fixed; bottom: 22px; right: 64px; z-index: 100000; pointer-events: auto;
+      border: none; border-radius: 14px; padding: 4px 10px; font-size: 13px; cursor: pointer;
+      background: #c62828; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3);
     }
+
+    html:not(.xmas-motion) :is(#xmas-lights span, #xmas-snowman, .xmas-cane, .xmas-cane-flash) { animation: none; }
+    html:not(.xmas-motion) :is(#xmas-snow, .xmas-spark) { display: none; }
+    html.xmas-on:not(.xmas-motion) :is(button, .btn):hover { animation: none; }
   `;
 document.head.appendChild(style);
 
@@ -697,7 +702,6 @@ function placeHat() {
 
 // --- Click bursts: a few snowflakes/stars pop out wherever you click ---
 const sparks = ["❄️", "✨", "⭐", "🎁", "🍏"];
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 function burst(x, y, items = sparks, n = 6, dist = 40) {
   for (let i = 0; i < n; i++) {
     const s = add(`<span class="xmas xmas-spark">${items[(Math.random() * items.length) | 0]}</span>`, true);
@@ -716,7 +720,7 @@ function burst(x, y, items = sparks, n = 6, dist = 40) {
 addEventListener(
   "pointerdown",
   (e) => {
-    if (!root.classList.contains("xmas-on") || calm.matches) return;
+    if (!root.classList.contains("xmas-on") || !motion) return;
     burst(e.clientX, e.clientY);
     disturb(e.clientX, e.clientY, 60, 4);
 
@@ -751,7 +755,7 @@ document.addEventListener("click", (e) => {
 });
 for (const c of canes) {
   c.onclick = () => {
-    if (calm.matches) return;
+    if (!motion) return;
     c.animate([{ rotate: "0deg" }, { rotate: "720deg" }], {
       duration: 1400,
       easing: "cubic-bezier(.2,.9,.3,1.15)",
@@ -760,7 +764,7 @@ for (const c of canes) {
 }
 
 hat.onclick = () => {
-  if (calm.matches) return;
+  if (!motion) return;
   hat.animate(
     { rotate: ["0deg", "-18deg", "14deg", "-9deg", "5deg", "-2deg", "0deg"] },
     {
@@ -773,7 +777,7 @@ hat.onclick = () => {
 // The snowman hops and lobs a snowball in an arc, which splats into flakes where it lands
 let snowballs = 0;
 snowman.onclick = () => {
-  if (calm.matches) return;
+  if (!motion) return;
   if (++snowballs % 2 === 0) blizzard();
   snowman.animate(
     [
@@ -814,9 +818,23 @@ btn.onclick = () => {
   localStorage.setItem("xmas", enabled ? "on" : "off");
 };
 
+const motionBtn = add('<button id="xmas-motion" class="xmas"></button>');
+const showMotion = () => {
+  motionBtn.textContent = motion ? "Motion: on" : "Motion: off";
+  motionBtn.setAttribute("aria-pressed", motion);
+};
+showMotion();
+motionBtn.onclick = () => {
+  motion = !motion;
+  root.classList.toggle("xmas-motion", motion);
+  localStorage.setItem("xmas-motion", motion ? "on" : "off");
+  showMotion();
+};
+
 function remount() {
   if (!style.isConnected) document.head.appendChild(style);
   root.classList.toggle("xmas-on", enabled);
+  root.classList.toggle("xmas-motion", motion);
   for (const el of keep) if (el.parentNode !== document.body) document.body.appendChild(el);
 }
 document.addEventListener("astro:after-swap", remount);
