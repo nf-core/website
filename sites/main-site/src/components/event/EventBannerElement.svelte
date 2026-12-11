@@ -3,11 +3,29 @@
     import ExportEventButton from "@components/event/ExportEventButton.svelte";
     import VideoButton from "@components/VideoButton.svelte";
     import { onMount } from "svelte";
-    import type { CollectionEntry } from "astro:content";
     import type { Snippet } from "svelte";
+    import type { CollectionEntry } from "astro:content";
     import { eventTypeClasses, eventTypeIcons, isInBannerWindow } from "@components/event/eventUtils";
+
+    // Island props are serialised into the HTML, so EventBanner only passes the fields read here
+    type BannerEvent = {
+        id: string;
+        data: Pick<
+            CollectionEntry<"events">["data"],
+            | "title"
+            | "subtitle"
+            | "renderedSubtitle"
+            | "type"
+            | "start"
+            | "end"
+            | "startDate"
+            | "endDate"
+            | "locations"
+            | "announcement"
+        > & { duration?: string; eventCountDown?: string }; // computed on the client
+    };
     interface Props {
-        events?: CollectionEntry<"events">[];
+        events?: BannerEvent[];
         event_time_category?: string;
         backgroundIcon?: Snippet;
     }
