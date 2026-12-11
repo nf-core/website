@@ -18,7 +18,7 @@ export const eventTypeIcons: Record<EventType, string> = {
 };
 
 const HOUR = 60 * 60 * 1000;
-const DAY = 24 * HOUR;
+export const DAY = 24 * HOUR;
 
 /**
  * Whether an event should be shown in the homepage event banner: it hasn't ended yet and it starts within its
@@ -27,7 +27,11 @@ const DAY = 24 * HOUR;
  * navbar AnnouncementBanner instead).
  * `offSet` widens the window, e.g. for the build-time prefilter so events don't miss the daily static build.
  */
-export function isInBannerWindow(data: EventData, now = Date.now(), offSet = 0): boolean {
+export function isInBannerWindow(
+    data: Pick<EventData, "start" | "end" | "announcement">,
+    now = Date.now(),
+    offSet = 0,
+): boolean {
     if (!data.start || !data.end) return false;
     const end = data.end.getTime();
 
