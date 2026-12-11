@@ -3343,7 +3343,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -3709,7 +3709,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -16663,7 +16663,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -17050,7 +17050,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -32938,7 +32938,7 @@
     {
       "name": "bcftools_mpileup",
       "path": "modules/nf-core/bcftools/mpileup/meta.yml",
-      "tree_sha": "c901210eb4f62b971b38c93c0424f5d6560bed26",
+      "tree_sha": "48277801ce357a35114a87398894d499c6affd2a",
       "files": [
         "modules/nf-core/bcftools/mpileup/.conda-lock/linux_amd64-bd-130aa7603bf3bf5c_9.txt",
         "modules/nf-core/bcftools/mpileup/.conda-lock/linux_arm64-bd-f8757489807f9c95_9.txt",
@@ -32974,6 +32974,46 @@
               "licence": [
                 "MIT"
               ],
+              "args_id": "$args",
+              "identifier": "biotools:bcftools"
+            }
+          },
+          {
+            "call": {
+              "description": "Calls SNPs and indels from the mpileup genotype likelihoods.\n",
+              "homepage": "http://samtools.github.io/bcftools/bcftools.html",
+              "documentation": "http://www.htslib.org/doc/bcftools.html",
+              "doi": "10.1093/bioinformatics/btp352",
+              "licence": [
+                "MIT"
+              ],
+              "args_id": "$args2",
+              "identifier": "biotools:bcftools"
+            }
+          },
+          {
+            "view": {
+              "description": "Writes the final VCF/BCF output.\n",
+              "homepage": "http://samtools.github.io/bcftools/bcftools.html",
+              "documentation": "http://www.htslib.org/doc/bcftools.html",
+              "doi": "10.1093/bioinformatics/btp352",
+              "licence": [
+                "MIT"
+              ],
+              "args_id": "$args3",
+              "identifier": "biotools:bcftools"
+            }
+          },
+          {
+            "reheader": {
+              "description": "Sets the VCF sample name. By default the sample name is `meta.id`.\nA sample option in `ext.args4` (e.g. `--samples-list <name>`) overrides it.\n",
+              "homepage": "http://samtools.github.io/bcftools/bcftools.html",
+              "documentation": "http://www.htslib.org/doc/bcftools.html",
+              "doi": "10.1093/bioinformatics/btp352",
+              "licence": [
+                "MIT"
+              ],
+              "args_id": "$args4",
               "identifier": "biotools:bcftools"
             }
           }
@@ -33200,7 +33240,7 @@
           }
         }
       },
-      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9",
+      "git_sha": "bb4d52d453094f75045bf753c4a48850dee8153a",
       "pipelines": [
         {
           "name": "phaseimpute",
@@ -45664,7 +45704,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "smrnaseq",
@@ -55699,7 +55739,7 @@
     {
       "name": "busco_busco",
       "path": "modules/nf-core/busco/busco/meta.yml",
-      "tree_sha": "a71b311be7481c4211eb5a40abc8b60dcd554b56",
+      "tree_sha": "30ba8888197d77539dc884fb361871673e62b3ce",
       "files": [
         "modules/nf-core/busco/busco/.conda-lock/linux_amd64-bd-c502c35c2ab05540_1.txt",
         "modules/nf-core/busco/busco/environment.yml",
@@ -55816,6 +55856,24 @@
                   "type": "file",
                   "description": "Batch summary lines indicating BUSCO run failures",
                   "pattern": "*-busco.batch_summary.failed.txt",
+                  "ontologies": []
+                }
+              }
+            ]
+          ],
+          "batch_summary_no_genes": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'test' ]\n"
+                }
+              },
+              {
+                "*-busco.batch_summary.no_genes.txt": {
+                  "type": "file",
+                  "description": "Batch summary lines for inputs where the gene predictor found no genes",
+                  "pattern": "*-busco.batch_summary.no_genes.txt",
                   "ontologies": []
                 }
               }
@@ -56130,7 +56188,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "478bcbf82f300e891dc33c6303b42be70f88c3ca",
       "pipelines": [
         {
           "name": "bacass",
@@ -59433,7 +59491,7 @@
     {
       "name": "bwamem3_mem",
       "path": "modules/nf-core/bwamem3/mem/meta.yml",
-      "tree_sha": "be7a2151058a6491c8baa07a636ea1b61473150d",
+      "tree_sha": "75cb16fbdaedb3588e45ecf8c4ecb764c3827437",
       "files": [
         "modules/nf-core/bwamem3/mem/.conda-lock/linux_amd64-bd-f285d7570c11554b_1.txt",
         "modules/nf-core/bwamem3/mem/.conda-lock/linux_arm64-bd-86b7b25171a09505_1.txt",
@@ -59746,7 +59804,7 @@
           }
         }
       },
-      "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+      "git_sha": "30bab2371cec2d310a100082e69d002ab6f91108",
       "pipelines": [
         {
           "name": "methylseq",
@@ -63511,7 +63569,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "scnanoseq",
@@ -63744,7 +63802,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -95161,7 +95219,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -95552,7 +95610,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -111482,6 +111540,10 @@
         {
           "name": "pacvar",
           "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         },
         {
           "name": "variantcatalogue",
@@ -138516,7 +138578,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -139207,7 +139269,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -155475,7 +155537,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -155817,7 +155879,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -156112,7 +156174,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -156233,7 +156295,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -161921,7 +161983,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnavar",
@@ -164668,7 +164730,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnavar",
@@ -169428,7 +169490,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "sarek",
@@ -172072,7 +172134,7 @@
     {
       "name": "gatk4_selectvariants",
       "path": "modules/nf-core/gatk4/selectvariants/meta.yml",
-      "tree_sha": "dacfab5384d3016ee37745e8dee97b9a2201f1df",
+      "tree_sha": "5b378663a73aa98a37e34b5f3739ae588f3dc26f",
       "files": [
         "modules/nf-core/gatk4/selectvariants/.conda-lock/linux_amd64-bd-79918b8b2632f4b1_1.txt",
         "modules/nf-core/gatk4/selectvariants/environment.yml",
@@ -172122,7 +172184,7 @@
             {
               "vcf": {
                 "type": "list",
-                "description": "VCF(.gz) file",
+                "description": "VCF(.gz) file or a GenomicsDB workspace directory",
                 "pattern": "*.{vcf,vcf.gz}"
               }
             },
@@ -172138,6 +172200,38 @@
                 "type": "file",
                 "description": "One or more genomic intervals over which to operate",
                 "pattern": ".intervals",
+                "ontologies": []
+              }
+            }
+          ],
+          [
+            {
+              "meta2": {
+                "type": "map",
+                "description": "Groovy Map containing reference information\ne.g. [ id:'test' ]\n"
+              }
+            },
+            {
+              "fasta": {
+                "type": "file",
+                "description": "Reference fasta file, only used for GenomicsDB workspace input (optional)",
+                "pattern": "*.fasta",
+                "ontologies": []
+              }
+            },
+            {
+              "fai": {
+                "type": "file",
+                "description": "Reference fasta index, only used for GenomicsDB workspace input (optional)",
+                "pattern": "*.fai",
+                "ontologies": []
+              }
+            },
+            {
+              "dict": {
+                "type": "file",
+                "description": "Reference sequence dictionary, only used for GenomicsDB workspace input (optional)",
+                "pattern": "*.dict",
                 "ontologies": []
               }
             }
@@ -172261,7 +172355,7 @@
           }
         }
       },
-      "git_sha": "3ecf9eb9ab27caca69736d3d411a60d53c3383e1",
+      "git_sha": "808f5d476b2dfbf971ad0d44f98faf52cc7287d3",
       "pipelines": [
         {
           "name": "genomicrelatedness",
@@ -185995,7 +186089,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -196751,7 +196845,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -279212,7 +279306,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -318393,7 +318487,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -318860,7 +318954,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -319329,7 +319423,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "variantcatalogue",
@@ -325824,6 +325918,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -326131,6 +326229,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -373679,7 +373781,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -373948,7 +374050,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -378916,7 +379018,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "sarek",
@@ -379419,7 +379521,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "sarek",
@@ -380574,7 +380676,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -381713,7 +381815,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -382192,7 +382294,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -382801,7 +382903,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -384961,7 +385063,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -385550,7 +385652,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -404545,6 +404647,10 @@
           "version": "4.0.0"
         },
         {
+          "name": "rnafusion",
+          "version": "4.2.1"
+        },
+        {
           "name": "seqinspector",
           "version": "1.1.2"
         }
@@ -404731,6 +404837,183 @@
           "version": "dev"
         }
       ]
+    },
+    {
+      "name": "seqtk_size",
+      "path": "modules/nf-core/seqtk/size/meta.yml",
+      "tree_sha": "f4b36b16532a9966e6aca90edc952ebe4fc8cd7c",
+      "files": [
+        "modules/nf-core/seqtk/size/.conda-lock/linux_amd64-bd-3fa479d3961a5b8d_1.txt",
+        "modules/nf-core/seqtk/size/.conda-lock/linux_arm64-bd-20d400e8a7f5eb7e_1.txt",
+        "modules/nf-core/seqtk/size/environment.yml",
+        "modules/nf-core/seqtk/size/main.nf",
+        "modules/nf-core/seqtk/size/meta.yml",
+        "modules/nf-core/seqtk/size/tests/main.nf.test",
+        "modules/nf-core/seqtk/size/tests/main.nf.test.snap"
+      ],
+      "type": "module",
+      "meta": {
+        "name": "seqtk_size",
+        "description": "Counts the sequences and bases in FASTQ or FASTA files",
+        "keywords": [
+          "count",
+          "fasta",
+          "fastq",
+          "fastx",
+          "seqtk",
+          "size"
+        ],
+        "tools": [
+          {
+            "seqtk": {
+              "description": "Seqtk is a fast and lightweight tool for processing sequences in the FASTA or FASTQ format.\nThe seqtk size command reports the number of sequences and bases in a file.\n",
+              "homepage": "https://github.com/lh3/seqtk",
+              "documentation": "https://docs.csc.fi/apps/seqtk/",
+              "tool_dev_url": "https://github.com/lh3/seqtk",
+              "licence": [
+                "MIT"
+              ],
+              "identifier": "biotools:seqtk"
+            }
+          }
+        ],
+        "input": [
+          [
+            {
+              "meta": {
+                "type": "map",
+                "description": "Groovy Map containing sample information\ne.g. [ id:'sample1', single_end:false ]\n"
+              }
+            },
+            {
+              "fastx": {
+                "type": "file",
+                "description": "One or more FASTQ or FASTA files, such as the two files of a paired-end sample.\nseqtk size does not fail on a truncated gzip file: it reports the sequences it could read.\n",
+                "pattern": "*.{fastq,fq,fasta,fa,fas,fna}{,.gz}",
+                "ontologies": [
+                  {
+                    "edam": "http://edamontology.org/format_1929"
+                  },
+                  {
+                    "edam": "http://edamontology.org/format_1930"
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "output": {
+          "size": [
+            [
+              {
+                "meta": {
+                  "type": "map",
+                  "description": "Groovy Map containing sample information\ne.g. [ id:'sample1', single_end:false ]\n"
+                }
+              },
+              {
+                "*.size.tsv": {
+                  "type": "file",
+                  "description": "TSV without header, one line per input file in input order, with columns number of sequences and number of bases",
+                  "pattern": "*.size.tsv",
+                  "ontologies": [
+                    {
+                      "edam": "http://edamontology.org/format_3475"
+                    }
+                  ]
+                }
+              }
+            ]
+          ],
+          "versions_seqtk": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "seqtk": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "seqtk 2>&1 | sed -n 's/^Version: //p'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "topics": {
+          "versions": [
+            [
+              {
+                "${task.process}": {
+                  "type": "string",
+                  "description": "The name of the process"
+                }
+              },
+              {
+                "seqtk": {
+                  "type": "string",
+                  "description": "The name of the tool"
+                }
+              },
+              {
+                "seqtk 2>&1 | sed -n 's/^Version: //p'": {
+                  "type": "eval",
+                  "description": "The expression to obtain the version of the tool"
+                }
+              }
+            ]
+          ]
+        },
+        "authors": [
+          "@maxulysse"
+        ],
+        "maintainers": [
+          "@maxulysse"
+        ],
+        "containers": {
+          "docker": {
+            "linux/amd64": {
+              "name": "community.wave.seqera.io/library/seqtk:1.4--3fa479d3961a5b8d",
+              "build_id": "bd-3fa479d3961a5b8d_1",
+              "scan_id": "sc-ce4f3c5be9ad8af2_2"
+            },
+            "linux/arm64": {
+              "name": "community.wave.seqera.io/library/seqtk:1.4--20d400e8a7f5eb7e",
+              "build_id": "bd-20d400e8a7f5eb7e_1",
+              "scan_id": "sc-3863a472a1da47de_2"
+            }
+          },
+          "singularity": {
+            "linux/amd64": {
+              "name": "oras://community.wave.seqera.io/library/seqtk:1.4--8d54b40dc573ee9c",
+              "build_id": "bd-8d54b40dc573ee9c_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2d/2dae00435c9dff9202076069bf0d252db26a3e8c708741f17b5fbd053886ff9a/data"
+            },
+            "linux/arm64": {
+              "name": "oras://community.wave.seqera.io/library/seqtk:1.4--dd03f6cad911cec9",
+              "build_id": "bd-dd03f6cad911cec9_1",
+              "https": "https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/b2/b218d2e8e3c7a6464b397655a8e7277071ca34e69c8bd0cf7432d0a6c66b150c/data"
+            }
+          },
+          "conda": {
+            "linux/amd64": {
+              "lock_file": "modules/nf-core/seqtk/size/.conda-lock/linux_amd64-bd-3fa479d3961a5b8d_1.txt"
+            },
+            "linux/arm64": {
+              "lock_file": "modules/nf-core/seqtk/size/.conda-lock/linux_arm64-bd-20d400e8a7f5eb7e_1.txt"
+            }
+          }
+        }
+      },
+      "git_sha": "650344f7fa739f0ae1988525d52e20cac2afa025"
     },
     {
       "name": "seqtk_subseq",
@@ -425450,7 +425733,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -425838,7 +426121,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -427857,7 +428140,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -428051,7 +428334,7 @@
       "pipelines": [
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -430915,7 +431198,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -431155,7 +431438,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -453937,7 +454220,7 @@
     {
       "name": "trimgalore",
       "path": "modules/nf-core/trimgalore/meta.yml",
-      "tree_sha": "5f94d7822806bf17971f5a24e32cb4d48359dda0",
+      "tree_sha": "19dff7047786f703056937e6d7114c8cf1d1d7df",
       "files": [
         "modules/nf-core/trimgalore/.conda-lock/linux_amd64-bd-3b59d2a395e6fd97_1.txt",
         "modules/nf-core/trimgalore/.conda-lock/linux_arm64-bd-914938a4dd6c5fdc_1.txt",
@@ -453951,7 +454234,7 @@
       "type": "module",
       "meta": {
         "name": "trimgalore",
-        "description": "A wrapper around Cutadapt and FastQC to consistently apply adapter and quality trimming to FastQ files,\nwith extra functionality for RRBS data\n",
+        "description": "Adapter and quality trimming of FastQ files, with extra functionality for RRBS data",
         "keywords": [
           "trimming",
           "adapters",
@@ -453961,11 +454244,13 @@
         "tools": [
           {
             "trimgalore": {
-              "description": "A wrapper tool around Cutadapt and FastQC to consistently apply quality\nand adapter trimming to FastQ files, with some extra functionality for\nMspI-digested RRBS-type (Reduced Representation Bisufite-Seq) libraries.\n",
-              "homepage": "https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/",
-              "documentation": "https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md",
+              "description": "Consistent adapter and quality trimming of FastQ files, with extra\nfunctionality for MspI-digested RRBS-type (Reduced Representation\nBisulfite-Seq) libraries. Version 2.x is a single binary that can write\nFastQC reports from a bundled library.\n",
+              "homepage": "https://www.trimgalore.com/",
+              "documentation": "https://www.trimgalore.com/guide/overview/",
+              "tool_dev_url": "https://github.com/FelixKrueger/TrimGalore",
+              "doi": "10.5281/zenodo.5127898",
               "licence": [
-                "GPL-3.0-or-later"
+                "GPL-3.0-only"
               ],
               "identifier": "biotools:trim_galore"
             }
@@ -454224,7 +454509,7 @@
           }
         }
       },
-      "git_sha": "7c9fc973d3dc48d9bf23b0122a7a3cb6f9317a3b",
+      "git_sha": "c87379b91a0963057715b059c84ce59106a47e83",
       "pipelines": [
         {
           "name": "atacseq",
@@ -458404,7 +458689,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "scnanoseq",
@@ -460369,7 +460654,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -478248,7 +478533,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         }
       ]
     },
@@ -488414,7 +488699,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -488728,7 +489013,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -488844,7 +489129,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -489877,6 +490162,103 @@
         ]
       },
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
+    },
+    {
+      "name": "bam_variant_calling_svdss",
+      "path": "subworkflows/nf-core/bam_variant_calling_svdss/meta.yml",
+      "tree_sha": "6fb37a82727d9a834484b4837f3ef656ae480118",
+      "files": [
+        "subworkflows/nf-core/bam_variant_calling_svdss/main.nf",
+        "subworkflows/nf-core/bam_variant_calling_svdss/meta.yml",
+        "subworkflows/nf-core/bam_variant_calling_svdss/tests/main.nf.test",
+        "subworkflows/nf-core/bam_variant_calling_svdss/tests/main.nf.test.snap",
+        "subworkflows/nf-core/bam_variant_calling_svdss/tests/nextflow.config"
+      ],
+      "type": "subworkflow",
+      "meta": {
+        "name": "bam_variant_calling_svdss",
+        "description": "Call structural variants from long-read BAM files with SVDSS: build an FM-index of\nthe reference (unless one is supplied), smooth the alignments, extract sample-specific\nstrings and call structural variants from them\n",
+        "keywords": [
+          "structural variants",
+          "sv calling",
+          "sample-specific strings",
+          "long reads",
+          "bam",
+          "vcf"
+        ],
+        "components": [
+          "svdss/index",
+          "svdss/smooth",
+          "svdss/search",
+          "svdss/call"
+        ],
+        "input": [
+          {
+            "ch_bam": {
+              "type": "file",
+              "description": "Coordinate-sorted long-read BAM files with their index, aligned to the reference\nStructure: [ val(meta), path(bam), path(bai) ]\n",
+              "pattern": "*.{bam,bai}"
+            }
+          },
+          {
+            "ch_reference": {
+              "type": "file",
+              "description": "Reference genome the reads were aligned to, plain or gzip-compressed, with an\noptional FM-index of it produced by SVDSS index. Pass [] as the index to build\nit from the reference\nStructure: [ val(meta2), path(fasta), path(index) ]\n",
+              "pattern": "*.{fasta,fa,fna,fmd,fmr}{,.gz}"
+            }
+          },
+          {
+            "val_skip_smooth": {
+              "type": "boolean",
+              "description": "Skip SVDSS smooth and search and call from the input BAM files. Smoothing is\nrecommended by SVDSS, so this is normally false\n"
+            }
+          }
+        ],
+        "output": [
+          {
+            "vcf": {
+              "type": "file",
+              "description": "Bgzip-compressed VCF files with the called structural variants\nStructure: [ val(meta), path(vcf) ]\n",
+              "pattern": "*.vcf.gz"
+            }
+          },
+          {
+            "sfs": {
+              "type": "file",
+              "description": "Sample-specific strings extracted from the reads\nStructure: [ val(meta), path(sfs) ]\n",
+              "pattern": "*.sfs.txt"
+            }
+          },
+          {
+            "smoothed_bam": {
+              "type": "file",
+              "description": "Smoothed BAM files; empty when val_skip_smooth is true\nStructure: [ val(meta), path(bam) ]\n",
+              "pattern": "*.bam"
+            }
+          },
+          {
+            "smoothed_bai": {
+              "type": "file",
+              "description": "Index of the smoothed BAM files; empty when val_skip_smooth is true\nStructure: [ val(meta), path(bai) ]\n",
+              "pattern": "*.bam.bai"
+            }
+          },
+          {
+            "index": {
+              "type": "file",
+              "description": "FM-index of the reference used for the search, either supplied or built\nStructure: [ val(meta2), path(index) ]\n",
+              "pattern": "*.{fmd,fmr}"
+            }
+          }
+        ],
+        "authors": [
+          "@krannich479"
+        ],
+        "maintainers": [
+          "@krannich479"
+        ]
+      },
+      "git_sha": "e66e2e7088799baa67bc771a9fd744ed2c81e54d"
     },
     {
       "name": "bam_variant_demix_boot_freyja",
@@ -494928,7 +495310,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnavar",
@@ -495777,7 +496159,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnaseq",
@@ -500943,7 +501325,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnasplice",
@@ -501467,7 +501849,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnasplice",
@@ -502031,7 +502413,7 @@
         },
         {
           "name": "rnafusion",
-          "version": "4.2.0"
+          "version": "4.2.1"
         },
         {
           "name": "rnasplice",
@@ -503818,6 +504200,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
-  "updated_at": "2026-12-10T14:16:29.915Z"
+  "commit_sha": "30bab2371cec2d310a100082e69d002ab6f91108",
+  "updated_at": "2026-12-11T02:16:10.391Z"
 }
