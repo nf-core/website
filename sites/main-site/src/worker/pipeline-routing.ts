@@ -39,6 +39,8 @@ const RULES: Rule[] = [
     ),
     rule("/:pipeline/parameters{/}?", "PIPELINES", (g) => `/${g.pipeline}/latest/parameters`),
     rule("/:pipeline/results{/*}?", "PIPELINE_RESULTS", (g) => `/${g.pipeline}/latest/results/${g[0] ?? ""}`),
+    // Slashless: in production pipeline-results' `/:version/results/*` 200 rewrite beats any `dev/results/*` redirect.
+    rule("/:pipeline/dev/results{/*}?", "PIPELINE_RESULTS", (g) => `/${g.pipeline}/dev/results`),
     rule(
         "/:pipeline/:version/results{/*}?",
         "PIPELINE_RESULTS",

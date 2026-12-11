@@ -111,6 +111,10 @@ Reference input data with the `modules_testdata_base_path` parameter:
 file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true)
 ```
 
+Compressed test data SHOULD be decompressed in the `setup` block with the `extract(){:nextflow}` function of [nft-utils](https://github.com/nf-core/nft-utils), not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules, nor with inline code such as `java.util.zip.GZIPInputStream`.
+Stub tests SHOULD use dummy inputs; a `setup` block shared with other tests MAY call `extract(){:nextflow}`.
+See [Compressed test data](/docs/developing/tutorials/writing-nf-core-modules/6-testing#compressed-test-data) for an example.
+
 :::info
 CI tests for nf-core modules, subworkflows, or pipeline are **not** required to produce _meaningful_ output.
 

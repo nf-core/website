@@ -176,12 +176,12 @@ Make sure each `input[]` matches the channel structure of your module, including
 when {
     process {
         """
-        ch_samplesheet = Channel.of([
+        ch_samplesheet = channel.of([
             [ id:'test' ],
             file(params.modules_testdata_base_path + 'genomics/homo_sapiens/array_expression/GSE38751.csv', checkIfExists: true)
             ]
         )
-        input[0] = ch_samplesheet.join(UNTAR.out.untar)
+        input[0] = ch_samplesheet
         input[1] = [[],[]]
         """
     }
@@ -192,7 +192,7 @@ Key rules:
 
 - Reference all input files via the [nf-core/test-datasets repository](https://github.com/nf-core/test-datasets), using `params.modules_testdata_base_path` with `checkIfExists`.
 - For optional input channels, pass `[]`, or `[[],[]]` if a meta map is required.
-- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`.
+- To reference output from a `setup` block, use `PROCESS_NAME.out.foo`. For [`extract()`](#compressed-test-data) data, use `file('${db}'){:nextflow}`.
 
 #### `then` block
 
@@ -239,11 +239,17 @@ The setup block is not included by default.
 
 ```nextflow
     setup {
-        run ("UNTAR") {
-            script "../../../untar/main.nf"
+        run ("BCFTOOLS_PLUGINTAG2TAG") {
+            script "../../plugintag2tag/main.nf"
             process {
                 """
-                input[0] = [[],file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/db/kraken2_bracken.tar.gz', checkIfExists: true)]
+                input[0] = [
+                    [ id:'out' ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/vcf/test.vcf.gz', checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/vcf/test.vcf.gz.tbi', checkIfExists: true)
+                ]
+                input[1] = []
+                input[2] = []
                 """
             }
         }
@@ -380,6 +386,42 @@ nextflow_process {
 ```
 
 :::
+
+### Compressed test data
+
+Decompress test data with the `extract(){:nextflow}` function of [nft-utils](https://github.com/nf-core/nft-utils) in the `setup` block, not with the `GUNZIP`, `UNTAR`, `UNZIP` or `XZ_DECOMPRESS` modules, nor with inline code such as `java.util.zip.GZIPInputStream`.
+It handles `.gz`, `.tar`, `.tar.*`, `.xz` and `.zip` files, and fails the test if it cannot download or decompress them.
+See its [options](https://github.com/nf-core/nft-utils/blob/main/docs/usage.md#extract---extract-an-archive).
+
+```nextflow title="main.nf.test"
+    test("sarscov2 - fastq") {
+        def db
+        setup {
+            // params.modules_testdata_base_path is null outside the process string, so use the same env var and default as tests/config/nf-test.config
+            def modules_testdata_base_path = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'
+            db = extract(modules_testdata_base_path + 'genomics/sarscov2/genome/db/kraken2.tar.gz', path: 'kraken2')
+        }
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'test', single_end:true ], // meta map
+                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/fastq/test_1.fastq.gz', checkIfExists: true)
+                ]
+                input[1] = [ [ id:'db' ], file('${db}') ]
+                """
+            }
+        }
+```
+
+- Declare the variable (`def db{:nextflow}`) before the `setup` block that assigns it: in the test, or at file level for a shared `setup`.
+- `params` are not available outside the process string ([nf-test#164](https://github.com/askimed/nf-test/issues/164)): read the test-data base path from `NXF_MODULES_TESTDATA_BASE`.
+- `path:{:nextflow}` returns a file or folder inside the archive.
+- `extractDir: "${launchDir}/<dir>"{:nextflow}` names the folder, for tools whose output depends on it. Never extract into `outputDir`.
+- `compression:{:nextflow}` sets the format when the file name has no extension.
+- Use `GUNZIP` and similar modules only to decompress the output of another `setup` module.
+- Stub tests use dummy inputs, such as `file('genome.fa', checkIfExists: false){:nextflow}`. A shared `setup` may still call `extract(){:nextflow}`.
 
 ## The `nextflow.config` file (optional)
 
