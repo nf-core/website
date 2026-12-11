@@ -820,7 +820,7 @@ btn.onclick = () => {
 
 const motionBtn = add('<button id="xmas-motion" class="xmas"></button>');
 const showMotion = () => {
-  motionBtn.textContent = motion ? "Motion: on" : "Motion: off";
+  motionBtn.textContent = motion ? "Snow: on" : "Snow: off";
   motionBtn.setAttribute("aria-pressed", motion);
 };
 showMotion();
