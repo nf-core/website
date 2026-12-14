@@ -25,5 +25,5 @@ You are welcome to add a PNG and PDF/SVG/Vector version of your presentation to 
 
 ## Event posters
 
-Use the [nf-core hackathon poster template](https://docs.google.com/presentation/d/1wnpy_9HI-FYgXOpDQvn2Z5NAqcVbooFz6kV2Cc9HMTA/edit?usp=sharing) to print your own posters for a local event site.
+Use the [nf-core hackathon poster template](https://docs.google.com/presentation/d/1CaUhj78siyAasj291gzsxDQausJiumI3Gi_qSObhc-I/edit?usp=sharing) to print your own posters for a local event site.
 Make a copy of the Google Slides presentation (**File > Make a copy**), fill in the dates, room, address and local contact details, then print it.
