@@ -111628,6 +111628,10 @@
         {
           "name": "variantcatalogue",
           "version": "dev"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         }
       ]
     },
@@ -325974,6 +325978,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -326281,6 +326289,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -338910,7 +338922,7 @@
     {
       "name": "pretextsnapshot",
       "path": "modules/nf-core/pretextsnapshot/meta.yml",
-      "tree_sha": "6398bdf030a00148058c58d9cccf1eb159b7dc25",
+      "tree_sha": "25d8ffd6adb40d1d28e78928a7b7a5850f8b9640",
       "files": [
         "modules/nf-core/pretextsnapshot/.conda-lock/linux_amd64-bd-f3ebe1f7f5eb67a4_1.txt",
         "modules/nf-core/pretextsnapshot/environment.yml",
@@ -339060,12 +339072,12 @@
           },
           "conda": {
             "linux/amd64": {
-              "lock_file": "/Users/jd42/Projects/modules/modules/nf-core/pretextsnapshot/.conda-lock/linux_amd64-bd-f3ebe1f7f5eb67a4_1.txt"
+              "lock_file": "modules/nf-core/pretextsnapshot/.conda-lock/linux_amd64-bd-f3ebe1f7f5eb67a4_1.txt"
             }
           }
         }
       },
-      "git_sha": "0189bd5094fe011d4261c5ceaf6c64cdab9d1270"
+      "git_sha": "9664bdb4db453c1e1c6d393559da1fa20cea1659"
     },
     {
       "name": "pridepy_downloadfile",
@@ -401573,7 +401585,7 @@
     {
       "name": "seqkit_replace",
       "path": "modules/nf-core/seqkit/replace/meta.yml",
-      "tree_sha": "d5a24c9de8b34ec3789c97c660661633aaeb42d7",
+      "tree_sha": "277065db452799111cd0eab44b223ebf50c59a69",
       "files": [
         "modules/nf-core/seqkit/replace/.conda-lock/linux_amd64-bd-3bacfb68370dd835_1.txt",
         "modules/nf-core/seqkit/replace/.conda-lock/linux_arm64-bd-2c3127bb2c908a0f_1.txt",
@@ -401602,7 +401614,7 @@
               "homepage": "https://bioinf.shenwei.me/seqkit/usage/",
               "documentation": "https://bioinf.shenwei.me/seqkit/usage/",
               "tool_dev_url": "https://github.com/shenwei356/seqkit/",
-              "doi": "10.1371/journal.pone.016396",
+              "doi": "10.1371/journal.pone.0163962",
               "publication": {
                 "author": "Shen, W., Le, S., Li, Y. & Hu, F.",
                 "year": 2016,
@@ -401752,7 +401764,7 @@
           }
         }
       },
-      "git_sha": "2412631b4da7ad19a1e186b69deafbab543d1c8d",
+      "git_sha": "1a5fea07192f0d51ad014767353d8315c2bdbbe5",
       "pipelines": [
         {
           "name": "proteinannotator",
@@ -402571,7 +402583,7 @@
     {
       "name": "seqkit_sliding",
       "path": "modules/nf-core/seqkit/sliding/meta.yml",
-      "tree_sha": "85ac7a3648e250e450991689e527348aa9a521f0",
+      "tree_sha": "3aba437f2c47008c0f9df142875bcb17cfc48616",
       "files": [
         "modules/nf-core/seqkit/sliding/.conda-lock/linux_amd64-bd-3bacfb68370dd835_1.txt",
         "modules/nf-core/seqkit/sliding/.conda-lock/linux_arm64-bd-2c3127bb2c908a0f_1.txt",
@@ -402598,7 +402610,7 @@
               "homepage": "https://bioinf.shenwei.me/seqkit/usage/",
               "documentation": "https://bioinf.shenwei.me/seqkit/usage/",
               "tool_dev_url": "https://github.com/shenwei356/seqkit/",
-              "doi": "10.1371/journal.pone.016396",
+              "doi": "10.1371/journal.pone.0163962",
               "publication": {
                 "author": "Shen, W., Le, S., Li, Y. & Hu, F.",
                 "year": 2016,
@@ -402742,7 +402754,7 @@
           }
         }
       },
-      "git_sha": "b37c02fb23e80372e4857dc6695b699d62fea612",
+      "git_sha": "1a5fea07192f0d51ad014767353d8315c2bdbbe5",
       "pipelines": [
         {
           "name": "pathogensurveillance",
@@ -504363,6 +504375,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "262c6fba4b06b65bc0a77e0a8568ac5d167ad138",
-  "updated_at": "2026-12-14T02:15:35.097Z"
+  "commit_sha": "9664bdb4db453c1e1c6d393559da1fa20cea1659",
+  "updated_at": "2026-12-14T15:01:36.254Z"
 }
