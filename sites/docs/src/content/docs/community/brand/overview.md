@@ -34,7 +34,7 @@ For more information, see [Logos](/docs/community/brand/logos).
 
 ## Presentations
 
-Guidelines and examples for presenting nf-core at conferences through posters and oral presentations.
+Guidelines and examples for presenting nf-core at conferences through posters and oral presentations, plus a printable poster template for local event sites.
 
 For more information, see [Presentations](/docs/community/brand/presentations).
 
