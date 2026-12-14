@@ -55,17 +55,24 @@ The event will take place at the Health Campus (Campus de la Santé) in the Amph
 
 Alongside the traditional Hackathon track for projects and development, the Sherbrooke Hub will host a **User-oriented track** in parallel, aimed at people who want to learn how to use our pipelines, or are curious to learn about Nextflow and nf-core pipelines but are not developers.
 
-Planned, to be confirmed
+## Hackathon track
 
-- Introduction to Nextflow and nf-core
+- Four in-person hacking sessions (15-16th March)
+- Daily wrap-ups
+- Projects in both bioinformatics and neuro-imaging (see [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#two-project-repositories))
+- [TBC] a hybrid final hacking session on March 17th, AM
+
+## [Planned] Training track
+
+- Intro to Nextflow and nf-core by certified trainers
 - Speaker session
-- Hands-on user session
+- Hands-on user session (focus on pipeline use)
 
-More details to come. Registration to specific training track events will be possible.
+More details to come! Registration to specific training track events will be possible.
 
-# _Two_ project repositories
+# Two project repositories
 
-The Sherbrooke hub will have something special: two developer communities colliding !
+The Sherbrooke hub will have something special: two developer communities colliding!
 
 ## nf-core
 
@@ -84,7 +91,7 @@ Members of the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.u
 
 More incoming!
 
-We encourage anyone to propose their own project by following the [Hackathon guidelines](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project); make sure you add `location: Sherbrooke` in the markdown header. You don't need to be a seasoned/advanced Nextflow developer, [trust me](https://forms.gle/SwBHhU3gSDkERzfJ6)!
+We encourage anyone to propose their own project by following the [Hackathon guidelines](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project); make sure you add `location: Sherbrooke` in the markdown header. You don't need to be a seasoned/advanced Nextflow developer, [trust me](https://lnkd.in/p/ga6WbjAK)!
 
 :::tip
 
