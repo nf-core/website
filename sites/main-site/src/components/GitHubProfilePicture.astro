@@ -1,4 +1,6 @@
 ---
+import type { HTMLAttributes } from "astro/types";
+
 interface Props {
     name: string;
     count?: number;
@@ -6,7 +8,7 @@ interface Props {
     size?: number;
     circle?: boolean;
     linkClasses?: string;
-    wrapperClasses?: string;
+    wrapperClasses?: HTMLAttributes<"div">["class:list"];
     imgClasses?: string;
     containerQuery?: boolean;
 }

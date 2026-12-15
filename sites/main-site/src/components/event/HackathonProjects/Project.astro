@@ -19,6 +19,10 @@ if (!color && category) {
     if (category == "special-interest-groups") this_color = "#238636";
 }
 const border_col = this_color ? { "border-left-color": this_color, "border-left-width": "5px" } : {};
+// rendered reversed inside flex-row-reverse, so the first leader is painted last and overlaps the others
+const leader_names = Object.keys(leaders);
+const max_mobile_leaders = 3;
+const hidden_on_mobile = leader_names.length - max_mobile_leaders;
 ---
 
 <div class="card mb-2" style={border_col}>
@@ -27,17 +31,23 @@ const border_col = this_color ? { "border-left-color": this_color, "border-left-
             <a href={`/hackathon-projects/${id}`} class="text-break">
                 {title}
             </a>
-            {leaders && (
-                <div class="d-flex flex-shrink-0">
-                    {Object.keys(leaders).map((github, i, all) => (
-                        <Profile
-                            name={github}
-                            size={50}
-                            wrapperClasses={
-                                `position-relative z-${all.length - 1 - i}` + (i > 0 ? " ms-n4 ms-sm-0" : "")
-                            }
-                        />
-                    ))}
+            {leader_names.length > 0 && (
+                <div class="d-flex flex-row-reverse align-items-center flex-shrink-0">
+                    {hidden_on_mobile > 0 && (
+                        <span class="badge rounded-pill text-bg-secondary ms-n2 d-sm-none">+{hidden_on_mobile}</span>
+                    )}
+                    {leader_names
+                        .map((github, i) => (
+                            <Profile
+                                name={github}
+                                size={50}
+                                wrapperClasses={{
+                                    "ms-n4 ms-sm-0": i > 0,
+                                    "d-none d-sm-block": i >= max_mobile_leaders,
+                                }}
+                            />
+                        ))
+                        .reverse()}
                 </div>
             )}
         </div>
