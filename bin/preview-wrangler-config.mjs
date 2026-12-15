@@ -2,6 +2,7 @@
 // Writes the wrangler config for a pull-request preview of one sub-site.
 //
 // Usage: node bin/preview-wrangler-config.mjs <site> <dist-dir>   (prints JSON to stdout)
+//        node bin/preview-wrangler-config.mjs <site> --name       (prints only the preview Worker's name)
 //
 // Runs in the privileged preview-deploy workflow, on a `dist/` built by an untrusted pull request.
 // So nothing about the Worker's identity, bindings or settings comes from that build (in particular
@@ -26,12 +27,19 @@ const [site, distArg] = process.argv.slice(2);
 // A plain folder name (also what keeps $site shell-safe in the workflow) that has a trusted wrangler config.
 const trustedConfig = resolve("sites", site ?? "", "wrangler.jsonc");
 if (!/^[a-z0-9-]+$/.test(site ?? "") || !existsSync(trustedConfig) || !distArg) {
-    console.error("usage: preview-wrangler-config.mjs <site with a sites/<site>/wrangler.jsonc> <dist-dir>");
+    console.error("usage: preview-wrangler-config.mjs <site with a sites/<site>/wrangler.jsonc> <dist-dir>|--name");
     process.exit(1);
 }
 
-const dist = resolve(distArg);
 const trusted = unstable_readConfig({ config: trustedConfig }, { hideWarnings: true });
+const name = `${trusted.name}-preview`;
+// For preview-cleanup.yml, which needs neither a build nor the env vars below.
+if (distArg === "--name") {
+    process.stdout.write(name + "\n");
+    process.exit(0);
+}
+
+const dist = resolve(distArg);
 
 // The Astro adapter writes static files to dist/client and, for sites with on-demand routes,
 // the Worker bundle to dist/server/entry.mjs.
@@ -58,7 +66,7 @@ if (trusted.services?.length) {
 }
 
 const config = {
-    name: `${trusted.name}-preview`,
+    name,
     compatibility_date: trusted.compatibility_date,
     compatibility_flags: trusted.compatibility_flags,
     workers_dev: true,
