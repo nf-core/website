@@ -1,3 +1,4 @@
+import { appendFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import mdx from '@astrojs/mdx';
 import cloudflare from '@astrojs/cloudflare';
@@ -12,6 +13,29 @@ import icon from "astro-icon";
 import { createEcConfig } from "./bin/satteri/expressive-code-config.ts";
 import purgeFontAwesome from "./bin/purge-fontawesome.mjs";
 import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satteri/markdownConfig.ts";
+
+/**
+ * Sends the build time as a response header instead of writing it into every page, so pages that
+ * didn't change stay byte-identical between builds and Wrangler skips re-uploading them. Server-Timing,
+ * because it's the one response header page JS can read for its own navigation (see BuildTimestamp.svelte).
+ * BUILD_TIME (any Date-parsable value, e.g. the commit time) overrides the current time.
+ */
+function buildTimeHeader() {
+    let clientDir;
+    return {
+        name: "build-time-header",
+        hooks: {
+            "astro:config:done": ({ config }) => {
+                clientDir = config.build.client;
+            },
+            "astro:build:done": async () => {
+                const time = new Date(process.env.BUILD_TIME || Date.now()).toISOString();
+                // Appended: _headers may come from public/, and the Cloudflare adapter adds its own rule.
+                await appendFile(new URL("./_headers", clientDir), `\n/*\n  Server-Timing: build;desc="${time}"\n`);
+            },
+        },
+    };
+}
 
 /**
  * Base Astro configuration shared across all nf-core subsites.
@@ -105,6 +129,7 @@ export default {
         // use Astro's `markdown` processor below.
         markdownIntegration(createSatteriPluginSets()),
         purgeFontAwesome(),
+        buildTimeHeader(),
     ],
     build: {
         inlineStylesheets: "auto",

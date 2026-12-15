@@ -67,8 +67,9 @@ jobs:
           failed=0
           for config in sites/*/wrangler.jsonc; do
             site=$(basename "$(dirname "$config")")
-            # Same trusted script as preview-deploy.yml; the folder argument is irrelevant here.
-            worker=$(node bin/preview-wrangler-config.mjs "$site" "$RUNNER_TEMP/unused" | jq -r .name)
+            # Same trusted script as preview-deploy.yml, so the Worker names match.
+            worker=$(node bin/preview-wrangler-config.mjs "$site" --name) ||
+              { echo "::error::No preview Worker name for $site"; failed=1; continue; }
             echo "::group::$worker"
             rc=0
             output=$(npx --no-install wrangler preview delete --worker-name "$worker" --name "pr-$PR" \
