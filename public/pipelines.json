@@ -59232,9 +59232,9 @@
             "url": "https://api.github.com/repos/nf-core/rnasplice",
             "created_at": "2022-08-22T14:25:09Z",
             "updated_at": "2026-11-30T09:34:20Z",
-            "pushed_at": "2026-12-14T13:57:16Z",
+            "pushed_at": "2026-12-14T15:35:43Z",
             "homepage": "https://nf-co.re/rnasplice",
-            "size": 178613,
+            "size": 178616,
             "stargazers_count": 70,
             "watchers_count": 70,
             "language": "Nextflow",
@@ -59247,7 +59247,7 @@
             "forks_count": 48,
             "archived": false,
             "disabled": false,
-            "open_issues_count": 3,
+            "open_issues_count": 2,
             "allow_forking": true,
             "is_template": false,
             "web_commit_signoff_required": false,
@@ -59261,7 +59261,7 @@
             ],
             "visibility": "public",
             "forks": 48,
-            "open_issues": 3,
+            "open_issues": 2,
             "watchers": 70,
             "default_branch": "master",
             "temp_clone_token": "",
@@ -59276,6 +59276,32 @@
             "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
             "merge_commit_message": "PR_TITLE",
             "merge_commit_title": "MERGE_MESSAGE",
+            "security_and_analysis": {
+                "secret_scanning": {
+                    "status": "enabled"
+                },
+                "secret_scanning_push_protection": {
+                    "status": "enabled"
+                },
+                "dependabot_security_updates": {
+                    "status": "disabled"
+                },
+                "secret_scanning_non_provider_patterns": {
+                    "status": "enabled"
+                },
+                "secret_scanning_ai_detection": {
+                    "status": "disabled"
+                },
+                "secret_scanning_validity_checks": {
+                    "status": "enabled"
+                },
+                "secret_scanning_delegated_alert_dismissal": {
+                    "status": "disabled"
+                },
+                "secret_scanning_delegated_bypass": {
+                    "status": "disabled"
+                }
+            },
             "custom_properties": {},
             "network_count": 48,
             "subscribers_count": 149,
@@ -59289,11 +59315,8 @@
             ],
             "master_branch_exists": true,
             "master_branch_protection_up_to_date": true,
-            "master_branch_protection_status_checks": [
-                "pre-commit",
-                "nf-core"
-            ],
-            "master_branch_protection_required_reviews": 2,
+            "master_branch_protection_status_checks": -1,
+            "master_branch_protection_required_reviews": 1,
             "master_branch_protection_require_codeowner_review": false,
             "master_branch_protection_require_non_stale_review": false,
             "master_branch_protection_enforce_admins": -1,
@@ -59312,13 +59335,18 @@
             "dev_uses_ruleset": true,
             "TEMPLATE_branch_exists": true,
             "has_required_topics": true,
-            "open_pr_count": 1,
+            "open_pr_count": 0,
             "repository_url": "https://github.com/nf-core/rnasplice",
             "contributors": [
                 {
                     "name": "piplus2",
-                    "count": 506,
+                    "count": 626,
                     "avatar_url": "https://avatars.githubusercontent.com/u/26252284?v=4"
+                },
+                {
+                    "name": "pinin4fjords",
+                    "count": 469,
+                    "avatar_url": "https://avatars.githubusercontent.com/u/5775915?v=4"
                 },
                 {
                     "name": "bensouthgate",
@@ -59351,6 +59379,11 @@
                     "avatar_url": "https://avatars.githubusercontent.com/u/108715294?v=4"
                 },
                 {
+                    "name": "FelixKrueger",
+                    "count": 10,
+                    "avatar_url": "https://avatars.githubusercontent.com/u/5870509?v=4"
+                },
+                {
                     "name": "lpantano",
                     "count": 9,
                     "avatar_url": "https://avatars.githubusercontent.com/u/1621788?v=4"
@@ -59379,6 +59412,11 @@
                     "name": "fhausmann",
                     "count": 5,
                     "avatar_url": "https://avatars.githubusercontent.com/u/52006590?v=4"
+                },
+                {
+                    "name": "stackfox35",
+                    "count": 4,
+                    "avatar_url": "https://avatars.githubusercontent.com/u/344743713?v=4"
                 },
                 {
                     "name": "abartlett004",
@@ -59412,18 +59450,20 @@
                 }
             ],
             "released_after_tools": true,
-            "head_sha": "d21c89fbce8cfbc5d22ed0ca73c45ec3b2e1289b",
+            "head_sha": "db825518714c0e6ba99b002d90cad1e218ef9f35",
             "last_release_is_head": true,
-            "last_release_vs_default_compare_url": "https://github.com/nf-core/rnasplice/compare/d21c89fbce8cfbc5d22ed0ca73c45ec3b2e1289b...d21c89fbce8cfbc5d22ed0ca73c45ec3b2e1289b",
+            "last_release_vs_default_compare_url": "https://github.com/nf-core/rnasplice/compare/db825518714c0e6ba99b002d90cad1e218ef9f35...db825518714c0e6ba99b002d90cad1e218ef9f35",
             "commits_to_dev": 30,
             "is_DSL2": true,
             "has_nf_test": true,
             "has_nf_test_dev": true,
             "master_nextflow_config_plugins": [
-                "nf-schema@2.7.2"
+                "nf-schema@2.7.2",
+                "nf-core-utils@0.7.0"
             ],
             "master_nextflow_config_manifest": {
-                "defaultBranch": "master"
+                "defaultBranch": "master",
+                "diagram": "docs/images/nf-core-rnasplice_metro_map.svg"
             },
             "master_uses_params_block": true,
             "master_has_pr_comment_workflow": true,
@@ -59438,6 +59478,93 @@
             "dev_uses_params_block": true,
             "dev_has_pr_comment_workflow": true,
             "releases": [
+                {
+                    "tag_name": "2.1.0",
+                    "published_at": "2026-12-14T15:35:44Z",
+                    "tag_sha": "db825518714c0e6ba99b002d90cad1e218ef9f35",
+                    "has_schema": true,
+                    "doc_files": [
+                        "docs/output.md",
+                        "docs/usage.md"
+                    ],
+                    "components": {
+                        "modules": [
+                            "bedtools_genomecov",
+                            "cat_fastq",
+                            "csvtk_join",
+                            "custom_getchromsizes",
+                            "custom_tx2gene",
+                            "dexseq_count",
+                            "dexseq_dtu",
+                            "dexseq_exon",
+                            "dexseq_prepareannotation",
+                            "edger_diffsplice",
+                            "fastqc",
+                            "fq_subsample",
+                            "gffread",
+                            "gunzip",
+                            "leafcutter_clusterregtools",
+                            "leafcutter_differentialsplicing",
+                            "misopy_index",
+                            "multiqc",
+                            "regtools_junctionsextract",
+                            "rmats_prep",
+                            "rsem_preparereference",
+                            "rseqc_inferexperiment",
+                            "rseqc_junctionsaturation",
+                            "salmon_index",
+                            "salmon_quant",
+                            "samtools_faidx",
+                            "samtools_flagstat",
+                            "samtools_idxstats",
+                            "samtools_index",
+                            "samtools_sort",
+                            "samtools_splitheader",
+                            "samtools_stats",
+                            "seqkit_replace",
+                            "star_align",
+                            "star_genomegenerate",
+                            "subread_featurecounts",
+                            "summarizedexperiment_summarizedexperiment",
+                            "suppa_clusterevents",
+                            "suppa_diffsplice",
+                            "suppa_generateevents",
+                            "suppa_psiperevent",
+                            "suppa_psiperisoform",
+                            "trimgalore",
+                            "tximeta_tximport",
+                            "ucsc_bedclip",
+                            "ucsc_bedgraphtobigwig",
+                            "umitools_extract",
+                            "untar"
+                        ],
+                        "subworkflows": [
+                            "bam_sort_stats_samtools",
+                            "bam_stats_samtools",
+                            "bedgraph_bedclip_bedgraphtobigwig",
+                            "fastq_align_star",
+                            "fastq_fastqc_umitools_trimgalore",
+                            "fastq_subsample_fq_salmon",
+                            "quant_tximport_summarizedexperiment"
+                        ]
+                    },
+                    "nextflow_version": "!>=26.04.0",
+                    "nf_core_version": "4.2.2",
+                    "plugins": [
+                        "nf-schema@2.7.2",
+                        "nf-core-utils@0.7.0"
+                    ],
+                    "co2footprint_files": null,
+                    "megatest": {
+                        "status": "success",
+                        "runs": [
+                            {
+                                "report": "pipeline_info/execution_report_2026-12-14_15-37-27.html",
+                                "status": "success"
+                            }
+                        ]
+                    }
+                },
                 {
                     "tag_name": "2.0.1",
                     "published_at": "2026-11-27T10:45:44Z",
@@ -59938,7 +60065,8 @@
                     "nextflow_version": "!>=26.04.0",
                     "nf_core_version": "4.2.2",
                     "plugins": [
-                        "nf-schema@2.7.2"
+                        "nf-schema@2.7.2",
+                        "nf-core-utils@0.7.0"
                     ],
                     "co2footprint_files": null
                 }
