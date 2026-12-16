@@ -1,11 +1,12 @@
 import { handle } from "@astrojs/cloudflare/handler";
 import { forwardTarget } from "./worker/pipeline-routing";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
+import { handleSchemaBuilder, isSchemaBuilderPath } from "./worker/schema-builder";
 
 // The service bindings, and on a pull-request preview (which has none) PREVIEW_ORIGINS from
 // bin/preview-wrangler-config.mjs: binding -> origin of that site's Preview from the same run, or
 // production for a site the pull request didn't rebuild.
-type Env = Partial<Record<string, Fetcher>> & { PREVIEW_ORIGINS?: Record<string, string> };
+type Env = Partial<Record<string, Fetcher>> & { PREVIEW_ORIGINS?: Record<string, string>; SCHEMA_BUILDS?: KVNamespace };
 
 // `manual`: pass the target's redirects to the visitor instead of following them in the target Worker.
 const FORWARD: RequestInit = { redirect: "manual" };
@@ -13,6 +14,10 @@ const FORWARD: RequestInit = { redirect: "manual" };
 export default {
     async fetch(request, env, ctx) {
         const url = new URL(request.url);
+        if (isSchemaBuilderPath(url)) {
+            const response = await handleSchemaBuilder(request, env.SCHEMA_BUILDS);
+            if (response) return response;
+        }
         if (isOldsitePath(url.pathname)) return proxyToOldsite(request);
 
         const target = forwardTarget(url);

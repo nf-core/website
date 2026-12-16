@@ -1,8 +1,8 @@
-// Proxied rather than redirected: `nf-core pipelines launch` / `schema build` POST to these, which a 301 would break.
+// Proxied rather than redirected: `nf-core pipelines launch` POSTs to these, which a 301 would break.
 
 const OLDSITE_ORIGIN = "https://oldsite.nf-co.re";
 
-const PREFIXES = ["/launch", "/pipeline_schema_builder", "/assets"];
+const PREFIXES = ["/launch", "/assets"];
 
 export function isOldsitePath(pathname: string): boolean {
     return PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
