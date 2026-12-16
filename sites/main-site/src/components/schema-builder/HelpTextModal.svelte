@@ -18,6 +18,16 @@
         return DOMPurify.sanitize(await marked.parse(text));
     }
 
+    // Two tabs: either arrow key switches, Home and End pick the first and last; selection follows focus.
+    function onTabKeydown(e: KeyboardEvent) {
+        if (e.key === "Home") preview = false;
+        else if (e.key === "End") preview = true;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowRight") preview = !preview;
+        else return;
+        e.preventDefault();
+        document.getElementById(preview ? "help-preview-tab" : "help-write-tab")?.focus();
+    }
+
     function save() {
         if (helpText.length > 0) param.help_text = helpText;
         else delete param.help_text;
@@ -36,16 +46,41 @@
     </label>
     <div class="card">
         <div class="card-header">
-            <ul class="nav nav-tabs card-header-tabs">
-                <li class="nav-item">
-                    <button class="nav-link" class:active={!preview} onclick={() => (preview = false)}>Write</button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" class:active={preview} onclick={() => (preview = true)}>Preview</button>
-                </li>
-            </ul>
+            <div class="nav nav-tabs card-header-tabs" role="tablist" aria-label="Help text">
+                <button
+                    type="button"
+                    class="nav-link"
+                    class:active={!preview}
+                    role="tab"
+                    id="help-write-tab"
+                    aria-selected={!preview}
+                    tabindex={preview ? -1 : 0}
+                    onclick={() => (preview = false)}
+                    onkeydown={onTabKeydown}
+                >
+                    Write
+                </button>
+                <button
+                    type="button"
+                    class="nav-link"
+                    class:active={preview}
+                    role="tab"
+                    id="help-preview-tab"
+                    aria-selected={preview}
+                    tabindex={preview ? 0 : -1}
+                    onclick={() => (preview = true)}
+                    onkeydown={onTabKeydown}
+                >
+                    Preview
+                </button>
+            </div>
         </div>
-        <div class="card-body">
+        <div
+            class="card-body"
+            role="tabpanel"
+            aria-labelledby={preview ? "help-preview-tab" : "help-write-tab"}
+            tabindex={preview ? 0 : undefined}
+        >
             {#if !preview}
                 <!-- svelte-ignore a11y_autofocus -->
                 <textarea class="form-control" id="help-text-input" rows="5" bind:value={helpText} autofocus></textarea>
