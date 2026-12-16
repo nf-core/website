@@ -37,6 +37,11 @@
     let loadError = $state("");
     let sendStatus = $state("");
     let collapsed: Record<string, boolean> = $state({});
+    // Shown on the page instead of alert(), which blocks it; each message once, as it's also the key.
+    let notices: string[] = $state([]);
+    function notify(message: string) {
+        if (!notices.includes(message)) notices.push(message);
+    }
     let root: HTMLElement | undefined = $state();
 
     let layout = $derived(getLayout(builder.schema));
@@ -58,12 +63,12 @@
         }
         let schema = build.schema;
         if (!schema || typeof schema !== "object" || Array.isArray(schema)) {
-            alert("Error: Could not load schema JSON! Substituted for a blank schema.");
+            notify("Error: Could not load schema JSON! Substituted for a blank schema.");
             schema = structuredClone(BLANK_SCHEMA);
         }
         const removed = removeInvalidIcons(schema);
         if (removed.length) {
-            alert(`FontAwesome icons did not match the regex /^fa[a-z -]+$/ and were removed: ${removed.join(", ")}`);
+            notify(`FontAwesome icons did not match the regex /^fa[a-z -]+$/ and were removed: ${removed.join(", ")}`);
         }
         markSaved(build.schema);
         builder.schema = schema;
@@ -94,7 +99,7 @@
     }
 
     function backToEditor() {
-        alert(
+        notify(
             "nf-core schema build will have now exited. Any further change will have to be manually copied to your schema file. Note that you can run nf-core schema build as often as you like for updates.",
         );
         builder.finished = false;
@@ -236,6 +241,20 @@
         Schema cache ID: <code>{builder.id}</code>
         <small>(expires {new Date(builder.expires * 1000).toLocaleString()})</small>
     </p>
+
+    <div role="alert">
+        {#each notices as notice (notice)}
+            <div class="alert alert-warning alert-dismissible">
+                {notice}
+                <button
+                    type="button"
+                    class="btn-close"
+                    aria-label="Dismiss"
+                    onclick={() => (notices = notices.filter((n) => n !== notice))}
+                ></button>
+            </div>
+        {/each}
+    </div>
 
     <div class="toolbar sticky-top-under d-flex flex-wrap gap-2 align-items-center border rounded shadow-sm">
         <div class="btn-group" role="group">

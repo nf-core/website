@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { reportError } from "./validity";
+
     const EXAMPLE = {
         $schema: "https://json-schema.org/draft/2020-12/schema",
         $id: "https://raw.githubusercontent.com/YOUR_PIPELINE/main/nextflow_schema.json",
@@ -9,13 +11,14 @@
         properties: { some_parameter: { type: "string" } },
     };
 
+    // Reports a parse error on the textarea itself, which clears once it is edited.
     function checkJson(e: SubmitEvent) {
-        const text = new FormData(e.target as HTMLFormElement).get("schema");
+        const textarea = (e.target as HTMLFormElement).elements.namedItem("schema") as HTMLTextAreaElement;
         try {
-            JSON.parse(String(text));
+            JSON.parse(textarea.value);
         } catch (error) {
             e.preventDefault();
-            alert(`Error - Schema JSON could not be parsed: ${error}`);
+            reportError(textarea, `Schema JSON could not be parsed: ${error}`);
         }
     }
 </script>

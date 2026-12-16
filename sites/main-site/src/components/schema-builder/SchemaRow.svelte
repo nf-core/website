@@ -10,6 +10,7 @@
         setRequired,
     } from "./schema";
     import { builder, openModal } from "./store.svelte";
+    import { reportError } from "./validity";
 
     interface Props {
         id: string;
@@ -23,14 +24,16 @@
     let param = $derived(findParam(builder.schema, id)!);
     let types = $derived(PARAM_TYPES.includes(String(param.type)) ? PARAM_TYPES : [...PARAM_TYPES, String(param.type)]);
 
+    // A rejected value is put back, then the reason shown on the field once any Tab has moved focus on.
     function update(e: Event, apply: (value: string) => string | undefined, previous: unknown) {
         const input = e.currentTarget as HTMLInputElement;
         const error = apply(input.value);
-        if (error) {
-            alert(`Error: ${error}`);
-            input.value = String(previous ?? "");
+        if (!error) return;
+        input.value = String(previous ?? "");
+        setTimeout(() => {
             input.focus();
-        }
+            reportError(input, error);
+        });
     }
     // The whole row drags, but only when grabbed outside its inputs and buttons, so those still work normally.
     let draggable = $state(false);
@@ -81,7 +84,8 @@
                 class="font-monospace"
                 data-field="id"
                 value={group ? (param.title ?? id) : id}
-                onchange={(e) => update(e, (value) => renameItem(builder.schema, id, value), group ? param.title : id)}
+                onchange={(e) =>
+                    update(e, (value) => renameItem(builder.schema, id, value), group ? (param.title ?? id) : id)}
             />
         </label>
     </div>
@@ -242,6 +246,10 @@
             outline: 2px solid var(--bs-primary);
             outline-offset: 1px;
             border-radius: var(--bs-border-radius-sm);
+        }
+        // A shape as well as a colour, so it doesn't rely on colour alone.
+        &:user-invalid {
+            text-decoration: wavy underline var(--bs-danger);
         }
     }
     select {

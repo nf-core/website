@@ -3,6 +3,7 @@
     import Modal from "./Modal.svelte";
     import { deleteItem, findParam, validateParam } from "./schema";
     import { builder } from "./store.svelte";
+    import { reportError } from "./validity";
 
     let { id }: { id: string } = $props();
 
@@ -10,13 +11,19 @@
     let numeric = $derived(param.type === "integer" || param.type === "number");
     let hasEnum = $derived(param.type !== "boolean" && param.type !== "object");
     let format = $state(untrack(() => param.format ?? ""));
-    let error = $state("");
+    let warning = $state("");
     let dirty = $state(false);
 
     function save(e: SubmitEvent) {
-        const form = new FormData(e.target as HTMLFormElement);
+        const formEl = e.target as HTMLFormElement;
+        const form = new FormData(formEl);
         const field = (name: string) => String(form.get(name) ?? "").trim();
         const parseNumber = (name: string) => (field(name) === "" ? undefined : parseFloat(field(name)));
+        // Keeps the modal open and reports the problem on the field, focusing it.
+        const fail = (name: string, message: string) => {
+            e.preventDefault();
+            reportError(formEl.elements.namedItem(name) as HTMLInputElement, message);
+        };
         let values = field("enum")
             .split("|")
             .map((v) => v.trim())
@@ -24,13 +31,13 @@
         if (numeric) {
             values = values.map(Number);
             if (values.some((v) => Number.isNaN(v)))
-                return fail(e, 'Enumerated values have to be numeric for parameter types "integer" and "number".');
+                return fail("enum", 'Enumerated values have to be numeric for parameter types "integer" and "number".');
         }
         const [minimum, maximum] = [parseNumber("minimum"), parseNumber("maximum")];
-        if (Number.isNaN(minimum)) return fail(e, "Minimum value must be numeric");
-        if (Number.isNaN(maximum)) return fail(e, "Maximum value must be numeric");
+        if (Number.isNaN(minimum)) return fail("minimum", "Minimum value must be numeric");
+        if (Number.isNaN(maximum)) return fail("maximum", "Maximum value must be numeric");
         if (minimum !== undefined && maximum !== undefined && maximum <= minimum) {
-            return fail(e, "Maximum value must be more than minimum");
+            return fail("maximum", "Maximum value must be more than minimum");
         }
 
         const settings = {
@@ -49,13 +56,18 @@
             else param[key] = value;
         }
         dirty = false;
+        // Saved either way; stay open to say the default now conflicts, since it's edited in the row, not here.
         const invalid = validateParam(param);
-        if (invalid) alert(`Error: ${invalid}`);
+        if (invalid) {
+            e.preventDefault();
+            warning = invalid;
+        }
     }
 
-    // Any edit counts as unsaved.
+    // Any edit counts as unsaved, and clears the warning from the last save.
     function oninput() {
         dirty = true;
+        warning = "";
     }
 
     function remove() {
@@ -63,12 +75,6 @@
         const target = id;
         builder.modal = null;
         deleteItem(builder.schema, target);
-    }
-
-    // Keeps the modal open with the message, as the form submit would otherwise close it.
-    function fail(e: SubmitEvent, message: string) {
-        e.preventDefault();
-        error = message;
     }
 </script>
 
@@ -79,9 +85,12 @@
         </h1>
     {/snippet}
 
-    {#if error}
-        <div class="alert alert-danger">Error: {error}</div>
-    {/if}
+    <!-- Present before it has text, so screen readers announce the warning when it appears. -->
+    <div role="alert">
+        {#if warning}
+            <div class="alert alert-warning">Saved, but: {warning}</div>
+        {/if}
+    </div>
     <form id="settings-form" method="dialog" onsubmit={save} {oninput}>
         {#if !hasEnum}
             <p class="text-body-secondary">No special settings available.</p>
