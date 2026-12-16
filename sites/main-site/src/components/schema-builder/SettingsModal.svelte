@@ -11,6 +11,7 @@
     let hasEnum = $derived(param.type !== "boolean" && param.type !== "object");
     let format = $state(untrack(() => param.format ?? ""));
     let error = $state("");
+    let dirty = $state(false);
 
     function save(e: SubmitEvent) {
         const form = new FormData(e.target as HTMLFormElement);
@@ -47,8 +48,14 @@
             if (value === undefined) delete param[key];
             else param[key] = value;
         }
+        dirty = false;
         const invalid = validateParam(param);
         if (invalid) alert(`Error: ${invalid}`);
+    }
+
+    // Any edit counts as unsaved.
+    function oninput() {
+        dirty = true;
     }
 
     function remove() {
@@ -65,7 +72,7 @@
     }
 </script>
 
-<Modal>
+<Modal {dirty}>
     {#snippet header(titleId)}
         <h1 class="modal-title h4" id={titleId}>
             {#if param.title}{param.title}{:else}<span class="font-monospace">params.{id}</span>{/if}
@@ -75,7 +82,7 @@
     {#if error}
         <div class="alert alert-danger">Error: {error}</div>
     {/if}
-    <form id="settings-form" method="dialog" onsubmit={save}>
+    <form id="settings-form" method="dialog" onsubmit={save} {oninput}>
         {#if !hasEnum}
             <p class="text-body-secondary">No special settings available.</p>
         {:else}
@@ -204,12 +211,12 @@
         {/if}
     </form>
 
-    {#snippet footer()}
+    {#snippet footer(requestClose)}
         <button class="btn btn-outline-danger me-auto" onclick={remove}>
             <i class="fas fa-trash-alt me-1"></i>
             {param.type === "object" ? "Delete group" : "Delete parameter"}
         </button>
-        <button class="btn btn-secondary">Close</button>
+        <button type="button" class="btn btn-secondary" onclick={requestClose}>Close</button>
         <button type="submit" form="settings-form" class="btn btn-primary">Save changes</button>
     {/snippet}
 </Modal>

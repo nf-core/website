@@ -10,6 +10,8 @@
     let helpText = $state(untrack(() => param.help_text ?? ""));
     let preview = $state(false);
 
+    let dirty = $derived(helpText !== (param.help_text ?? ""));
+
     // Help text can come from a shared build, so the rendered HTML is sanitised before it is shown.
     async function renderMarkdown(text: string) {
         const [{ marked }, { default: DOMPurify }] = await Promise.all([import("marked"), import("dompurify")]);
@@ -22,7 +24,7 @@
     }
 </script>
 
-<Modal size="xl">
+<Modal size="xl" {dirty}>
     {#snippet header(titleId)}
         <h1 class="modal-title h4" id={titleId}>
             {#if param.title}{param.title}{:else}<span class="font-monospace">params.{id}</span>{/if}
@@ -77,8 +79,8 @@
         </div>
     </div>
 
-    {#snippet footer()}
-        <button class="btn btn-secondary">Close</button>
+    {#snippet footer(requestClose)}
+        <button type="button" class="btn btn-secondary" onclick={requestClose}>Close</button>
         <button class="btn btn-primary" onclick={save}>Save</button>
     {/snippet}
 </Modal>
