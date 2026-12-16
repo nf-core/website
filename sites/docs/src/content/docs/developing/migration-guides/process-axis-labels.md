@@ -5,7 +5,7 @@ description: How to update modules, pipelines and site configs from the bundled 
 shortTitle: Migrating resource labels
 ---
 
-The bundled resource labels (`process_low`, `process_medium`, `process_high`, `process_long`) are being replaced by axis-decomposed labels (`process_cpus_*`, `process_mem_*`, `process_time_*`) that tune CPU, memory and time independently. Bundled labels still work and emit a lint warning; they are removed after a two-release deprecation window. `process_high_memory` (200 GB) is not deprecated and stays as a niche label above `process_mem_xhigh`.
+The bundled resource labels (`process_low`, `process_medium`, `process_high`, `process_long`, `process_high_memory`) are being replaced by axis-decomposed labels (`process_cpus_*`, `process_mem_*`, `process_time_*`) that tune CPU, memory and time independently. Bundled labels still work and emit a lint warning; they are removed after a two-release deprecation window.
 
 The full scheme is defined in [Resource requirements](/docs/specifications/components/modules/resource-requirements); the rationale is in [nf-core/proposals#139](https://github.com/nf-core/proposals/issues/139).
 
@@ -17,7 +17,7 @@ The full scheme is defined in [Resource requirements](/docs/specifications/compo
 
 ## Default mapping
 
-Start from this table. The memory tiers are 1, 4, 12, 36 and 72 GB (`process_mem_xlow` to `process_mem_xhigh`). `process_high` carries 72 GB, which is `process_mem_xhigh`, not `process_mem_high` (36 GB). Module authors should sanity-check each choice rather than apply the table mechanically.
+Start from this table. The memory tiers are 1, 4, 12, 36, 72 and 200 GB (`process_mem_xlow` to `process_mem_xxhigh`). `process_high` carries 72 GB, which is `process_mem_xhigh`, not `process_mem_high` (36 GB). Module authors should sanity-check each choice rather than apply the table mechanically.
 
 | Legacy label          | CPU                   | Memory               | Time                  |
 | --------------------- | --------------------- | -------------------- | --------------------- |
@@ -26,7 +26,7 @@ Start from this table. The memory tiers are 1, 4, 12, 36 and 72 GB (`process_mem
 | `process_medium`      | `process_cpus_medium` | `process_mem_high`   | `process_time_medium` |
 | `process_high`        | `process_cpus_high`   | `process_mem_xhigh`  | `process_time_long`   |
 | `process_long`        | (unchanged)           | (unchanged)          | `process_time_long`   |
-| `process_high_memory` | (unchanged)           | (kept, niche)        | (unchanged)           |
+| `process_high_memory` | (unchanged)           | `process_mem_xxhigh` | (unchanged)           |
 | `process_low_memory`  | (unchanged)           | `process_mem_xlow`   | (unchanged)           |
 
 A `process_high` module becomes:
@@ -41,14 +41,15 @@ A `process_high` module becomes:
  }
 ```
 
-A `process_medium` + `process_high_memory` stack keeps its memory label, since `process_high_memory` is not deprecated:
+A `process_medium` + `process_high_memory` stack becomes:
 
 ```diff groovy title="main.nf"
  process FOO {
 -    label 'process_medium'
+-    label 'process_high_memory'
 +    label 'process_cpus_medium'
++    label 'process_mem_xxhigh'
 +    label 'process_time_medium'
-     label 'process_high_memory'
      ...
  }
 ```

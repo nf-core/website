@@ -54,6 +54,9 @@ process {
   withLabel:process_mem_xhigh {
     memory = { 72.GB * task.attempt }
   }
+  withLabel:process_mem_xxhigh {
+    memory = { 200.GB * task.attempt }
+  }
   withLabel:process_time_short {
     time   = { 1.h  * task.attempt }
   }
