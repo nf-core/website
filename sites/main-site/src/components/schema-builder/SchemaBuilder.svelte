@@ -109,6 +109,8 @@
         const id = row.dataset.id!;
         const withModifier = e.shiftKey && (e.ctrlKey || e.metaKey);
         if (e.key === "Enter" && target.matches("input, select")) {
+            // This Enter confirms an IME composition (Chinese, Japanese, Korean, ...); 229 catches Safari.
+            if (e.isComposing || e.keyCode === 229) return;
             e.preventDefault();
             const rows = [...root!.querySelectorAll<HTMLElement>(".schema-row")];
             const next = rows[rows.indexOf(row) + (e.shiftKey ? -1 : 1)];
