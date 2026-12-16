@@ -15,7 +15,7 @@
         !query || className.includes(query) || terms.includes(query);
 </script>
 
-<Modal height="40rem">
+<Modal height="40rem" label="Choose icon">
     {#snippet header()}
         <!-- svelte-ignore a11y_autofocus -->
         <input

@@ -66,10 +66,10 @@
 </script>
 
 <Modal>
-    {#snippet header()}
-        <span class="modal-title h4">
+    {#snippet header(titleId)}
+        <h1 class="modal-title h4" id={titleId}>
             {#if param.title}{param.title}{:else}<span class="font-monospace">params.{id}</span>{/if}
-        </span>
+        </h1>
     {/snippet}
 
     {#if error}

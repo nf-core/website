@@ -34,8 +34,8 @@
 </script>
 
 <Modal>
-    {#snippet header()}
-        <h4 class="modal-title">Move parameters into "{title}"</h4>
+    {#snippet header(titleId)}
+        <h1 class="modal-title h4" id={titleId}>Move parameters into "{title}"</h1>
     {/snippet}
 
     {#if params.length === 0}
