@@ -225,11 +225,15 @@
     select {
         border: none;
         width: 100%;
-        outline: none;
         background-color: transparent;
         color: var(--bs-body-color);
         font-size: 0.8rem;
         margin-bottom: 0.4rem;
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: 1px;
+            border-radius: var(--bs-border-radius-sm);
+        }
     }
     select {
         appearance: none;
