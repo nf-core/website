@@ -19,12 +19,14 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 // Saves run one after another, so a late autosave can't overwrite the final status the CLI waits for.
 let queue = Promise.resolve(true);
 
+/** The schema as shown, sent and compared, so an edit only serialises it once. */
+export const serialise = (schema: Schema) => JSON.stringify(schema, null, 4);
+
 export function markSaved(schema: Schema) {
-    lastSaved = JSON.stringify(schema);
+    lastSaved = serialise(schema);
 }
 
-function save(status: "waiting_for_user" | "web_builder_edited"): Promise<boolean> {
-    const schema = JSON.stringify(builder.schema);
+function save(status: "waiting_for_user" | "web_builder_edited", schema: string): Promise<boolean> {
     queue = queue.then(async () => {
         const body = new URLSearchParams({
             post_content: "json_schema",
@@ -44,15 +46,15 @@ function save(status: "waiting_for_user" | "web_builder_edited"): Promise<boolea
 }
 
 /** Saves a changed schema a moment after the last edit, so the latest version can be resumed by its ID. */
-export function autosave() {
+export function autosave(schema: string) {
     clearTimeout(timer);
-    if (sentFinal || JSON.stringify(builder.schema) === lastSaved) return;
-    timer = setTimeout(() => save("waiting_for_user"), 2000);
+    if (sentFinal || schema === lastSaved) return;
+    timer = setTimeout(() => save("waiting_for_user", schema), 2000);
 }
 
 /** Sends the final schema to the waiting `nf-core pipelines schema build`. */
 export function finish(): Promise<boolean> {
     clearTimeout(timer);
     builder.finished = sentFinal = true;
-    return save("web_builder_edited");
+    return save("web_builder_edited", serialise(builder.schema));
 }

@@ -78,6 +78,10 @@
     }
 </script>
 
+{#snippet helpLink(href: string, title: string)}
+    <a {href} target="_blank" {title}><i class="fas fa-question-circle" aria-hidden="true"></i></a>
+{/snippet}
+
 <Modal {dirty}>
     {#snippet header(titleId)}
         <h1 class="modal-title h4" id={titleId}>
@@ -106,13 +110,10 @@
                 />
                 <small class="form-text">
                     List of values - input must match one of these. Separate with the pipe (<code>|</code>) character.
-                    <a
-                        href="https://json-schema.org/understanding-json-schema/reference/generic.html#enumerated-values"
-                        target="_blank"
-                        title="See help about JSON Schema enum"
-                    >
-                        <i class="fas fa-question-circle"></i>
-                    </a>
+                    {@render helpLink(
+                        "https://json-schema.org/understanding-json-schema/reference/generic.html#enumerated-values",
+                        "See help about JSON Schema enum",
+                    )}
                 </small>
             </div>
         {/if}
@@ -128,13 +129,10 @@
                 />
                 <small class="form-text">
                     Regular expression, used to validate the input string
-                    <a
-                        href="https://json-schema.org/understanding-json-schema/reference/string.html#regular-expressions"
-                        target="_blank"
-                        title="See help about JSON schema regular expressions"
-                    >
-                        <i class="fas fa-question-circle"></i>
-                    </a>
+                    {@render helpLink(
+                        "https://json-schema.org/understanding-json-schema/reference/string.html#regular-expressions",
+                        "See help about JSON schema regular expressions",
+                    )}
                 </small>
             </div>
             <div class="mb-3">
@@ -160,13 +158,10 @@
                     <small class="form-text">
                         MIME type for file path. Setting this value informs downstream tools that this string is a file
                         path.
-                        <a
-                            href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types"
-                            target="_blank"
-                            title="See a list of standard file MIME types"
-                        >
-                            <i class="fas fa-question-circle"></i>
-                        </a>
+                        {@render helpLink(
+                            "https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types",
+                            "See a list of standard file MIME types",
+                        )}
                     </small>
                 </div>
                 <div class="mb-3">
@@ -209,13 +204,10 @@
             </div>
             <small class="form-text">
                 Number that value must be less than / greater than or equal to
-                <a
-                    title="See help about JSON Schema numeric ranges"
-                    href="https://json-schema.org/understanding-json-schema/reference/numeric.html#range"
-                    target="_blank"
-                >
-                    <i class="fas fa-question-circle"></i>
-                </a>
+                {@render helpLink(
+                    "https://json-schema.org/understanding-json-schema/reference/numeric.html#range",
+                    "See help about JSON Schema numeric ranges",
+                )}
             </small>
         {/if}
     </form>

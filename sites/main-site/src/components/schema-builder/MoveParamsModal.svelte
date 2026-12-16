@@ -41,18 +41,18 @@
     {#if params.length === 0}
         <div class="alert alert-info mb-0">No ungrouped parameters available.</div>
     {:else}
-        <div class="input-group">
-            <span class="input-group-text"><i class="fas fa-search"></i></span>
+        <search class="input-group">
+            <span class="input-group-text"><i class="fas fa-search" aria-hidden="true"></i></span>
             <!-- svelte-ignore a11y_autofocus -->
             <input
-                type="text"
+                type="search"
                 class="form-control"
                 placeholder="Search parameters"
                 aria-label="Search parameters"
                 bind:value={search}
                 autofocus
             />
-        </div>
+        </search>
         <p class="small text-body-secondary mb-0 mt-2">
             Select a range of parameters by holding the shift key while selecting two parameters.
         </p>

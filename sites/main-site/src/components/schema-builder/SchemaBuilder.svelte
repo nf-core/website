@@ -18,7 +18,7 @@
         shiftItem,
         type Schema,
     } from "./schema";
-    import { autosave, builder, finish, markSaved, openModal } from "./store.svelte";
+    import { autosave, builder, finish, markSaved, openModal, serialise } from "./store.svelte";
 
     const BLANK_SCHEMA: Schema = {
         $schema: "https://json-schema.org/draft/2020-12/schema",
@@ -45,7 +45,7 @@
     let root: HTMLElement | undefined = $state();
 
     let layout = $derived(getLayout(builder.schema));
-    let json = $derived(JSON.stringify(builder.schema, null, 4));
+    let json = $derived(serialise(builder.schema));
     // Rows are keyed by their param object, which survives renames, so a renamed row keeps its focus.
     const objectOf = (id: string) => findParam(builder.schema, id)!;
 
@@ -77,8 +77,7 @@
     });
 
     $effect(() => {
-        JSON.stringify(builder.schema);
-        if (builder.id) autosave();
+        if (builder.id) autosave(json);
     });
 
     async function focusRow(id: string, field = "id", select = false) {
