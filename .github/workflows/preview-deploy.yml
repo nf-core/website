@@ -84,7 +84,7 @@ jobs:
             const { data: build } = await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: Number(process.env.BUILD_RUN_ID) });
             core.setOutput("eligible", String(build.status !== "completed"));
 
-      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         if: steps.current.outputs.eligible == 'true'
         with:
           header: cloudflare-preview
@@ -127,7 +127,7 @@ jobs:
             core.setOutput("sites", JSON.stringify(sites));
 
       # Replaces "Building" while the uploads run. With nothing to upload, the "comment" job follows at once.
-      - uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         if: steps.sites.outputs.sites != '[]'
         with:
           header: cloudflare-preview
@@ -292,7 +292,7 @@ jobs:
             core.setOutput("body", body);
 
       - name: Comment preview links
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: cloudflare-preview
           number: ${{ needs.pr.outputs.number }}
