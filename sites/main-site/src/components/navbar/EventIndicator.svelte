@@ -1,14 +1,18 @@
 <script lang="ts">
+    import { onMount } from "svelte";
+    import { getNavbarStatus, isActive } from "@components/navbar/navbarStatus";
+
     interface Props {
         type: "event" | "blog";
-        timeSpan?: [number, number];
         children?: import("svelte").Snippet;
     }
 
-    let { type, timeSpan = [0, 0], children }: Props = $props();
+    let { type, children }: Props = $props();
 
-    const now = new Date().getTime();
-    const show = $derived(timeSpan[0] < now && timeSpan[1] > now);
+    let show = $state(false);
+    onMount(async () => {
+        show = isActive((await getNavbarStatus())[type]);
+    });
 </script>
 
 <div class={`event-indicator align-center d-inline-block ${type}`} class:d-none={!show}>

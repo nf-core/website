@@ -44,7 +44,7 @@ export const octokit = new MyOctokit({
         return true;
       }
     },
-    onSecondaryRateLimit: (retryAfter, options, octokit) => {
+    onSecondaryRateLimit: (retryAfter, options) => {
       // does not retry, only logs a warning
       console.log(`Secondary quota detected for request ${options.method} ${options.url}`);
     },
@@ -69,9 +69,6 @@ export async function getCurrentRateLimitRemaining() {
     console.error("Error occurred:", error);
   }
 }
-export const githubFolderExists = async (repo, path, ref) => {
-  return fetch(`https://github.com/nf-core/${repo}/tree/${ref}/${path}`).then((response) => response.ok);
-};
 export const getGitHubFile = async (repo, path, ref) => {
   try {
     const response = await fetch(`https://raw.githubusercontent.com/nf-core/${repo}/${ref}/${path}`);
@@ -170,41 +167,4 @@ export const getGitHubFile = async (repo, path, ref) => {
     }
     return null;
   }
-};
-export const getDocFiles = async (pipeline, version) => {
-  const getFilesInDir = async (directory) => {
-    try {
-      const response = await octokit.rest.repos.getContent({
-        owner: "nf-core",
-        repo: pipeline,
-        path: directory,
-        ref: version,
-      });
-      const files = [];
-      for (const file of response.data) {
-        if (file.type === "dir" && file.name !== "images") {
-          const subFiles = await getFilesInDir(file.path);
-          files.push(...subFiles);
-        } else if (
-          file.type === "file" &&
-          file.name.includes(".md") &&
-          (file.path.includes("output") || file.path.includes("usage"))
-        ) {
-          files.push(file.path);
-        }
-      }
-      return files;
-    } catch (error) {
-      if (error.status === 404) {
-        console.log(`Directory ${directory} not found in ${pipeline} ${version}`);
-        console.log(error.request.url);
-      } else {
-        console.log(error);
-      }
-      return [];
-    }
-  };
-
-  const doc_files = await getFilesInDir("docs");
-  return doc_files;
 };

@@ -7,34 +7,30 @@
 
     let { lastPage = 1 }: Props = $props();
 
-    let pages: number[] = $state([]);
-    let truncatedPages: number[] = $state([]);
-
     const maxPages = 7;
-    let truncated = $state(false);
+    let truncated = $derived(lastPage > maxPages);
 
-    function generatePages() {
-        pages = [];
-        truncatedPages = [];
-        truncated = lastPage > maxPages;
+    let pages = $derived.by(() => {
+        if (truncated) return [];
+        return Array.from({ length: lastPage }, (_, i) => i + 1);
+    });
 
-        if (truncated) {
-            const startIndex = Math.max($currentPage - Math.floor(maxPages / 2), 1);
-            const endIndex = Math.min(startIndex + maxPages - 1, lastPage);
+    let truncatedPages = $derived.by(() => {
+        if (!truncated) return [];
+        const startIndex = Math.max($currentPage - Math.floor(maxPages / 2), 1);
+        const endIndex = Math.min(startIndex + maxPages - 1, lastPage);
+        return Array.from({ length: endIndex - startIndex + 1 }, (_, i) => startIndex + i);
+    });
 
-            for (let i = startIndex; i <= endIndex; i++) {
-                truncatedPages.push(i);
-            }
-        } else {
-            for (let i = 1; i <= lastPage; i++) {
-                pages.push(i);
-            }
+    // Clamp current page if lastPage shrinks (e.g. after filtering search results)
+    $effect(() => {
+        if ($currentPage > lastPage) {
+            $currentPage = lastPage;
         }
-    }
+    });
 
     function handlePageChange(page) {
         $currentPage = page;
-        generatePages();
     }
 
     function handleKeydown(e, page) {
@@ -43,8 +39,6 @@
             handlePageChange(page);
         }
     }
-
-    generatePages();
 </script>
 
 <div class="d-flex justify-content-center mt-2">
@@ -56,8 +50,10 @@
                     onkeydown={(e) => handleKeydown(e, $currentPage - 1)}
                     role="button"
                     class="page-link"
-                    tabindex="0">Previous</span
+                    tabindex="0"
                 >
+                    Previous
+                </span>
             </li>
 
             {#if truncated}
@@ -68,8 +64,10 @@
                             onclick={() => handlePageChange(1)}
                             onkeydown={(e) => handleKeydown(e, 1)}
                             role="button"
-                            tabindex="0">1</span
+                            tabindex="0"
                         >
+                            1
+                        </span>
                     </li>
                     <li class="page-item disabled">
                         <span class="page-link">...</span>
@@ -82,8 +80,10 @@
                             onkeydown={(e) => handleKeydown(e, page)}
                             role="button"
                             class="page-link"
-                            tabindex="0">{page}</span
+                            tabindex="0"
                         >
+                            {page}
+                        </span>
                     </li>
                 {/each}
                 {#if truncatedPages[truncatedPages.length - 1] < lastPage - 1}
@@ -96,8 +96,10 @@
                             onkeydown={(e) => handleKeydown(e, lastPage)}
                             role="button"
                             tabindex="0"
-                            class="page-link">{lastPage}</span
+                            class="page-link"
                         >
+                            {lastPage}
+                        </span>
                     </li>
                 {/if}
             {:else}
@@ -108,8 +110,10 @@
                             onkeydown={(e) => handleKeydown(e, page)}
                             role="button"
                             tabindex="0"
-                            class="page-link">{page}</span
+                            class="page-link"
                         >
+                            {page}
+                        </span>
                     </li>
                 {/each}
             {/if}
@@ -120,8 +124,10 @@
                     onkeydown={(e) => handleKeydown(e, $currentPage + 1)}
                     class="page-link"
                     role="button"
-                    tabindex="0">Next</span
+                    tabindex="0"
                 >
+                    Next
+                </span>
             </li>
         </ul>
     </nav>

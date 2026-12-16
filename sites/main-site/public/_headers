@@ -1,0 +1,17 @@
+# Response headers for main-site's static assets (Cloudflare Workers static assets `_headers`).
+#
+# CORS only where browser JS reads cross-origin (/ and the api-catalog, so a browser-based agent
+# can follow the Link header to the catalog). The resources the catalog lists are same-origin or
+# read server-side. bin/check-api-catalog.js checks the catalog keeps its rule.
+
+# Homepage: advertise machine-readable resources (RFC 8288 / RFC 9727). Expose-Headers lets
+# cross-origin JS read the Link header.
+/
+  Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: Link
+  Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </llms.txt>; rel="describedby"; type="text/plain", </docs/>; rel="service-doc"; type="text/html", </sitemap-index.xml>; rel="sitemap"; type="application/xml"
+
+# The catalog itself.
+/.well-known/api-catalog
+  Access-Control-Allow-Origin: *
+  Content-Type: application/linkset+json

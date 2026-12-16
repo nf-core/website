@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
+import Christmas from "@components/christmas/Christmas.astro";
 export interface Props {
     title: string;
     description: string;
@@ -25,16 +26,15 @@ description = description?.replaceAll(/<[^>]*>?/g, "");
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#1d9655" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-{
-    Astro.url.pathname.includes("events") && (
-        <link rel="alternate" type="application/rss+xml" title="nf-core bv Events" href="/events/rss.xml" />
-    )
-}
-{
-    Astro.url.pathname.includes("blog") && (
-        <link rel="alternate" type="application/rss+xml" title="nf-core Blog" href="/blog/rss.xml" />
-    )
-}
+{Astro.url.pathname.includes("events") && (
+    <link rel="alternate" type="application/rss+xml" title="nf-core bv Events" href="/events/rss.xml" />
+)}
+{Astro.url.pathname.includes("blog") && (
+    <link rel="alternate" type="application/rss+xml" title="nf-core Blog" href="/blog/rss.xml" />
+)}
+{Astro.url.pathname.includes("newsletter") && (
+    <link rel="alternate" type="application/rss+xml" title="nf-core Newsletter" href="/newsletter/rss.xml" />
+)}
 <meta name="generator" content={Astro.generator} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -63,7 +63,9 @@ description = description?.replaceAll(/<[^>]*>?/g, "");
 <Font cssVariable="--font-maven-pro" preload />
 
 <!-- DocSearch -->
-{docSearchTags.map(({ name, content }) => <meta name={"docsearch:" + name} content={content} />)}
+{docSearchTags.map(({ name, content }) => (
+    <meta name={"docsearch:" + name} {content} />
+))}
 
 <!-- Theme -->
 <script is:inline>
@@ -117,6 +119,7 @@ description = description?.replaceAll(/<[^>]*>?/g, "");
         });
     });
 </script>
+<Christmas />
 <!-- Google Analytics -->
 <script type="text/partytown" src="https://www.googletagmanager.com/gtag/js?id=G-1J32LEB1KZ"></script>
 <script type="text/partytown">

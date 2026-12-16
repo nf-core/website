@@ -50,6 +50,31 @@ When one and only one of multiple argument are required:
 
   :::
 
+### Random seed
+
+If the main underlying tool accepts a random seed as an argument, the module SHOULD define an optional `val` input for the random seed.
+
+- If the user provides a value, it MUST be appropriately provided to the tool.
+- If the user provides no value (`[]`), the module MUST NOT pass any seed argument to the tool.
+- If a random seed is provided through both the input and `ext.args`, the module SHOULD use the value from `ext.args`.
+
+:::info{title="Tip"}
+Some tools resolve duplicate arguments based on order. However, the most reliable approach is to check whether `ext.args` contain a seed argument, similar to the following snippet:
+
+```
+def seed_flag = random_seed ? "--seed ${random_seed}": ""
+if (task.ext.args.contains("--seed")){
+  // extract the value
+  seed_flag = "..."
+}
+```
+
+:::
+
+:::info{title="Rationale" collapse}
+Random seeds often have major impact on the output of tools. To highlight the fact that a tool accepts a random seed input, we expose it as an input channel rather than relying on `ext.args`. If the user decides not to provide a seed, the module reverts to the default behaviour of the tool, which is often deliberately non-deterministic.
+:::
+
 ## Output channel emissions
 
 Named file extensions MUST be emitted for ALL output channels.
@@ -62,7 +87,7 @@ However, passing an empty list (`[]`) instead of a file as a module parameter ca
 
 For example, having a module (`MY_MODULE`) that can take a `cram` channel and an optional `fasta` channel as input, can be used in the following ways:
 
-```groovy
+```nextflow
 MY_MODULE(cram, [])     // fasta is optional, the module will run without the fasta present
 MY_MODULE(cram, fasta)  // execution of the module will need an element in the fasta channel
 ```
@@ -71,7 +96,7 @@ MY_MODULE(cram, fasta)  // execution of the module will need an element in the f
 
 Optional outputs SHOULD be marked as optional:
 
-```groovy
+```nextflow
 tuple val(meta), path('*.tab'), emit: tab,  optional: true
 ```
 
@@ -82,7 +107,7 @@ Each output file type SHOULD be emitted in its own channel (and no more than one
 In some cases the file format can be different between files of the same type or for the same function (e.g., indices: `.bai` and `.crai`).
 These different file formats SHOULD be part of the same output channel since they are they serve the same purpose and are mutually exclusive.
 
-```groovy
+```nextflow
 tuple val(meta), path("*.{bai,crai}"), emit: index
 ```
 
@@ -91,13 +116,13 @@ This approach allows specific output types to be identified and accessed within 
 
 So when the output definition of module called `SAMTOOLS_INDEX` looks like this:
 
-```groovy
+```nextflow
 tuple val(meta), path("*.{bai,crai}"), emit: index
 ```
 
 The output files can be accessed like this:
 
-```groovy
+```nextflow
 SAMTOOLS_INDEX.out.index
 ```
 

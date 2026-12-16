@@ -2,10 +2,7 @@
 import type { AstroConfig, MarkdownHeading } from "astro";
 import type { Loader, LoaderContext } from "astro/loaders";
 import { octokit, getCurrentRateLimitRemaining } from "@components/octokit.js";
-import ProgressBar from "progress";
-import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
-import { createMarkdownProcessor } from "@astrojs/markdown-remark";
-import remarkGitHubMarkdown from "../../../bin/remark-github-markdown.js";
+import { optimize } from "svgo";
 
 // ========================================
 // TYPE DEFINITIONS
@@ -17,6 +14,7 @@ interface PipelineJson {
 
 interface PipelineWorkflow {
     name: string;
+    dev_nextflow_config_manifest?: { diagram?: string } | null;
     releases: PipelineRelease[];
     archived: boolean;
     description: string;
@@ -69,18 +67,6 @@ interface GithubLoaderConfig {
     getDates?: boolean;
 }
 
-interface S3Object {
-    Key: string;
-    LastModified: Date;
-    ETag: string;
-    Size: number;
-    StorageClass: string;
-}
-
-interface S3Prefix {
-    Prefix: string;
-}
-
 // ========================================
 // CONCURRENCY HELPERS
 // ========================================
@@ -103,6 +89,24 @@ async function parallelLimit<T>(tasks: (() => Promise<T>)[], limit: number): Pro
 }
 
 // ========================================
+// FETCH HELPERS
+// ========================================
+
+/**
+ * fetch() that waits for `retry-after` and retries when rate limited (HTTP 429)
+ */
+async function fetchWithRetry(url: string, init: RequestInit = {}, retries = 3): Promise<Response> {
+    const response = await fetch(url, init);
+    if (response.status === 429 && retries > 0) {
+        const retryAfter = Number(response.headers.get("retry-after") ?? 60);
+        console.log(`[rate-limit] ${url} — retrying in ${retryAfter}s (${retries} attempts left)`);
+        await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
+        return fetchWithRetry(url, init, retries - 1);
+    }
+    return response;
+}
+
+// ========================================
 // CONTENT PROCESSORS
 // ========================================
 
@@ -122,42 +126,6 @@ function createProcessors(processors: Processors) {
                   });
         },
     });
-}
-
-/**
- * Creates a markdown processor with GitHub-specific transformations
- */
-function createGitHubMarkdownProcessor(renderMarkdown: Function, options: { repo: string; ref: string }): Processors {
-    return {
-        md: async (text: string, config: AstroConfig, filepath?: string): Promise<RenderedContent> => {
-            try {
-                const parentDir = filepath?.includes("/") ? filepath.split("/").slice(0, -1).join("/") : "";
-                const processor = await createMarkdownProcessor({
-                    ...config.markdown,
-                    remarkPlugins: [
-                        [
-                            remarkGitHubMarkdown,
-                            {
-                                org: "nf-core",
-                                repo: options.repo,
-                                ref: options.ref,
-                                parent_directory: parentDir,
-                            },
-                        ],
-                        ...(config.markdown?.remarkPlugins || []),
-                    ],
-                });
-                const { code: html, metadata } = await processor.render(text);
-                return { html, metadata };
-            } catch (error) {
-                console.error(`Error processing markdown for ${options.repo}/${options.ref}:`, error);
-                return {
-                    html: `<div class="error">Error processing markdown: ${error.message}</div>`,
-                    metadata: {},
-                };
-            }
-        },
-    };
 }
 
 /**
@@ -185,7 +153,7 @@ function createSchemaProcessor(renderMarkdown: Function): Processors {
                     const defsKey = schema.definitions ? "definitions" : "$defs";
                     if (schema[defsKey]) {
                         // Deep copy the definitions to avoid mutation
-                        schema[defsKey] = JSON.parse(JSON.stringify(schema[defsKey]));
+                        schema[defsKey] = structuredClone(schema[defsKey]);
 
                         await Promise.all(
                             Object.entries(schema[defsKey]).map(async ([key, definition]) => {
@@ -277,32 +245,17 @@ class GitHubContentFetcher {
         private repo: string,
         private ref: string,
         private context: LoaderContext,
+        sourceRef = ref,
     ) {
-        this.baseUrl = `https://raw.githubusercontent.com/${org}/${repo}/${ref}`;
+        this.baseUrl = `https://raw.githubusercontent.com/${org}/${repo}/${sourceRef}`;
     }
 
-    /**
-     * Generic method to fetch data from GitHub
-     */
-    private async fetchData<T extends any>(filepath: string, type: "json" | "text", retries = 3): Promise<T> {
+    private async fetchGitHubApi<T>(path: string): Promise<T> {
         try {
-            if (filepath.startsWith("https://api.github.com")) {
-                const response = await octokit.request("GET " + filepath.replace("https://api.github.com", ""));
-                return response.data as T;
-            }
-
-            const response = await fetch(filepath);
-            if (response.status === 429 && retries > 0) {
-                const retryAfter = Number(response.headers.get("retry-after") ?? 60);
-                console.log(`[rate-limit] ${filepath} — retrying in ${retryAfter}s (${retries} attempts left)`);
-                await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-                return this.fetchData<T>(filepath, type, retries - 1);
-            }
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-            return (type === "json" ? await response.json() : await response.text()) as T;
+            const response = await octokit.request(`GET ${path}`);
+            return response.data as T;
         } catch (error) {
-            console.error(`Failed to fetch ${filepath}:`, error);
+            console.error(`Failed to fetch https://api.github.com${path}:`, error);
             throw error;
         }
     }
@@ -313,35 +266,38 @@ class GitHubContentFetcher {
     async processFile(
         filepath: string,
         processors: Processors,
-        getDates: boolean,
-        additionalData: Record<string, unknown> = {},
-        noRenderExtensions: string[] = [],
-    ): Promise<string | undefined> {
-        const { store, generateDigest, config, logger, renderMarkdown } = this.context;
+        {
+            getDates = false,
+            additionalData = {},
+            noRenderExtensions = [],
+            allowMissing = false,
+        }: {
+            getDates?: boolean;
+            additionalData?: Record<string, unknown>;
+            noRenderExtensions?: string[];
+            allowMissing?: boolean;
+        } = {},
+    ): Promise<string | null | undefined> {
+        const { store, generateDigest, config, logger } = this.context;
         logger.info(`Processing ${this.org}/${this.repo}@${this.ref}/${filepath}`);
 
         // Generate unique ID for this file
-        const [id, extension] = filepath.split(".") ?? [];
+        const [id, extension] = filepath.split(".");
         const fileId = `${this.repo}/${this.ref}/${id}`;
-
-        // Skip if file hasn't changed (except for configs)
-        const existingEntry = store.get(fileId);
-        if (existingEntry && !existingEntry.id.startsWith("configs/")) {
-            return fileId;
-        }
 
         try {
             // Fetch file content
-            const body = await this.fetchData<string>(`${this.baseUrl}/${filepath}`, "text");
-            const digest = generateDigest(body);
+            const response = await fetchWithRetry(`${this.baseUrl}/${filepath}`);
+            if (allowMissing && response.status === 404) return null;
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const body = await response.text();
 
             // Get commit date if requested
             let lastCommit: string | null = null;
             if (getDates) {
                 try {
-                    const commits = await this.fetchData<GitHubCommit[]>(
-                        `https://api.github.com/repos/${this.org}/${this.repo}/commits?path=${filepath}&ref=${this.ref}`,
-                        "json",
+                    const commits = await this.fetchGitHubApi<GitHubCommit[]>(
+                        `/repos/${this.org}/${this.repo}/commits?path=${filepath}&ref=${this.ref}`,
                     );
                     lastCommit = commits[0]?.commit.committer.date || null;
                 } catch {
@@ -364,20 +320,21 @@ class GitHubContentFetcher {
             }
 
             // Store processed file
+            const data = {
+                id: fileId,
+                extension,
+                org: this.org,
+                repo: this.repo,
+                ref: this.ref,
+                lastCommit,
+                ...additionalData,
+            };
             store.set({
                 id: fileId,
-                data: {
-                    id: fileId,
-                    extension,
-                    org: this.org,
-                    repo: this.repo,
-                    ref: this.ref,
-                    lastCommit,
-                    ...additionalData,
-                },
+                data,
                 body,
                 ...(rendered ? { rendered } : {}),
-                digest,
+                digest: generateDigest([body, data]),
             });
 
             return fileId;
@@ -394,24 +351,19 @@ class GitHubContentFetcher {
         path,
         processors,
         getDates = false,
-        additionalData = {},
         concurrency = 5,
-        noRenderExtensions = [],
     }: {
         path: string | RegExp;
         processors: Processors;
         getDates?: boolean;
-        additionalData?: Record<string, unknown>;
         concurrency?: number;
-        noRenderExtensions?: string[];
     }): Promise<void> {
         const { logger, meta, store } = this.context;
         logger.debug(`Loading files from ${this.org}/${this.repo}@${this.ref}`);
 
         // Get tree data from GitHub
-        const treeData = await this.fetchData<{ sha: string; tree: GithubTreeLeaf[] }>(
-            `https://api.github.com/repos/${this.org}/${this.repo}/git/trees/${this.ref}?recursive=1`,
-            "json",
+        const treeData = await this.fetchGitHubApi<{ sha: string; tree: GithubTreeLeaf[] }>(
+            `/repos/${this.org}/${this.repo}/git/trees/${this.ref}?recursive=1`,
         );
 
         // Skip if tree hasn't changed (scope by repo and ref)
@@ -431,7 +383,7 @@ class GitHubContentFetcher {
         const ids = await parallelLimit(
             matchingLeaves.map((leaf) => () => {
                 logger.debug(`Processing ${leaf.path}`);
-                return this.processFile(leaf.path, processors, getDates, additionalData, noRenderExtensions);
+                return this.processFile(leaf.path, processors, { getDates });
             }),
             concurrency,
         );
@@ -455,50 +407,6 @@ class GitHubContentFetcher {
 }
 
 // ========================================
-// AWS S3 HELPERS
-// ========================================
-
-/**
- * Helper function to get keys with prefixes from AWS S3
- */
-async function getS3KeysWithPrefixes(client: S3Client, prefixes: string[]) {
-    const keys: S3Object[] = [];
-    const commonPrefixes: S3Prefix[] = [];
-
-    for (const prefix of prefixes) {
-        let continuationToken: string | undefined = undefined;
-
-        do {
-            const command = new ListObjectsV2Command({
-                Bucket: "nf-core-awsmegatests",
-                Prefix: prefix,
-                ContinuationToken: continuationToken,
-                Delimiter: "/",
-            });
-
-            try {
-                const response = await client.send(command);
-
-                if (response.Contents) {
-                    keys.push(...(response.Contents as unknown as S3Object[]));
-                }
-
-                if (response.CommonPrefixes) {
-                    commonPrefixes.push(...(response.CommonPrefixes as unknown as S3Prefix[]));
-                }
-
-                continuationToken = (response as any).NextContinuationToken;
-            } catch (error) {
-                console.error(`Error retrieving keys for prefix ${prefix}:`, error);
-                return { keys: [], commonPrefixes: [] };
-            }
-        } while (continuationToken);
-    }
-
-    return { keys, commonPrefixes };
-}
-
-// ========================================
 // LOADER FUNCTIONS
 // ========================================
 
@@ -508,6 +416,9 @@ async function getS3KeysWithPrefixes(client: S3Client, prefixes: string[]) {
 function createConfigProcessor(): Processors {
     return {
         config: async (text: string): Promise<RenderedContent> => {
+            // Strip line comments (but not the "//" in "https://") so commented-out settings are ignored
+            // and values such as multi-line ternaries can be matched
+            const code = text.replace(/(?<!:)\/\/.*$/gm, "");
             const NFConfig = {
                 config_profile_description: "",
                 config_profile_contact: "",
@@ -515,30 +426,22 @@ function createConfigProcessor(): Processors {
                 executor: "",
             };
 
-            const descMatch = text.match(/config_profile_description\s*=\s*("+|')([\s\S]*?)\1/);
+            const descMatch = code.match(/config_profile_description\s*=\s*("+|')([\s\S]*?)\1/);
             NFConfig.config_profile_description = descMatch?.[2] ?? "";
 
-            const contactMatch = text.match(/config_profile_contact\s*=\s*(.*)/);
-            NFConfig.config_profile_contact = contactMatch?.[1] ?? "";
+            const contactMatch = code.match(/config_profile_contact\s*=\s*(.*)/);
+            NFConfig.config_profile_contact = contactMatch?.[1].trim() ?? "";
 
-            const urlMatch = text.match(/config_profile_url\s*=\s*(.*)/);
-            NFConfig.config_profile_url = urlMatch?.[1] ?? "";
+            const urlMatch = code.match(/config_profile_url\s*=\s*(.*)/);
+            NFConfig.config_profile_url = urlMatch?.[1].trim() ?? "";
 
-            const execMatch = text.match(/executor\s*=\s*(.*)/);
-            NFConfig.executor = execMatch?.[1] ?? "";
-            if (NFConfig.executor === "") {
-                const execNameMatch = text.match(/executor\s*{\s*name\s*=\s*(.*)\s*/);
-                NFConfig.executor = execNameMatch?.[1] ?? "";
-            }
-            if (NFConfig.executor?.includes("?") && NFConfig.executor?.includes(":")) {
-                const match = NFConfig.executor.match(/{.*\?(.*):(.*)}/);
-                NFConfig.executor = match
-                    ? match
-                          .slice(1, 3)
-                          .map((item) => item.trim().replace(/'/g, ""))
-                          .join(", ")
-                    : "";
-                NFConfig.executor = NFConfig.executor.replace(/\/\/.*$/, "");
+            const ternaryMatch = code.match(/executor\s*=\s*\{?\s*[^?\n]+\?\s*['"](\w+)['"]\s*:\s*['"](\w+)['"]/);
+            if (ternaryMatch) {
+                NFConfig.executor = `${ternaryMatch[1]}, ${ternaryMatch[2]}`;
+            } else {
+                const execMatch = code.match(/executor\s*=\s*(.*)/);
+                const execNameMatch = code.match(/executor\s*{\s*name\s*=\s*(.*)/);
+                NFConfig.executor = (execMatch?.[1] || execNameMatch?.[1] || "").trim();
             }
             Object.keys(NFConfig).forEach((key) => {
                 NFConfig[key] = NFConfig[key]?.replace(/'|"/g, "");
@@ -566,16 +469,7 @@ export function configLoader(): Loader {
             const fetcher = new GitHubContentFetcher("nf-core", "configs", "master", context);
 
             const processors = {
-                md: async (text: string, config: AstroConfig): Promise<RenderedContent> => {
-                    const processor = await createMarkdownProcessor(config.markdown);
-                    try {
-                        const { code: html, metadata } = await processor.render(text);
-                        return { html, metadata };
-                    } catch (error) {
-                        console.error(`Error processing markdown: ${error.message}`);
-                        throw error;
-                    }
-                },
+                md: (text: string): Promise<RenderedContent> => context.renderMarkdown(text),
                 ...createConfigProcessor(),
             };
 
@@ -612,7 +506,8 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
         name: "pipeline-loader",
         load: async (context: LoaderContext) => {
             console.log("Starting pipeline loader");
-            getCurrentRateLimitRemaining();
+            const { store, meta, generateDigest } = context;
+            const activeIds = new Set<string>();
 
             // Flatten all pipeline+release combinations and process concurrently
             const allReleases = pipelines_json.remote_workflows.flatMap((pipeline) =>
@@ -621,23 +516,28 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
 
             await parallelLimit(
                 allReleases.map(({ pipeline, release }) => async () => {
-                    const fetcher = new GitHubContentFetcher("nf-core", pipeline.name, release.tag_name, context);
+                    const fetcher = new GitHubContentFetcher(
+                        "nf-core",
+                        pipeline.name,
+                        release.tag_name,
+                        context,
+                        release.tag_sha,
+                    );
 
-                    const filesToProcess = [...release.doc_files, "README.md"];
+                    const filesToProcess = new Set([...release.doc_files, "README.md"]);
                     if (release.has_schema) {
-                        filesToProcess.push("nextflow_schema.json");
+                        filesToProcess.add("nextflow_schema.json");
                     }
 
-                    const filePattern = new RegExp(`^(${filesToProcess.map((f) => f.replace(".", "\\.")).join("|")})$`);
+                    const cacheKey = `pipeline-files:${pipeline.name}:${release.tag_name}`;
+                    const digest = generateDigest([release.tag_sha, [...filesToProcess]]);
+                    const cached = JSON.parse(meta.get(cacheKey) ?? "null") as { digest: string; ids: string[] } | null;
+                    if (cached?.digest === digest && cached.ids.every((id) => store.has(id))) {
+                        for (const id of cached.ids) activeIds.add(id);
+                        return;
+                    }
 
-                    const processors = {
-                        ...createGitHubMarkdownProcessor(context.renderMarkdown, {
-                            repo: pipeline.name,
-                            ref: release.tag_name,
-                        }),
-                        ...createSchemaProcessor(context.renderMarkdown),
-                    };
-
+                    const processors = createSchemaProcessor(context.renderMarkdown);
                     const metadata = {
                         name: pipeline.name,
                         archived: pipeline.archived,
@@ -647,20 +547,31 @@ export function pipelineLoader(pipelines_json: PipelineJson): Loader {
                         stargazers_count: pipeline.stargazers_count,
                     };
 
-                    try {
-                        await fetcher.processFilesFromTree({
-                            path: filePattern,
-                            processors,
-                            getDates: false,
-                            additionalData: metadata,
-                            noRenderExtensions: ["md"],
-                        });
-                    } catch (error) {
-                        context.logger.error(`Error processing ${pipeline.name}@${release.tag_name}: ${error.message}`);
+                    // null = allowed to be missing, undefined = failed
+                    const results = await parallelLimit(
+                        [...filesToProcess].map((filepath) => () =>
+                            fetcher.processFile(filepath, processors, {
+                                additionalData: metadata,
+                                noRenderExtensions: ["md"],
+                                allowMissing: filepath === "README.md",
+                            }),
+                        ),
+                        5,
+                    );
+                    const ids = results.filter((id): id is string => !!id);
+                    for (const id of ids) activeIds.add(id);
+                    if (!results.includes(undefined)) {
+                        meta.set(cacheKey, JSON.stringify({ digest, ids }));
+                    } else {
+                        meta.delete(cacheKey);
                     }
                 }),
                 10,
             );
+
+            for (const id of store.keys()) {
+                if (!activeIds.has(id)) store.delete(id);
+            }
 
             console.log("Pipeline loader completed successfully");
         },
@@ -689,15 +600,14 @@ export function releaseLoader(pipelines_json: PipelineJson): Loader {
                     for (const release of releases.data) {
                         const releaseId = `${pipeline.name}/${release.tag_name}/release-notes`;
 
-                        // Skip if unchanged
+                        const body = release.body || "";
+                        const digest = generateDigest(body);
+
                         const existingEntry = store.get(releaseId);
-                        if (existingEntry && existingEntry.data.tag_name === release.tag_name) {
+                        if (existingEntry?.digest === digest) {
                             logger.debug(`Release notes for ${pipeline.name}@${release.tag_name} unchanged, skipping`);
                             continue;
                         }
-
-                        const body = release.body || "";
-                        const digest = generateDigest(body);
 
                         try {
                             const { html, metadata } = await renderMarkdown(body);
@@ -749,68 +659,77 @@ export function releaseLoader(pipelines_json: PipelineJson): Loader {
 }
 
 /**
- * AWS Results Loader - Fetches pipeline results from AWS S3
+ * Metro Map Loader - Fetches each pipeline's metro map diagram from its dev branch.
+ * SVGs are optimised for inlining; other formats only store their URL for astro:assets.
  */
-export function awsResultsLoader(pipelines_json: PipelineJson): Loader {
+export function metroMapLoader(pipelines_json: PipelineJson): Loader {
     return {
-        name: "aws-results-loader",
+        name: "metro-map-loader",
         load: async (context: LoaderContext) => {
-            const { logger, store } = context;
-            logger.info("Starting AWS S3 results loader");
+            const { store, meta, generateDigest, logger } = context;
 
-            try {
-                // Create S3 client (anonymous access)
-                const client = new S3Client({
-                    region: "eu-west-1",
-                    signer: { sign: async (request) => request },
-                    credentials: {
-                        accessKeyId: "",
-                        secretAccessKey: "",
-                    },
-                });
+            const pipelines = pipelines_json.remote_workflows.filter((p) => p.dev_nextflow_config_manifest?.diagram);
 
-                const progressBar = new ProgressBar("Processing pipeline: :pipeline [:bar] :percent :etas", {
-                    total: pipelines_json.remote_workflows.length,
-                });
+            await parallelLimit(
+                pipelines.map((pipeline) => async () => {
+                    const url = `https://raw.githubusercontent.com/nf-core/${pipeline.name}/dev/${pipeline.dev_nextflow_config_manifest!.diagram}`;
+                    const etagKey = `etag:${pipeline.name}`;
+                    const existingEntry = store.get(pipeline.name);
 
-                // Process each pipeline and its releases
-                for (const pipeline of pipelines_json.remote_workflows) {
-                    progressBar.tick({ pipeline: pipeline.name });
+                    try {
+                        const etag = meta.get(etagKey);
+                        const isSvg = url.endsWith(".svg");
+                        // Other formats are only stored by URL (astro:assets downloads them), so HEAD is enough
+                        const res = await fetchWithRetry(url, {
+                            method: isSvg ? "GET" : "HEAD",
+                            headers: existingEntry?.data.url === url && etag ? { "If-None-Match": etag } : {},
+                        });
+                        if (res.status === 304) {
+                            logger.debug(`Metro map for ${pipeline.name} unchanged, skipping`);
+                            return;
+                        }
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-                    for (const release of pipeline.releases.filter((rel) => rel.tag_name !== "dev")) {
-                        const results_path = `results-${release.tag_sha}`;
-                        const version = release.tag_name;
-                        const pipelineName = pipeline.name;
-                        const entryId = `${pipelineName}/${version}/${results_path}`;
-                        const prefix = `${pipelineName}/${results_path}/`;
-
-                        // Fetch data from S3
-                        const { keys: bucketContents, commonPrefixes } = await getS3KeysWithPrefixes(client, [prefix]);
-
-                        // Skip if no content found
-                        if (bucketContents.length === 0 && commonPrefixes.length === 0) {
-                            logger.info(`No data found for ${prefix}`);
-                            continue;
+                        // draw.io stores the editable diagram in the root <svg content="..."> attribute. It's never
+                        // rendered, and its size and escaped newlines exceed the limits of svgo's XML parser.
+                        const body = isSvg ? (await res.text()).replace(/(<svg\b[^>]*?)\s+content="[^"]*"/, "$1") : undefined;
+                        const digest = generateDigest(body ?? url);
+                        let svg: string | undefined;
+                        if (body !== undefined) {
+                            // Inline SVGs share the page with each other, so prefix their ids/classes per pipeline
+                            // and strip scripts. width/height stay so the maps render at their native size.
+                            const plugins = [
+                                "preset-default" as const,
+                                "removeScripts" as const,
+                                { name: "prefixIds" as const, params: { prefix: pipeline.name } },
+                            ];
+                            svg =
+                                existingEntry?.digest === digest
+                                    ? (existingEntry.data.svg as string)
+                                    : optimize(body, { plugins }).data;
                         }
 
-                        // Store the entry
-                        store.set({
-                            id: entryId,
-                            data: {
-                                pipeline: pipelineName,
-                                version: version,
-                                results_path: results_path,
-                                content: bucketContents,
-                                commonPrefixes: commonPrefixes,
-                            },
-                        });
+                        store.set({ id: pipeline.name, data: { name: pipeline.name, url, svg }, digest });
+                        const newEtag = res.headers.get("etag");
+                        if (newEtag) meta.set(etagKey, newEtag);
+                    } catch (error) {
+                        logger.warn(`Skipping metro map for ${pipeline.name} (${url}): ${error.message}`);
+                        store.delete(pipeline.name);
+                        meta.delete(etagKey);
                     }
-                }
+                }),
+                10,
+            );
 
-                logger.info("AWS results loader completed successfully");
-            } catch (error) {
-                logger.error(`Error in AWS results loader: ${error.message}`);
+            // Drop pipelines that no longer declare a diagram
+            const names = new Set(pipelines.map((p) => p.name));
+            for (const id of store.keys()) {
+                if (!names.has(id)) {
+                    store.delete(id);
+                    meta.delete(`etag:${id}`);
+                }
             }
         },
     };
 }
+

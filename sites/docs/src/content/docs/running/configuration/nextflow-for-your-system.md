@@ -23,7 +23,7 @@ Not all tools support dynamic resource configuration.
 
 Most nf-core pipelines use process labels to define resource requirements for each module. Newer pipelines (built from the nf-core template that ships axis-decomposed labels) split the requirement across three independent axes - CPU, memory and time - so each can be tuned independently:
 
-```groovy
+```nextflow
 process {
   resourceLimits = [
     cpus: 32,
@@ -83,7 +83,7 @@ Copy only the labels you want to change into your custom configuration file, not
 
 To set a fixed memory allocation for all memory-intensive tasks across most nf-core pipelines (without increases during retries), add this to a custom Nextflow configuration file:
 
-```groovy
+```nextflow
 process {
   withLabel:process_mem_high {
     memory = 200.GB
@@ -101,7 +101,7 @@ You can target a specific process (job) name instead of a label using `withName`
 Find process names in your console log when the pipeline runs.
 For example:
 
-```groovy
+```nextflow
 process {
   withName: STAR_ALIGN {
     cpus = { 32 * task.attempt }
@@ -111,7 +111,7 @@ process {
 
 When a pipeline uses a tool multiple times in the workflow, specify the complete execution path of the module:
 
-```groovy
+```nextflow
 process {
     withName: 'NFCORE_RNASEQ:RNASEQ:ALIGN_STAR:STAR_ALIGN' {
         memory = 100.GB
@@ -156,7 +156,7 @@ These limits should match the maximum resources of your machine or node.
 
 For example, add this to your Nextflow configuration:
 
-```groovy
+```nextflow
 process {
   resourceLimits = [
     cpus: 32,
@@ -218,7 +218,7 @@ For example, if you set `docker.registry = 'myregistry.com'`, the image pulls fr
 
 ## Update tool versions
 
-The [Nextflow DSL2](https://docs.seqera.io/nextflow/dsl2) implementation of nf-core pipelines uses one container or Conda environment per process, which simplifies software dependency maintenance and updates.
+The Nextflow DSL2 implementation of nf-core pipelines uses one container or Conda environment per process, which simplifies software dependency maintenance and updates.
 
 To use a different version of a tool, identify the `process` name and override the Nextflow `container` or `conda` definition for that process using the `withName` declaration.
 
@@ -233,17 +233,17 @@ You can override the default container by creating a custom configuration file a
 1. Create the custom configuration:
    - For Docker:
 
-     ```groovy
+   ```nextflow
      process {
          withName: PANGOLIN {
              container = 'quay.io/biocontainers/pangolin:3.1.17--pyhdfd78af_1'
          }
      }
-     ```
+   ```
 
    - For Singularity:
 
-     ```groovy
+     ```nextflow
      process {
          withName: PANGOLIN {
              container = 'https://depot.galaxyproject.org/singularity/pangolin:3.1.17--pyhdfd78af_1'
@@ -253,7 +253,7 @@ You can override the default container by creating a custom configuration file a
 
    - For Conda (check against [bioconda](https://bioconda.github.io), which does not include the build tag):
 
-     ```groovy
+     ```nextflow
      process {
          withName: PANGOLIN {
              conda = 'bioconda::pangolin=3.1.17'
@@ -297,7 +297,7 @@ To modify tool parameters, specify them in the `ext.args` entry of a process in 
 
 For example, if a pipeline doesn't support the `-n` parameter for `BOWTIE2_ALIGN`, add it to your custom configuration:
 
-```groovy
+```nextflow
 process {
     withName: BOWTIE2_ALIGN {
         ext.args = "-n 0.1"
@@ -307,7 +307,7 @@ process {
 
 When a pipeline uses a tool multiple times, specify the complete execution path of the module:
 
-```groovy
+```nextflow
 process {
     withName: 'NFCORE_TAXPROFILER:TAXPROFILER:HOST_REMOVAL:BOWTIE2_BUILD' {
         ext.args = "-n 0.1"

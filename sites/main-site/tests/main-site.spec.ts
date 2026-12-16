@@ -24,8 +24,7 @@ test('nested event pages', async ({ page }) => {
 });
 
 test('pipeline schema builder redirect', async ({ page }) => {
-    // doesn't work on localhost, because it is redirected  by the _redirects file on netlify
-    // skip therefore if localhost
+    // The old-site proxy lives in the Worker, which astro dev doesn't run, so skip on localhost.
 
     if (!process.env.PLAYWRIGHT_TEST_BASE_URL) {
         return;

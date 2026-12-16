@@ -10,8 +10,10 @@ Whether you're fixing a bug, developing a new pipeline, writing documentation, o
 
 This section covers the different ways you can contribute to nf-core.
 
-:::note{title="Very Important Pipelines"}
-Some widely adopted nf-core pipelines play a critical role in the ecosystem and have additional considerations for contributions. See [Very Important Pipelines](../community/very-important-pipelines) for more information.
+:::danger{title="New pipelines must be proposed early"}
+nf-core is a community of builders, not a registry of finished pipelines.
+If you plan to contribute a pipeline to nf-core, propose it before you start development.
+See [Propose before you build](./contribute-new-pipelines#propose-before-you-build).
 :::
 
 ## Quick start
@@ -26,6 +28,11 @@ nf-core pipelines are end-to-end bioinformatics workflows built using the nf-cor
 
 - **[Contributing a new pipeline](./contribute-new-pipelines):** Propose, develop, and release a new nf-core pipeline, from initial proposal through to your first release
 - **[Contributing to existing pipelines](./contribute-existing-pipelines):** Add features, fix bugs, or improve documentation in existing nf-core pipelines
+- **[Release procedure](./release-procedure):** Step-by-step checklist for preparing and publishing a new pipeline release
+
+:::note{title="Very Important Pipelines"}
+Some widely adopted nf-core pipelines play a critical role in the ecosystem and have additional considerations for contributions. See [Very Important Pipelines](../community/very-important-pipelines) for more information.
+:::
 
 ## Components
 
@@ -38,7 +45,7 @@ Contributing components benefits the entire Nextflow community by reducing dupli
 
 nf-core/tool is a Python package with helper tools for developing and maintaining nf-core pipelines, modules, and subworkflows:
 
-- **[nf-core/tools documentation](https://docs-v2--nf-core-docs.netlify.app/docs/nf-core-tools/cli/installation):** Documentation of the nf-core/tools command-line tooling
+- **[nf-core/tools documentation](https://nf-co.re/docs/nf-core-tools/cli/installation):** Documentation of the nf-core/tools command-line tooling
 - **[Contributing tools](https://nf-co.re/docs/nf-core-tools):** Contribute to the nf-core/tool package
 
 ## Configs
@@ -64,6 +71,7 @@ Reviewing contributions is an important part of nf-core's collaborative developm
 - **[Reviewing pipeline releases](./reviewing-pull-requests/review_checklists/pipeline-release):** Checklist for reviewing pipeline release pull requests
 - **[Reviewing nf-core/tools](./reviewing-pull-requests/review_checklists/nf-core-tools):** Checklist for reviewing nf-core/tools pull requests
 - **[nf-core-bot](./reviewing-pull-requests/nf-core-bot):** Use the nf-core bot to control automated GitHub actions on pull requests
+- **[CODEOWNERS](./reviewing-pull-requests/codeowners):** Set up code ownership for your pipeline
 
 ## Project proposals
 

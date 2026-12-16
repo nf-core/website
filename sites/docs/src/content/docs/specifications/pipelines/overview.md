@@ -15,10 +15,10 @@ While these specifications are mandatory for pipelines contributed to the nf-cor
 If you're thinking of adding a new pipeline to nf-core or contributing to an existing pipeline, see [adding a new pipeline](../../contributing/contribute-new-pipelines) and [contributing to a pipeline](../../contributing/contribute-existing-pipelines).
 :::
 
-:::warning{title="Build with the community"}
+:::danger{title="Build with the community"}
 nf-core is a community of builders, not a registry of pipelines.
 Propose your pipeline and develop with us, rather than proposing an already-complete pipeline.
-See recommendation: [Build with the community](recommendations/build_with_community)
+See recommendation: [Build with the community](recommendations/build_with_community) and [Propose before you build](../../contributing/contribute-new-pipelines#propose-before-you-build).
 :::
 
 ## Requirements
@@ -57,3 +57,4 @@ The following specifications define best practices that all nf-core pipelines SH
 - **[Publication credit](recommendations/publication_credit):** Pipeline publications SHOULD acknowledge the nf-core community and cite the nf-core framework paper.
 - **[Build with the community](recommendations/build_with_community):** Pipeline development SHOULD occur collaboratively with the community from the beginning rather than proposing complete pipelines.
 - **[Custom Docker images](recommendations/custom_containers):** Custom containers not available through BioContainers SHOULD be mirrored on quay.io for long-term reproducibility.
+- **[Avoid duplicating industry-standard workflows](recommendations/industry_standards):** Pipelines SHOULD NOT reproduce established industry-standard workflows, such as vendor-maintained workflows, and SHOULD accept their outputs as input.

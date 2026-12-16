@@ -8,7 +8,7 @@ interface Props {
 const { id = "docsearch" } = Astro.props;
 ---
 
-<div id={id} data-search-container>
+<div {id} data-search-container>
     <button type="button" class="DocSearch DocSearch-Button" aria-label="Search">
         <span class="DocSearch-Button-Container">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="DocSearch-Search-Icon">
@@ -18,7 +18,8 @@ const { id = "docsearch" } = Astro.props;
                     stroke="currentColor"
                     fill="none"
                     stroke-linecap="round"
-                    stroke-linejoin="round"></path>
+                    stroke-linejoin="round"
+                ></path>
             </svg>
             <span class="DocSearch-Button-Placeholder">Search</span>
         </span>
@@ -29,7 +30,7 @@ const { id = "docsearch" } = Astro.props;
 <script>
     const docsearchOpts = {
         appId: "01BY3A8NRJ",
-        indexName: "nf-co",
+        indices: ["nf-co"],
         apiKey: "c726615ab69f88b4e26bc891c97c1808",
         placeholder: "Search",
     };

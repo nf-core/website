@@ -138,9 +138,8 @@ Many people have speculated that if we knew exactly why the bowl of petunias had
 
 ### GitHub style admonitions
 
-For `README.md` files, you can also use the [GitHub style admonitions/alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts).
-This _only_ works with markdown files fetched from pipeline repositories.
-Don't use it in markdown files in the website repo.
+For markdown that is also read on GitHub, such as pipeline docs, `nf-core/configs` docs or release notes, you can also use the [GitHub style admonitions/alerts](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts).
+In markdown files in the website repo, prefer the `:::` syntax above, as it supports custom titles and icons.
 
 ```md
 > [!NOTE]
@@ -148,133 +147,50 @@ Don't use it in markdown files in the website repo.
 ```
 
 This renders in the same way as regular admonitions on the nf-core website,
-but has the bonus of also rendering nicely when viewing the rendered markdown on [github.com](https://github.com):
+but has the bonus of also rendering nicely when viewing the rendered markdown on github.com:
+
+## Dark mode images
+
+The nf-core website has a light and a dark theme, controlled by the theme switcher in the top navigation.
+For some images, it's good to show different versions depending on the active theme.
+
+### nf-core website only
+
+If the markdown is only ever shown on the nf-core website, use the `hide-light` and `hide-dark` CSS classes.
+The website will hide whichever one doesn't match the current theme:
+
+```md
+<img src="/path/to/image-light.png" class="hide-dark" /> # Hidden in dark mode, use with light backgrounds
+<img src="/path/to/image-dark.png" class="hide-light" /> # Hidden in light mode, use with dark backgrounds
+```
+
+:::warning
+This approach relies on nf-core website CSS, so both images will be shown when the markdown is viewed anywhere else.
+:::
+
+### GitHub and the nf-core website
+
+For markdown that is shown on both GitHub and the nf-core website, use a `<picture>` element with a `prefers-color-scheme` media query
+(see [GitHub docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#specifying-the-theme-an-image-is-shown-to)):
+
+```md
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/metro_map_dark.png" />
+  <img alt="My pipeline metro map is the bestest" src="docs/images/metro_map_light.png" />
+</picture>
+```
+
+The `<img>` tag is the default light image, and the `<source>` provides the dark variant.
+
+:::tip
+On the nf-core website, relative `srcset` and `src` paths in pipeline documentation are automatically rewritten to point at the raw files on GitHub, so you can use the same paths that work in the repository.
+:::
 
 ## Code
 
-We use [rehype-pretty-code](https://rehype-pretty.pages.dev/) to generate syntax highlighting on the website.
-This allows us to add inline code highlighting, line numbers, highlighted lines, file names to code blocks, and more.
-These directives can be mixed and matched.
-
-See the [rehype-pretty-code documentation](https://rehype-pretty.pages.dev/) for more information.
-
-### Inline code
-
-Inline code is rendered using the "`" character.
-
-```md
-Run `echo "Hello, world!"`
-```
-
-Run `echo "Hello, world!"`
-
-You can even specify a language for the code by adding the language at the end enclosed in curly braces and prefixed with a colon, for example:
-
-```md
-Run `echo "Hello, world!"{:bash}`
-```
-
-Run `echo "Hello, world!"{:bash}`
-
-### Code blocks
-
-Code blocks are rendered using the "```" character.
-If the specified language is not `plain-text`or`console`.
-A copy button will be added to the code block.
-
-#### Line numbers
-
-````md
-```bash showLineNumbers
-echo "Look ma!"
-echo "Code line numbers!"
-```
-````
-
-```bash showLineNumbers
-echo "Look ma!"
-echo "Code line numbers!"
-```
-
-#### Highlight lines
-
-````md
-```bash {1-3,5}
-# This line is highlighted
-echo "Me too"
-echo "Third line lucky!"
-# This line is not highlighted
-# This is again!
-# ok, nothing to see from here on..
-```
-````
-
-```bash {1-3,5}
-# This line is highlighted
-echo "Me too"
-echo "Third line lucky!"
-# This line is not highlighted
-# This is again!
-# ok, nothing to see from here on..
-```
-
-#### File names
-
-You can add a file name to a code block by adding a `title` attribute to the code block, for example:
-
-````md
-```groovy title="nextflow.config"
-params {
-  input = null
-}
-```
-````
-
-```groovy title="nextflow.config"
-params {
-  input = null
-}
-```
-
-The icon next to the title is based on the file extension.
-
-#### Code block captions
-
-````md
-```groovy caption="Caption me this!"
-// My awesome workflow
-```
-````
-
-```groovy caption="Caption me this!"
-// My awesome workflow
-```
-
-#### Putting it all together
-
-````md
-```groovy showLineNumbers {1, 5-7} title="main.nf" caption="This one is really special"
-// My awesome workflow
-
-process {
-  script:
-  """
-  echo "This is awesome!"
-  """
-}
-```
-````
-
-```groovy showLineNumbers{1989} {1, 5-7} title="main.nf" caption="This one is really special"
-// My awesome workflow
-
-process {
-  script:
-  """
-  echo "This is awesome!"
-  """
-}
-```
+We use [starlight-codeblocks](https://ewels.github.io/starlight-codeblocks/) to render code blocks on the website.
+This allows us to add line numbers, highlighted/inserted/deleted lines, file names and editor or terminal frames to code blocks, and more.
+See the [starlight-codeblocks documentation](https://ewels.github.io/starlight-codeblocks/) for the full code block syntax and all available options.
 
 ## Mermaid diagrams
 

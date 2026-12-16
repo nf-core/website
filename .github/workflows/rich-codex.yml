@@ -6,21 +6,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # Use @nf-core-bot token to check out so we can push without a PR
           token: ${{ secrets.NF_CORE_BOT_AUTH_TOKEN }}
 
       # Add Node.js setup step
       - name: Setup Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "24"
+          node-version: "26"
 
       - name: Set up Python
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: 3.14
+          python-version: 3.15
 
       - name: Remove type:module from package.json
         run: |
@@ -30,7 +30,7 @@ jobs:
           fi
 
       - name: Install Nextflow
-        uses: nf-core/setup-nextflow@b4ec1bc7c16a94435159de94a05253542fddf6ef # v3
+        uses: nf-core/setup-nextflow@c66f1bfa2dc817ae23f4b34eaa26fa5f1453ca71 # v3
 
       - name: Install nf-test
         uses: nf-core/setup-nf-test@4069fbbaabe94c08faba4ad261bfa88225ba133f # v2
@@ -39,13 +39,14 @@ jobs:
         run: pip install nf-core
 
       - name: Generate terminal images with rich-codex
-        uses: ewels/rich-codex@80de9de011c994f32274bb4cffee140567621d8e # v1
+        uses: ewels/rich-codex@d5c72474b055aa19ab2e869547a61c874670614d # v1
         env:
           COLUMNS: 100
           HIDE_PROGRESS: "true"
           NXF_ANSI_LOG: false
         with:
           commit_changes: "false"
+          error_changes: "false"
           terminal_width: 100
           skip_git_checks: "true"
           search_include: ".github/workflows/rich-codex.yml"
@@ -66,7 +67,7 @@ jobs:
         run: |
           git config user.email "core@nf-co.re"
           git config user.name "nf-core-bot"
-          git add --all
+          git add sites/docs/src/assets/images/.
           git diff --staged --quiet || git commit -m "[automated] Update rich-codex images"
           git push
 

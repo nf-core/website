@@ -23,7 +23,7 @@ All _non-mandatory_ command-line tool _non-file_ arguments MUST be provided as a
 Supply `task.ext.args` from the `modules.config` file by assigning a closure that returns a string to `ext.args`.
 The closure allows parameters supplied in a config with `-c` to be updated.
 
-```groovy {2} title="<module>.nf"
+```nextflow {2} title="<module>.nf"
 script:
 def args = task.ext.args ?: ''
 def prefix = task.ext.prefix ?: "${meta.id}"
@@ -34,7 +34,7 @@ fastqc \\
 """
 ```
 
-```groovy {3-6} title="modules.config"
+```nextflow {3-6} title="modules.config"
   process {
     withName: <module> {
         ext.args = { [                                                        // Assign a closure which returns a string
@@ -50,7 +50,7 @@ fastqc \\
 Passing arguments via ext.args splits how information is passed to a module, making it harder to understand where module inputs are defined.
 
 Using `ext.args` provides more flexibility to users.
-As `ext.args` is derived from the configuration (e.g.,, `modules.config`), advanced users can overwrite the default `ext.args` and supply their own arguments to modify the behaviour of a module.
+As `ext.args` is derived from the configuration (e.g., `modules.config`), advanced users can overwrite the default `ext.args` and supply their own arguments to modify the behaviour of a module.
 This can increase the capabilities of a pipeline beyond what the original developers intended.
 
 Initially, these were passed via the main workflow script using custom functions (e.g., `addParams`) and other additional nf-core custom methods, but this syntax overhead and other limitations were more difficult for pipeline developers to use and understand.
@@ -59,7 +59,7 @@ Using the 'native' `ext` functionality provided by Nextflow was easier to unders
 Sample-specific parameters can still be provided to an instance of a process by storing these in `meta`, and providing these to the `ext.args` definition in `modules.config`.
 A closure is used to make Nextflow evaluate the code in the string:
 
-```groovy
+```nextflow
 ext.args = { "--id ${meta.id}" }
 ```
 
@@ -72,7 +72,7 @@ Unless absolutely necessary, the finest level of granularity is `<tool>` or `<to
 
 This is reflected in the naming of modules:
 
-- A tool with a single execution command uses the naming pattern `<tool>` (or `<tool>/<tool>` if the tool also has subcommands).
+- A tool with a single execution command uses the naming pattern `<tool>` (or `<tool>/<subtool>` if the tool also has subcommands).
 - A tool with subcommands uses the naming pattern `<tool>/<subtool>`.
 - If a tool has mutually exclusive functionality controlled only by flags (rather than subcommands), the flag name can replace the subcommand in the module name.
 - If a tool has sub-sub-commands, each subcommand SHOULD be appended to the first subcommand.
@@ -177,7 +177,7 @@ They maybe omitted if there is no possible cases where a meta map would be requi
 
 Examples:
 
-```groovy title='main.nf'
+```nextflow title='main.nf'
 ...
 input:
 tuple val(meta), path(fastq)
@@ -185,7 +185,7 @@ tuple val(cleanup)
 ...
 ```
 
-```groovy title='main.nf'
+```nextflow title='main.nf'
 ...
 input:
 tuple val(meta), path(fastq)
@@ -211,8 +211,13 @@ Meta variables SHOULD NOT use custom names.
 'Custom' hardcoded `meta` fields MUST NOT be used in modules.
 Do not refer to them within the module as expected input, nor generate new fields as output.
 
-The only accepted 'standard' meta map keys are `meta.id` or `meta.single_end`.
+The only accepted meta map keys are `meta.id`, `meta.single_end`, and `meta.strandedness`.
 Discuss proposals for other 'standard' fields for other disciplines with the maintainers team on slack under the [#modules channel](https://nfcore.slack.com/archives/CJRH30T6V).
+
+:::warning
+New modules SHOULD NOT use `meta.strandedness` directly. Use `ext.args` in `modules.config` instead.
+The only exception is sibling modules of a tool that already uses the pattern (e.g., RNA-seq alignment tools in the same family).
+:::
 
 :::info{title="Rationale" collapse}
 Write modules to allow as much flexibility to pipeline developers as possible.
@@ -226,7 +231,7 @@ In the module code DO NOT:
 ```nextflow title="main.nf"
 """script
 my_command \\
-  -r ${meta.strandedness} \\
+  -r ${meta.library_type} \\
   input.txt \\
   output.txt
 """
@@ -234,8 +239,8 @@ my_command \\
 
 ... but rather:
 
-```groovy title="modules.conf"
-ext.args = { "-r ${meta.strandedness}" }
+```nextflow title="modules.conf"
+ext.args = { "-r ${meta.library_type}" }
 ```
 
 And then in the module code:
@@ -258,17 +263,17 @@ However, once a module is included into a pipeline, they can be customised at th
 This can be performed with `nf-core modules patch`.
 If a hardcoded meta key name is an absolute necessity in a module, it MAY be incorporated and maintained with a patch file.
 
-In this example, `-r ${meta.strandedness}` is hardcoded in the `my_command` module.
+In this example, `-r ${meta.library_type}` is hardcoded in the `my_command` module.
 
 First install the tool into your pipeline with `nf-core modules install my_command`.
 
-Edit the `main.nf` to include `-r ${meta.strandedness}` and save it.
+Edit the `main.nf` to include `-r ${meta.library_type}` and save it.
 
 ```nextflow title="main.nf"
 script
 """
 my_command \\
-  -r ${meta.strandedness} \\
+  -r ${meta.library_type} \\
   ${args} \\
   input.txt \\
   output.txt
@@ -312,7 +317,7 @@ All modules MUST report the versions of all tools used within it.
 
 All reported versions MUST be without a leading `v` or similar (that is, must start with a numeric character), or for unversioned software, a Git SHA commit id (40 character hexadecimal string).
 
-```groovy title="main.nf"
+```nextflow title="main.nf"
 tuple val("${task.process}"), val('tool'), val('1.2.3'), emit: versions_tool, topic: versions
 ```
 
@@ -343,7 +348,7 @@ This feature allows collecting of version information from all tools without com
 
 See the [fastqc module](https://github.com/nf-core/modules/blob/0c47e4193ddde2c5edbc206b5420cbcbee5c9797/modules/nf-core/fastqc/main.nf#L16) as an example.
 
-```groovy title="main.nf"
+```nextflow title="main.nf"
 tuple val("${task.process}"), val('fastqc'), eval('fastqc --version | sed "/FastQC v/!d; s/.*v//"'), emit: versions_fastqc, topic: versions
 ```
 
@@ -352,7 +357,7 @@ For modules that use the template process directive, they will currently continu
 
 The topic output qualifier MUST still be used to send the `versions.yml` file to the versions topic:
 
-```groovy title="main.nf"
+```nextflow title="main.nf"
 path "versions.yml", emit: versions, topic: versions
 ```
 
@@ -386,7 +391,7 @@ For example, [homer/annotatepeaks module](https://github.com/nf-core/modules/blo
 
 Include the accompanying comments above the software packing directives and beside the version string.
 
-```groovy {4,15,21}
+```nextflow {4,15,21}
 process TOOL {
 
 ...
@@ -424,7 +429,7 @@ Each tool used in the module MUST have a dedicated version emission output chann
 
 If the tool does not provide a version via the command line, use `val()` with a hard-coded version string instead of `eval()`:
 
-```groovy title="main.nf"
+```nextflow title="main.nf"
 tuple val("${task.process}"), val('tool'), val('1.2.3'), emit: versions_tool, topic: versions
 ```
 
@@ -433,7 +438,7 @@ tuple val("${task.process}"), val('tool'), val('1.2.3'), emit: versions_tool, to
 The `when` statement MUST NOT be changed in the process definition.
 Supply `when` conditions using the `process.ext.when` directive in a configuration file instead.
 
-```groovy
+```nextflow
 process {
     withName: 'FOO' {
         ext.when = !params.skip_module
@@ -454,7 +459,7 @@ This is especially useful when using `process.scratch` (which executes the proce
 The stream output is preserved in the process's `.command.log` and `.command.err` files.
 If information is only written to files, it could be lost if the job scheduler reclaims the job allocation.
 
-```groovy {7-8}
+```nextflow {7-8}
 script:
 """
 tool \\
@@ -476,7 +481,7 @@ Since some shells also treat this stream redirection as an error, we use the for
 Similarly, if the tool itself captures STDOUT or STDERR to a file, it's best to redirect those to the corresponding streams as well.
 For instance, if a timeout aborts execution, it's often more reliable to have background tasks handle this redirection.
 
-```groovy {3-4}
+```nextflow {3-4}
 script:
 """
 tail -F stored_stderr.log >&2 &
@@ -491,7 +496,7 @@ wait
 Some tools do not exit with the expected exit code of 0 upon successful execution.
 In these cases, use the `||` operator to run another useful command when the exit code is not 0 (for example, testing if a file is not size 0).
 
-```groovy {6}
+```nextflow {6}
 script:
 """
 tool \\
@@ -511,7 +516,7 @@ Alternative suggestions:
 ## Script inclusion
 
 Module templates separate scientific logic from workflow-specific logic, improving code clarity and maintainability.
-If a module's `script:` block contains a script rather than command invocations, regardless of the language (for example, Bash, R, Python), and the content is more than a readable length (as a rule of thumb, approximately 20 lines), provide it through a [Nextflow module template](https://docs.seqera.io/nextflow/module#module-templates).
+If a module's `script:` block contains a script rather than command invocations, regardless of the language (for example, Bash, R, Python), and the content is more than a readable length (as a rule of thumb, approximately 20 lines), provide it through a [Nextflow module template](https://docs.seqera.io/nextflow/process#template).
 
 :::note
 We recommend use of Nextflow templates as they are the most portable method of separating custom script content and execution across all execution contexts.
@@ -595,7 +600,7 @@ Include the same variables (for example, `prefix`) and HEREDOC code in the stub 
 
 Include the creation of at least one file for every output channel (both mandatory and optional) in the stub block, generated with touch, for example:
 
-```groovy
+```nextflow
 stub:
 """
 touch ${prefix}.txt

@@ -1,7 +1,33 @@
 import { test, expect } from '@playwright/test';
+import catalogue from '../../../public/pipelines.json' with { type: 'json' };
+import { BUCKET_URL } from '@components/pipeline/results/s3';
 
 test.describe.configure({ mode: 'parallel' });
 // @ts-check
+
+test('latest results use the resolved release in the URL and folder links', async ({ page }) => {
+    // Same rule as getStaticPaths in [pipeline]/[version]/results/index.astro: newest non-dev release.
+    const release = catalogue.remote_workflows
+        .find(({ name }) => name === 'rnaseq')!
+        .releases.find(({ tag_name }) => tag_name !== 'dev')!;
+    const prefix = `rnaseq/results-${release.tag_sha}/`;
+    const resultsPath = `/rnaseq/${release.tag_name}/results/${prefix}`;
+    await page.route(`${BUCKET_URL}/**`, async (route) => {
+        await route.fulfill({
+            contentType: 'application/xml',
+            headers: { 'Access-Control-Allow-Origin': '*' },
+            body: `<ListBucketResult><CommonPrefixes><Prefix>${prefix}fastqc/</Prefix></CommonPrefixes></ListBucketResult>`,
+        });
+    });
+
+    await page.goto('/rnaseq/latest/results?source=test#results');
+    await expect(page).toHaveURL(new URL(`${resultsPath}?source=test#results`, page.url()).href);
+    await expect(page.locator('.tab-bar a[title="results"]')).toHaveClass('nav-link active');
+    await expect(page.getByRole('link', { name: 'fastqc/' })).toHaveAttribute('href', `${resultsPath}fastqc/`);
+
+    await page.goto(`/rnaseq/latest/results/rnaseq/results-${'0'.repeat(40)}/`);
+    await expect(page).toHaveURL(new URL(resultsPath, page.url()).href);
+});
 
 test('pipeline redirect works for /$pipeline-name/results', async ({ page }) => {
     await page.goto('/rnaseq/results/');

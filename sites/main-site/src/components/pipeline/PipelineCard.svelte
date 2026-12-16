@@ -1,14 +1,15 @@
 <script lang="ts">
     import ListingCard from "@components/ListingCard.svelte";
     import TagSection from "@components/TagSection.svelte";
-    import Markdown from "@components/markdown/Markdown.svelte";
+    import { filterByKeyword } from "@utils/search";
     import { formatDistanceToNow, add } from "date-fns";
     import { Confetti } from "svelte-confetti";
 
     let { pipeline } = $props();
 
     const name = $derived(pipeline.name);
-    const body = $derived(pipeline.description);
+    // description_rendered is pre-rendered server-side (pipelines.astro)
+    const body = $derived(pipeline.description_rendered ?? pipeline.description);
     const stars = $derived(pipeline.stargazers_count);
     const topics = $derived(pipeline.topics);
     const releases = $derived(pipeline.releases);
@@ -36,8 +37,8 @@
 <ListingCard {recentRelease}>
     {#snippet cardHeader()}
         <div class="d-flex flex-wrap justify-content-between align-items-center">
-            <a class="text-decoration-none" href={"/" + pipeline.name + "/" + (released ? tagName : "dev") + "/"}
-                >{name}
+            <a class="text-decoration-none" href={"/" + pipeline.name + "/" + (released ? tagName : "dev") + "/"}>
+                {name}
                 {#if archived}
                     <i class="fa-solid fa-xs fa-archive text-info" title="archived" data-bs-toggle="tooltip"></i>
                 {:else if released}
@@ -74,16 +75,17 @@
                     <a
                         href={"https://github.com/nf-core/" + name + "/releases/tag/" + tagName}
                         class="text-decoration-none badge text-bg-success fs-6 mb-0 rounded-top-0"
-                        >New release! <Confetti x={[-1.5, 1.75]} amount={100} rounded={true} /></a
                     >
+                        New release! <Confetti x={[-1.5, 1.75]} amount={100} rounded={true} />
+                    </a>
                 {/if}
             </div>
             {#if body}
-                <div class="description flex-grow-1" class:pt-1={recentRelease}><Markdown md={body} /></div>
+                <div class="description flex-grow-1" class:pt-1={recentRelease}>{@html body}</div>
             {/if}
 
             <div class="mb-2">
-                <TagSection tags={topics} type="keywords" />
+                <TagSection tags={topics} type="keywords" onTagClick={filterByKeyword} />
             </div>
 
             {#if released}

@@ -1,0 +1,42 @@
+# Paths per sites/<key> folder for dorny/paths-filter (deploy-cloudflare.yml, preview-build.yml).
+# main-site is not listed: it is always built.
+
+# Code every site imports: a change rebuilds all sites. Not a site itself.
+shared: &shared
+  - "sites/main-site/src/{components,layouts,styles,icons,assets,config}/**"
+  - "sites/main-site/utils/**"
+  - "bin/satteri/**"
+  - "astro.config.base.mjs"
+  - "package.json"
+  - "package-lock.json"
+
+configs:
+  - *shared
+  - "sites/configs/**"
+  - "public/pipelines.json"
+
+docs:
+  - *shared
+  - "sites/docs/**"
+
+modules-subworkflows:
+  - *shared
+  - "sites/modules-subworkflows/**"
+  - "public/components.json"
+
+pipeline-results:
+  - *shared
+  - "sites/pipeline-results/**"
+  - "public/pipelines.json"
+  - "sites/main-site/src/content/advisories/**"
+
+pipelines:
+  - *shared
+  - "sites/pipelines/**"
+  - "public/pipelines.json"
+  - "sites/main-site/src/content/{advisories,events}/**"
+
+stickers:
+  - *shared
+  - "sites/stickers/**"
+  - "public/pipelines.json"

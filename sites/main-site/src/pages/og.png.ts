@@ -1,16 +1,15 @@
-// @ts-ignore: no types
-import { html } from "satori-html";
-import satori from "satori";
 import type { APIRoute } from "astro";
-import sharp from "sharp";
+import { serveOgImage } from "@utils/og-image";
+// Inlined as a base64 data URI so a render doesn't fetch it.
+import backgroundUri from "@public/images/og-img-bg.png?inline";
 
-console.log("rendering og image");
-export const GET: APIRoute = async ({ params, request }) => {
+const PARAMS = ["title", "subtitle", "authors", "category"] as const;
+
+export const GET: APIRoute = async ({ request, locals }) => {
     const searchParams = new URL(request.url).searchParams;
-    const args = Object.fromEntries(searchParams);
-    const backgroundImage =
-        args.backgroundImage ||
-        "https://raw.githubusercontent.com/nf-core/website/main/public/images/logo/nf-core-logo-darkbg.png";
+    const args: Partial<Record<(typeof PARAMS)[number], string>> = Object.fromEntries(
+        PARAMS.filter((name) => searchParams.has(name)).map((name) => [name, searchParams.get(name)!]),
+    );
     let subtitle = "";
     const authors = args.authors ? args.authors.split(",") : [];
     if (args.title !== undefined) {
@@ -45,10 +44,11 @@ export const GET: APIRoute = async ({ params, request }) => {
 
         color: #F8F9FA;
         background-color: #212528;
-        background-image: url('https://raw.githubusercontent.com/nf-core/website/main/public/images/og-img-bg.png');">
+        background-image: url('${backgroundUri}');">
             <div style="display: flex;
             width: 100%;
             height: 100%;
+            box-sizing: border-box;
             flex-direction: column;
             align-items: flex-start;
             justify-content: space-around;
@@ -59,7 +59,7 @@ export const GET: APIRoute = async ({ params, request }) => {
                 <div style="display: flex;flex-direction: column;">
                     <h1 style="margin-bottom: 1rem;
                         font-size: 64px;
-                        font-weight: 700;"
+                        font-weight: 700;
                         font-family: 'mavenpro';">
                         ${args.title}
                     </h1>
@@ -82,62 +82,15 @@ export const GET: APIRoute = async ({ params, request }) => {
                             padding-top: 0.5rem;
                             padding-bottom: 0.5rem;
                             background: #2c2c2c;
-                            border: 3pt solid #757575;">
+                            border: 4px solid #757575;">
                         ${args.category ? args.category : "nf-co.re"}
                     </div>
-                    ${authors.length > 0 ? `<div style="display: flex;flex-direction: row;align-items: center;justify-content: flex-start; margin-top:1rem">Written by:${authors.map((author) => `<img  src="https://github.com/${author}.png?" style="margin-left:0.75rem" width="10%"/>`).join("")}</div>` : ""}
+                    ${authors.length > 0 ? `<div style="display: flex;flex-direction: row;align-items: center;justify-content: flex-start; margin-top:1rem">Written by:${authors.map((author) => `<img  src="https://github.com/${author}.png?" style="margin-left:0.75rem" width="75" height="75"/>`).join("")}</div>` : ""}
                 </div>
             </div>
     </div>`;
 
-    const imageOptions = { site: request.url, width: 1200, height: 630, debug: false };
-    const jsx = html(html_string);
-    const buffer = await generateImage(jsx, imageOptions);
-
-    return new Response(buffer, {
-        status: 200,
-        headers: {
-            "Content-Type": "image/png",
-            "Cache-Control": "max-age=31536000, immutable",
-        },
-    });
+    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, html_string);
 };
-
-type ImageOptions = {
-    site: string;
-    width: number;
-    height: number;
-    debug?: boolean;
-};
-
-async function generateImage(jsx: any, { width, height, debug }: ImageOptions) {
-    const mavenpro = await fetch(
-        "https://fonts.gstatic.com/s/mavenpro/v32/7Auup_AqnyWWAxW2Wk3swUz56MS91Eww8cLx1nejpBh8CvRBOA.woff",
-    ).then((res) => res.arrayBuffer());
-    const inter = await fetch(
-        `https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff`,
-    ).then((res) => res.arrayBuffer());
-    const svg = await satori(jsx, {
-        debug: debug,
-        width: width,
-        height: height,
-        fonts: [
-            {
-                name: "mavenpro",
-                data: mavenpro,
-                weight: 700,
-                style: "normal",
-            },
-            {
-                name: "inter",
-                data: inter,
-                weight: 400,
-                style: "normal",
-            },
-        ],
-    });
-
-    return await sharp(Buffer.from(svg)).png().toBuffer();
-}
 
 export const prerender = false;
