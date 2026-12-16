@@ -29,7 +29,7 @@ format entry points.
 The ONT POD5 basecalling tool [Dorado](https://github.com/nanoporetech/dorado) is released under the Oxford Nanopore
 Technologies PLC. Public License Version 2.0. It allows use for research purposes only: internal research not aimed at commercial advantage, with grant-funded and sponsored research allowed. The pipeline MUST state this in its documentation. Users who cannot accept these terms can use the BAM entry point and run everything after basecalling.
 
-POD5 (raw signal) MAY the default input. Unaligned BAM from Dorado, e.g generated using [EPI2ME
+POD5 (raw signal) MAY be the default input. Unaligned BAM from Dorado, e.g generated using [EPI2ME
 workflows](https://github.com/epi2me-labs), also see [industry-standard
 workflows](https://nf-co.re/docs/specifications/pipelines/recommendations/industry_standards), can be the open
 data format entry point and skips basecalling.
