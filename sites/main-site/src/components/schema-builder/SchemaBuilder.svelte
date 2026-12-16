@@ -66,11 +66,12 @@
             notify("Error: Could not load schema JSON! Substituted for a blank schema.");
             schema = structuredClone(BLANK_SCHEMA);
         }
+        // Before cleaning, so the cleaned schema counts as a change and is autosaved.
+        markSaved(build.schema);
         const removed = removeInvalidIcons(schema);
         if (removed.length) {
             notify(`FontAwesome icons did not match the regex /^fa[a-z -]+$/ and were removed: ${removed.join(", ")}`);
         }
-        markSaved(build.schema);
         builder.schema = schema;
         builder.id = id;
         builder.expires = build.expires;
