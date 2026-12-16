@@ -231,7 +231,7 @@ withLabel:process_cpus_low {
     cpus = { 2 * task.attempt }
 }
 withLabel:process_mem_low {
-    memory = { 1.GB * task.attempt }
+    memory = { 4.GB * task.attempt }
 }
 ```
 
