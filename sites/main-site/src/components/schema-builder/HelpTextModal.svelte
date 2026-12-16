@@ -12,10 +12,19 @@
 
     let dirty = $derived(helpText !== (param.help_text ?? ""));
 
-    // Help text can come from a shared build, so the rendered HTML is sanitised before it is shown.
-    async function renderMarkdown(text: string) {
-        const [{ marked }, { default: DOMPurify }] = await Promise.all([import("marked"), import("dompurify")]);
-        return DOMPurify.sanitize(await marked.parse(text));
+    // Help text can come from a shared build, so it's sanitised: natively, or with DOMPurify where that's missing.
+    async function renderMarkdown(el: HTMLElement, text: string) {
+        try {
+            const { marked } = await import("marked");
+            const html = await marked.parse(text);
+            // The Sanitizer API isn't in this project's DOM types yet.
+            const native = el as HTMLElement & { setHTML?: (html: string) => void };
+            if (native.setHTML) native.setHTML(html);
+            else el.innerHTML = (await import("dompurify")).default.sanitize(html);
+        } catch (error) {
+            console.error("Rendering the help text preview failed:", error);
+            el.textContent = "The preview could not be loaded. Check your connection and try again.";
+        }
     }
 
     // Two tabs: either arrow key switches, Home and End pick the first and last; selection follows focus.
@@ -103,11 +112,7 @@
                             {#if param.fa_icon}<i class="{param.fa_icon} ms-3"></i>{/if}
                         </h4>
                         <p class="lead">{param.description ?? ""}</p>
-                        <div class="rendered-help">
-                            {#await renderMarkdown(helpText) then html}
-                                {@html html}
-                            {/await}
-                        </div>
+                        <div class="rendered-help" {@attach (el) => void renderMarkdown(el, helpText)}></div>
                     </div>
                 </div>
             {/if}
