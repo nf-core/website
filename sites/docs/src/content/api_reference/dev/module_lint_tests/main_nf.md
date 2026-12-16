@@ -84,3 +84,16 @@ The number of `topic: versions` outputs must
 equal the number of `emit:` outputs whose name starts with `versions`.
 A warning is issued if a legacy YAML-based `versions` emit is used instead
 of a topic output.
+
+## process_standard_label
+
+Process labels should follow the standard format. A warning is issued if a
+legacy label is used. Allowed standard labels are `process_cpus_single`,
+`process_cpus_low`, `process_cpus_medium`, `process_cpus_high`,
+`process_mem_xlow`, `process_mem_low`, `process_mem_medium`,
+`process_mem_high`, `process_mem_xhigh`, `process_mem_xxhigh`,
+`process_time_short`, `process_time_medium`, `process_time_long`.
+Legacy labels are `process_single`, `process_low`, `process_medium`,
+`process_high`, `process_long`, `process_low_memory` and
+`process_high_memory`. A warning is also issued if two labels set the same
+resource (CPUs, memory or time), since one would silently override the other.
