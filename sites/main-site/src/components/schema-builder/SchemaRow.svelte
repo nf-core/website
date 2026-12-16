@@ -52,9 +52,18 @@
     ondragend={() => (draggable = false)}
     role="listitem"
 >
-    <div class="col-auto align-self-stretch row-button grabber border-end" title="Drag to reorder">
-        <i class="fas fa-grip-vertical"></i>
-    </div>
+    <!-- Not a <button>: Firefox won't start a drag from one. -->
+    <span
+        class="col-auto align-self-stretch row-button grabber border-end"
+        data-field="grip"
+        role="button"
+        tabindex="0"
+        title="Drag, or press the up and down arrow keys, to reorder"
+        aria-label="Move {group ? 'group' : 'parameter'} {id}"
+        aria-keyshortcuts="ArrowUp ArrowDown"
+    >
+        <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+    </span>
     <button
         type="button"
         class="col-auto row-button"

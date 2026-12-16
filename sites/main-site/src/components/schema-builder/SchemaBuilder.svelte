@@ -100,7 +100,35 @@
         builder.finished = false;
     }
 
-    // Keyboard shortcuts: (Shift+)Enter moves down (up) a row, Ctrl/Cmd+Shift+, opens settings, Ctrl/Cmd+Shift+↑/↓ moves the row.
+    // Delayed, as the row's refocus after a move would otherwise be announced over it.
+    let announcement = $state("");
+    let announceTimer: ReturnType<typeof setTimeout> | undefined;
+    function announce(message: string) {
+        announcement = "";
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => (announcement = message), 500);
+    }
+
+    function positionOf(id: string) {
+        const { groups, params } = layout;
+        const groupIndex = groups.findIndex((g) => g.id === id);
+        const name = (itemId: string) => findParam(builder.schema, itemId)?.title ?? itemId;
+        if (groupIndex !== -1) return `group ${name(id)} to position ${groupIndex + 1} of ${groups.length}`;
+        const group = groups.find((g) => g.params.includes(id));
+        const list = group?.params ?? params;
+        const place = group ? `in group ${name(group.id)}` : "among ungrouped parameters";
+        return `${id} to position ${list.indexOf(id) + 1} of ${list.length} ${place}`;
+    }
+
+    /** Runs a move and announces where the item ended up, if it moved at all. */
+    function moveAndAnnounce(id: string, move: () => void) {
+        const before = positionOf(id);
+        move();
+        const after = positionOf(id);
+        if (after !== before) announce(`Moved ${after}`);
+    }
+
+    // Keyboard shortcuts: (Shift+)Enter moves down (up) a row, Ctrl/Cmd+Shift+, opens settings, Ctrl/Cmd+Shift+↑/↓ (or ↑/↓ on the grip) moves the row.
     function onkeydown(e: KeyboardEvent) {
         const target = e.target as HTMLElement;
         const row = target.closest<HTMLElement>(".schema-row");
@@ -108,6 +136,8 @@
         if (!row || !field) return;
         const id = row.dataset.id!;
         const withModifier = e.shiftKey && (e.ctrlKey || e.metaKey);
+        const arrow = e.key === "ArrowUp" || e.key === "ArrowDown";
+        const plainKey = !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey;
         if (e.key === "Enter" && target.matches("input, select")) {
             // This Enter confirms an IME composition (Chinese, Japanese, Korean, ...); 229 catches Safari.
             if (e.isComposing || e.keyCode === 229) return;
@@ -118,9 +148,9 @@
         } else if (withModifier && (e.key === "," || e.key === "<")) {
             e.preventDefault();
             openModal("settings", id);
-        } else if (withModifier && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+        } else if (arrow && (withModifier || (field === "grip" && plainKey))) {
             e.preventDefault();
-            shiftItem(builder.schema, id, e.key === "ArrowUp" ? -1 : 1);
+            moveAndAnnounce(id, () => shiftItem(builder.schema, id, e.key === "ArrowUp" ? -1 : 1));
             focusRow(id, field);
         }
     }
@@ -164,7 +194,12 @@
 
     function ondrop(e: DragEvent) {
         e.preventDefault();
-        if (drag && drop) moveItem(builder.schema, drag.id, drag.group ? null : drop.group, drop.index);
+        if (drag && drop) {
+            const [item, target] = [drag, drop];
+            moveAndAnnounce(item.id, () =>
+                moveItem(builder.schema, item.id, item.group ? null : target.group, target.index),
+            );
+        }
         drag = drop = null;
     }
 
@@ -328,6 +363,8 @@
         finished, click <em>Finished</em> in the top toolbar.
     </p>
     <textarea class="form-control font-monospace json-schema" readonly rows="30" value={json}></textarea>
+
+    <p class="visually-hidden" role="status">{announcement}</p>
 
     {#if builder.modal?.kind === "settings"}
         <SettingsModal id={builder.modal.id} />
