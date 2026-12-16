@@ -3,7 +3,7 @@ import EventBannerElement from "@components/event/EventBannerElement.svelte";
 import { getCollection } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
-import { isInBannerWindow } from "@components/event/eventUtils";
+import { DAY, isInBannerWindow } from "@components/event/eventUtils";
 
 let events: CollectionEntry<"events">[] = await getCollection("events");
 events = events.sort((a, b) => {
@@ -16,7 +16,16 @@ events = events.filter((event) => {
 });
 // one day of slack on top of the client-side window in EventBannerElement, so events created during the daily
 // static build are included
-const currentEvents = events.filter((event) => isInBannerWindow(event.data, Date.now(), 24 * 60 * 60 * 1000));
+const currentEvents = events
+    .filter((event) => isInBannerWindow(event.data, Date.now(), DAY))
+    .map(({ id, data }) => {
+        const { title, subtitle, renderedSubtitle, type, start, end, startDate, endDate, locations, announcement } =
+            data;
+        return {
+            id,
+            data: { title, subtitle, renderedSubtitle, type, start, end, startDate, endDate, locations, announcement },
+        };
+    });
 ---
 
 {currentEvents.length > 0 && (

@@ -6,6 +6,7 @@ shared: &shared
   - "sites/main-site/src/{components,layouts,styles,icons,assets,config}/**"
   - "sites/main-site/utils/**"
   - "bin/satteri/**"
+  - "bin/purge-fontawesome.mjs"
   - "astro.config.base.mjs"
   - "package.json"
   - "package-lock.json"
