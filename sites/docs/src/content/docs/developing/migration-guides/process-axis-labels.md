@@ -31,7 +31,7 @@ Start from this table. The memory tiers are 1, 4, 12, 36, 72 and 200 GB (`proces
 
 A `process_high` module becomes:
 
-```diff groovy title="main.nf"
+```diff nextflow title="main.nf" splitDiff.view="split"
  process FOO {
 -    label 'process_high'
 +    label 'process_cpus_high'
@@ -43,7 +43,7 @@ A `process_high` module becomes:
 
 A `process_medium` + `process_high_memory` stack becomes:
 
-```diff groovy title="main.nf"
+```diff nextflow title="main.nf" splitDiff.view="split"
  process FOO {
 -    label 'process_medium'
 -    label 'process_high_memory'

@@ -28,7 +28,7 @@ The memory tiers are 1, 4, 12, 36, 72 and 200 GB.
 
 A CPU-bound but memory-light short job declares:
 
-```groovy title="main.nf"
+```nextflow title="main.nf"
 process FOO {
     label 'process_cpus_high'
     label 'process_mem_low'
