@@ -5,6 +5,7 @@
     import HelpTextModal from "./HelpTextModal.svelte";
     import IconPicker from "./IconPicker.svelte";
     import LoadSchema from "./LoadSchema.svelte";
+    import { highlightJson } from "./highlightJson.svelte";
     import MoveParamsModal from "./MoveParamsModal.svelte";
     import SchemaRow from "./SchemaRow.svelte";
     import SettingsModal from "./SettingsModal.svelte";
@@ -46,6 +47,7 @@
 
     let layout = $derived(getLayout(builder.schema));
     let json = $derived(serialise(builder.schema));
+    let highlightedJson = $derived(highlightJson(json));
     // Rows are keyed by their param object, which survives renames, so a renamed row keeps its focus.
     const objectOf = (id: string) => findParam(builder.schema, id)!;
 
@@ -320,8 +322,8 @@
                 <p class="text-center">
                     <CopyButton
                         text={json}
-                        classes="btn btn-outline-secondary"
-                        copiedClasses="btn btn-success"
+                        classes="btn btn-outline-secondary h-auto"
+                        copiedClasses="btn btn-success h-auto"
                         label={COPY_LABEL}
                         copiedLabel={COPIED_LABEL}
                     />
@@ -381,7 +383,11 @@
         This is the schema for your pipeline. As you change values in the form above, it will update. When you are
         finished, click <em>Finished</em> in the top toolbar.
     </p>
-    <textarea class="form-control font-monospace json-schema" readonly rows="30" value={json}></textarea>
+    {#if highlightedJson}
+        <div class="form-control font-monospace json-schema json-highlight">{@html highlightedJson}</div>
+    {:else}
+        <textarea class="form-control font-monospace json-schema" readonly rows="30" value={json}></textarea>
+    {/if}
 
     <p class="visually-hidden" role="status">{announcement}</p>
 
@@ -455,5 +461,14 @@
     }
     .json-schema {
         font-size: 0.7rem;
+    }
+    div.json-schema {
+        max-height: 30lh;
+        overflow: auto;
+    }
+    /* Shared with LoadSchema's editor, which is only ever shown inside this component. */
+    :global(.json-highlight pre.shiki) {
+        margin: 0;
+        font: inherit;
     }
 </style>

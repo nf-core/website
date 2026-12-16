@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { highlightJson } from "./highlightJson.svelte";
     import { reportError } from "./validity";
 
     const EXAMPLE = {
@@ -10,6 +11,16 @@
         type: "object",
         properties: { some_parameter: { type: "string" } },
     };
+
+    let schema = $state(JSON.stringify(EXAMPLE, null, 4));
+    let overlay = $state<HTMLDivElement>();
+    const highlighted = $derived(highlightJson(schema));
+
+    // The overlay can't scroll itself, so it mirrors the textarea.
+    function syncScroll(e: Event) {
+        const { scrollTop, scrollLeft } = e.target as HTMLTextAreaElement;
+        overlay?.scrollTo(scrollLeft, scrollTop);
+    }
 
     // Reports a parse error on the textarea itself, which clears once it is edited.
     function checkJson(e: SubmitEvent) {
@@ -47,11 +58,49 @@
     <input type="hidden" name="post_content" value="json_schema" />
     <input type="hidden" name="version" value="web_input" />
     <label for="schema-input" class="form-label">Paste your JSON Schema:</label>
-    <textarea
-        name="schema"
-        id="schema-input"
-        class="form-control font-monospace small"
-        rows="12"
-        value={JSON.stringify(EXAMPLE, null, 4)}></textarea>
+    <!-- A highlighted copy sits behind a transparent textarea, which still does all the editing. -->
+    <div class="code-input">
+        {#if highlighted}
+            <div class="form-control font-monospace small highlight json-highlight" bind:this={overlay} inert>
+                {@html highlighted}
+            </div>
+        {/if}
+        <textarea
+            name="schema"
+            id="schema-input"
+            class="form-control font-monospace small"
+            class:highlighted
+            rows="12"
+            wrap="off"
+            spellcheck="false"
+            bind:value={schema}
+            onscroll={syncScroll}></textarea>
+    </div>
     <button type="submit" class="btn btn-primary my-3">Submit</button>
 </form>
+
+<style>
+    .code-input {
+        display: grid;
+    }
+    /* Both in one grid cell with identical box metrics, so the text lines up. */
+    .code-input > * {
+        grid-area: 1 / 1;
+        white-space: pre;
+    }
+    .highlight {
+        overflow: hidden;
+    }
+    /* max-content plus padding lets the overlay scroll as far as the textarea, scrollbars included. */
+    .highlight :global(pre.shiki) {
+        padding: 0 1rem 1rem 0;
+        width: max-content;
+        min-width: 100%;
+        overflow: visible;
+    }
+    textarea.highlighted {
+        background-color: transparent;
+        color: transparent;
+        caret-color: var(--bs-body-color);
+    }
+</style>

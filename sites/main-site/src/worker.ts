@@ -17,6 +17,8 @@ export default {
         if (isSchemaBuilderPath(url)) {
             const response = await handleSchemaBuilder(request, env.SCHEMA_BUILDS);
             if (response) return response;
+            // The page is static: rendering it via handle() would run it in workerd in dev, where satteri can't load.
+            if (env.ASSETS) return env.ASSETS.fetch(request);
         }
         if (isOldsitePath(url.pathname)) return proxyToOldsite(request);
 
