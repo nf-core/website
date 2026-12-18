@@ -37,7 +37,12 @@ function getHighlighter(): Promise<HighlighterCore> {
     return highlighter;
 }
 
+/** Resolves to a synchronous highlighter, for highlighting as the user types. */
+export async function loadHighlight(): Promise<(code: string, lang: string) => string> {
+    const highlighter = await getHighlighter();
+    return (code, lang) => highlighter.codeToHtml(code, { lang, themes: THEMES, defaultColor: false });
+}
+
 export async function highlight(code: string, extension: string): Promise<string> {
-    const lang = LANG_BY_EXTENSION[extension] ?? "text";
-    return (await getHighlighter()).codeToHtml(code, { lang, themes: THEMES, defaultColor: false });
+    return (await loadHighlight())(code, LANG_BY_EXTENSION[extension] ?? "text");
 }

@@ -96,13 +96,7 @@
         overflow-x: auto;
         background-color: var(--shiki-light-bg);
     }
-    .results-code :global(pre.shiki span) {
-        color: var(--shiki-light);
-    }
     :global([data-bs-theme="dark"]) .results-code :global(pre.shiki) {
         background-color: var(--shiki-dark-bg);
-    }
-    :global([data-bs-theme="dark"]) .results-code :global(pre.shiki span) {
-        color: var(--shiki-dark);
     }
 </style>

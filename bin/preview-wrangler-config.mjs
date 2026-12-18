@@ -84,6 +84,7 @@ const config = {
             !hasWorker && { not_found_handling: trusted.assets.not_found_handling }),
         // The adapter's server entry reads static files through env.ASSETS.
         ...(hasWorker && { binding: "ASSETS" }),
+        ...(hasWorker && trusted.assets?.run_worker_first && { run_worker_first: trusted.assets.run_worker_first }),
     },
     ...(hasWorker && {
         main: entry,
