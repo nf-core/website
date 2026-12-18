@@ -17,7 +17,7 @@
         { "pattern": "oldsite.nf-co.re/pipeline_schema_builder*", "zone_name": "nf-co.re" },
     ],
     // Schema builder sessions; entries expire after 7 days.
-    "kv_namespaces": [{ "binding": "SCHEMA_BUILDS", "id": "TODO-create-nf-core-schema-builds" }],
+    "kv_namespaces": [{ "binding": "SCHEMA_BUILDS", "id": "3dd30f5c483642489cb6403776058aee" }],
     "services": [
         { "binding": "PIPELINES", "service": "nf-core-pipelines" },
         { "binding": "PIPELINE_RESULTS", "service": "nf-core-pipeline-results" },
