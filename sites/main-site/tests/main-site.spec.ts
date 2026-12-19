@@ -23,15 +23,10 @@ test('nested event pages', async ({ page }) => {
     //
 });
 
-test('pipeline schema builder redirect', async ({ page }) => {
-    // doesn't work on localhost, because it is redirected  by the _redirects file on netlify
-    // skip therefore if localhost
-
-    if (!process.env.PLAYWRIGHT_TEST_BASE_URL) {
-        return;
-    }
+test('pipeline schema builder', async ({ page }) => {
     await page.goto('/pipeline_schema_builder');
-    await expect.soft(page).toHaveTitle('Parameter schema » nf-core');
+    await expect.soft(page).toHaveTitle('Parameter schema');
+    await expect(page.getByRole('heading', { name: 'New Schema' })).toBeVisible();
 });
 
 test('dark mode', async ({ page }) => {

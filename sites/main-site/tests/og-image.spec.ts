@@ -1,12 +1,9 @@
 import { test, expect } from "@playwright/test";
 import type { APIResponse } from "@playwright/test";
 
-// Smoke tests for the satori-rendered PNG endpoints. Both run on demand, so a broken
-// font import or a missing satori/sharp dependency in the function bundle shows up here.
 async function expectPng(res: APIResponse, width: number, height: number) {
     expect(res.ok(), `status ${res.status()}`).toBeTruthy();
     expect(res.headers()["content-type"]).toBe("image/png");
-    expect(res.headers()["cache-status"]).toContain("Netlify Durable");
 
     const body = await res.body();
     // PNG signature, then the IHDR chunk holds width and height as big-endian uint32s.
@@ -15,8 +12,13 @@ async function expectPng(res: APIResponse, width: number, height: number) {
     expect(body.readUInt32BE(20)).toBe(height);
 }
 
+async function expectOgPng(res: APIResponse) {
+    await expectPng(res, 1200, 630);
+    expect(res.headers()["cache-control"]).toContain("immutable");
+}
+
 test("og.png renders with the default title", async ({ request }) => {
-    await expectPng(await request.get("/og.png"), 1200, 630);
+    await expectOgPng(await request.get("/og.png"));
 });
 
 test("og.png renders with title, subtitle and category", async ({ request }) => {
@@ -25,7 +27,7 @@ test("og.png renders with title, subtitle and category", async ({ request }) => 
         subtitle: "Rendered with the bundled fonts. This sentence gets cut off.",
         category: "blog",
     });
-    await expectPng(await request.get(`/og.png?${params}`), 1200, 630);
+    await expectOgPng(await request.get(`/og.png?${params}`));
 });
 
 test("newsletter header.png renders", async ({ request }) => {

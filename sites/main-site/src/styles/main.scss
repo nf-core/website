@@ -4,6 +4,10 @@
   display: none;
 }
 
+[data-bs-theme="light"] {
+  color-scheme: light;
+}
+
 body {
   font-feature-settings: "ss03"; // curved r https://rsms.me/inter/#features/ss03
   text-rendering: optimizeLegibility; // enables kerning and ligatures for smaller font sizes
@@ -275,8 +279,9 @@ code:not(pre code),
   color: inherit;
 }
 
-// inline code highlighted by hast-inline-code.ts (`code{:lang}`)
-code[data-inline-code] span {
+// Shiki dual-theme output: inline code from hast-inline-code.ts (`code{:lang}`) and client-side highlight.ts
+code[data-inline-code] span,
+pre.shiki span {
   color: var(--shiki-light);
 }
 
@@ -1295,7 +1300,8 @@ div.mermaid {
     border-color: shade-color($nf-core-color-dark, 25%);
   }
 
-  code[data-inline-code] span {
+  code[data-inline-code] span,
+  pre.shiki span {
     color: var(--shiki-dark);
   }
 

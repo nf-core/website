@@ -1,47 +1,43 @@
-import baseConfig, { netlifyDevFeatures } from "../../astro.config.base.mjs";
-import netlify from "@astrojs/netlify";
+import baseConfig from "../../astro.config.base.mjs";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
-import pipelines_json from "./public/pipelines.json";
+import { exactRoutePaths, readSiteConfig, siteOfWorker, wildcardRoutePrefixes } from "../../bin/site-routes.mjs";
+import pipelines from "./public/pipelines.json";
 
-// Build redirects from pipelines data
-let pipelineRedirects = {};
-pipelines_json.remote_workflows.map((pipeline) => {
-    pipelineRedirects[`/${pipeline.name}/:version/*`] =
-        `https://nf-core-pipelines.netlify.app/${pipeline.name}/:version/:splat 200!`;
-    pipelineRedirects[`/${pipeline.name}/`] = `https://nf-core-pipelines.netlify.app/${pipeline.name} 200!`;
-});
+/**
+ * Per service binding: the sub-site folder it reaches, its exact (landing page) routes and its
+ * wildcard route prefixes, for src/worker/pipeline-routing.ts. Read from the wrangler configs so
+ * they stay the only lists.
+ */
+function subsiteServices() {
+    const services = {};
+    for (const { binding, service } of readSiteConfig("main-site").services) {
+        const site = siteOfWorker(service);
+        if (!site) throw new Error(`main-site binding ${binding}: no sites/*/wrangler.jsonc names Worker ${service}`);
+        const paths = exactRoutePaths(site).map((path) => path.replace(/(.)\/$/, "$1"));
+        services[binding] = { site, landingPages: [...new Set(paths)], prefixes: wildcardRoutePrefixes(site) };
+    }
+    return services;
+}
 
 // https://astro.build/config
 export default defineConfig({
     ...baseConfig,
-    // satori (og.png.ts) loads harfbuzzjs, which reads hb.wasm via fs at runtime; the function
-    // bundler can't trace that, so ship the wasm with the SSR function explicitly.
-    adapter: netlify({
-        devFeatures: netlifyDevFeatures,
-        includeFiles: ["../../node_modules/harfbuzzjs/hb.wasm"],
-    }),
-    redirects: {
-        ...pipelineRedirects,
-    },
-    build: {
-        ...baseConfig.build,
-        assetsPrefix:
-            process.env.CONTEXT === "production"
-                ? "https://nf-core-main-site.netlify.app/"
-                : process.env.DEPLOY_PRIME_URL,
-    },
     vite: {
         ...baseConfig.vite,
+        define: {
+            ...baseConfig.vite?.define,
+            // Only the names are needed in the Worker.
+            PIPELINE_ROUTE_NAMES: JSON.stringify(pipelines.remote_workflows.map(({ name }) => name)),
+            SUBSITE_SERVICES: JSON.stringify(subsiteServices()),
+        },
         envPrefix: ["PUBLIC_"], // Remove GITHUB_ prefix to prevent token exposure
     },
     image: {
         ...baseConfig.image,
         domains: [
             ...baseConfig.image.domains,
-            "netlify.app",
             "nf-co.re",
-            "nf-core-main-site.netlify.app",
             // Allow build-time optimisation/cropping of remote blog header images.
             "images.unsplash.com",
         ],

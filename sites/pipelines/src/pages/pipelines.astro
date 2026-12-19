@@ -7,10 +7,17 @@ import { renderMarkdown } from "@root/bin/satteri/markdownConfig.ts";
 // Render the pipeline descriptions server-side, so the cards only need {@html}
 // instead of shipping a markdown parser to the browser.
 const pipelines = await Promise.all(
-    pipelines_json.remote_workflows.map(async (pipeline) => ({
-        ...pipeline,
-        description_rendered: pipeline.description ? (await renderMarkdown(pipeline.description)).html : "",
-    })),
+    pipelines_json.remote_workflows.map(
+        async ({ name, description, stargazers_count, topics, archived, releases }) => ({
+            name,
+            description,
+            stargazers_count,
+            topics,
+            archived,
+            releases: releases.map(({ tag_name, published_at }) => ({ tag_name, published_at })),
+            description_rendered: description ? (await renderMarkdown(description)).html : "",
+        }),
+    ),
 );
 pipelines.sort((a, b) => {
     if (a.releases.length == 1 && b.releases.length > 1) return 1;

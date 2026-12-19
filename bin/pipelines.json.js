@@ -1,6 +1,6 @@
 #! /usr/bin/env node
-import { octokit, getDocFiles, getGitHubFile } from "../sites/main-site/src/components/octokit.js";
-import { fetchCO2FootprintFiles } from "./s3Utils.js";
+import { octokit, getGitHubFile } from "../sites/main-site/src/components/octokit.js";
+import { fetchCO2FootprintFiles, fetchMegatestStatus } from "./s3Utils.js";
 
 import { promises as fs, writeFileSync, existsSync } from "fs";
 import { load } from "js-yaml";
@@ -28,8 +28,8 @@ const extractNfCoreVersion = (content) => {
   return match ? match[1] : null;
 };
 
-// Fetch the full recursive file tree for a given repo ref and cache it, so multiple
-// existence checks against the same ref (branch, tag or "dev") share a single API call
+// Fetch the full recursive file tree for a given repo ref (branch, tag or commit SHA) and cache it,
+// so multiple existence checks against the same ref share a single API call
 // instead of each doing its own raw file request.
 const treeCache = new Map();
 const getGitTreePaths = async (repo, ref) => {
@@ -45,6 +45,19 @@ const getGitTreePaths = async (repo, ref) => {
   }
   return treeCache.get(cacheKey);
 };
+
+// Usage and output docs (markdown under docs/, outside images folders), read from the cached file tree
+const getDocFiles = async (repo, ref) =>
+  [...(await getGitTreePaths(repo, ref))].filter((file) => {
+    const parts = file.split("/");
+    const fileName = parts.pop();
+    return (
+      parts[0] === "docs" &&
+      !parts.includes("images") &&
+      fileName.includes(".md") &&
+      (file.includes("output") || file.includes("usage"))
+    );
+  });
 
 // Get pipeline name from command line argument if provided
 const args = process.argv.slice(2);
@@ -124,6 +137,18 @@ export const writePipelinesJson = async () => {
   // get ignored_topics from ignored_repos.yml
   const ignored_topics = load(ignoredTopicsYaml).ignore_topics;
 
+  // Expected repo admins: core team members, and org owners (admin of every repo). Resolves to null if unavailable.
+  // Not awaited here: it runs alongside the requests below, and each pipeline awaits it.
+  const expectedAdmins = Promise.all([
+    octokit.paginate(octokit.rest.teams.listMembersInOrg, { org: "nf-core", team_slug: "core", per_page: 100 }),
+    octokit.paginate(octokit.rest.orgs.listMembers, { org: "nf-core", role: "admin", per_page: 100 }),
+  ])
+    .then((lists) => new Set(lists.flat().map((user) => user.login)))
+    .catch((err) => {
+      console.warn("Failed to fetch core team members and org owners", err);
+      return null;
+    });
+
   // Get latest tools release
   const latest_tools_release_date = (
     await octokit.rest.repos.getLatestRelease({
@@ -161,6 +186,27 @@ export const writePipelinesJson = async () => {
     data["allow_rebase_merge"] = data.allow_rebase_merge ?? -1;
     data["allow_squash_merge"] = data.allow_squash_merge ?? -1;
 
+    // Admins (direct, or via a team) who are neither core team members nor org owners; null if unknown.
+    // Started here so it runs alongside the team permission requests.
+    const nonCoreAdmins = expectedAdmins
+      .then(
+        (expected) =>
+          expected &&
+          octokit
+            .paginate(octokit.rest.repos.listCollaborators, {
+              owner: "nf-core",
+              repo: name,
+              affiliation: "all",
+              permission: "admin",
+              per_page: 100,
+            })
+            .then((admins) => admins.map((user) => user.login).filter((login) => !expected.has(login))),
+      )
+      .catch((err) => {
+        console.warn(`Failed to fetch admins of ${name}`, err);
+        return null;
+      });
+
     // Get team permissions
     for (const team of ["contributors", "core"]) {
       try {
@@ -180,6 +226,8 @@ export const writePipelinesJson = async () => {
         console.warn(`Failed to fetch ${team} team permission`, err);
       }
     }
+
+    data["non_core_admins"] = await nonCoreAdmins;
 
     // get all rulesets for the repo with detailed info in parallel
     let ruleSetData = [];
@@ -344,7 +392,7 @@ export const writePipelinesJson = async () => {
         return { name: contributor.login, count: contributor.contributions, avatar_url: contributor.avatar_url };
       });
 
-    // get all the releases (paginated, as some pipelines have more than the default 30 releases)
+    // Paginated: the full list is needed to drop stored releases no longer on GitHub
     let releases = await octokit.paginate(octokit.rest.repos.listReleases, {
       owner: "nf-core",
       repo: name,
@@ -363,6 +411,7 @@ export const writePipelinesJson = async () => {
     let old_releases = [];
     if (pipelineIndex > -1) {
       // drop releases that were renamed or deleted on GitHub since they were added to pipelines.json
+      // (e.g. bacass 2.6.0 renamed to 2.6.1)
       const current_releases = new Set(releases.map((release) => release.tag_name));
       old_releases = pipelines.remote_workflows[pipelineIndex].releases.filter(
         (release) => release.tag_name !== "dev" && current_releases.has(release.tag_name),
@@ -370,20 +419,16 @@ export const writePipelinesJson = async () => {
       const existing_releases = new Set(old_releases.map((release) => release.tag_name));
       new_releases = new_releases.filter((release) => !existing_releases.has(release.tag_name));
     }
-    // get sha and schema info for each release in parallel
+    // Resolve each tag once so the catalogue describes a single commit per release.
     await Promise.all(
       new_releases.map(async (release) => {
-        // Fetch commit info and the release's file tree in parallel
-        const [commitData, releaseTree] = await Promise.all([
-          octokit.rest.repos.getCommit({
-            owner: "nf-core",
-            repo: name,
-            ref: release.tag_name,
-          }),
-          getGitTreePaths(name, release.tag_name),
-        ]);
-
+        const commitData = await octokit.rest.repos.getCommit({
+          owner: "nf-core",
+          repo: name,
+          ref: release.tag_name,
+        });
         release.tag_sha = commitData.data.sha;
+        const releaseTree = await getGitTreePaths(name, release.tag_sha);
         release.has_schema = releaseTree.has("nextflow_schema.json");
       }),
     );
@@ -391,38 +436,34 @@ export const writePipelinesJson = async () => {
     // Ref used for "current state" checks (DSL2, nf-test) when no releases exist yet
     const defaultRef = releases?.[0]?.tag_name ?? data.default_branch;
 
-    // Parallelize commit fetching and file tree lookups (one recursive tree fetch per ref,
-    // shared by every existence check against that ref, instead of a raw file request each)
-    const [{ data: default_branch }, lastReleaseCommit, { data: dev_branch }, defaultRefTree, devTree] =
-      await Promise.all([
-        // Get default branch commits
-        octokit.rest.repos.listCommits({
-          owner: "nf-core",
-          repo: name,
-          sha: data.default_branch,
-          per_page: 1,
-        }),
-        // Get last release commit (only if releases exist)
-        releases[0]?.tag_name
-          ? octokit.rest.repos.getCommit({
-              owner: "nf-core",
-              repo: name,
-              ref: releases[0].tag_name,
-            })
-          : Promise.resolve(null),
-        // Get dev branch commits
-        octokit.rest.repos
-          .listCommits({
+    const [{ data: default_branch }, lastReleaseCommit, { data: dev_branch }, defaultRefTree] = await Promise.all([
+      octokit.rest.repos.listCommits({
+        owner: "nf-core",
+        repo: name,
+        sha: data.default_branch,
+        per_page: 1,
+      }),
+      releases[0]?.tag_name
+        ? octokit.rest.repos.getCommit({
             owner: "nf-core",
             repo: name,
-            sha: "dev",
+            ref: releases[0].tag_name,
           })
-          .catch(() => ({ data: [] })), // Handle case where dev branch doesn't exist
-        // Get the file tree for the default ref, used for DSL2 + nf-test.config checks
-        getGitTreePaths(name, defaultRef),
-        // Get the file tree for the dev branch, used for nf-test.config + schema checks
-        getGitTreePaths(name, "dev"),
-      ]);
+        : Promise.resolve(null),
+      octokit.rest.repos
+        .listCommits({
+          owner: "nf-core",
+          repo: name,
+          sha: "dev",
+        })
+        .catch(() => ({ data: [] })), // Handle case where dev branch doesn't exist
+      // File tree for the DSL2 + nf-test.config checks
+      getGitTreePaths(name, releases[0]?.tag_sha ?? defaultRef),
+    ]);
+
+    const devHead = dev_branch[0];
+    // After the dev commit list, so the tree matches the recorded dev tag_sha
+    const devTree = devHead ? await getGitTreePaths(name, devHead.sha) : new Set();
 
     data["head_sha"] = default_branch[0]?.sha;
     data["last_release_is_head"] = lastReleaseCommit ? data["head_sha"] === lastReleaseCommit.data?.sha : false;
@@ -435,17 +476,14 @@ export const writePipelinesJson = async () => {
     data["has_nf_test"] = defaultRefTree.has("nf-test.config");
     data["has_nf_test_dev"] = devTree.has("nf-test.config");
 
-    if (dev_branch.length > 0) {
-      // Reuse the dev tree fetched above instead of a separate schema request
-      const devSchema = devTree.has("nextflow_schema.json");
-
+    if (devHead) {
       new_releases = [
         ...new_releases,
         {
           tag_name: "dev",
-          published_at: dev_branch[0].commit.author.date,
-          tag_sha: dev_branch[0].sha,
-          has_schema: devSchema,
+          published_at: devHead.commit.author.date,
+          tag_sha: devHead.sha,
+          has_schema: devTree.has("nextflow_schema.json"),
         },
       ];
     } else {
@@ -491,15 +529,14 @@ export const writePipelinesJson = async () => {
       data[`${branch}_uses_params_block`] = mainNf ? /params\s*\{/.test(mainNf) : false;
 
       // Check if the branch has adopted the secure pr-comment.yml workflow (nf-core/tools >= 4.0.3)
-      // Reuses the cached tree fetched above when branch === defaultRef or "dev"
-      const branchTree = await getGitTreePaths(name, branch);
+      const branchTree = branch === "dev" ? devTree : await getGitTreePaths(name, branch);
       data[`${branch}_has_pr_comment_workflow`] = branchTree.has(".github/workflows/pr-comment.yml");
     }
 
     new_releases = await Promise.all(
       new_releases.map(async (release) => {
         const { tag_name, published_at, tag_sha, has_schema } = release;
-        const doc_files = await getDocFiles(name, release.tag_name);
+        const doc_files = await getDocFiles(name, tag_sha);
 
         // Fetch version information
         let nextflow_version = null;
@@ -611,6 +648,16 @@ export const writePipelinesJson = async () => {
         return new Date(b.published_at) - new Date(a.published_at);
       }
     });
+
+    // AWS megatest status per release, reusing runs parsed in the previous build
+    await Promise.all(
+      data.releases
+        .filter((release) => release.tag_name !== "dev")
+        .map(async (release) => {
+          release.megatest = await fetchMegatestStatus(name, release.tag_sha, release.megatest);
+        }),
+    );
+
     if (!pipelines.remote_workflows) {
       pipelines.remote_workflows = [];
     }

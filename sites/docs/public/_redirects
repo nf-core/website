@@ -1,0 +1,197 @@
+# /docs/* is served by this Worker (via a Worker route on nf-co.re), so these rules
+# live here rather than in main-site. Moved from sites/main-site/public/_redirects.
+
+/docs/usage/introduction                                              /docs/get_started/nf-core 301
+/docs/usage/installation                                              /docs/get_started/environment_setup/nextflow 301
+/docs/usage/configuration                                             /docs/get_started/environment_setup/nextflow 301
+/docs/usage/offline                                                   /docs/running/run-pipelines-offline 301
+/docs/usage/troubleshooting                                           /docs/running/configuration/nextflow-for-your-system#troubleshooting
+/docs/usage/tutorials/step_by_step_institutional_profile              /docs/developing/institutional-profiles/overview 301
+/docs/tutorials/use_nf-core_pipelines/config_institutional_profile    /docs/developing/institutional-profiles/overview 301
+/docs/usage/data_management                                           /blog/2020/data_management
+
+/docs/contributing/code_formatting                           /docs/developing/documentation/prettier 301
+/docs/contributing/website_markdown                          /docs/developing/documentation/markdown 301
+/docs/contributing/editor_plugins                            /docs/get_started/environment_setup/vs-code 301
+/docs/contributing/tutorials/nf-test_assertions              /docs/developing/testing/assertions 301
+/docs/contributing/release_checklist                         /docs/contributing/reviewing-pull-requests/review_checklists/pipeline-release 301
+/docs/contributing/pipeline_release_review_guidelines        /docs/contributing/reviewing-pull-requests/review_checklists/pipeline-release 301
+/docs/contributing/adding_pipelines                          /docs/contributing/contribute-new-pipelines 301
+/docs/contributing/contributing_to_pipelines                 /docs/contributing/contribute-existing-pipelines 301
+/docs/contributing/gitpod                                    /docs/tutorials/gitpod/overview 301
+/docs/contributing/gitpod/nf_core_repo                       /docs/tutorials/gitpod/nf-core_repo 301
+/docs/contributing/gitpod/other_tutorials                    /docs/tutorials/gitpod/overview 301
+/docs/contributing/tutorials/adding_modules_to_pipelines     /docs/developing/pipelines/adding-modules 301
+/docs/contributing/tutorials/nf_core_configs_outside_nf_core /docs/developing/institutional-profiles/outside-nf-core 301
+/docs/contributing/sync                                      /docs/developing/template-syncs/overview 301
+/docs/contributing/guidelines                                /docs/specifications/pipelines/overview 301
+/docs/contributing/nfcore_component-specifications           /docs/specifications/overview 301
+/docs/contributing/tutorials/unofficial_pipelines            /docs/developing/pipelines/external-use 301
+
+# Docs v2 restructure redirects
+# ---------------------------------------------------------------------------
+# Checklists
+# ---------------------------------------------------------------------------
+/docs/checklists/pipeline_release                             /docs/contributing/reviewing-pull-requests/review_checklists/pipeline-release 301
+/docs/checklists/reviews/components_pr                        /docs/contributing/reviewing-pull-requests/review_checklists/component 301
+/docs/checklists/reviews/pipeline_release_pr                  /docs/contributing/reviewing-pull-requests/review_checklists/pipeline-release 301
+/docs/checklists/reviews/tools_pr                             /docs/contributing/reviewing-pull-requests/review_checklists/nf-core-tools 301
+
+# ---------------------------------------------------------------------------
+# Contributing
+# ---------------------------------------------------------------------------
+/docs/contributing/code_editors_and_styling/code_formatting                              /docs/developing/documentation/prettier 301
+/docs/contributing/code_editors_and_styling/editor_plugins                               /docs/get_started/environment_setup/vs-code 301
+/docs/contributing/code_editors_and_styling/harshil_alignment                            /docs/developing/documentation/harshil-alignment 301
+/docs/contributing/components/ext_args                                                   /docs/developing/components/ext-args 301
+/docs/contributing/components/meta_map                                                   /docs/developing/components/ext-args 301
+/docs/contributing/github/nf-core-bot                                                    /docs/contributing/reviewing-pull-requests/nf-core-bot 301
+/docs/contributing/how_to_contribute_to_nf-core                                          /docs/contributing/overview 301
+/docs/contributing/nf-test/assertions                                                    /docs/developing/testing/assertions 301
+/docs/contributing/pipelines/contribution_types                                          /docs/contributing/contributor-types 301
+/docs/contributing/pipelines/pipeline_file_structure                                     /docs/developing/pipelines/template-files 301
+/docs/contributing/project_proposals                                                     /docs/contributing/project-proposals 301
+/docs/contributing/software_packaging/arm64_builds                                       /docs/developing/containers/arm64-on-bioconda 301
+/docs/contributing/website/markdown                                                      /docs/developing/documentation/markdown 301
+
+# Release procedure moved from developing to contributing
+/docs/developing/pipelines/release-procedure                                            /docs/contributing/release-procedure 301
+
+# ---------------------------------------------------------------------------
+# Guidelines - Components
+# ---------------------------------------------------------------------------
+/docs/guidelines/components/module_deprecation                                           /docs/contributing/depreciate-modules 301
+/docs/guidelines/components/modules                                                      /docs/specifications/components/modules/general 301
+/docs/guidelines/components/overview                                                     /docs/specifications/overview 301
+/docs/guidelines/components/subworkflows                                                 /docs/specifications/components/subworkflows/general 301
+/docs/guidelines/components/test_data                                                    /docs/specifications/test-data/overview 301
+
+# Guidelines - Documentation
+/docs/guidelines/documentation/writing_style                                             /docs/developing/documentation/style-guide 301
+
+# Guidelines - External use
+/docs/guidelines/external_use                                                            /docs/developing/pipelines/external-use 301
+
+# Guidelines - Graphic design
+/docs/guidelines/graphic_design/colours                                                  /docs/community/brand/colours 301
+/docs/guidelines/graphic_design/fonts                                                    /docs/community/brand/fonts 301
+/docs/guidelines/graphic_design/logo                                                     /docs/community/brand/logos 301
+/docs/guidelines/graphic_design/overview                                                 /docs/community/brand/overview 301
+/docs/guidelines/graphic_design/presenting                                               /docs/community/brand/presentations 301
+/docs/guidelines/graphic_design/workflow_diagrams                                        /docs/community/brand/workflow-schematics 301
+
+# Guidelines - Pipelines
+/docs/guidelines/pipelines/overview                                                      /docs/specifications/pipelines/overview 301
+/docs/guidelines/pipelines/recommendations                                               /docs/specifications/pipelines/recommendations/publication_credit 301
+
+# Guidelines - Pull request review
+/docs/guidelines/pull_request_review                                                     /docs/specifications/reviews/overview 301
+
+# Tutorials - Contributing to nf-core
+/docs/tutorials/contributing_to_nf-core/contributing_to_pipelines                       /docs/contributing/contribute-existing-pipelines 301
+/docs/tutorials/contributing_to_nf-core/github                                          /docs/contributing/reviewing-pull-requests/nf-core-bot 301
+# NOTE: contributing_to_nf-core/writing_training is deprecated (replaced by style guide) - no redirect
+# NOTE: contributing_to_nf-core/contributors_institution is unchanged - no redirect needed
+
+# Tutorials - External usage
+/docs/tutorials/external_usage/cross_organisational_subworkflows                        /docs/developing/components/cross-org-components 301
+/docs/tutorials/external_usage/nf-core_configs_outside_nf-core                          /docs/developing/institutional-profiles/outside-nf-core 301
+
+# Tutorials - Google Colab
+/docs/tutorials/google_colab/nf-core_colab_guide                                        /docs/running/advanced-topics/google-colab 301
+
+# Tutorials - Migrate to strict syntax
+/docs/tutorials/migrate_to_strict_syntax/config_strict_syntax                           /docs/developing/migration-guides/strict-syntax 301
+
+# Tutorials - nf-core components
+/docs/tutorials/nf-core_components/adding_modules_to_pipelines                          /docs/developing/pipelines/adding-modules 301
+/docs/tutorials/nf-core_components/publish_advisories                                   /docs/community/advisories 301
+/docs/tutorials/nf-core_components/using_seqera_containers                              /docs/developing/containers/seqera-containers 301
+/docs/tutorials/nf-core_components/writing_automated_methods_descriptions               /docs/developing/components/automated-methods 301
+# NOTE: nf-core_components/components.mdx has no mapping yet - skip
+
+# Tutorials - nf-core training (writing nf-core modules)
+/docs/tutorials/nf-core_training/writing-nf-core-modules                                /docs/developing/tutorials/writing-nf-core-modules/1-introduction 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-1-introduction         /docs/developing/tutorials/writing-nf-core-modules/1-introduction 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-2-getting-started      /docs/developing/tutorials/writing-nf-core-modules/2-getting-started 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-3-what-is-a-nf-core-module             /docs/developing/tutorials/writing-nf-core-modules/3-what-is-a-module 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-4-generating-boilerplate-files         /docs/developing/tutorials/writing-nf-core-modules/4-boilerplate 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-5-writing-an-nf-core-module            /docs/developing/tutorials/writing-nf-core-modules/5-writing-modules 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-6-testing-an-nf-core-module            /docs/developing/tutorials/writing-nf-core-modules/6-testing 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-7-development-workflow                 /docs/developing/tutorials/writing-nf-core-modules/7-development 301
+/docs/tutorials/nf-core_training/writing-nf-core-modules/chapter-8-using-in-pipelines                   /docs/developing/tutorials/writing-nf-core-modules/8-using 301
+
+# Tutorials - Pipelines
+/docs/tutorials/pipelines/switching_master_to_main                                      /docs/developing/pipelines/master_to_main 301
+
+# Tutorials - Storage utilization
+/docs/tutorials/storage_utilization/managing_work_directory_growth                      /docs/running/advanced-topics/managing_work_directory_growth 301
+
+# Tutorials - Sync
+/docs/tutorials/sync/fixing_broken_template_branch                                      /docs/developing/template-syncs/fix-broken-template-branch 301
+/docs/tutorials/sync/manual_sync                                                        /docs/developing/template-syncs/manual-sync 301
+/docs/tutorials/sync/merging_automated_prs                                              /docs/developing/template-syncs/merge-automated-pull-requests 301
+/docs/tutorials/sync/overview                                                           /docs/developing/template-syncs/overview 301
+/docs/tutorials/sync/sync_retrospectively                                               /docs/developing/template-syncs/set-up-pipeline-sync 301
+
+# Tutorials - Tests and test data
+/docs/tutorials/tests_and_test_data/nf-test_writing_tests                               /docs/developing/testing/overview 301
+# NOTE: remaining tests_and_test_data pages are missing/being redone - no redirects yet
+
+# Tutorials - Use nf-core pipelines
+/docs/tutorials/use_nf-core_pipelines/writing_institutional_profiles                    /docs/developing/institutional-profiles/overview 301
+# NOTE: nextflow_training/ is largely depreciated with no links
+
+# ---------------------------------------------------------------------------
+# Usage
+# ---------------------------------------------------------------------------
+/docs/usage/getting_started/configuration                                               /docs/get_started/environment_setup/nextflow 301
+/docs/usage/getting_started/installation                                                /docs/get_started/environment_setup/nextflow 301
+/docs/usage/getting_started/introduction                                                /docs/get_started/nf-core 301
+/docs/usage/getting_started/offline                                                     /docs/running/run-pipelines-offline 301
+/docs/usage/getting_started/terminology                                                 /docs/community/terminology 301
+/docs/usage/reference_genomes                                                           /docs/running/reference-genomes 301
+
+# ===========================================================================
+# DYNAMIC RULES (splats * or :placeholders) - KEEP THESE AT THE END OF THE FILE
+# ===========================================================================
+# Cloudflare allows 2000 static but only 100 dynamic rules, and once a dynamic rule
+# appears, every rule after it counts as dynamic too (static rules are matched first,
+# so a static rule below a dynamic one would change precedence). Add plain one-to-one
+# redirects ABOVE this block; add new wildcard/placeholder rules below.
+
+# Shortened API reference URLs: /:version/:command -> /:version/api/:command
+/docs/nf-core-tools/api_reference/:version/api/index  /docs/nf-core-tools/api_reference/:version/api 301
+/docs/nf-core-tools/api_reference/:version/api  /docs/nf-core-tools/api_reference/:version/api 200
+/docs/nf-core-tools/api_reference/:version/pipeline_lint_tests  /docs/nf-core-tools/api_reference/:version/pipeline_lint_tests 200
+/docs/nf-core-tools/api_reference/:version/module_lint_tests  /docs/nf-core-tools/api_reference/:version/module_lint_tests 200
+/docs/nf-core-tools/api_reference/:version/subworkflow_lint_tests  /docs/nf-core-tools/api_reference/:version/subworkflow_lint_tests 200
+# Tools 1.x docs have no api/ subfolder: commands live directly under the version
+/docs/nf-core-tools/api_reference/1.5/*  /docs/nf-core-tools/api_reference/1.5/:splat 200
+/docs/nf-core-tools/api_reference/1.6/*  /docs/nf-core-tools/api_reference/1.6/:splat 200
+/docs/nf-core-tools/api_reference/1.7/*  /docs/nf-core-tools/api_reference/1.7/:splat 200
+/docs/nf-core-tools/api_reference/1.8/*  /docs/nf-core-tools/api_reference/1.8/:splat 200
+/docs/nf-core-tools/api_reference/1.9/*  /docs/nf-core-tools/api_reference/1.9/:splat 200
+/docs/nf-core-tools/api_reference/1.10/*  /docs/nf-core-tools/api_reference/1.10/:splat 200
+/docs/nf-core-tools/api_reference/1.10.1/*  /docs/nf-core-tools/api_reference/1.10.1/:splat 200
+/docs/nf-core-tools/api_reference/1.10.2/*  /docs/nf-core-tools/api_reference/1.10.2/:splat 200
+/docs/nf-core-tools/api_reference/1.11/*  /docs/nf-core-tools/api_reference/1.11/:splat 200
+/docs/nf-core-tools/api_reference/1.12/*  /docs/nf-core-tools/api_reference/1.12/:splat 200
+/docs/nf-core-tools/api_reference/1.12.1/*  /docs/nf-core-tools/api_reference/1.12.1/:splat 200
+/docs/nf-core-tools/api_reference/:version/:command  /docs/nf-core-tools/api_reference/:version/api/:command 301
+
+# Section wildcards (each belongs to the section of the same name above)
+/docs/contributing/gitpod/*                                  /docs/tutorials/gitpod/:splat 301
+/docs/contributing/guidelines/recommendations/*              /docs/specifications/pipelines/recommendations/:splat 301
+/docs/contributing/guidelines/requirements/*                 /docs/specifications/pipelines/requirements/:splat 301
+/docs/checklists/community_governance/*               /docs/community/governance/:splat 301
+/docs/guidelines/pipelines/recommendations/*                                             /docs/specifications/pipelines/recommendations/:splat 301
+/docs/guidelines/pipelines/requirements/*                                                /docs/specifications/pipelines/requirements/:splat 301
+# Whole sections that moved
+/docs/guidelines/regulatory/*                                                            /docs/community/regulatory/:splat 301
+# All subpages merged into a single page
+/docs/tutorials/adding_a_pipeline/*                                                     /docs/contributing/contribute-new-pipelines 301
+/docs/tutorials/devcontainer/*                                                          /docs/get_started/environment_setup/dev-containers 301
+/docs/tutorials/migrate_to_topics/*                                                     /docs/developing/migration-guides/update-pipelines 301
+
+/docs/usage/troubleshooting/*                                                           /docs/running/configuration/nextflow-for-your-system#troubleshooting

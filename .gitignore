@@ -25,9 +25,10 @@ pnpm-debug.log*
 .astro
 .cache
 
-# Local Netlify folder
-.netlify
-sites/**/src/content/pipelines
+# Local Cloudflare files
+.wrangler/
+.dev.vars*
+
 playwright-report
 test-results
 

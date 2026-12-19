@@ -1,22 +1,31 @@
-// @ts-ignore: no types
-import { html } from "satori-html";
-import satori from "satori";
-import sharp from "sharp";
-import { ogFonts, ogImageHeaders } from "@utils/og-image";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { cacheDir } from "astro:config/server";
+import { ogImageHash, ogImageHeaders, renderOgImage } from "@utils/og-image";
+// Inlined as a base64 data URI at build time; satori needs image bytes, not a URL.
+import logoUri from "@public/images/logo/nf-core-newsletter-darkbg.png?inline";
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import pipelines_json from "@public/pipelines.json";
 import { getNewsletterContentData } from "@utils/newsletter-content";
+import { getNewsletterStaticPaths } from "@utils/newsletter";
 
-export const prerender = false;
+// Prerendered to keep astro:content (and the satteri engine, which can't run in workerd) out of the Worker bundle.
+export async function getStaticPaths() {
+    return getNewsletterStaticPaths(getCollection, pipelines_json.remote_workflows);
+}
 
 const TAGLINE = "The monthly nf-core community newsletter";
+
+// Rendering is slow and past months never change, so PNGs are cached across builds in cacheDir by `ogImageHash`.
+const CACHE_DIR = join(fileURLToPath(cacheDir), "newsletter-headers");
 
 // Logo is 2300x1000 (ratio 2.3); render at the card content width.
 const LOGO_W = 1200;
 const LOGO_H = Math.round(LOGO_W / 2.3);
 
-export const GET: APIRoute = async ({ params, request }) => {
+export const GET: APIRoute = async ({ params }) => {
     const year = Number(params.year);
     const month = Number(params.month);
 
@@ -26,12 +35,6 @@ export const GET: APIRoute = async ({ params, request }) => {
     const data = await getNewsletterContentData(getCollection, pipelines, year, month, [], {});
     const date = `${data.monthName} ${data.year}`;
     const summary = data.previewText;
-
-    // Satori doesn't fetch remote <img> itself, so fetch the logo bytes from this
-    // deployment's own origin (/images/logo/...) and inline them as a data URI.
-    const origin = new URL(request.url).origin;
-    const logoRes = await fetch(`${origin}/images/logo/nf-core-newsletter-darkbg.png`);
-    const logoUri = `data:image/png;base64,${Buffer.from(await logoRes.arrayBuffer()).toString("base64")}`;
 
     const html_string = `
     <div style="display:flex;flex-direction:column;width:1920px;height:1080px;box-sizing:border-box;
@@ -48,19 +51,12 @@ export const GET: APIRoute = async ({ params, request }) => {
         </div>
     </div>`;
 
-    const buffer = await generateImage(html(html_string), { width: 1920, height: 1080 });
+    const file = join(CACHE_DIR, `${await ogImageHash(html_string)}.png`);
+    const cached = await readFile(file).catch(() => null);
+    if (cached) return new Response(cached, { headers: ogImageHeaders });
 
-    return new Response(buffer, {
-        status: 200,
-        headers: ogImageHeaders,
-    });
+    const png = await renderOgImage({ width: 1920, height: 1080 }, html_string);
+    await mkdir(CACHE_DIR, { recursive: true });
+    await writeFile(file, png);
+    return new Response(png, { headers: ogImageHeaders });
 };
-
-async function generateImage(jsx: any, { width, height }: { width: number; height: number }) {
-    const svg = await satori(jsx, {
-        width,
-        height,
-        fonts: ogFonts,
-    });
-    return await sharp(Buffer.from(svg)).png().toBuffer();
-}

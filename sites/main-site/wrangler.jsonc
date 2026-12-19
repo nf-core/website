@@ -1,0 +1,32 @@
+{
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "name": "nf-core-main-site",
+    "compatibility_date": "2026-11-23",
+    // nodejs_compat: Buffer (og-image.ts, header.png.ts) is used at runtime.
+    "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+    "main": "./src/worker.ts",
+    "assets": {
+        "binding": "ASSETS",
+        // Its API shares the page's URL (src/worker/schema-builder.ts).
+        "run_worker_first": ["/pipeline_schema_builder"],
+    },
+    "routes": [
+        // Catch-all; the sub-sites' more specific routes win.
+        { "pattern": "nf-co.re/*", "zone_name": "nf-co.re" },
+        // nf-core/tools 3.2+ POSTs here. Needs the oldsite DNS record to be proxied.
+        { "pattern": "oldsite.nf-co.re/pipeline_schema_builder*", "zone_name": "nf-co.re" },
+    ],
+    // Schema builder sessions; entries expire after 7 days.
+    "kv_namespaces": [{ "binding": "SCHEMA_BUILDS", "id": "3dd30f5c483642489cb6403776058aee" }],
+    "services": [
+        { "binding": "PIPELINES", "service": "nf-core-pipelines" },
+        { "binding": "PIPELINE_RESULTS", "service": "nf-core-pipeline-results" },
+        { "binding": "STICKERS", "service": "nf-core-stickers" },
+        { "binding": "DOCS", "service": "nf-core-docs" },
+        { "binding": "CONFIGS", "service": "nf-core-configs" },
+        { "binding": "MODULES_SUBWORKFLOWS", "service": "nf-core-modules-subworkflows" },
+    ],
+    "observability": {
+        "enabled": true,
+    },
+}

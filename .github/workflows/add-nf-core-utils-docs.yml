@@ -20,38 +20,26 @@ jobs:
           ref: ${{ inputs.ref_name }}
           path: "nf-core-utils"
 
-      # The user docs, the other files in docs/ are for the developers of the plugin. Each doc gets the frontmatter of
-      # the docs pages: its first heading as title and label in the sidebar, and its place in the list as weight.
-      # In the nf-core/tools section, nf-core-utils comes after the CLI and API docs (parentWeight).
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install: false
+
+      # The website-docs task of nf-core-utils writes its user docs as docs pages, with their frontmatter.
+      # It only needs uv, so mise doesn't install the plugin's own tools (Java, Nextflow, nf-test) for it.
       - name: Copy the docs
+        working-directory: nf-core-utils
         env:
           REF_NAME: ${{ inputs.ref_name }}
+          MISE_TASK_RUN_AUTO_INSTALL: "false"
         run: |
-          target="$PWD/sites/docs/src/content/docs/nf-core-tools/nf-core-utils"
-          rm -rf "$target"
-          cd nf-core-utils/docs
-          weight=0
-          for file in NfCoreUtilities.md NextflowPipelineExtension.md ReferencesExtension.md utilities/*.md; do
-            weight=$((weight + 1))
-            title=$(grep -m 1 '^# ' "$file" | sed -e 's/^# *//' -e 's/\\/\\\\/g' -e 's/"/\\"/g')
-            mkdir -p "$target/$(dirname "$file")"
-            {
-              echo "---"
-              echo "# Copied from docs/$file of nf-core/nf-core-utils $REF_NAME by .github/workflows/add-nf-core-utils-docs.yml: edit it there"
-              echo "title: \"$title\""
-              echo "shortTitle: \"$title\""
-              echo "weight: $weight"
-              case "$file" in */*) ;; *) echo "parentWeight: 3" ;; esac
-              echo "---"
-              echo
-              cat "$file"
-            } > "$target/$file"
-          done
+          mise trust .
+          mise run website-docs --release "$REF_NAME"
 
       - name: remove nf-core-utils code
         run: rm -rf nf-core-utils
 
-      - uses: j178/prek-action@44924fe9ef4a6f88253c4b6b1bf11c689d3ce53d # v3.1.0
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
           install-only: true
 
@@ -70,7 +58,7 @@ jobs:
           git commit -m "[automated] Update nf-core-utils docs for ${{ inputs.ref_name }}"
 
       - name: Create PR
-        uses: peter-evans/create-pull-request@15733dbdfeedb4f7fdb73d13c6f5ac83b710fab8 # v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: Update nf-core-utils docs for ${{inputs.ref_name}}

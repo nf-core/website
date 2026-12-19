@@ -4,7 +4,7 @@ import svelte from "eslint-plugin-svelte";
 import tseslint from "typescript-eslint";
 
 export default [
-  { ignores: ["**/dist/**", "**/.astro/**", "**/.netlify/**", "**/node_modules/**"] },
+  { ignores: ["**/dist/**", "**/.astro/**", "**/.wrangler/**", "**/node_modules/**"] },
   ...astro.configs["flat/base"],
   ...svelte.configs["flat/base"],
   {

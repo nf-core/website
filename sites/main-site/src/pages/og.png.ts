@@ -1,14 +1,15 @@
-// @ts-ignore: no types
-import { html } from "satori-html";
-import satori from "satori";
 import type { APIRoute } from "astro";
-import sharp from "sharp";
-import { ogFonts, ogImageHeaders } from "@utils/og-image";
+import { serveOgImage } from "@utils/og-image";
+// Inlined as a base64 data URI so a render doesn't fetch it.
+import backgroundUri from "@public/images/og-img-bg.png?inline";
 
-console.log("rendering og image");
-export const GET: APIRoute = async ({ request }) => {
+const PARAMS = ["title", "subtitle", "authors", "category"] as const;
+
+export const GET: APIRoute = async ({ request, locals }) => {
     const searchParams = new URL(request.url).searchParams;
-    const args = Object.fromEntries(searchParams);
+    const args: Partial<Record<(typeof PARAMS)[number], string>> = Object.fromEntries(
+        PARAMS.filter((name) => searchParams.has(name)).map((name) => [name, searchParams.get(name)!]),
+    );
     let subtitle = "";
     const authors = args.authors ? args.authors.split(",") : [];
     if (args.title !== undefined) {
@@ -43,7 +44,7 @@ export const GET: APIRoute = async ({ request }) => {
 
         color: #F8F9FA;
         background-color: #212528;
-        background-image: url('https://raw.githubusercontent.com/nf-core/website/main/public/images/og-img-bg.png');">
+        background-image: url('${backgroundUri}');">
             <div style="display: flex;
             width: 100%;
             height: 100%;
@@ -89,32 +90,7 @@ export const GET: APIRoute = async ({ request }) => {
             </div>
     </div>`;
 
-    const imageOptions = { site: request.url, width: 1200, height: 630, debug: false };
-    const jsx = html(html_string);
-    const buffer = await generateImage(jsx, imageOptions);
-
-    return new Response(buffer, {
-        status: 200,
-        headers: ogImageHeaders,
-    });
+    return serveOgImage(request, locals.cfContext, { width: 1200, height: 630 }, html_string);
 };
-
-type ImageOptions = {
-    site: string;
-    width: number;
-    height: number;
-    debug?: boolean;
-};
-
-async function generateImage(jsx: any, { width, height, debug }: ImageOptions) {
-    const svg = await satori(jsx, {
-        debug: debug,
-        width: width,
-        height: height,
-        fonts: ogFonts,
-    });
-
-    return await sharp(Buffer.from(svg)).png().toBuffer();
-}
 
 export const prerender = false;

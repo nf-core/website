@@ -1,0 +1,19 @@
+{
+    "$schema": "../../node_modules/wrangler/config-schema.json",
+    "name": "nf-core-modules-subworkflows",
+    "compatibility_date": "2026-11-23",
+    "compatibility_flags": ["global_fetch_strictly_public"],
+    "assets": {
+        "not_found_handling": "404-page",
+    },
+    "routes": [
+        { "pattern": "nf-co.re/_astro-modules-subworkflows/*", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/modules", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/modules/*", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/subworkflows", "zone_name": "nf-co.re" },
+        { "pattern": "nf-co.re/subworkflows/*", "zone_name": "nf-co.re" },
+    ],
+    "observability": {
+        "enabled": true,
+    },
+}

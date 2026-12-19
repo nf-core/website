@@ -47,7 +47,8 @@ const version_tag_name = version === "latest" ? versions[0] : version;
 
 // Simply await the getEntry result directly
 const schemaEntry = await getEntry("pipelines", `${pipeline}/${version_tag_name}/nextflow_schema`);
-const schema = JSON.parse(schemaEntry?.rendered?.html ?? "{}");
+const schemaError = schemaEntry?.rendered?.metadata?.error as string | undefined;
+const schema = schemaError ? {} : JSON.parse(schemaEntry?.rendered?.html ?? "{}");
 const headings = (schemaEntry?.rendered?.metadata?.headings ?? []) as {
     slug: string;
     text: string;
@@ -69,7 +70,13 @@ const headings = (schemaEntry?.rendered?.metadata?.headings ?? []) as {
 >
     <div class="row">
         <div class="col-12 col-md-10">
-            <SchemaListing {schema} client:load />
+            {schemaError ? (
+                <div class="alert alert-danger">
+                    Could not parse <code>nextflow_schema.json</code>: {schemaError}
+                </div>
+            ) : (
+                <SchemaListing {schema} client:load />
+            )}
         </div>
         <div class="col-12 col-md-2 toc order-first order-md-last pe-0">
             <SidebarToc {headings} client:idle>

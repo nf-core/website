@@ -1,6 +1,7 @@
+import { appendFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import mdx from '@astrojs/mdx';
-import netlify from "@astrojs/netlify";
+import cloudflare from '@astrojs/cloudflare';
 import partytown from "@astrojs/partytown";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
@@ -12,7 +13,28 @@ import icon from "astro-icon";
 import { createEcConfig } from "./bin/satteri/expressive-code-config.ts";
 import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satteri/markdownConfig.ts";
 
-export const netlifyDevFeatures = { edgeFunctions: false };
+/**
+ * Sends the build time as a response header instead of writing it into every page, so pages that
+ * didn't change stay byte-identical between builds and Wrangler skips re-uploading them. Server-Timing,
+ * because it's the one response header page JS can read for its own navigation (see BuildTimestamp.svelte).
+ * BUILD_TIME (any Date-parsable value, e.g. the commit time) overrides the current time.
+ */
+function buildTimeHeader() {
+    let clientDir;
+    return {
+        name: "build-time-header",
+        hooks: {
+            "astro:config:done": ({ config }) => {
+                clientDir = config.build.client;
+            },
+            "astro:build:done": async () => {
+                const time = new Date(process.env.BUILD_TIME || Date.now()).toISOString();
+                // Appended: _headers may come from public/, and the Cloudflare adapter adds its own rule.
+                await appendFile(new URL("./_headers", clientDir), `\n/*\n  Server-Timing: build;desc="${time}"\n`);
+            },
+        },
+    };
+}
 
 /**
  * Base Astro configuration shared across all nf-core subsites.
@@ -21,11 +43,13 @@ export const netlifyDevFeatures = { edgeFunctions: false };
 export default {
     site: "https://nf-co.re/",
     output: "static",
-    // Netlify only caches node_modules in the base directory (the repo root), not in the
-    // workspace package dirs, so keep each site's cache (incremental build manifest, content
-    // data store) under the root node_modules to have it survive between deploys.
+    // Per-site build cache under the root node_modules, so CI can cache one path per site.
     cacheDir: resolve(process.cwd(), "../../node_modules/.astro", basename(process.cwd())),
-    adapter: netlify({ devFeatures: netlifyDevFeatures }),
+    // Prerender in Node: satteri and sharp can't run in workerd. "compile" optimises images at
+    // build time; the default ("cloudflare-binding") needs the Images binding.
+    adapter: cloudflare({ prerenderEnvironment: "node", imageService: "compile" }),
+    // Unused; otherwise the Cloudflare adapter adds a KV SESSION binding to every Worker.
+    session: false,
     prefetch: false,
     env: {
         schema: {
@@ -103,20 +127,41 @@ export default {
         // reads only shared.markdownConfig (set by this integration) — it does NOT
         // use Astro's `markdown` processor below.
         markdownIntegration(createSatteriPluginSets()),
+        buildTimeHeader(),
     ],
     build: {
         inlineStylesheets: "auto",
         format: "file",
+        // Own asset folder per site: a shared `/_astro/*` could only be routed to one Worker.
+        assets: `_astro-${basename(process.cwd())}`,
     },
     vite: {
         plugins: [yaml()],
+        // @astrojs/svelte and @astrojs/svelte-renderer must be noExternal so the renderer
+        // shares Svelte's server runtime with the compiled components. @astrojs/svelte-renderer
+        // finds them by crawling the sub-site's package.json, but our deps live in the root
+        // package.json, so it finds nothing. The renderer then loads svelte natively while
+        // components get Vite's copy: two `ssr_context` instances, and dev SSR crashes with
+        // "Cannot read properties of null (reading 'function')".
         ssr: {
-            noExternal: ["@popperjs/core", "svelte-confetti", "@mashehu/astropub-md"],
+            noExternal: [
+                "@popperjs/core",
+                "svelte-confetti",
+                "@mashehu/astropub-md",
+                "@astrojs/svelte",
+                "@astrojs/svelte-renderer",
+            ],
         },
         resolve: {
             preserveSymlinks: true,
             browser: true,
-            noExternal: ["@popperjs/core", "svelte-confetti", "@mashehu/astropub-md"],
+            noExternal: [
+                "@popperjs/core",
+                "svelte-confetti",
+                "@mashehu/astropub-md",
+                "@astrojs/svelte",
+                "@astrojs/svelte-renderer",
+            ],
             alias: {
                 "@styles": resolve(process.cwd(), "../main-site/src/styles"),
             },
@@ -141,12 +186,12 @@ export default {
             "unsplash.com",
             "avatars.githubusercontent.com",
             "github.com",
-            "nf-core-docs.netlify.app",
-            "nf-core-main-site.netlify.app",
         ],
         service: {
             entrypoint: "astro/assets/services/sharp",
         },
+        // Newsletter thumbnails are rendered from SVG headers too; ours are all committed, so safe.
+        dangerouslyProcessSVG: true,
     },
     markdown: satteriSharedMarkdownConfig(),
 };

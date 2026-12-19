@@ -1,0 +1,140 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Space-separated sub-sites to deploy besides main-site (leave empty for all)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# Production deploys must not overlap or be cancelled half-way: queue them instead.
+concurrency:
+  group: deploy-cloudflare
+  queue: max
+
+jobs:
+  changes:
+    name: Find sub-sites to deploy
+    runs-on: ubuntu-latest
+    if: github.repository == 'nf-core/website'
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Only trust the push diff if the previous commit was fully deployed: a failed or partial
+      # deploy may have updated some Workers, so deploy all sub-sites when in doubt.
+      - name: Check production deploy baseline
+        id: baseline
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Reruns keep their creation time: cover the 30-day rerun window plus 35-day max duration.
+          since=$(date --utc --date='100 days ago' +%F)
+          previous=$(gh api --method GET --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-cloudflare.yml/runs" \
+            -f status=completed -f created=">=$since" -F per_page=100 -F exclude_pull_requests=true |
+            jq -r '
+              # The API caps filtered results at 1,000 runs; an incomplete history is not a safe baseline.
+              select(([.[].total_count] | max // 0) < 1000)
+              | [.[].workflow_runs[]] | group_by(.updated_at) | last | select(length == 1) | .[0]
+              # A rerun may have redeployed only some jobs.
+              | select(.run_attempt == 1)
+              | "\(.event) \(.conclusion) \(.head_sha)"
+            ') || previous=
+          if [ "$previous" = "push success $BEFORE" ]; then
+            echo "safe=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful production push deploy for $BEFORE. Deploying all sub-sites."
+          fi
+
+      - name: Find changed sub-sites
+        id: filter
+        if: steps.baseline.outputs.safe == 'true'
+        continue-on-error: true
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          base: ${{ github.event.before }}
+          ref: ${{ github.sha }}
+          filters: .github/site-filters.yml
+
+      - name: Select sub-sites
+        id: sites
+        env:
+          EVENT: ${{ github.event_name }}
+          FILTER_OUTCOME: ${{ steps.filter.outcome }}
+          CHANGED: ${{ steps.filter.outputs.changes }}
+          INPUT_SITES: ${{ inputs.sites }}
+        run: |
+          all=$(yq -o=json -I=0 'keys - ["shared"]' .github/site-filters.yml)
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Unquoted on purpose: one argument per name.
+            # shellcheck disable=SC2086
+            sites=$(jq -cn '$ARGS.positional | unique' --args $INPUT_SITES)
+            if [ "$sites" = "[]" ]; then sites=$all; fi
+            # Fail on unknown names rather than silently deploy fewer sites.
+            unknown=$(jq -r --argjson all "$all" '. - $all | join(" ")' <<<"$sites")
+            if [ -n "$unknown" ]; then
+              echo "::error::Unknown sites: $unknown (expected some of: $(jq -r 'join(" ")' <<<"$all"))"
+              exit 1
+            fi
+          elif [ "$FILTER_OUTCOME" = "success" ]; then
+            # "shared" is not a site.
+            sites=$(jq -c '. - ["shared"]' <<<"$CHANGED")
+          else
+            sites=$all
+          fi
+          echo "Deploying main-site and: $sites"
+          echo "sites=$sites" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy ${{ matrix.site }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    # RunsOn runner; s3-cache enables Magic Cache (see build-site).
+    runs-on: &runner runs-on=${{ github.run_id }}/runner=4cpu-linux-x64/extras=s3-cache
+    # The url is the "View deployment" link on the run and in the repo's Deployments list.
+    environment: &environment
+      name: cloudflare
+      url: https://nf-co.re
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.changes.outputs.sites) }}
+    # Shared with deploy-main-site, where `matrix.site` is empty.
+    steps: &deploy-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/deploy-site
+        with:
+          site: ${{ matrix.site || 'main-site' }}
+          github-token: ${{ secrets.WEBSITE_BUILD_GITHUB_TOKEN }}
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-main-site:
+    name: Deploy main-site
+    needs: [changes, deploy]
+    # Checked explicitly because `deploy` is skipped when no sub-site changed. A failed sub-site
+    # blocks main-site so the last consistent version keeps serving.
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.deploy.result != 'failure' }}
+    runs-on: *runner
+    environment: *environment
+    timeout-minutes: 60
+    steps: *deploy-steps

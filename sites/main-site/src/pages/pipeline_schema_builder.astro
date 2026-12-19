@@ -1,0 +1,154 @@
+---
+// The same URL is also the API for `nf-core pipelines schema build`, answered by src/worker/schema-builder.ts.
+import PageLayout from "@layouts/PageLayout.astro";
+import SchemaBuilder from "@components/schema-builder/SchemaBuilder.svelte";
+---
+
+<PageLayout
+    title="Parameter schema"
+    meta_title="Parameter schema"
+    subtitle="Customise a JSON Schema for your pipeline parameters"
+>
+    <button
+        class="btn btn-outline-info float-end ms-2 mb-2"
+        data-bs-toggle="collapse"
+        data-bs-target="#page-help"
+        aria-expanded="false"
+        aria-controls="page-help"
+    >
+        <i class="fas fa-question-circle me-1"></i> Help
+    </button>
+    <p>
+        nf-core pipelines have a file in their root directories called <code>nextflow_schema.json</code> which describes
+        the input parameters that the pipeline accepts. This page helps pipeline authors to build their pipeline schema
+        file by using a graphical interface.
+    </p>
+
+    <div class="card collapse mb-3" id="page-help">
+        <div class="card-body">
+            <h5>nf-core schema</h5>
+            <p>
+                nf-core schema files use the{" "}
+                <a href="https://json-schema.org/" target="_blank">
+                    JSON Schema
+                </a>{" "}
+                standard:
+            </p>
+            <ul>
+                <li>
+                    Pipeline parameters should be described as <code>properties</code> either in the top-level schema,
+                    or in subschema within <code>$defs</code> (or <code>definitions</code> in older schema).
+                </li>
+                <li>
+                    The <code>$defs</code> subschemas are used to group parameters for the user-interface.
+                    <ul>
+                        <li>
+                            They are combined in the main schema using <code>allOf</code> for parameter validation.
+                        </li>
+                        <li>
+                            <code>allOf</code> is a list, the order of this list defines the order that the groups are
+                            displayed.
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    Ungrouped params in the main schema <code>properties</code> are fine, but they will always be sorted
+                    at the end, after all <code>$defs</code> groups.
+                </li>
+            </ul>
+            <p>
+                Although the pipeline parameter validation can handle nesting of parameters in schema{" "}
+                <code>objects</code>
+                (eg. <code>params.foo.bar = "baz"</code>) and multiple-levels of nesting <code>$defs</code> subschema
+                groups, this is not supported by nf-core - tools such as this builder are likely to behave
+                unpredictably.
+            </p>
+            <p>We use a couple of extra JSON keys in addition to the standard JSON Schema set:</p>
+            <ul>
+                <li>
+                    <code>help_text</code>, a longer description providing more in-depth help. Typically{" "}
+                    <code>description</code> is just a few words long and the longer help text is shown when a user
+                    requests it.
+                </li>
+                <li>
+                    <code>hidden: True</code>, which tells tools to ignore this <code>param</code> in interfaces by
+                    default.
+                </li>
+                <li>
+                    <code>fa_icon</code>, a{" "}
+                    <a href="https://fontawesome.com/" target="_blank">
+                        fontawesome.com
+                    </a>{" "}
+                    icon for use in web interfaces (eg: <code>&lt;i class="fas fa-flask"&gt;&lt;/i&gt;</code> -{" "}
+                    <i class="fas fa-flask"></i>)
+                </li>
+            </ul>
+
+            <h5>Schema tips:</h5>
+            <ul>
+                <li>
+                    <code>string</code>, <code>number</code> and <code>integer</code> parameters can take a list of
+                    <em>enumerated values</em> - a set of allowed values. User interfaces will then display a dropdown
+                    select-list.
+                </li>
+                <li>
+                    <code>string</code> params can also have a <em>pattern</em> - a regular expression to validate the
+                    input.
+                </li>
+                <li>
+                    <code>number</code> and <code>integer</code> parameters can have either a <em>Minimum</em> or a{" "}
+                    <em>Maximum</em> or both.
+                </li>
+                <li>
+                    All of the above settings are accessible through the settings <i class="fas fa-cog"></i>
+                </li>
+            </ul>
+
+            <h5>Builder tips:</h5>
+            <ul>
+                <li>
+                    Click the <i class="fas fa-cog"></i> icon on the right to access more settings.
+                </li>
+                <li>
+                    Click and drag the <i class="fas fa-grip-vertical"></i> icon on the left to re-order parameters and
+                    groups.
+                </li>
+                <li>
+                    Click the <i class="fas fa-folder-download"></i> icon to select top-level parameters to move into
+                    the group.
+                </li>
+                <li>
+                    The <i class="fas fa-icons"></i> icon allows you to set a custom icon for the parameter or group.
+                </li>
+                <li>
+                    The <i class="fas fa-book"></i> icon shows whether help text has been written. To add, click on it.
+                </li>
+                <li>
+                    Be a power user with keyboard shortcuts!
+                    <ul class="small">
+                        <li>
+                            <kbd>Enter</kbd> and <kbd>Shift</kbd>+<kbd>Enter</kbd> to go down and up.
+                        </li>
+                        <li>
+                            <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd> to go right and left.
+                        </li>
+                        <li>
+                            <kbd>Space</kbd> toggles checkboxes and opens dropdown boxes.
+                        </li>
+                        <li>
+                            <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd> opens the settings panel.
+                        </li>
+                        <li>
+                            <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>&uarr;</kbd> moves the row up.
+                        </li>
+                        <li>
+                            <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>&darr;</kbd> moves the row down.
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <SchemaBuilder client:only="svelte" />
+</PageLayout>

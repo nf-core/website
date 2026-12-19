@@ -1,0 +1,7 @@
+<script>
+    const now = new Date();
+    const [month, day] = [now.getMonth() + 1, now.getDate()];
+    if ((month === 12 && day >= 13) || (month === 1 && day <= 13) || location.search.includes("xmas")) {
+        import("./christmas.js");
+    }
+</script>
