@@ -4,9 +4,9 @@ subtitle: "Local hub of the nf-core hackathon in Natal, Brazil"
 shortTitle: "🇧🇷 Natal, Brazil"
 type: "hackathon"
 startDate: "2027-03-15"
-startTime: "09:00-04:00"
+startTime: "09:00-05:00"
 endDate: "2027-03-16"
-endTime: "17:00-04:00"
+endTime: "17:00-05:00"
 locations:
   - name: Universidade Federal do Rio Grande do Norte (Instituto do Cérebro)
     address: R. do Horto - Lagoa Nova, Natal - RN, 59076-550
@@ -54,8 +54,6 @@ Coming soon !
 # Organization
 
 Joint effort by students of the Bioinforatics Graduate Program and [Dalmolin Systems Biology Group](https://dalmolingroup.imd.ufrn.br).
-
-:::
 
 ### Organizers
 
