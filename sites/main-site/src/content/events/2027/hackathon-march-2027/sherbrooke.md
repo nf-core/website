@@ -17,6 +17,8 @@ locations:
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
 
+[Cliquez ici](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#français) pour le français.
+
 _A joint effort by students from the Biology department and the Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.usherbrooke.ca/))._
 
 ### All welcome!
@@ -38,14 +40,14 @@ The Sherbrooke Hub will host two parallel tracks:
 
 - **Monday March 15th** to **Tuesday March 16th**
 - Snacks and lunches will be provided to all registered participants
-- A **Social Event** will take place on the first evening (location TBD)
+- A **Social Networking Event** will take place on the first evening (location TBD)
 - There may be an additional hybrid session on **Wednesday March 17th, 9-12 AM**
 
 :::
 
 The full schedule will be available [below](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#full-schedule).
 
-⚜️ Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Training will be in English. All members of the organisation will be bilingual. We will do our best to accommodate all participants who don't understand or speak French or English.
+⚜️ Note that the Hackathon will be bilingual and flexible, as the Université de Sherbrooke is primarily a French-speaking institution. Only the training sessions will be in English. All members of the organisation will be bilingual. We will do our best to accommodate all participants who don't understand or speak either French or English.
 
 # Venue
 
@@ -127,3 +129,116 @@ Please reach out through our dedicated slack channel [#hackathon-sherbrooke-2027
 - [Félix Racine-Brassard](https://www.linkedin.com/in/f%C3%A9lix-racine-brassard-a315a2207/) ([Maréchal Lab](https://marechallab.weebly.com/team.html))
 
 <img width="1282" height="213" alt="partenaires_hackathon_nfcore_sherbrooke" src="https://github.com/user-attachments/assets/1765c492-6a8c-4604-b921-8c41d6aecafd" />
+
+# FRANÇAIS
+
+_Une initiative conjointe de personnes étudiantes du département de biologie et du Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.usherbrooke.ca/))._
+
+### Bienvenue à toutes et à tous !
+
+Rejoignez-nous en présentiel pour cet événement entièrement gratuit ! Les personnes de tous les milieux sont les bienvenues, pas seulement l'UdS.
+
+**Les inscriptions ouvriront en janvier** ; [inscrivez-vous ici](https://forms.gle/SwBHhU3gSDkERzfJ6) pour être tenu(e) informé(e) !
+
+# Informations générales
+
+Le programme officiel de l'événement sera publié prochainement.
+
+Le site de Sherbrooke proposera deux volets en parallèle :
+
+1. Le hackathon proprement dit, avec deux groupes de développement : **nf-core** et **nf-neuro**.
+2. Un volet « formation », comprenant des séances d'introduction à Nextflow et nf-core, des présentations et des ateliers pratiques destinés aux nouveaux utilisateurs.
+
+:::info{title="Informations clés"}
+
+- Du **lundi 15 mars** au **mardi 16 mars**
+- Collations et déjeuners offerts à tous les participants inscrits
+- Une **activité de networking** est prévue le premier soir (lieu à confirmer)
+- Une session hybride supplémentaire pourrait avoir lieu le **mercredi 17 mars, de 9 h à 12 h**
+
+:::
+
+Le programme complet sera disponible [ci-dessous](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#programme-complet).
+
+⚜️ Veuillez noter que le hackathon sera bilingue et flexible, l'Université de Sherbrooke étant une institution principalement francophone. Seules les formations seront en anglais. Tous les membres de l'équipe organisatrice sont bilingues. Nous ferons tout notre possible pour accompagner les participants qui ne maîtrisent pas le français ou l'anglais.
+
+# Lieu
+
+L'événement se déroulera au Campus de la Santé, dans l'amphithéâtre Z10-1002, à Sherbrooke (Québec). Cette salle peut accueillir jusqu'à 100 personnes. Le volet formation/ateliers se tiendra dans une salle située à proximité. 
+
+# Parcours
+
+En plus du parcours « Hackathon » traditionnel, dédié aux projets et au développement, le hub de Sherbrooke proposera un **parcours pour utilisateurs**. Celui-ci s'adresse aux personnes souhaitant apprendre à utiliser nos pipelines, ou curieuses de découvrir Nextflow et les pipelines nf-core, sans pour autant être développeurs.
+
+## Parcours « Hackathon »
+
+- Quatre sessions de travail en présentiel (15-16 mars)
+- Points récapitulatifs quotidiens
+- Projets portant sur la bio-informatique et la neuro-imagerie (voir [ci-dessous](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke#deux-pôles-de-projets))
+- [À confirmer] Une session de travail finale en format hybride, le 17 mars en matinée
+
+## Parcours « Formation »
+
+- Introduction à Nextflow et nf-core, animée par des formateurs certifiés
+- Présentations par des intervenants
+- Session pratique pour les utilisateurs (axée sur l'utilisation des pipelines)
+
+Plus de détails à venir ! Il sera possible de s'inscrire « à la carte » aux formations.
+
+# Deux pôles de projets
+
+Le hub de Sherbrooke se distinguera par une particularité: la rencontre de deux communautés de développeurs !
+
+## nf-core
+
+Des membres du département de biologie travailleront sur des pipelines axés sur la génomique, en contribuant directement au [projet nf-core](https://nf-co.re/about). Les projets incluent le portage d'un pipeline de séquençage par insertion de transposons ([Tn-seq](https://nf-co.re/hackathon-projects/hackathon-march-2027/captnseq)) vers les standards nf-core, ainsi que le développement d'un pipeline d'extraction de codes-barres ([barcode-mining](https://nf-co.re/hackathon-projects/hackathon-march-2027/barcodeminer-hackathon)) destiné à la génération de bases de données de référence pour des expériences de séquençage d'amplicons.
+
+Nous invitons les personnes issues d'autres départements de Sciences à se joindre à nous et apporter leurs projets!
+
+## nf-neuro
+
+Les membres du Sherbrooke Connectivity Imaging Laboratory ([SCIL](https://scil.usherbrooke.ca/)), qui développent et maintiennent un répertoire de pipelines de neuro-imagerie conforme à la norme nf-core ([nf-neuro](https://nf-neuro.github.io/)), contribuent à rendre le [pôle de Sherbrooke](https://nf-co.re/events/2027/hackathon-march-2027/sherbrooke) unique. Ce pôle offrira non seulement aux développeurs l'occasion de travailler sur leurs projets, mais permettra également aux utilisateurs de se familiariser avec ces pipelines lors de la session pratique prévue le 16 mars.
+
+# Projets
+
+- [nf-core/BarcodeMiner](https://nf-co.re/hackathon-projects/hackathon-march-2027/barcodeminer-hackathon)
+- [nf-core/captnseq](https://nf-co.re/hackathon-projects/hackathon-march-2027/captnseq)
+
+D'autres projets seront bientôt ajoutés !
+
+Nous invitons chacun à proposer son propre projet en suivant les [directives du hackathon](https://nf-co.re/events/2027/hackathon-march-2027#submit-a-project) ; n'oubliez pas d'ajouter `location: Sherbrooke` dans l'en-tête Markdown. Il n'est pas nécessaire d'être un développeur Nextflow chevronné ou expert — [croyez-moi](https://lnkd.in/p/ga6WbjAK) !
+
+:::tip
+
+Ne vous sentez pas limité à un seul projet : vous pouvez tout à fait passer d'un projet à l'autre tout au long du hackathon !
+
+:::
+
+# Programme complet
+
+À venir !
+
+# Organisation
+
+Un effort conjoint des étudiants du département de biologie et du [SCIL](https://scil.usherbrooke.ca/pages/team/). :::warning{title="Des questions ?"}
+
+Pour toute question, n'hésitez pas à nous contacter via notre canal Slack dédié [#hackathon-sherbrooke-2027](https://nfcore.slack.com/archives/C0CPQN1BJJY) ou [via ce formulaire de contact](https://forms.gle/SwBHhU3gSDkERzfJ6).
+
+:::
+
+### Équipe nf-neuro (SCIL)
+
+- [Arnaud Boré](https://www.linkedin.com/in/arnaud-bor%C3%A9-22a26a1b/)
+- [Alex Valcourt Caron](https://www.linkedin.com/in/alex-valcourt-caron-545bb72b7/)
+- [Anthony Gagnon](https://www.linkedin.com/in/anthony-gagnon-847338170/)
+- [Stanislas Thoumyre](https://www.linkedin.com/in/stanislas-thoumyre/)
+
+### Équip Biologie
+
+- [Simon Jeanneau](https://www.linkedin.com/in/simon-jeanneau/) (Pierre-Étienne Jacques Lab)
+- [Jonathan Rondeau-Lec](https://www.linkedin.com/in/jonathan-rondeau-leclaire-6a7441179/)laire ([Laforest Lab](https://www.laforestlab.com/team/jonathan-rondeau-leclaire))
+- [Félix Racine-Brassard](https://www.linkedin.com/in/f%C3%A9lix-racine-brassard-a315a2207/) ([Maréchal Lab](https://marechallab.weebly.com/team.html))
+
+
+
+
