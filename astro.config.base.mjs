@@ -11,6 +11,7 @@ import markdownIntegration from "@mashehu/astropub-md";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import { createEcConfig } from "./bin/satteri/expressive-code-config.ts";
+import purgeFontAwesome from "./bin/purge-fontawesome.mjs";
 import { createSatteriPluginSets, satteriSharedMarkdownConfig } from "./bin/satteri/markdownConfig.ts";
 
 /**
@@ -127,6 +128,7 @@ export default {
         // reads only shared.markdownConfig (set by this integration) — it does NOT
         // use Astro's `markdown` processor below.
         markdownIntegration(createSatteriPluginSets()),
+        purgeFontAwesome(),
         buildTimeHeader(),
     ],
     build: {
