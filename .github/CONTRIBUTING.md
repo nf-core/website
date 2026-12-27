@@ -39,8 +39,8 @@ Here's the desired format
 
 Please note that`nf-co.re` website makes use of the `light/dark` mode so it's recommended that you add the logo for both modes. You could make use of `Adobe Illustrator/Inkscape` for converting the logo in two variants.
 
-- The `colored SVG logo` needs to be added to the [contributors-colour](../public_html/assets/img/contributors-colour) directory.
-- The `white SVG logo` needs to be added to the [contributors-white](../public_html/assets/img/contributors-white/) directory.
+- The `colored SVG logo` needs to be added to the [contributors/colour](../public/images/contributors/colour) directory.
+- The `white SVG logo` needs to be added to the [contributors/white](../public/images/contributors/white/) directory.
 
 ## Contribution workflow
 

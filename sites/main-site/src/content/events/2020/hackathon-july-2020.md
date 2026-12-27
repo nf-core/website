@@ -233,7 +233,7 @@ Join the [Zoom Meeting](https://zoom.us/j/96839947521) for this session.
 Elin Kronander ([@elinkronander](https://github.com/elinkronander))<br>
 _Wednesday 15th, 13:00 - 13:30_
 
-**[Click here to download the slides from this talk.](/assets/markdown_assets/events/2020/hackathon-july-2020/DM_talk_Elin_Kronander_nf-core_150720.pdf)**
+**[Click here to download the slides from this talk.](https://github.com/nf-core/website/raw/old-site/public_html/assets/markdown_assets/events/2020/hackathon-july-2020/DM_talk_Elin_Kronander_nf-core_150720.pdf)**
 
 ---
 
@@ -253,7 +253,7 @@ I'll describe how template synchronisation works and cover recent changes and im
 
 ### Virtual social event
 
-<img src="/assets/markdown_assets/events/2020/hackathon-july-2020/pub-quiz-nextflow-nf-core.png" width="500" height="500" />
+<img src="/images/events/2020/hackathon-july-2020/pub-quiz-nextflow-nf-core.png" width="500" height="500" />
 _Background picture by Freepik_
 
 Join the [Zoom Meeting](https://zoom.us/j/96590125895) for the social event.
