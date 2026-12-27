@@ -1,0 +1,25 @@
+---
+// The same URL is also the API for `nf-core pipelines launch`, answered by src/worker/launch.ts.
+import PageLayout from "@layouts/PageLayout.astro";
+import Launch from "@components/launch/Launch.svelte";
+import pipelines_json from "@public/pipelines.json";
+
+const pipelines = Object.fromEntries(
+    pipelines_json.remote_workflows
+        .map(({ name, archived, releases }) => ({
+            name,
+            archived,
+            releases: releases.filter(({ has_schema }) => has_schema).map(({ tag_name }) => tag_name),
+        }))
+        .filter(({ releases }) => releases.length > 0)
+        .map(({ name, ...pipeline }) => [name, pipeline]),
+);
+---
+
+<PageLayout
+    title="Launch pipeline"
+    meta_title="Launch pipeline"
+    subtitle="Configure workflow parameters for a pipeline run"
+>
+    <Launch {pipelines} client:only="svelte" />
+</PageLayout>

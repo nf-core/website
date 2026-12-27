@@ -1,3 +1,4 @@
+import { postBuild } from "@components/buildApi";
 import type { Schema } from "./schema";
 
 export type ModalKind = "settings" | "help" | "move" | "icon";
@@ -28,19 +29,20 @@ export function markSaved(schema: Schema) {
 
 function save(status: "waiting_for_user" | "web_builder_edited", schema: string): Promise<boolean> {
     queue = queue.then(async () => {
-        const body = new URLSearchParams({
-            post_content: "json_schema",
-            version: "web_builder",
-            status,
-            api: "true",
-            cache_id: builder.id,
-            schema,
-        });
-        const response = await fetch("/pipeline_schema_builder", { method: "POST", body }).catch(() => null);
-        const result = await response?.json().catch(() => null);
-        if (result?.status !== "recieved") console.error("Saving the schema failed:", result);
-        else lastSaved = schema;
-        return result?.status === "recieved";
+        try {
+            await postBuild("/pipeline_schema_builder", {
+                post_content: "json_schema",
+                version: "web_builder",
+                status,
+                cache_id: builder.id,
+                schema,
+            });
+        } catch (error) {
+            console.error("Saving the schema failed:", error);
+            return false;
+        }
+        lastSaved = schema;
+        return true;
     });
     return queue;
 }

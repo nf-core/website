@@ -1,5 +1,6 @@
 import { handle } from "@astrojs/cloudflare/handler";
 import { forwardTarget } from "./worker/pipeline-routing";
+import { handleLaunch, isLaunchPath } from "./worker/launch";
 import { isOldsitePath, proxyToOldsite } from "./worker/oldsite-proxy";
 import { handleSchemaBuilder, isSchemaBuilderPath } from "./worker/schema-builder";
 
@@ -14,10 +15,11 @@ const FORWARD: RequestInit = { redirect: "manual" };
 export default {
     async fetch(request, env, ctx) {
         const url = new URL(request.url);
-        if (isSchemaBuilderPath(url)) {
-            const response = await handleSchemaBuilder(request, env.SCHEMA_BUILDS);
+        const api = isSchemaBuilderPath(url) ? handleSchemaBuilder : isLaunchPath(url) ? handleLaunch : null;
+        if (api) {
+            const response = await api(request, env.SCHEMA_BUILDS);
             if (response) return response;
-            // The page is static: rendering it via handle() would run it in workerd in dev, where satteri can't load.
+            // The pages are static: rendering them via handle() would run it in workerd in dev, where satteri can't load.
             if (env.ASSETS) return env.ASSETS.fetch(request);
         }
         if (isOldsitePath(url.pathname)) return proxyToOldsite(request);
