@@ -7,8 +7,8 @@
     "main": "./src/worker.ts",
     "assets": {
         "binding": "ASSETS",
-        // Its API shares the page's URL (src/worker/schema-builder.ts).
-        "run_worker_first": ["/pipeline_schema_builder"],
+        // Their APIs share the pages' URLs (src/worker/schema-builder.ts and launch.ts).
+        "run_worker_first": ["/pipeline_schema_builder", "/launch", "/launch/"],
     },
     "routes": [
         // Catch-all; the sub-sites' more specific routes win.
@@ -16,7 +16,7 @@
         // nf-core/tools 3.2+ POSTs here. Needs the oldsite DNS record to be proxied.
         { "pattern": "oldsite.nf-co.re/pipeline_schema_builder*", "zone_name": "nf-co.re" },
     ],
-    // Schema builder sessions; entries expire after 7 days.
+    // Schema builder sessions (kept for 7 days) and, under `launch:` keys, pipeline launches (14 days).
     "kv_namespaces": [{ "binding": "SCHEMA_BUILDS", "id": "3dd30f5c483642489cb6403776058aee" }],
     "services": [
         { "binding": "PIPELINES", "service": "nf-core-pipelines" },

@@ -4,7 +4,7 @@
 # Hackathon 2024 game
 /games/connectgame https://nf-core.github.io/connectgame/connectgame/
 
-# /launch, /pipeline_schema_builder and /assets are proxied to oldsite.nf-co.re by the Worker
+# /assets is proxied to oldsite.nf-co.re by the Worker
 # (src/worker/oldsite-proxy.ts): _redirects can't rewrite (200) to another origin.
 
 # /usage/* shortcuts — direct routes to avoid two-hop chain through /docs/usage/:splat

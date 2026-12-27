@@ -1,6 +1,7 @@
 <script lang="ts">
     import { onMount, tick } from "svelte";
     import { slide } from "svelte/transition";
+    import { fetchBuild } from "@components/buildApi";
     import CopyButton from "@components/CopyButton.svelte";
     import HelpTextModal from "./HelpTextModal.svelte";
     import IconPicker from "./IconPicker.svelte";
@@ -54,14 +55,14 @@
     onMount(async () => {
         const id = new URLSearchParams(location.search).get("id");
         if (!id) return (loading = false);
-        const response = await fetch(`/pipeline_schema_builder?id=${encodeURIComponent(id)}&api=true`).catch(
-            () => null,
-        );
-        const build = await response?.json().catch(() => null);
-        loading = false;
-        if (build?.status !== "waiting_for_user" && build?.status !== "web_builder_edited") {
-            loadError = build?.message ?? "Could not load the schema.";
+        let build;
+        try {
+            build = await fetchBuild("/pipeline_schema_builder", id, ["waiting_for_user", "web_builder_edited"]);
+        } catch (e) {
+            loadError = (e as Error).message;
             return;
+        } finally {
+            loading = false;
         }
         let schema = build.schema;
         if (!schema || typeof schema !== "object" || Array.isArray(schema)) {

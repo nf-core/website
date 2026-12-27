@@ -90,7 +90,7 @@ const shaking = version === "dev" ? "3deg" : "1deg";
         <slot />
         {pipeline.length > 0 ? (
             <a
-                href={`/launch/?pipeline=${pipeline}&release=${version}`}
+                href={`/launch?pipeline=${pipeline}&release=${version}`}
                 class={"btn btn-success launch-btn btn-md-lg" + (version === "dev" ? "-dev" : "")}
             >
                 <i class="fa-duotone fa-rocket me-2" />

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { untrack } from "svelte";
+    import Markdown from "@components/markdown/Markdown.svelte";
     import Modal from "./Modal.svelte";
     import { findParam } from "./schema";
     import { builder } from "./store.svelte";
@@ -11,21 +12,6 @@
     let preview = $state(false);
 
     let dirty = $derived(helpText !== (param.help_text ?? ""));
-
-    // Help text can come from a shared build, so it's sanitised: natively, or with DOMPurify where that's missing.
-    async function renderMarkdown(el: HTMLElement, text: string) {
-        try {
-            const { marked } = await import("marked");
-            const html = await marked.parse(text);
-            // The Sanitizer API isn't in this project's DOM types yet.
-            const native = el as HTMLElement & { setHTML?: (html: string) => void };
-            if (native.setHTML) native.setHTML(html);
-            else el.innerHTML = (await import("dompurify")).default.sanitize(html);
-        } catch (error) {
-            console.error("Rendering the help text preview failed:", error);
-            el.textContent = "The preview could not be loaded. Check your connection and try again.";
-        }
-    }
 
     // Two tabs: either arrow key switches, Home and End pick the first and last; selection follows focus.
     function onTabKeydown(e: KeyboardEvent) {
@@ -112,7 +98,12 @@
                             {#if param.fa_icon}<i class="{param.fa_icon} ms-3"></i>{/if}
                         </h4>
                         <p class="lead">{param.description ?? ""}</p>
-                        <div class="rendered-help" {@attach (el) => void renderMarkdown(el, helpText)}></div>
+                        <div class="rendered-help">
+                            <Markdown
+                                text={helpText}
+                                fallback="The preview could not be loaded. Check your connection and try again."
+                            />
+                        </div>
                     </div>
                 </div>
             {/if}
@@ -136,9 +127,5 @@
     .rendered-help :global(table) {
         font-size: 0.875em;
         margin-bottom: 1rem;
-    }
-    .rendered-help :global(:is(th, td)) {
-        border: 1px solid var(--bs-border-color);
-        padding: 0.25rem 0.5rem;
     }
 </style>

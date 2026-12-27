@@ -1,11 +1,11 @@
-// Proxied rather than redirected: `nf-core pipelines launch` POSTs to these, which a 301 would break.
+// Files of the old site that are still linked to, such as images in old posts.
 
 const OLDSITE_ORIGIN = "https://oldsite.nf-co.re";
 
-const PREFIXES = ["/launch", "/assets"];
+const PREFIX = "/assets";
 
 export function isOldsitePath(pathname: string): boolean {
-    return PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
+    return pathname === PREFIX || pathname.startsWith(PREFIX + "/");
 }
 
 export async function proxyToOldsite(request: Request): Promise<Response> {

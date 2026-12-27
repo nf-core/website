@@ -29,6 +29,18 @@ test('pipeline schema builder', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'New Schema' })).toBeVisible();
 });
 
+test('launch pipeline form', async ({ page }) => {
+    await page.goto('/launch');
+    await expect.soft(page).toHaveTitle('Launch pipeline');
+    await page.getByLabel('Pipeline', { exact: true }).selectOption('demo');
+    await page.getByRole('button', { name: 'Launch', exact: true }).click();
+    await expect(page.getByText('nf-core/demo')).toBeVisible();
+    // `input` is required, so submitting the untouched form points to it.
+    await page.getByRole('button', { name: 'Launch workflow' }).click();
+    await expect(page.getByRole('textbox', { name: '--input' })).toBeFocused();
+    await expect(page.getByRole('textbox', { name: '--input' })).toHaveAttribute('aria-invalid', 'true');
+});
+
 test('dark mode', async ({ page }) => {
     await page.goto('/publications');
     // wait for page to finish loading
