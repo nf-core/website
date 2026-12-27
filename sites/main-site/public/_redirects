@@ -4,9 +4,6 @@
 # Hackathon 2024 game
 /games/connectgame https://nf-core.github.io/connectgame/connectgame/
 
-# /assets is proxied to oldsite.nf-co.re by the Worker
-# (src/worker/oldsite-proxy.ts): _redirects can't rewrite (200) to another origin.
-
 # /usage/* shortcuts — direct routes to avoid two-hop chain through /docs/usage/:splat
 /usage/introduction                                          /docs/get_started/nf-core 301
 /usage/installation                                          /docs/get_started/environment_setup/nextflow 301
