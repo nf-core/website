@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { renderMarkdown } from "./renderMarkdown";
-
     interface Props {
         text: string;
         /** Shown if the renderer can't be loaded, instead of the plain text. */
@@ -8,17 +6,26 @@
     }
     let { text, fallback = text }: Props = $props();
 
-    // Plain text until the renderer has loaded.
-    function render(el: HTMLElement) {
-        el.textContent = text;
-        renderMarkdown(el, text).catch((error) => {
+    // The text can come from anyone, so it's sanitised: natively, or with DOMPurify where that's missing.
+    async function render(el: HTMLElement) {
+        const source = text;
+        // Plain text until the libraries, which load on first use, are there.
+        el.textContent = source;
+        try {
+            const { marked } = await import("marked");
+            const html = await marked.parse(source);
+            // The Sanitizer API isn't in this project's DOM types yet.
+            const native = el as HTMLElement & { setHTML?: (html: string) => void };
+            if (native.setHTML) native.setHTML(html);
+            else el.innerHTML = (await import("dompurify")).default.sanitize(html);
+        } catch (error) {
             console.error("Rendering Markdown failed:", error);
             el.textContent = fallback;
-        });
+        }
     }
 </script>
 
-<div class="markdown" {@attach render}></div>
+<div class="markdown" {@attach (el) => void render(el)}></div>
 
 <style>
     .markdown :global(> :last-child) {
