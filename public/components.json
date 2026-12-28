@@ -32844,7 +32844,7 @@
     {
       "name": "bcftools_isec",
       "path": "modules/nf-core/bcftools/isec/meta.yml",
-      "tree_sha": "8116e1ca45457f4d69602e6f503f69955f277362",
+      "tree_sha": "c4d10940dc60eb1ee9391ea233492668d3cf4f3b",
       "files": [
         "modules/nf-core/bcftools/isec/.conda-lock/linux_amd64-bd-130aa7603bf3bf5c_9.txt",
         "modules/nf-core/bcftools/isec/.conda-lock/linux_arm64-bd-f8757489807f9c95_9.txt",
@@ -33079,7 +33079,7 @@
           }
         }
       },
-      "git_sha": "b489eb2587cb508cc9eef65c53f04f7419b5f6d9",
+      "git_sha": "4354dde53c362e000d2ce2ac2d204fca4033842d",
       "pipelines": [
         {
           "name": "genomicrelatedness",
@@ -112531,6 +112531,10 @@
         {
           "name": "pacvar",
           "version": "1.1.0"
+        },
+        {
+          "name": "variantcatalogue",
+          "version": "dev"
         },
         {
           "name": "variantcatalogue",
@@ -333236,6 +333240,10 @@
         {
           "name": "riboseq",
           "version": "2.0.0"
+        },
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
         }
       ]
     },
@@ -333543,6 +333551,10 @@
       },
       "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
       "pipelines": [
+        {
+          "name": "riboseq",
+          "version": "2.0.0"
+        },
         {
           "name": "riboseq",
           "version": "2.0.0"
@@ -361714,7 +361726,7 @@
     {
       "name": "raxmlng",
       "path": "modules/nf-core/raxmlng/meta.yml",
-      "tree_sha": "eaf8797b5fc62ed8f1454087c73cd9f4a61ac3db",
+      "tree_sha": "ac6fca1d4b2ea905e31c0869a2be0cfa08a28c70",
       "files": [
         "modules/nf-core/raxmlng/.conda-lock/linux_amd64-bd-ce82f06e00c2497b_1.txt",
         "modules/nf-core/raxmlng/.conda-lock/linux_arm64-bd-c57eff04b1be0787_1.txt",
@@ -361903,12 +361915,12 @@
           }
         }
       },
-      "git_sha": "eb44d4f0bf0da54ea9ef40e56262d3d3dee7ba52"
+      "git_sha": "e2452f92521a415ce2927be0c29358f62002d598"
     },
     {
       "name": "raxmlng_evaluate",
       "path": "modules/nf-core/raxmlng/evaluate/meta.yml",
-      "tree_sha": "d964608f1af361f2be30f9b0a1392a0db90e393e",
+      "tree_sha": "d92f0605d88656feb883f789830df18bb2f15ac0",
       "files": [
         "modules/nf-core/raxmlng/evaluate/.conda-lock/linux_amd64-bd-118aed1d80be33ec_1.txt",
         "modules/nf-core/raxmlng/evaluate/.conda-lock/linux_arm64-bd-7c3d062d4e9f4b23_1.txt",
@@ -362141,7 +362153,7 @@
           }
         }
       },
-      "git_sha": "ab7fc9664af8979ecc32818dc5af6195daff94b7",
+      "git_sha": "e2452f92521a415ce2927be0c29358f62002d598",
       "pipelines": [
         {
           "name": "taxmarker",
@@ -362366,7 +362378,7 @@
     {
       "name": "raxmlng_search",
       "path": "modules/nf-core/raxmlng/search/meta.yml",
-      "tree_sha": "d230acfb65dc72147c184bf5e0ca5c00a524c28e",
+      "tree_sha": "06cf38110671c50628ee4b32263f6170ae2d36ab",
       "files": [
         "modules/nf-core/raxmlng/search/.conda-lock/linux_amd64-bd-118aed1d80be33ec_1.txt",
         "modules/nf-core/raxmlng/search/.conda-lock/linux_arm64-bd-7c3d062d4e9f4b23_1.txt",
@@ -362642,7 +362654,7 @@
           }
         }
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+      "git_sha": "e2452f92521a415ce2927be0c29358f62002d598",
       "pipelines": [
         {
           "name": "taxmarker",
@@ -371688,7 +371700,7 @@
     {
       "name": "ripgrep",
       "path": "modules/nf-core/ripgrep/meta.yml",
-      "tree_sha": "6b7d12f74e1315d733e646b79f13b639d096b6e2",
+      "tree_sha": "f276e078c8752ac8a2bb5915a2f4a65cbb1424aa",
       "files": [
         "modules/nf-core/ripgrep/environment.yml",
         "modules/nf-core/ripgrep/main.nf",
@@ -371856,7 +371868,7 @@
           "@itrujnara"
         ]
       },
-      "git_sha": "7b3452a23773f687ededb4befd037920e5a51341"
+      "git_sha": "c586a2bbe3ba14b503f7e826ca973d61726faed7"
     },
     {
       "name": "rmarkdownnotebook",
@@ -511849,6 +511861,6 @@
       "git_sha": "ed7a2286df416088793e62fa6a740d07974d0ff8"
     }
   ],
-  "commit_sha": "7229b02a302f9f51619793302272359dcf2610f3",
-  "updated_at": "2026-12-27T10:15:00.300Z"
+  "commit_sha": "4354dde53c362e000d2ce2ac2d204fca4033842d",
+  "updated_at": "2026-12-28T11:30:49.137Z"
 }
