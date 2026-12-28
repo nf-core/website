@@ -1,4 +1,5 @@
 <script lang="ts">
+    import CodeBlock from "@components/CodeBlock.svelte";
     import type { Pipelines } from "./api";
 
     let { pipelines }: { pipelines: Pipelines } = $props();
@@ -47,9 +48,9 @@
     have a <code>nextflow_schema.json</code> file).
 </p>
 <p>For example, to launch the <a href="/atacseq">nf-core/atacseq</a> pipeline in your current directory:</p>
-<pre><code>nf-core pipelines launch atacseq</code></pre>
+<CodeBlock code="nf-core pipelines launch atacseq" lang="bash" />
 <p>To launch your own custom pipeline that you have locally:</p>
-<pre><code>nf-core pipelines launch ./my_pipeline/</code></pre>
+<CodeBlock code="nf-core pipelines launch ./my_pipeline/" lang="bash" />
 <p>
     The tool will check the pipeline's schema and create one if none exists, and then ask if you want to use this web
     tool or the command-line wizard. See the

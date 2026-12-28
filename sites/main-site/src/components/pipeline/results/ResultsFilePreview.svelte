@@ -1,6 +1,6 @@
 <script lang="ts">
     import { fileUrl, type S3File } from "./s3";
-    import { highlight } from "./highlight";
+    import { highlight } from "@components/highlight";
     import ExportButtons from "./ExportButtons.svelte";
     import FileIcon from "./FileIcon.svelte";
 

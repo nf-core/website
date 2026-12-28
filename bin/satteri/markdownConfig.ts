@@ -49,7 +49,7 @@ const features = {
 // A plugin factory: satteri calls it per document, so the once-per-document
 // style/script bookkeeping resets, while the engine (theme loading is expensive)
 // is created lazily once and shared by all documents.
-const expressiveCodePlugin = expressiveCode(createEcConfig());
+const expressiveCodePlugin = expressiveCode(await createEcConfig());
 
 const sharedMdastPlugins = [
     // GitHub shortcode names (:tada:, :heart:, …), as used by node-emoji/remark-emoji before
