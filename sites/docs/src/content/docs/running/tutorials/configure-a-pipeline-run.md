@@ -232,7 +232,7 @@ Contributing a profile to `nf-core/configs` is the recommended way to share clus
 
 :::note
 The shared configs are loaded over the network at run time.
-If you're working on an air-gapped system, see [Running pipelines offline](../run-pipelines-offline.md) for how to download them ahead of time and point Nextflow at the local copy via the `custom_config_base` parameter.
+If you're working on an air-gapped system, see [Running pipelines offline](../run-pipelines-offline.mdx) for how to download them ahead of time and point Nextflow at the local copy via the `custom_config_base` parameter.
 :::
 
 ### Pass a config explicitly with `-c`
@@ -471,7 +471,7 @@ The `NXF_*` variables nf-core users reach for most often are:
 - `NXF_VER`: Pin a specific Nextflow version
 - `NXF_HOME`: Override Nextflow's home directory (defaults to `$HOME/.nextflow`)
 - `NXF_WORK`: Override the work directory for intermediate files
-- `NXF_OFFLINE`: Run without contacting the network (see [Running pipelines offline](../run-pipelines-offline.md))
+- `NXF_OFFLINE`: Run without contacting the network (see [Running pipelines offline](../run-pipelines-offline.mdx))
 - `NXF_SINGULARITY_CACHEDIR` / `NXF_APPTAINER_CACHEDIR`: Reuse downloaded container images across runs
 
 For the full list, see the [Nextflow environment variables reference](https://docs.seqera.io/nextflow/reference/env-vars).

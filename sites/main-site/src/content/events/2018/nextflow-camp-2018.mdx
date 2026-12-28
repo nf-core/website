@@ -8,11 +8,13 @@ endDate: "2018-11-22"
 endTime: "15:50+01:00"
 address: Carrer del Dr. Aiguader, 88, 08003 Barcelona, Spain
 locations:
-  - name: Centre for Genomic Regulation
-    links:
-      - https://www.crg.eu/
-    geoCoordinates: [41.385242, 2.194323]
+    - name: Centre for Genomic Regulation
+      links:
+          - https://www.crg.eu/
+      geoCoordinates: [41.385242, 2.194323]
 ---
+
+import { YouTube } from "@astro-community/astro-embed-youtube";
 
 ## Abstract
 
@@ -26,20 +28,24 @@ There has been fantastic feedback from the user community about nf-core. The fir
 
 ## Links and slides
 
-<!-- * Event page: [https://www.nextflow.io/nfhack/2018/phil.html](https://www.nextflow.io/nfcamp/2018/phil.html) -->
+{/* * Event page: [https://www.nextflow.io/nfhack/2018/phil.html](https://www.nextflow.io/nfcamp/2018/phil.html) */}
 
 - Slides: [https://www.slideshare.net/tallphil/nfcore-a-community-effort-to-collect-curated-nextflow-pipelines](https://www.slideshare.net/tallphil/nfcore-a-community-effort-to-collect-curated-nextflow-pipelines)
 - Video: [https://youtu.be/AdTzvWV2Lwk](https://youtu.be/AdTzvWV2Lwk)
 
+{/* prettier-ignore-start */}
+
 <div class="row">
     <div class="col-md-6">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/AdTzvWV2Lwk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <YouTube id="https://youtu.be/AdTzvWV2Lwk" />
     </div>
     <div class="col-md-6">
         <iframe src="//www.slideshare.net/slideshow/embed_code/key/8B13VAydEREcZE" width="595" height="485" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe>
         <div style="margin-bottom:5px"> <strong> <a href="//www.slideshare.net/tallphil/nfcore-a-community-effort-to-collect-curated-nextflow-pipelines" title="nf-core: A community effort to collect curated Nextflow pipelines" target="_blank">nf-core: A community effort to collect curated Nextflow pipelines</a> </strong> from <strong><a href="https://www.slideshare.net/tallphil" target="_blank">Phil Ewels</a></strong> </div>
     </div>
 </div>
+
+{/* prettier-ignore-end */}
 
 ### Speaker
 
