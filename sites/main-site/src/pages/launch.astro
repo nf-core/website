@@ -2,6 +2,7 @@
 // The same URL is also the API for `nf-core pipelines launch`, answered by src/worker/launch.ts.
 import PageLayout from "@layouts/PageLayout.astro";
 import Launch from "@components/launch/Launch.svelte";
+import { Content as CodeBlockAssets } from "@components/launch/code-block-assets.md";
 import pipelines_json from "@public/pipelines.json";
 
 const pipelines = Object.fromEntries(
@@ -21,5 +22,9 @@ const pipelines = Object.fromEntries(
     meta_title="Launch pipeline"
     subtitle="Configure workflow parameters for a pipeline run"
 >
+    {/* The styles, scripts, file icon and fixed commands for CodeBlock.svelte. */}
+    <div id="code-block-assets" hidden>
+        <CodeBlockAssets />
+    </div>
     <Launch {pipelines} client:only="svelte" />
 </PageLayout>

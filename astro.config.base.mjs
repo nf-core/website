@@ -121,7 +121,7 @@ export default {
                 forward: ["dataLayer.push"],
             },
         }),
-        expressiveCode(createEcConfig()),
+        expressiveCode(await createEcConfig()),
         mdx(),
         // The <Markdown> component renders through a standalone Sätteri call that
         // reads only shared.markdownConfig (set by this integration) — it does NOT

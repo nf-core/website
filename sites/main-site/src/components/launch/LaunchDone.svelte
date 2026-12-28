@@ -1,5 +1,5 @@
 <script lang="ts">
-    import CopyButton from "@components/CopyButton.svelte";
+    import CodeBlock from "@components/CodeBlock.svelte";
     import { changedParams, nextflowCommand, seqeraFields, type Launch } from "./params";
 
     interface Props {
@@ -9,8 +9,6 @@
     }
     let { launch, id, save }: Props = $props();
 
-    const COPY_LABEL =
-        '<i class="fa-regular px-1 fa-clipboard" aria-hidden="true"></i><span class="visually-hidden">Copy</span>';
     const PARAMS_FILE = "nf-params.json";
     let params = $derived(changedParams(launch));
     let hasParams = $derived(Object.keys(params).length > 0);
@@ -21,20 +19,6 @@
         error = (await save({ status: "waiting_for_user" })) ?? "";
     }
 </script>
-
-{#snippet code(text: string)}
-    <div class="position-relative mb-3">
-        <pre class="border rounded p-3 pe-5 mb-0"><code>{text}</code></pre>
-        <div class="position-absolute top-0 end-0 m-2">
-            <CopyButton
-                {text}
-                label={COPY_LABEL}
-                classes="btn btn-sm btn-outline-secondary"
-                copiedClasses="btn btn-sm btn-success"
-            />
-        </div>
-    </div>
-{/snippet}
 
 <h2>Launch parameters saved</h2>
 {#if launch.cli_launch}
@@ -59,7 +43,7 @@
         see documentation
     </a>), simply run the following command and follow the prompts:
 </p>
-{@render code(`nf-core pipelines launch --id ${id}`)}
+<CodeBlock code={`nf-core pipelines launch --id ${id}`} lang="bash" />
 
 <h3>Launch using Seqera Platform</h3>
 {#if seqera}
@@ -90,12 +74,12 @@
         You can run this pipeline with just Nextflow installed by copying the JSON below to a file called
         <code>{PARAMS_FILE}</code>:
     </p>
-    {@render code(JSON.stringify(params, null, 4))}
+    <CodeBlock code={JSON.stringify(params, null, 4)} lang="json" title={PARAMS_FILE} />
     <p>Then, launch Nextflow with the following command:</p>
 {:else}
     <p>Launch Nextflow with the following command:</p>
 {/if}
-{@render code(nextflowCommand(launch, hasParams ? PARAMS_FILE : undefined))}
+<CodeBlock code={nextflowCommand(launch, hasParams ? PARAMS_FILE : undefined)} lang="bash" />
 
 <h3>Continue editing</h3>
 <p>If you would like to continue editing your workflow parameters, click the button below:</p>
