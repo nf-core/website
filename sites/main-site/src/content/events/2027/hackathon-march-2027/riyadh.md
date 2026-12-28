@@ -8,11 +8,11 @@ startTime: "09:00+03:00"
 endDate: "2027-03-17"
 endTime: "17:00+03:00"
 locations:
-    - name: "Genome and Data Center - NLFDP"
-      address: "Riyadh, Saudi Arabia (Venue TBD)"
-      country: Saudi Arabia
-      city: Riyadh
-      geoCoordinates: [24.7136, 46.6753]
+  - name: "Genome and Data Center - NLFDP"
+    address: "Riyadh, Saudi Arabia (Venue TBD)"
+    country: Saudi Arabia
+    city: Riyadh
+    geoCoordinates: [24.7136, 46.6753]
 layout: "@layouts/events/HackathonMarch2027.astro"
 ---
 
@@ -66,10 +66,10 @@ Planned contributions include:
 
 The hackathon will run from 09:00 to 17:00 (Arabia Standard Time, UTC+3) each day.
 
-| Day | Date | Planned activities |
-| --- | --- | --- |
-| Day 1 | Monday, March 15 | Welcome, project introduction, task allocation, and development |
-| Day 2 | Tuesday, March 16 | Collaborative development, testing, and troubleshooting |
-| Day 3 | Wednesday, March 17 | Final contributions, pull requests, and project presentations |
+| Day   | Date                | Planned activities                                              |
+| ----- | ------------------- | --------------------------------------------------------------- |
+| Day 1 | Monday, March 15    | Welcome, project introduction, task allocation, and development |
+| Day 2 | Tuesday, March 16   | Collaborative development, testing, and troubleshooting         |
+| Day 3 | Wednesday, March 17 | Final contributions, pull requests, and project presentations   |
 
 A detailed schedule will be shared closer to the event.
