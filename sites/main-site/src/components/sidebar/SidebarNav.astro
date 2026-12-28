@@ -19,4 +19,9 @@ let { items } = Astro.props;
     div.sticky-top-under {
         max-width: 20rem;
     }
+    // scroll independently of the page; the mobile menu already has its own scroll container
+    :global(.sidebar-left) div.sticky-top-under {
+        max-height: calc(100vh - 5rem);
+        overflow-y: auto;
+    }
 </style>
