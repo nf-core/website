@@ -98,6 +98,12 @@ blockquote {
   text-align: center;
   color: var(--bs-secondary-color);
 }
+// EC pins the copy button to the top corner, which looks off-centre on one-line
+// blocks. Centre it on the line of code instead.
+.expressive-code .frame:not(.has-title, .is-terminal):has(.ec-line:only-child) .copy {
+  inset-block-start: calc(var(--ec-brdWd) + var(--ec-codePadBlk) + var(--ec-codeLineHt) * var(--ec-codeFontSize) / 2);
+  transform: translateY(-50%);
+}
 // EC core resets every element inside the frame with `all: revert` (selector
 // `.expressive-code *:not(:is(svg, svg *))`, specificity 0,1,1), which strips
 // Font Awesome's element-level `font-family` off the runtime fallback file icon
