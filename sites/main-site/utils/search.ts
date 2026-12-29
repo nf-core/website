@@ -4,19 +4,20 @@ import { SearchQuery } from "@components/store";
 //
 // A query is split into space-separated terms (all of which must match — AND).
 // A term may be scoped to a single field with a `field:` prefix, otherwise it
-// searches name, description and keywords together (the historical behaviour).
+// searches name, description, keywords and components together.
 //
-//   samtools            -> match "samtools" in name, description or keywords
+//   samtools            -> match "samtools" in name, description, keywords or components
 //   k:STR               -> match "str" as a substring of any keyword
 //   k:"STR"             -> match a keyword that is exactly "STR"
 //   n:samtools          -> match "samtools" in the name
+//   c:samtools/sort     -> match subworkflows that include "samtools/sort"
 //   d:sort k:alignment  -> both terms must match, each in its own field
 //
 // Each field has a short and a long alias (e.g. `k:` / `keywords:` / `topics:`).
 // Quotes group a term that contains spaces (e.g. k:"structural variant") and,
-// for keyword-scoped terms, switch from substring to exact matching.
+// for keyword- and component-scoped terms, switch from substring to exact matching.
 
-type SearchField = "all" | "name" | "description" | "keywords";
+type SearchField = "all" | "name" | "description" | "keywords" | "components";
 
 /** A clickable example query shown in the SearchHint component. */
 export interface SearchExample {
@@ -28,7 +29,7 @@ export interface SearchTerm {
     field: SearchField;
     /** Already lower-cased so matching never has to normalise it again. */
     value: string;
-    /** Only meaningful for keyword-scoped terms: require the whole keyword to match. */
+    /** Only meaningful for keyword- and component-scoped terms: require the whole keyword or component to match. */
     exact: boolean;
 }
 
@@ -44,6 +45,9 @@ const FIELD_ALIASES: Record<string, SearchField> = {
     keywords: "keywords",
     topic: "keywords",
     topics: "keywords",
+    c: "components",
+    component: "components",
+    components: "components",
 };
 
 // Optional `prefix:` followed by either a "quoted value" or a bare run of
@@ -83,6 +87,8 @@ interface SearchFields {
     description?: string;
     /** Any tag-like field: module/subworkflow keywords, pipeline topics, … */
     keywords?: string[];
+    /** Modules and subworkflows that a subworkflow includes. */
+    components?: string[];
 }
 
 export function matchesSearch(fields: SearchFields, terms: SearchTerm[]): boolean {
@@ -92,11 +98,12 @@ export function matchesSearch(fields: SearchFields, terms: SearchTerm[]): boolea
     const name = (fields.name || "").toLowerCase();
     const description = (fields.description || "").toLowerCase();
     const keywords = fields.keywords || [];
+    const components = fields.components || [];
 
-    // Lower-cased lazily so field-scoped queries (e.g. `n:samtools`) never touch keywords.
-    const matchesKeyword = (needle: string, exact: boolean) =>
-        keywords.some((keyword) => {
-            const lower = keyword.toLowerCase();
+    // Lower-cased lazily so field-scoped queries (e.g. `n:samtools`) never touch the lists.
+    const matchesAny = (list: string[], needle: string, exact: boolean) =>
+        list.some((entry) => {
+            const lower = entry.toLowerCase();
             return exact ? lower === needle : lower.includes(needle);
         });
 
@@ -108,9 +115,16 @@ export function matchesSearch(fields: SearchFields, terms: SearchTerm[]): boolea
             case "description":
                 return description.includes(needle);
             case "keywords":
-                return matchesKeyword(needle, term.exact);
+                return matchesAny(keywords, needle, term.exact);
+            case "components":
+                return matchesAny(components, needle, term.exact);
             default:
-                return name.includes(needle) || description.includes(needle) || matchesKeyword(needle, false);
+                return (
+                    name.includes(needle) ||
+                    description.includes(needle) ||
+                    matchesAny(keywords, needle, false) ||
+                    matchesAny(components, needle, false)
+                );
         }
     });
 }
