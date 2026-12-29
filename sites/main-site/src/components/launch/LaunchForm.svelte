@@ -108,7 +108,7 @@
 {#if !launch.cli_launch}
     <p>
         You will then get a command that you can use to directly launch the workflow. For those running on a system with
-        no internet connection, you can copy the parameters JSON to a file and use the supplied command to launch.
+        no internet connection, you can copy the parameters to a file and use the supplied command to launch.
     </p>
 {/if}
 

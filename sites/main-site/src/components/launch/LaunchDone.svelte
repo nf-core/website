@@ -1,6 +1,6 @@
 <script lang="ts">
     import CodeBlock from "@components/CodeBlock.svelte";
-    import { changedParams, nextflowCommand, seqeraFields, type Launch } from "./params";
+    import { changedParams, nextflowCommand, paramsToYaml, seqeraFields, type Launch } from "./params";
 
     interface Props {
         launch: Launch;
@@ -9,9 +9,16 @@
     }
     let { launch, id, save }: Props = $props();
 
-    const PARAMS_FILE = "nf-params.json";
+    const PARAMS_FILES = { json: "nf-params.json", yaml: "nf-params.yml" };
+    const FORMATS = [
+        { id: "json", label: "JSON" },
+        { id: "yaml", label: "YAML" },
+    ] as const;
+    let format = $state<keyof typeof PARAMS_FILES>("json");
+    let paramsFile = $derived(PARAMS_FILES[format]);
     let params = $derived(changedParams(launch));
     let hasParams = $derived(Object.keys(params).length > 0);
+    let paramsText = $derived(format === "yaml" ? paramsToYaml(params) : JSON.stringify(params, null, 4));
     let seqera = $derived(seqeraFields(launch));
     let error = $state("");
 
@@ -71,15 +78,28 @@
 <h3>Launching with no internet and without nf-core/tools</h3>
 {#if hasParams}
     <p>
-        You can run this pipeline with just Nextflow installed by copying the JSON below to a file called
-        <code>{PARAMS_FILE}</code>:
+        You can run this pipeline with just Nextflow installed by copying the parameters below to a file called
+        <code>{paramsFile}</code>:
     </p>
-    <CodeBlock code={JSON.stringify(params, null, 4)} lang="json" title={PARAMS_FILE} />
+    <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Format of the parameters file">
+        {#each FORMATS as { id: value, label } (value)}
+            <input
+                type="radio"
+                class="btn-check"
+                name="params-format"
+                id={`params-format-${value}`}
+                {value}
+                bind:group={format}
+            />
+            <label class="btn btn-outline-secondary" for={`params-format-${value}`}>{label}</label>
+        {/each}
+    </div>
+    <CodeBlock code={paramsText} lang={format} title={paramsFile} />
     <p>Then, launch Nextflow with the following command:</p>
 {:else}
     <p>Launch Nextflow with the following command:</p>
 {/if}
-<CodeBlock code={nextflowCommand(launch, hasParams ? PARAMS_FILE : undefined)} lang="bash" />
+<CodeBlock code={nextflowCommand(launch, hasParams ? paramsFile : undefined)} lang="bash" />
 
 <h3>Continue editing</h3>
 <p>If you would like to continue editing your workflow parameters, click the button below:</p>

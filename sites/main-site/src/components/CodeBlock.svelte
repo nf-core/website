@@ -7,7 +7,7 @@
 <script lang="ts">
     import { highlightLines } from "@components/highlight";
 
-    let { code, lang, title }: { code: string; lang: "bash" | "json"; title?: string } = $props();
+    let { code, lang, title }: { code: string; lang: "bash" | "json" | "yaml"; title?: string } = $props();
 
     // Our own prerendered HTML, so it is safe to insert.
     let prerendered = $derived(

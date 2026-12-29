@@ -234,6 +234,31 @@ export function changedParams({ schema, input_params }: Launch): Record<string, 
     return Object.fromEntries(changed);
 }
 
+// Words that YAML 1.1, which Nextflow's parser follows, doesn't read as text.
+const YAML_WORDS = /^(y|n|yes|no|on|off|true|false|null)$/i;
+
+/** JSON is also valid YAML, apart from numbers like `1e-7`: YAML 1.1 only reads those as numbers with a decimal point. */
+function yamlValue(value: unknown): string {
+    if (typeof value === "number") return String(value).replace(/^(-?\d+)e/, "$1.0e");
+    if (Array.isArray(value)) return `[${value.map(yamlValue).join(", ")}]`;
+    if (value && typeof value === "object") {
+        return `{${Object.entries(value)
+            .map(([key, entry]) => `${JSON.stringify(key)}: ${yamlValue(entry)}`)
+            .join(", ")}}`;
+    }
+    return JSON.stringify(value);
+}
+
+/** Params as a YAML params file, with one param per line. */
+export function paramsToYaml(params: Record<string, unknown>): string {
+    return Object.entries(params)
+        .map(([id, value]) => {
+            const key = /^[a-z_]\w*$/i.test(id) && !YAML_WORDS.test(id) ? id : JSON.stringify(id);
+            return `${key}: ${yamlValue(value)}`;
+        })
+        .join("\n");
+}
+
 /** The Nextflow flags that are set to something other than their default. */
 function changedFlags({ nxf_flags }: Launch): Record<string, string> {
     const flags = Object.entries(NXF_FLAGS).map(([id, param]) => [id, fieldText(param, nxf_flags[id]).trim()]);
