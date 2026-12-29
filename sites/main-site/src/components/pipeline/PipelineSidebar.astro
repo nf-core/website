@@ -29,6 +29,7 @@ export interface Props {
                 energy_consumption: number;
             };
             nextflow_version: string;
+            nf_core_version?: string | null;
         }[];
         stargazers_count: number;
         subscribers_count: number;
@@ -207,6 +208,16 @@ const subworkflows: string[] = release?.components?.subworkflows || [];
         <SidebarStatsRow content={[{ title: "minimum Nextflow version" }]}>
             <code>{release.nextflow_version}</code>
         </SidebarStatsRow>
+    )}
+    {release?.nf_core_version && (
+        <SidebarStatsRow
+            content={[
+                {
+                    title: "nf-core/tools version <i class='fas fa-info-circle' title='version of the nf-core template this release is based on' data-bs-toggle='tooltip'></i>",
+                    value: `<code>${release.nf_core_version}</code>`,
+                },
+            ]}
+        />
     )}
     {modules.length > 0 && (
         <SidebarStatsRow content={[{ title: "included modules" }]}>
