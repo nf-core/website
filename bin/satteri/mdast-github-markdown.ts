@@ -16,6 +16,9 @@ import { defineMdastPlugin } from "satteri";
 
 const SPECIAL_FILES_REGEX = /^(\.github\/CONTRIBUTING\.md|CITATIONS\.md|CHANGELOG\.md|\.config)$/;
 const MD_LINK_REGEX = /\.mdx?($|#|\?)/;
+// Relative link whose last path segment has a file extension: "docs/images/map.png", but not "../parameters".
+const FILE_LINK_REGEX = /^(?![a-z][a-z\d+.-]*:|[/#?])[^#?]*\.\w+($|#|\?)/i;
+const IMAGE_REGEX = /\.(png|jpe?g|gif|svg|webp)$/i;
 const ADMONITION_REGEX = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)/;
 const IMG_SRC_REGEX = /<img(.*?)src="(.*?)"/g;
 const SOURCE_SRCSET_REGEX = /<source(.*?)srcset="(.*?)"/g;
@@ -62,7 +65,10 @@ function rewriteThemedPictures(value: string): string {
         // Carry over the fallback <img>'s other attributes (alt, width, …),
         // setting src/class explicitly per variant.
         const cls = getHtmlAttr(imgAttrs, "class");
-        const base = imgAttrs.replace(/\b(?:src|class)\s*=\s*"[^"]*"/gi, "").replace(/\s+/g, " ").trim();
+        const base = imgAttrs
+            .replace(/\b(?:src|class)\s*=\s*"[^"]*"/gi, "")
+            .replace(/\s+/g, " ")
+            .trim();
         const img = (src: string, hide: string) =>
             `<img ${base ? base + " " : ""}src="${src}" class="${[hide, cls].filter(Boolean).join(" ")}" />`;
 
@@ -151,6 +157,12 @@ export function createGitHubMarkdownPlugin(options: GitHubMarkdownOptions) {
         return `/${repo}/${version}/${page}/${resolved.search}${resolved.hash}`;
     }
 
+    /** Map a relative link to any other file in the repo onto GitHub; images open directly instead of in the file viewer. */
+    function fileLinkUrl(url: string): string {
+        const { pathname, search, hash } = new URL(url, `https://n/${parentDirectory ? parentDirectory + "/" : ""}`);
+        return `${IMAGE_REGEX.test(pathname) ? baseRawUrl : baseRepoUrl}${pathname.slice(1)}${search}${hash}`;
+    }
+
     return defineMdastPlugin({
         name: "github-markdown",
         image(node: any, ctx) {
@@ -166,6 +178,8 @@ export function createGitHubMarkdownPlugin(options: GitHubMarkdownOptions) {
                 ctx.setProperty(node, "url", `${baseRepoUrl}${node.url.replace("../assets/", "assets/")}`);
             } else if (MD_LINK_REGEX.test(node.url)) {
                 ctx.setProperty(node, "url", markdownLinkUrl(node.url));
+            } else if (FILE_LINK_REGEX.test(node.url)) {
+                ctx.setProperty(node, "url", fileLinkUrl(node.url));
             }
         },
         code(node: any, ctx) {

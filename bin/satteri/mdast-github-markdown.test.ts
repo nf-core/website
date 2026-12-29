@@ -43,3 +43,18 @@ test("absolute and anchor-only links are left alone", () => {
     assert.equal(rewriteLink("https://nf-co.re/usage.md", "docs"), "https://nf-co.re/usage.md");
     assert.equal(rewriteLink("#anchor-only", "docs"), "#anchor-only");
 });
+
+test("links to other files in the repo go to GitHub", () => {
+    const raw = "https://raw.githubusercontent.com/nf-core/mag/2.5.4";
+    const blob = "https://github.com/nf-core/mag/blob/2.5.4";
+    assert.equal(rewriteLink("docs/images/metro_map.png", ""), `${raw}/docs/images/metro_map.png`);
+    assert.equal(rewriteLink("images/metro_map.svg", "docs"), `${raw}/docs/images/metro_map.svg`);
+    assert.equal(rewriteLink("../conf/modules.config#L10", "docs"), `${blob}/conf/modules.config#L10`);
+    assert.equal(rewriteLink("nextflow_schema.json", ""), `${blob}/nextflow_schema.json`);
+});
+
+test("links to pages, anchors and other sites are kept", () => {
+    for (const url of ["../parameters", "../parameters/#input", "#v1.0", "/docs/v1.0", "mailto:core@nf-co.re"]) {
+        assert.equal(rewriteLink(url, "docs"), url);
+    }
+});
