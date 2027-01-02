@@ -85,6 +85,11 @@ const { id = "docsearch" } = Astro.props;
         --docsearch-background-color: #{var(--bs-body-bg)};
     }
 
+    // above the navbar, whose open menu would otherwise cover the search box
+    .DocSearch.DocSearch-Container {
+        z-index: 1055;
+    }
+
     @media (max-width: 768px) {
         .DocSearch-Modal {
             margin-top: 2rem;
