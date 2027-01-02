@@ -1,6 +1,10 @@
 <script lang="ts">
     import { showHidden } from "@components/store";
     import Collapsible from "@components/Collapsible.svelte";
+    import CopyButton from "@components/CopyButton.svelte";
+
+    const COPY_ICON = '<i class="fa-regular fa-fw fa-clipboard" aria-hidden="true"></i>';
+    const COPIED_ICON = '<i class="fa-regular fa-fw fa-clipboard-check" aria-hidden="true"></i>';
 
     let { title, property } = $props();
     const id = $derived(title.replace(" ", "-"));
@@ -32,7 +36,10 @@
     class:collapse={property.hidden}
     class:show={$showHidden}
 >
-    <div id={title} class="col-12 col-md-3 title border-right border-secondary text-nowrap p-0 pe-2">
+    <div
+        id={title}
+        class="col-12 col-md-3 title border-right border-secondary text-nowrap p-0 pe-2 d-flex align-items-center"
+    >
         <a class="text-decoration-none d-block overflow-x-scroll" aria-hidden="true" tabindex="-1" href={"#" + title}>
             <i class="ms-1 fas invisible" aria-hidden="true"></i>
             <span class="">
@@ -42,6 +49,15 @@
                 <code>--{title}</code>
             </span>
         </a>
+        <CopyButton
+            text={"--" + title}
+            label={COPY_ICON}
+            copiedLabel={COPIED_ICON}
+            classes="btn btn-sm border-0 h-auto py-0 px-1 text-body-secondary"
+            copiedClasses="btn btn-sm border-0 h-auto py-0 px-1 text-success"
+        >
+            <span class="visually-hidden">Copy --{title}</span>
+        </CopyButton>
     </div>
     <div class="col description text-small">
         {@html property.description_rendered}
