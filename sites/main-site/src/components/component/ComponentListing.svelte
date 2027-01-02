@@ -41,6 +41,7 @@
                 name: component.meta.name || component.name,
                 description: component.meta.description,
                 keywords: component.meta.keywords,
+                components: component.meta.components,
             },
             searchTerms,
         );
