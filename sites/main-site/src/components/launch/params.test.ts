@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { parse } from "yaml";
 import {
     changedParams,
     getGroups,
     initialValues,
     nextflowCommand,
+    paramsToYaml,
     seqeraFields,
     toAnswers,
     validateValue,
@@ -127,6 +129,23 @@ test("only changed params are written, with their schema type", () => {
     assert.deepEqual(changedParams(launch(untouched)), {});
     const input_params = { input: "a.csv", cpus: "8", save: "false", loose: "" };
     assert.deepEqual(changedParams(launch({ input_params })), { input: "a.csv", cpus: 8, save: false });
+});
+
+test("the YAML params file has the same values as the JSON one", () => {
+    assert.equal(
+        paramsToYaml({ input: "a.csv", cpus: 8, save: false, evalue: 1e-7 }),
+        'input: "a.csv"\ncpus: 8\nsave: false\nevalue: 1.0e-7',
+    );
+    const params = {
+        text: ['say "hi"', "it's", "a: b # c", "C:\\data\nnext", "no", "1.10", "", "*.{1,2}.fq", "é"],
+        numbers: [0, -2, 0.5, 1e-7, 1.5e-7, 1e21],
+        nested: { "a b": [{ c: null }], empty: {}, none: [] },
+        no: "quoted key",
+        "with-dash": true,
+    };
+    for (const version of ["1.1", "1.2"] as const) {
+        assert.deepEqual(parse(paramsToYaml(params), { version }), params);
+    }
 });
 
 test("the command has only changed flags, quoted for the shell", () => {

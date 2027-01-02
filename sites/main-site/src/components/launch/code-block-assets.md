@@ -2,6 +2,10 @@
 {}
 ```
 
+```yaml title="nf-params.yml"
+{}
+```
+
 ```bash
 nf-core pipelines launch atacseq
 ```
