@@ -144,6 +144,7 @@ nf_test_content:
   - `schema_description (bool | None)`
   - `schema_lint (bool | None)`
   - `schema_params (bool | None)`
+  - `schema_references (bool | list[str] | None)`
   - `system_exit (bool | None)`
   - `template_strings (bool | list[str] | None)`
   - `version_consistency (bool | None)`
@@ -259,6 +260,10 @@ Lint nextflow_schema.json file
 #### _`field{:python}`_`schema_params{:python}`_: bool | None_`{:python}`_= None_
 
 Lint schema for all params
+
+#### _`field{:python}`_`schema_references{:python}`_: bool | list\[str] | None_`{:python}`_= None_
+
+List of JSON schema files that don’t have to be linked from nextflow_schema.json
 
 #### _`field{:python}`_`system_exit{:python}`_: bool | None_`{:python}`_= None_
 
